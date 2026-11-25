@@ -1,0 +1,2 @@
+# Session handoff (draft)
+Persist approved decisions, completed tasks, blockers and changes incrementally. Handoff includes project, session, objective, task, evidence, Git ref, decisions, restrictions, pending items and next action. Restore verifies current Git and source validity. No reliance on automatic chat-close hooks. Remote index optional; isolate projects and exclude secrets. Git remains authoritative.

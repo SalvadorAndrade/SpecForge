@@ -1,0 +1,2 @@
+# Agent instructions
+Read README, core/constitution.md, framework.yaml and docs/operations/checkpoint.md first. Verify current Git state. Treat proposed modules as unimplemented. Work only on approved scope; research before coding. Never add paid services, CI workflows, production changes or secrets without approval. Record decisions and evidence incrementally. Report sprint progress, blockers and next action. Roles are configured per project, not hardcoded. Do not use employer code or confidential data.

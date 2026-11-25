@@ -1,0 +1,2 @@
+# CI/CD policy (draft)
+Default additional spend USD 0; account quota shared across repos. Choose checks by maturity and risk, not arbitrary coverage. Prefer local tests, impact-based checks, cache, cancellation, avoid duplicate PR/merge runs. Estimate monthly minutes and cost before adding workflows, runners or frequency. Unknown impact uses conservative checks. Critical auth, migrations and security require appropriate validation regardless of MVP. No automatic workflows in baseline. Approval required for budget, protection, deployment or security gate changes.

@@ -1,0 +1,3 @@
+status: draft
+candidates: [typescript, javascript, python, php, go, dotnet, java, ruby, rust]
+criteria: [requirements, risk, latency, cost, ecosystem, maintenance, portability, team]

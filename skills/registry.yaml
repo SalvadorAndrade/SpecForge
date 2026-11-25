@@ -1,0 +1,3 @@
+status: draft
+candidates: [spec-kit, impeccable, claude-mem, goal-spec, agent-skills]
+required_metadata: [source, version, license, compatibility, permissions, activation, cost]

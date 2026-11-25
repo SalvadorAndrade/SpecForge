@@ -1,0 +1,2 @@
+# Product vision
+Reusable engineering framework for solo developers and teams. Generate independent projects from a versioned master; configure name, scope, agents, stack, deployment, starter, CI budget and context. Support local, on-premise, VPS, PaaS, serverless and hybrid. MVP: discovery, stack/starter evaluation, readiness, specs, CI governance, checkpoint/restore, progress, basic adapters and sprint workflow. Later: bounded loops, remote MCP memory, semantic retrieval and dashboard. No mandatory SaaS or TypeScript.

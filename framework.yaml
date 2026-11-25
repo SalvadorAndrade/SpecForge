@@ -1,0 +1,17 @@
+name: SpecForge
+version: 0.0.1-dev
+status: design
+visibility: private
+agents:
+  implementer: null
+  reviewer: null
+  require_handoff: true
+context:
+  provider: git
+  remote_optional: true
+cicd:
+  additional_monthly_usd: 0
+  automatic_workflows: false
+readiness:
+  implementation: blocked
+license: undecided

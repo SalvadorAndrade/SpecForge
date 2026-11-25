@@ -1,0 +1,2 @@
+# Readiness gates (draft)
+G0 discovery; G1 architecture/stack/deployment/starter/budget; G2 implementation specs, environment, connections and roles; G3 sprint evidence; G4 release security, migrations and rollback; G5 production authorization. BLOCKER prevents affected operation; WARNING records risk; OPTIONAL and NOT_APPLICABLE do not block. Deterministic checks plus analysis; enforce via supported hooks and permissions. Research allowed while coding blocked.

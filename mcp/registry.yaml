@@ -1,0 +1,3 @@
+status: draft
+candidates: [github, cloudflare, supabase, render, vercel, context7, playwright]
+policy: activate only required integrations with least privilege

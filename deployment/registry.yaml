@@ -1,0 +1,3 @@
+status: draft
+profiles: [local, on-premise, vps, paas, serverless, managed-cloud, hybrid]
+criteria: [cost, security, maintenance, backups, recovery, portability, latency]

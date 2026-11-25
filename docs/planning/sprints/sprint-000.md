@@ -1,0 +1,3 @@
+# Sprint 000 — Research (not started)
+Deliverables: benchmark existing frameworks; Claude Code/Codex capabilities matrix; skills and licensing audit (Spec Kit, Impeccable, Claude Mem, Goal Spec, Agent Skills); context/handoff options and ChatGPT access; bounded orchestration; CI cost and permissions; MCP catalog; local deployment and starter evaluation (Open SaaS and alternatives); architecture proposal; MVP roadmap and risks.
+Acceptance: dated primary sources, compatibility and license evidence, alternatives and costs, explicit unresolved questions, owner approval before implementation. No paid CI or infrastructure.
