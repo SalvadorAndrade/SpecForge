@@ -1,3 +1,5 @@
-# .github
+# GitHub configuration
 
-Planned module: No workflows enabled; CI policy approval required. No implementation yet.
+No workflows enabled; CI policy approval required.
+
+[Project overview](../README.md)
