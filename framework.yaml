@@ -1,10 +1,11 @@
 name: SpecForge
 version: 0.0.1-dev
-status: design
+status: research
 visibility: private
 agents:
-  implementer: null
-  reviewer: null
+  implementer: codex
+  architect: chatgpt
+  reviewer: chatgpt
   require_handoff: true
 context:
   provider: git
@@ -15,3 +16,6 @@ cicd:
 readiness:
   implementation: blocked
 license: undecided
+pilot:
+  name: Numera MX
+  status: planned
