@@ -1,13 +1,13 @@
 # Roadmap oficial
 
-Secuencia aprobada por [DC-010](../architecture/adr/0001-approved-baseline.md), con las decisiones posteriores [DC-011..DC-014](../architecture/adr/0001-approved-baseline.md). Sprint 001 remediations are submitted on docs/sprint-001-architecture; independent acceptance is pending. Implementation and Sprint 002 remain unapproved/unstarted. Sprint 000 cerrado; evidencia en [checkpoint](../operations/checkpoint.md).
+Secuencia aprobada por [DC-010](../architecture/adr/0001-approved-baseline.md), con las decisiones posteriores [DC-011..DC-014](../architecture/adr/0001-approved-baseline.md). Sprint 001 cerrado; PR #2 integrado con aceptación arquitectónica y autorización del PO. Sprint 002 pendiente de planificación y autorización; implementación no iniciada. Sprint 000 cerrado; evidencia en [checkpoint](../operations/checkpoint.md).
 
 ## SpecForge Core
 
 | Sprint | Alcance |
 |---|---|
 | 000 | Research & Benchmarking — cerrado; PR #1 integrado |
-| 001 | [Constitución y arquitectura — planificación documental en curso; aprobación pendiente](sprints/sprint-001.md) |
+| 001 | [Constitución y arquitectura — cerrado; PR #2 integrado](sprints/sprint-001.md) |
 | 002 | Contexto y continuidad |
 | 003 | Discovery y Readiness Gate |
 | 004 | Stack, deployment, CI/CD y costos de IA |
