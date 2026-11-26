@@ -1,6 +1,6 @@
-# Arquitectura lógica de SpecForge Core — propuesta S001-02
+# Arquitectura lógica de SpecForge Core — baseline S001-02
 
-Estado: propuesta pendiente de revisión. Describe responsabilidades lógicas, no módulos ejecutables ni servicios. Base: [DC](adr/0001-approved-baseline.md), [constitución propuesta](../../core/constitution.md), [roadmap](../planning/roadmap.md).
+Estado: arquitectura documental aceptada en Sprint 001. Describe responsabilidades lógicas, no módulos ejecutables ni servicios. Base: [DC](adr/0001-approved-baseline.md), [constitución aprobada](../../core/constitution.md), [roadmap](../planning/roadmap.md).
 
 ## Baseline de plataforma aprobada
 
