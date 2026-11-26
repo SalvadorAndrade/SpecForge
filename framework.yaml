@@ -1,6 +1,6 @@
 name: SpecForge
 version: 0.0.1-dev
-status: research
+status: research-complete
 visibility: private
 agents:
   implementer: codex
