@@ -1,13 +1,13 @@
 # Roadmap oficial
 
-Secuencia aprobada por [DC-010](../architecture/adr/0001-approved-baseline.md). Ningún sprint posterior está iniciado por esta actualización. Sprint 001 permanece pendiente de planificación y autorización explícita. Sprint 000 cerrado; evidencia en [checkpoint](../operations/checkpoint.md).
+Secuencia aprobada por [DC-010](../architecture/adr/0001-approved-baseline.md), con las decisiones posteriores [DC-011..DC-014](../architecture/adr/0001-approved-baseline.md). Sprint 001 remediations are submitted on docs/sprint-001-architecture; independent acceptance is pending. Implementation and Sprint 002 remain unapproved/unstarted. Sprint 000 cerrado; evidencia en [checkpoint](../operations/checkpoint.md).
 
 ## SpecForge Core
 
 | Sprint | Alcance |
 |---|---|
 | 000 | Research & Benchmarking — cerrado; PR #1 integrado |
-| 001 | Constitución y arquitectura |
+| 001 | [Constitución y arquitectura — planificación documental en curso; aprobación pendiente](sprints/sprint-001.md) |
 | 002 | Contexto y continuidad |
 | 003 | Discovery y Readiness Gate |
 | 004 | Stack, deployment, CI/CD y costos de IA |
@@ -32,6 +32,6 @@ Baseline original conservada por Git en 98dff577299c6d34232bd6abc15814a1ed44e7c9
 | 007 adaptadores/orquestación; 008 skills | Adaptadores/skills Core 006; orquestación Advanced |
 | 009 sprint engine/loops | Flujo manual Core 005; loops Advanced |
 | 010 MCP; 011 hooks | Catálogo/evaluación opcional Core 006; MCP propio/hooks automatizados Advanced |
-| 012 CLI/bootstrap | Bootstrap Core 007; runtime/CLI aún por decidir |
+| 012 CLI/bootstrap | Python 3.12+ y `argparse` aprobados como baseline; implementación/bootstrap Core 007 tras autorización |
 | 013 contexto remoto; 014 validación real | Memoria Advanced; piloto tras Core 007 |
-| 015 distribución/upgrades/v1.0 | Upgrades Advanced; licencia en 001; sin compromiso v1.0 |
+| 015 distribución/upgrades/v1.0 | Upgrades Advanced; licencia pública diferida hasta después de validar Core mediante Numera MX; no hay autorización de distribución pública ni compromiso v1.0 |

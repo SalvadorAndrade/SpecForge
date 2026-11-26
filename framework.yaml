@@ -1,6 +1,6 @@
 name: SpecForge
 version: 0.0.1-dev
-status: research-complete
+status: architecture-planning
 visibility: private
 agents:
   implementer: codex
@@ -15,7 +15,37 @@ cicd:
   automatic_workflows: false
 readiness:
   implementation: blocked
-license: undecided
+license: deferred
+license_review_after: core_validation_through_numera_mx
+public_distribution_authorized: false
 pilot:
   name: Numera MX
   status: planned
+
+runtime:
+  language: python
+  minimum_version: "3.12"
+  cli: argparse
+  packaging: pyproject.toml
+  test_runner: unittest
+  schema:
+    dialect: https://json-schema.org/draft/2020-12/schema
+    validator_candidate: jsonschema
+    validator_version_verified: 4.26.0
+    uri_format_checker_enabled: true
+  structured_contracts: json
+  documentation: markdown
+  yaml_use: existing_or_required_by_external_tool
+  persistence:
+    source_of_truth: git
+    data_store: local_filesystem
+  infrastructure:
+    web_server: false
+    database: false
+    docker_required: false
+    additional_services: false
+
+sprint:
+  current: "001"
+  state: planning
+  implementation: not_started

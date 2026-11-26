@@ -1,6 +1,6 @@
 # Línea base aprobada — DC-001 a DC-010
 
-Estado: aprobado por el Product Owner el 2026-11-25, mediante el encargo Architecture Review Remediation de esta sesión. Registro canónico de decisiones; su aprobación no cierra Sprint 000 ni autoriza Sprint 001 o implementación. Revisión de referencia: PR #1, commit 434786ead2532025a7283542aadfb126db103852.
+Estado: DC-001..DC-010 aprobadas por el Product Owner el 2026-11-25 mediante el encargo original de baseline. Registro canónico; esas decisiones por sí solas no cerraron Sprint 000 ni autorizaron Sprint 001 o implementación. Sprint 000 se cerró después mediante su checkpoint y merge. Las decisiones separadas DC-011..DC-014 registradas abajo aprueban nuevas decisiones arquitectónicas, no la implementación funcional. Revisión histórica de baseline: PR #1, commit 434786ead2532025a7283542aadfb126db103852.
 
 | Decisión | Contenido aprobado |
 |---|---|
@@ -15,15 +15,27 @@ Estado: aprobado por el Product Owner el 2026-11-25, mediante el encargo Archite
 | DC-009 | Seleccionar skills y starters según requisitos de cada proyecto. |
 | DC-010 | Adoptar roadmap acelerado hacia Core v0.1.0. |
 
-Aplicación: [arquitectura](../overview.md), [roadmap](../../planning/roadmap.md), [trazabilidad](../../specifications/traceability.md), [gobernanza IA](../../operations/ai-resource-governance.md). Cambios futuros requieren registrar motivo, impacto y aprobación; conservar historial en Git.
+Aplicación: [arquitectura](../overview.md), [roadmap](../../planning/roadmap.md), [trazabilidad](../../specifications/architecture-traceability.md), [AI Resource Governance](../ai-resource-governance.md). Cambios futuros requieren registrar motivo, impacto y aprobación; conservar historial en Git.
 
 ## Decisiones pendientes y fase responsable
 
 | Pendiente | Fase/sprint | Evidencia para decidir |
 |---|---|---|
-| Lenguaje/runtime SpecForge | Core / 001 | Portabilidad, dependencias, mantenimiento y validadores necesarios |
-| Licencia SpecForge | Core / 001 | Derechos de distribución y componentes reutilizados |
+| Licencia pública SpecForge | Después de validar Core mediante Numera MX | Intención de distribución, contribuciones, componentes y revisión legal |
 | Stack Numera MX | Discovery del piloto / evaluación 004 | Usuarios, requisitos, riesgos y despliegue |
 | Starter Numera MX | Evaluación 004, confirmación antes del piloto | Matriz de encaje, licencia, dependencias y costo |
 | Herramientas externas definitivas | Evaluación 004 y adaptadores 006 | Revisión por proyecto y aprobación |
 | Cuota GitHub y límites Codex | Gobernanza 004, antes de uso dependiente de cuota | Entitlement verificable por owner; si no existe acceso, dato desconocido y límite manual |
+
+## Decisiones aprobadas por el Product Owner tras la primera revisión de arquitectura
+
+Las decisiones siguientes se agregan sin cambiar DC-001 a DC-010. Aprobadas por el Product Owner el 2026-11-25; los contratos declarativos aún requieren aceptación arquitectónica. No autorizan implementación funcional de Sprint 002 ni distribución pública.
+
+| Decisión | Contenido aprobado |
+|---|---|
+| DC-011 | SpecForge Core usará Python 3.12 o superior. La CLI inicial usará `argparse`; el empaquetado se describirá con `pyproject.toml`; las pruebas iniciales usarán `unittest`; Git y filesystem son la persistencia. No se implementa todavía la CLI ni módulos. |
+| DC-012 | Diferir la selección de licencia pública hasta después de validar Core mediante Numera MX. El repositorio de SpecForge permanece privado y no se autoriza distribución pública. No agregar una licencia open source ni inferir derechos de distribución. |
+| DC-013 | JSON es el formato canónico de contratos estructurados; Markdown es el formato documental. YAML puede mantenerse para configuraciones existentes o cuando una herramienta externa lo requiera. |
+| DC-014 | Validación local y proporcional: priorizar biblioteca estándar, dependencias mínimas y pruebas según riesgo; CI no es obligatorio. Cada dependencia, formato y control debe justificarse por necesidad observada. |
+
+Aplicación: [constitución](../../../core/constitution.md), [arquitectura](../overview.md), [runtime](0002-runtime-proposal.md), [licencia](0003-license-proposal.md), [formato del manifiesto](../project-manifest.md), [validación](../../quality/validation-strategy.md) y [AI Resource Governance](../ai-resource-governance.md). La decisión DC-012 difiere la licencia; no cambia la titularidad, agrega licencia implícita ni autoriza publicación. Cualquier cambio requiere una decisión posterior del PO.

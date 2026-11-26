@@ -1,0 +1,924 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:specforge:schema:project-manifest:1.0.0",
+  "title": "SpecForge generated project manifest",
+  "description": "Declarative inputs and approved selections only; derived readiness/progress/checkpoint state lives in canonical artifacts.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "specforge",
+    "project",
+    "stack",
+    "deployment",
+    "starter",
+    "agents",
+    "budgets",
+    "context",
+    "skills",
+    "mcp",
+    "readiness_profile",
+    "documentation"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "specforge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "version"
+      ],
+      "properties": {
+        "version": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "source_commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$",
+          "minLength": 1
+        }
+      }
+    },
+    "project": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "slug",
+        "type",
+        "maturity",
+        "objective",
+        "state",
+        "risk_classification",
+        "visibility"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]{1,62}$",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "slug": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "minLength": 1
+        },
+        "type": {
+          "enum": [
+            "web",
+            "api",
+            "saas",
+            "internal",
+            "library",
+            "mobile",
+            "cli",
+            "other",
+            "automation"
+          ]
+        },
+        "maturity": {
+          "enum": [
+            "prototype",
+            "mvp",
+            "production",
+            "maintenance",
+            "beta"
+          ]
+        },
+        "objective": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "state": {
+          "enum": [
+            "draft",
+            "discovering",
+            "blocked",
+            "ready",
+            "initialized",
+            "active",
+            "suspended",
+            "archived"
+          ]
+        },
+        "risk_classification": {
+          "enum": [
+            "low",
+            "moderate",
+            "high",
+            "critical"
+          ]
+        },
+        "visibility": {
+          "enum": [
+            "public",
+            "private"
+          ]
+        }
+      }
+    },
+    "stack": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "undecided",
+            "proposed",
+            "approved"
+          ]
+        },
+        "language": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "framework": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "database": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "approval_reference": {
+          "$ref": "#/$defs/approvalReference"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "approved"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "required": [
+              "language"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "approved"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "required": [
+              "language",
+              "approval_reference"
+            ]
+          }
+        }
+      ]
+    },
+    "deployment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "undecided",
+            "proposed",
+            "approved"
+          ]
+        },
+        "target": {
+          "enum": [
+            "local",
+            "on-premise",
+            "vps",
+            "paas",
+            "serverless",
+            "managed-cloud",
+            "hybrid",
+            "other"
+          ]
+        },
+        "provider": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "approval_reference": {
+          "$ref": "#/$defs/approvalReference"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "undecided"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "not": {
+              "required": [
+                "target"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "proposed",
+                  "approved"
+                ]
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "required": [
+              "target"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "approved"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "required": [
+              "approval_reference"
+            ]
+          }
+        }
+      ]
+    },
+    "starter": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "none",
+            "candidate",
+            "approved"
+          ]
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$",
+          "minLength": 1
+        },
+        "license": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "source": {
+          "type": "string",
+          "format": "uri",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "approval_reference": {
+          "$ref": "#/$defs/approvalReference"
+        },
+        "compatibility": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "uniqueItems": true
+        },
+        "security_review": {
+          "$ref": "#/$defs/securityReview"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "approved"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "required": [
+              "id",
+              "version",
+              "commit",
+              "license",
+              "source"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "approved"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "required": [
+              "id",
+              "version",
+              "commit",
+              "license",
+              "source",
+              "approval_reference",
+              "compatibility",
+              "security_review"
+            ],
+            "properties": {
+              "compatibility": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "agents": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "implementer",
+        "architect",
+        "reviewer"
+      ],
+      "properties": {
+        "implementer": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "role"
+          ],
+          "properties": {
+            "role": {
+              "const": "implementer"
+            },
+            "provider": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "model": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            }
+          }
+        },
+        "architect": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "role"
+          ],
+          "properties": {
+            "role": {
+              "const": "architect"
+            },
+            "provider": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "model": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            }
+          }
+        },
+        "reviewer": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "role"
+          ],
+          "properties": {
+            "role": {
+              "const": "reviewer"
+            },
+            "provider": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "model": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            }
+          }
+        },
+        "alternative": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "role"
+          ],
+          "properties": {
+            "role": {
+              "const": "alternative"
+            },
+            "provider": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "model": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            }
+          }
+        }
+      }
+    },
+    "budgets": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "cicd",
+        "ai"
+      ],
+      "properties": {
+        "cicd": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "additional_monthly_usd"
+          ],
+          "properties": {
+            "additional_monthly_usd": {
+              "type": "number",
+              "minimum": 0
+            },
+            "approval_reference": {
+              "$ref": "#/$defs/approvalReference"
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "additional_monthly_usd": {
+                    "exclusiveMinimum": 0
+                  }
+                },
+                "required": [
+                  "additional_monthly_usd"
+                ]
+              },
+              "then": {
+                "required": [
+                  "approval_reference"
+                ]
+              }
+            }
+          ]
+        },
+        "ai": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "additional_monthly_usd"
+          ],
+          "properties": {
+            "additional_monthly_usd": {
+              "type": "number",
+              "minimum": 0
+            },
+            "approval_reference": {
+              "$ref": "#/$defs/approvalReference"
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "additional_monthly_usd": {
+                    "exclusiveMinimum": 0
+                  }
+                },
+                "required": [
+                  "additional_monthly_usd"
+                ]
+              },
+              "then": {
+                "required": [
+                  "approval_reference"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    "context": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source",
+        "remote_optional"
+      ],
+      "properties": {
+        "source": {
+          "const": "git"
+        },
+        "remote_optional": {
+          "type": "boolean"
+        },
+        "remote_provider": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      }
+    },
+    "skills": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/component"
+      },
+      "uniqueItems": true
+    },
+    "mcp": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/mcp"
+      },
+      "uniqueItems": true
+    },
+    "readiness_profile": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "documentation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "product",
+        "architecture",
+        "acceptance",
+        "operations"
+      ],
+      "properties": {
+        "product": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "allOf": [
+            {
+              "pattern": "\\S"
+            },
+            {
+              "pattern": "^(?!/)(?![A-Za-z]:)(?!.*(?:^|/)\\.\\.?(?:/|$))(?!.*//)(?!.*\\\\).+$"
+            }
+          ]
+        },
+        "architecture": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "allOf": [
+            {
+              "pattern": "\\S"
+            },
+            {
+              "pattern": "^(?!/)(?![A-Za-z]:)(?!.*(?:^|/)\\.\\.?(?:/|$))(?!.*//)(?!.*\\\\).+$"
+            }
+          ]
+        },
+        "acceptance": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "allOf": [
+            {
+              "pattern": "\\S"
+            },
+            {
+              "pattern": "^(?!/)(?![A-Za-z]:)(?!.*(?:^|/)\\.\\.?(?:/|$))(?!.*//)(?!.*\\\\).+$"
+            }
+          ]
+        },
+        "operations": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "allOf": [
+            {
+              "pattern": "\\S"
+            },
+            {
+              "pattern": "^(?!/)(?![A-Za-z]:)(?!.*(?:^|/)\\.\\.?(?:/|$))(?!.*//)(?!.*\\\\).+$"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "$defs": {
+    "component": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "source",
+        "version",
+        "license",
+        "agent_compatibility",
+        "approval"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "source": {
+          "type": "string",
+          "format": "uri",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "license": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "agent_compatibility": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "uniqueItems": true
+        },
+        "dependencies": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "uniqueItems": true
+        },
+        "approval": {
+          "enum": [
+            "candidate",
+            "approved"
+          ]
+        },
+        "commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "approval_reference": {
+          "$ref": "#/$defs/approvalReference"
+        },
+        "security_review": {
+          "$ref": "#/$defs/securityReview"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "approval": {
+                "const": "approved"
+              }
+            },
+            "required": [
+              "approval"
+            ]
+          },
+          "then": {
+            "required": [
+              "commit",
+              "approval_reference",
+              "security_review"
+            ],
+            "properties": {
+              "agent_compatibility": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "mcp": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "source",
+        "version",
+        "permissions",
+        "activation",
+        "approval"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "source": {
+          "type": "string",
+          "format": "uri",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "permissions": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "read",
+              "write",
+              "execute",
+              "network",
+              "filesystem"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "activation": {
+          "const": "disabled"
+        },
+        "approval": {
+          "enum": [
+            "candidate",
+            "approved"
+          ]
+        },
+        "commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "approval_reference": {
+          "$ref": "#/$defs/approvalReference"
+        },
+        "compatibility": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "uniqueItems": true
+        },
+        "security_review": {
+          "$ref": "#/$defs/securityReview"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "approval": {
+                "const": "approved"
+              }
+            },
+            "required": [
+              "approval"
+            ]
+          },
+          "then": {
+            "required": [
+              "commit",
+              "approval_reference",
+              "compatibility",
+              "security_review"
+            ],
+            "properties": {
+              "compatibility": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "approvalReference": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S",
+      "description": "A reference to a separately recorded approval; it is not authorization by itself."
+    },
+    "securityReview": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "evidence",
+        "permissions"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "passed",
+            "accepted-risk"
+          ]
+        },
+        "evidence": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "permissions": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "filesystem-read",
+              "filesystem-write",
+              "process-execute",
+              "network"
+            ]
+          },
+          "uniqueItems": true
+        }
+      }
+    }
+  }
+}
