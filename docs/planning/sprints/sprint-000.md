@@ -1,3 +1,16 @@
-# Sprint 000 — Research (not started)
-Deliverables: benchmark existing frameworks; Claude Code/Codex capabilities matrix; skills and licensing audit (Spec Kit, Impeccable, Claude Mem, Goal Spec, Agent Skills); context/handoff options and ChatGPT access; bounded orchestration; CI cost and permissions; MCP catalog; local deployment and starter evaluation (Open SaaS and alternatives); architecture proposal; MVP roadmap and risks.
-Acceptance: dated primary sources, compatibility and license evidence, alternatives and costs, explicit unresolved questions, owner approval before implementation. No paid CI or infrastructure.
+# Sprint 000 — Research (authorized; evidence pending)
+Goal: smallest reusable core capable of initializing Numera MX; avoid building the entire framework before pilot. Codex implements after approval; ChatGPT architecture and review.
+
+## Research tasks
+- S000-01 Benchmark existing frameworks and reuse opportunities.
+- S000-02 Verify Codex and Claude Code commands, skills, hooks, permissions, status and adapter compatibility.
+- S000-03 Audit Spec Kit, Impeccable, Claude Mem, Goal Spec and Agent Skills: source, license, version, maintenance, security, cost.
+- S000-04 Evaluate Git checkpoint/restore, cross-chat retrieval and optional remote context.
+- S000-05 Evaluate bounded sprint loops and deterministic readiness/progress.
+- S000-06 Design proportional CI and cost governance; verify GitHub billing and permissions.
+- S000-07 Evaluate MCP catalog, least privilege and activation.
+- S000-08 Evaluate local deployment, Open SaaS and alternative starters; no installation.
+- S000-09 Propose minimal architecture and accelerated pilot roadmap, with acceptance criteria and deferred scope.
+- S000-10 Record risks, unresolved decisions, evidence and checkpoint for owner review.
+
+Acceptance: dated primary sources, compatibility and license evidence, alternatives and costs, explicit unresolved questions, owner approval before implementation. Record findings in docs/research/ and update checkpoint. Report completed tasks out of 10, not implementation percentage. No paid CI, infrastructure, external installs, application code or production changes. Do not push or merge without owner approval. Numera MX uses synthetic datasets for portfolio validation, not verified active subscriber lists.
