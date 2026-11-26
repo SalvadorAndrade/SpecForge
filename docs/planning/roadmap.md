@@ -1,6 +1,6 @@
 # Roadmap oficial
 
-Secuencia aprobada por [DC-010](../architecture/adr/0001-approved-baseline.md), con las decisiones posteriores [DC-011..DC-014](../architecture/adr/0001-approved-baseline.md). Sprint 001 cerrado; PR #2 integrado con aceptación arquitectónica y autorización del PO. Sprint 002 pendiente de planificación y autorización; implementación no iniciada. Sprint 000 cerrado; evidencia en [checkpoint](../operations/checkpoint.md).
+Secuencia aprobada por [DC-010](../architecture/adr/0001-approved-baseline.md), con las decisiones posteriores [DC-011..DC-014](../architecture/adr/0001-approved-baseline.md). Sprint 000 y Sprint 001 cerrados; PR #2 integrado con aceptación arquitectónica y autorización del PO. El Product Owner autorizó Sprint 002 y su readiness manual específico pasó; Sprint 002 está en implementación local en `feature/sprint-002-context-engine`, pendiente de aceptación arquitectónica independiente. El readiness global de implementación permanece bloqueado; este trabajo no implementa el motor general de readiness. Evidencia vigente en [checkpoint](../operations/checkpoint.md) y [plan de Sprint 002](sprints/sprint-002.md).
 
 ## SpecForge Core
 
