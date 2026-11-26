@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0.0",
+  "specforge": {
+    "version": "0.1.0"
+  },
+  "project": {
+    "id": "numera-mx",
+    "name": "Numera MX",
+    "slug": "numera-mx",
+    "type": "saas",
+    "maturity": "prototype",
+    "objective": "Validar un flujo de numeración con registros sintéticos."
+  },
+  "stack": {
+    "status": "undecided"
+  },
+  "deployment": {
+    "status": "undecided",
+    "target": "local"
+  },
+  "starter": {
+    "status": "none"
+  },
+  "agents": {
+    "implementer": {
+      "role": "implementer",
+      "provider": "codex"
+    },
+    "architect": {
+      "role": "architect",
+      "provider": "chatgpt"
+    },
+    "reviewer": {
+      "role": "reviewer",
+      "provider": "chatgpt"
+    }
+  },
+  "budgets": {
+    "cicd": {
+      "additional_monthly_usd": 0
+    },
+    "ai": {
+      "additional_monthly_usd": -5
+    }
+  },
+  "context": {
+    "source": "git",
+    "remote_optional": true
+  },
+  "skills": [],
+  "mcp": [],
+  "readiness_profile": "core-default-v1",
+  "documentation": {
+    "product": "docs/product/vision.md",
+    "architecture": "docs/architecture/overview.md",
+    "acceptance": "docs/specifications/acceptance.md",
+    "operations": "docs/operations/checkpoint.md"
+  },
+  "readiness_status": "ready"
+}

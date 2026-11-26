@@ -1,9 +1,18 @@
-# Checkpoint vigente — Sprint 000 cerrado
+# Checkpoint — Sprint 001 Constitution & Architecture
 
-Fecha local: 2026-11-25 (America/Mexico_City). Rama canónica: main. Sprint 000 cerrado con aprobación explícita del Product Owner y dictamen arquitectónico favorable. [PR #1](https://github.com/SalvadorAndrade/SpecForge/pull/1) confirmado merged por GitHub mediante squash merge: 4ab0a7fc454411e52ba596caba79fe2fe5c6e12a. HEAD previo al merge: 010dafee2f37697ebddf652fab60b083b771d691. Al restaurar, verificar el HEAD vigente; el SHA de merge no representa los commits posteriores de cierre.
+Date: 2026-11-25 local (America/Mexico_City). Sprint 000 is closed. Base main was verified at 8fc7f32e260dc88f62086d9e01c6bec0d9533cc9, equal to origin/main at start. Current work is on docs/sprint-001-architecture.
 
-DC-001..DC-010 aprobadas; H-001..H-008 resueltos documentalmente o diferidos justificadamente. H-008 verificado sobre el HEAD previo al merge. Referencias: [decisiones](../architecture/adr/0001-approved-baseline.md), [remediación](../research/architecture-remediation.md), [roadmap](../planning/roadmap.md), [sprint 000](../planning/sprints/sprint-000.md).
+Scope authorized: formal S001 plan and documentary artifacts, declarative JSON Schema and synthetic fixtures, validation, push and Draft PR. No functional implementation. Sprint 002 not started.
 
-Pendientes: runtime y licencia en Sprint 001; stack, starter, herramientas y cuotas en 004/006 según ADR; pruebas empíricas Codex/Claude en 006. GoalSpec no identificado y no bloqueante. Ningún módulo funcional verificado; AC funcionales pendientes. Presupuesto adicional $0; cuotas desconocidas.
+## Progress
 
-Siguiente acción: planificar Sprint 001 (constitución y arquitectura) para aprobación explícita del PO. Sprint 001 no iniciado. No implementar, instalar dependencias, crear workflows, infraestructura ni repositorio piloto sin autorización.
+- Evidence coverage: S001-01..S001-10 have draft artifacts (10/10, 100% documented coverage).
+- Validation run: relative Markdown links resolve; framework.yaml parses with installed Ruby Psych safe_load; three JSON artifacts parse; proposed weights sum to 100%; CA-001..CA-010 rows present; git diff --check passes.
+- Schema semantic validation: not run because no JSON Schema validator is available in the existing environment; no dependency was installed.
+- Architect-accepted progress: 0/10 pending independent review. Draft existence and syntax checks are not acceptance.
+
+Sources of truth: [Sprint 001 plan and criteria](../planning/sprints/sprint-001.md), [CA/DC/AC traceability](../specifications/architecture-traceability.md), [runtime ADR proposal](../architecture/adr/0002-runtime-proposal.md), [license ADR proposal](../architecture/adr/0003-license-proposal.md), [manifest contract](../architecture/project-manifest.md), [module contracts](../architecture/module-contracts.md), [state/permission model](../architecture/state-and-permissions.md), [validation plan](../quality/validation-strategy.md), [constitution proposal](../../core/constitution.md), [architecture](../architecture/overview.md).
+
+Pending decisions: runtime and SpecForge license need PO decision or explicit deferral. Numera stack/starter remain for later phases. No runtime, license, external component, dependency, service, infrastructure, MCP or workflow was adopted. Additional spend remains USD 0.
+
+Next: reviewer evaluates CA-001..CA-010 and consistency of proposals; PO approves/defer runtime and license and authorizes S001 acceptance. Sprint 002 requires separate planning and explicit authorization. After approval, report accepted progress separately; no merge until review.

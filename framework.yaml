@@ -1,6 +1,6 @@
 name: SpecForge
 version: 0.0.1-dev
-status: research-complete
+status: architecture-planning
 visibility: private
 agents:
   implementer: codex
@@ -19,3 +19,8 @@ license: undecided
 pilot:
   name: Numera MX
   status: planned
+
+sprint:
+  current: "001"
+  state: planning
+  implementation: not_started
