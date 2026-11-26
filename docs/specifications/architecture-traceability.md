@@ -1,6 +1,6 @@
 # Arquitectura Sprint 001: CA/DC/AC trazabilidad
 
-Criterios CA son propuestos para aceptar este sprint documental; no reemplazan AC del producto. [Plan y criterios CA](../planning/sprints/sprint-001.md). Aceptación funcional de AC permanece pendiente.
+CA-001..CA-010 aceptados documentalmente (100% ponderado) en revisión independiente del HEAD dc9ab067f0a00997643979fdfaa3041996fb0444; no reemplazan AC del producto. [Plan y criterios CA](../planning/sprints/sprint-001.md). Aceptación funcional de AC permanece pendiente.
 
 | CA | DC relacionadas | AC relacionadas | Tarea | Evidencia / validación |
 |---|---|---|---|---|
