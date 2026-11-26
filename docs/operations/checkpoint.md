@@ -40,7 +40,7 @@ Executed using `Draft202012Validator.check_schema` and `Draft202012Validator(...
 - Approved starter missing required metadata: **rejected**.
 - Approved component missing security review: **rejected**.
 - Undecided deployment without target: **accepted**.
-- Invalid project state enum: **rejected**.
+- Invalid enum values across project type/maturity/state/risk/visibility, stack/deployment/starter/skill/MCP and security-review status/permission: **rejected**.
 - Whitespace-only required string: **rejected**.
 - Invalid URI with explicit checker: **rejected**; valid fixture URIs passed.
 - Lexical path traversal: **rejected**.
