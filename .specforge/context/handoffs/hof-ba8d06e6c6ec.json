@@ -1,0 +1,65 @@
+{
+  "allowed_operations": [],
+  "authorized_scope": [
+    "Resolver exclusivamente H-01 a H-06 del Sprint 002 en la rama feature/sprint-002-context-engine."
+  ],
+  "blockers": [],
+  "completed": [
+    "Remediación H-01 a H-06 implementada y documentada.",
+    "54 pruebas locales pasaron; validaciones de esquema, compileall, enlaces, secretos y git diff --check pasaron.",
+    "El commit de implementación fue publicado en la rama autorizada y PR #3 permanece Draft."
+  ],
+  "constraints": [
+    "PR #3 permanece en Draft.",
+    "No hacer merge ni cerrar Sprint 002.",
+    "No iniciar Sprint 003 ni ampliar el alcance."
+  ],
+  "created_at": "2026-11-26T23:51:24Z",
+  "evidence": [
+    {
+      "reference": "docs/operations/sprint-002-delivery-evidence.md",
+      "summary": "Matriz de los seis hallazgos y criterios CA-002-01..CA-002-10."
+    },
+    {
+      "reference": "tests/test_context_engine.py",
+      "summary": "Regresiones sintéticas para integridad, expiración, estado histórico y persistencia parcial."
+    },
+    {
+      "reference": "src/specforge/schemas/context-handoff-v1.1.schema.json",
+      "summary": "Contrato JSON Schema de handoff v1.1 y fixtures."
+    }
+  ],
+  "expires_at": null,
+  "git": {
+    "branch": "feature/sprint-002-context-engine",
+    "context_commit": "63c3ea671fed5568b498060f4a1b9f3308750b56"
+  },
+  "handoff_id": "hof-ba8d06e6c6ec",
+  "integrity": {
+    "algorithm": "sha256",
+    "digest": "5d360359d9160d32771cba8f61f798a50f5d22b99c45e87998d7fbfe7016bd8c"
+  },
+  "next_action": "Realizar revisión arquitectónica independiente en el PR #3 Draft y entregar hallazgos. Este handoff no concede permisos; no hacer merge ni cerrar el sprint.",
+  "pending": [
+    "Revisión arquitectónica independiente de H-01 a H-06.",
+    "Decisión posterior de aceptación/cierre por el Product Owner."
+  ],
+  "project": {
+    "id": "specforge",
+    "repository_identity": "https://github.com/SalvadorAndrade/SpecForge.git"
+  },
+  "recipient": {
+    "logical_id": "independent-reviewer",
+    "role": "architect"
+  },
+  "schema_version": "1.1",
+  "sender": {
+    "logical_id": "codex-sprint-002-remediation",
+    "role": "implementer"
+  },
+  "source_checkpoint": {
+    "checkpoint_id": "chk-c9eaac2f5ddd",
+    "sha256": "cb43bdfa3d2a6d07f0c946fd44b7afec9244f51c99b1d7bb4ca8bc6aba20049e"
+  },
+  "task": "Revisar independientemente la remediación de H-01 a H-06 del Sprint 002 en el PR #3."
+}

@@ -1,0 +1,159 @@
+{
+  "acceptance_refs": [
+    "AC-003",
+    "AC-008",
+    "AC-009"
+  ],
+  "authorized_scope": [
+    "Resolver exclusivamente H-01 a H-06 del Sprint 002 en la rama feature/sprint-002-context-engine.",
+    "Actualizar contratos, documentación, pruebas, checkpoint, handoff y el PR #3 existente manteniéndolo en Draft.",
+    "No hacer merge, no cerrar Sprint 002 y no iniciar Sprint 003."
+  ],
+  "blockers": [],
+  "changes": [
+    {
+      "path": "src/specforge/context/audit.py",
+      "summary": "Se separaron contexto actual/histórico, integridad del puntero y estados de persistencia incompleta."
+    },
+    {
+      "path": "src/specforge/context/store.py",
+      "summary": "Se añadieron validaciones de alcance/expiración, integridad v1.1 y journal de escritura."
+    },
+    {
+      "path": "src/specforge/schemas/context-handoff-v1.1.schema.json",
+      "summary": "Se versionó el contrato con digest SHA-256 del contenido canónico."
+    },
+    {
+      "path": "tests/test_context_engine.py",
+      "summary": "Se añadieron nueve pruebas de regresión para H-01 a H-06."
+    },
+    {
+      "path": "docs/operations/sprint-002-delivery-evidence.md",
+      "summary": "Se documentó evidencia local de remediación y aceptación independiente pendiente."
+    }
+  ],
+  "checkpoint_id": "chk-c9eaac2f5ddd",
+  "constraints": [
+    "PR #3 permanece en Draft; no hacer merge.",
+    "No cerrar Sprint 002 ni iniciar Sprint 003.",
+    "Sin costos adicionales, servicios externos, infraestructura, workflows ni publicación pública."
+  ],
+  "created_at": "2026-11-26T23:50:25Z",
+  "decision_refs": [
+    "DC-011",
+    "DC-013",
+    "DC-014"
+  ],
+  "evidence": [
+    {
+      "kind": "test",
+      "path": "docs/operations/sprint-002-delivery-evidence.md",
+      "result": "passed",
+      "summary": "La suite local completa pasó: 54 pruebas, 0 fallidas y 0 omitidas; se conservaron las 45 previas y se añadieron nueve regresiones."
+    },
+    {
+      "kind": "command",
+      "path": "tests/test_context_schemas.py",
+      "result": "passed",
+      "summary": "Python 3.12.13 y compileall pasaron; validación Draft 2020-12 y fixtures válidos e inválidos pasaron con jsonschema 4.26.0."
+    },
+    {
+      "kind": "test",
+      "path": "tests/test_context_engine.py",
+      "result": "passed",
+      "summary": "Se verificaron handoffs históricos/expirados, alcance doble, expiración por operación, digest de contenido, selección histórica, cambios locales y fallos parciales con recuperación."
+    },
+    {
+      "kind": "artifact",
+      "path": "docs/operations/sprint-002-delivery-evidence.md",
+      "result": "passed",
+      "summary": "El commit de implementación y documentación fue publicado en la rama autorizada; PR #3 sigue abierto y en Draft."
+    }
+  ],
+  "git": {
+    "branch": "feature/sprint-002-context-engine",
+    "context_commit": "63c3ea671fed5568b498060f4a1b9f3308750b56",
+    "detached": false,
+    "unpersisted_paths": [],
+    "working_tree": "clean"
+  },
+  "next_action": "Revisar de forma independiente la remediación H-01 a H-06 en el PR #3 Draft. Mantener el sprint abierto y esperar la decisión del arquitecto y del Product Owner; no hacer merge ni iniciar Sprint 003.",
+  "non_persisted_information": [],
+  "objective": "Resolver H-01 a H-06 de la revisión arquitectónica independiente del PR #3 y preparar la evidencia para nueva revisión.",
+  "pending": [
+    {
+      "owner": "architect",
+      "phase": "review",
+      "summary": "Revisión arquitectónica independiente de H-01 a H-06 en el PR #3 actualizado."
+    },
+    {
+      "owner": "product_owner",
+      "phase": "acceptance",
+      "summary": "Aceptación y cierre del Sprint 002 por el Product Owner, en una autorización posterior."
+    }
+  ],
+  "persistence": {
+    "revision": 1,
+    "state": "local"
+  },
+  "project": {
+    "id": "specforge",
+    "repository_identity": "https://github.com/SalvadorAndrade/SpecForge.git"
+  },
+  "references": [
+    {
+      "path": "docs/architecture/context-persistence.md",
+      "purpose": "Contratos de persistencia, integridad, auditoría y recuperación.",
+      "sha256": "3184a68620f9831973ece51f3df5bccb9ea289d60e5ecf453d3cdb5ec4ac1af9"
+    },
+    {
+      "path": "docs/operations/context-engine.md",
+      "purpose": "Procedimientos de handoff, journal, auditoría y legacy.",
+      "sha256": "27dd9f976ff953fd311ea2fa4ffbfbbead82b209c020e7d87e55152b888c483b"
+    },
+    {
+      "path": "docs/operations/sprint-002-delivery-evidence.md",
+      "purpose": "Matriz CA y evidencia H-01 a H-06.",
+      "sha256": "8f5d6e02bdc3e955fdd6f584e76c25f777a1a12b030c3fafb6d6f5f7a10498f6"
+    },
+    {
+      "path": "docs/planning/sprints/sprint-002.md",
+      "purpose": "Alcance, pesos y criterios aceptados del Sprint 002.",
+      "sha256": "4829627ffc59b661bccff02f230245d0054491d28c64d8c6a4658709ff3f997c"
+    },
+    {
+      "path": "src/specforge/context/audit.py",
+      "purpose": "Implementación de auditoría de contexto, handoffs y persistencia parcial.",
+      "sha256": "3bfbf916ecd23fccbb35551a61c53e2b0a42809bd5346e4e0495cb101e1178d7"
+    },
+    {
+      "path": "src/specforge/context/store.py",
+      "purpose": "Validación, integridad de handoff y journal de checkpoint.",
+      "sha256": "4aacfc65e380166f98091e5f51b0f9fa349933b75522c949ef99427976048aef"
+    },
+    {
+      "path": "src/specforge/schemas/context-handoff-v1.1.schema.json",
+      "purpose": "Contrato JSON versionado del handoff con integridad de contenido.",
+      "sha256": "634974d8efa2369905306350d8d24afa2110de35130fd098d44fc4bd4cc9ae79"
+    },
+    {
+      "path": "tests/test_context_engine.py",
+      "purpose": "Regresiones sintéticas de los seis hallazgos.",
+      "sha256": "2e6d97fea73bc0717ade34adb6652eda6fd716e9c4a74d73db8e7ff2c12473ef"
+    },
+    {
+      "path": "tests/test_context_schemas.py",
+      "purpose": "Metaesquema y fixtures v1.0/v1.1.",
+      "sha256": "050ea18449838607c8a809187cd5003bc9b4e02589cefd1ffa6276dbcecff36e"
+    }
+  ],
+  "schema_version": "1.0",
+  "session": {
+    "actor_role": "implementer",
+    "session_id": "codex-sprint-002-remediation"
+  },
+  "sprint": {
+    "id": "S002",
+    "task_id": "S002-08"
+  }
+}
