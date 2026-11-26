@@ -1,0 +1,218 @@
+{
+  "acceptance_refs": [
+    "AC-002",
+    "AC-003",
+    "AC-008",
+    "AC-009"
+  ],
+  "authorized_scope": [
+    "Publish only feature/sprint-002-context-engine and create its Draft pull request to main for independent review.",
+    "Review Sprint 002 evidence against CA-002-01..CA-002-10 without merging, closing Sprint 002 or starting Sprint 003."
+  ],
+  "blockers": [],
+  "changes": [
+    {
+      "path": "src/specforge",
+      "summary": "Implemented the local Python CLI, safe Git inspection, context store, checkpoint and handoff schemas, read-only restore and deterministic audit."
+    },
+    {
+      "path": "tests",
+      "summary": "Added schemas, fixtures and a 45-test local unit/integration suite using synthetic repositories."
+    },
+    {
+      "path": "docs/planning/sprints/sprint-002.md",
+      "summary": "Recorded fixed weights, CA-002-01..10 evidence, 100% local implementation evidence and pending independent acceptance."
+    },
+    {
+      "path": ".specforge/context/checkpoints/chk-b94e2ae17373.json",
+      "summary": "Preserved the first live repository checkpoint as immutable history."
+    },
+    {
+      "path": ".specforge/context/handoffs/hof-77f3d65f1296.json",
+      "summary": "Recorded a provider-neutral, no-permissions architecture-review handoff."
+    }
+  ],
+  "checkpoint_id": "chk-149b7927e885",
+  "constraints": [
+    "No merge; Sprint 002 remains active and is not closed; do not start Sprint 003.",
+    "No remote memory, database, embeddings, MCP, server, Docker requirement, infrastructure, workflows, hooks or agent orchestration.",
+    "No public distribution, license publication, external service or additional spend; budget is USD 0.",
+    "Do not use employer or third-party confidential data."
+  ],
+  "created_at": "2026-11-26T04:59:02Z",
+  "decision_refs": [
+    "DC-001",
+    "DC-002",
+    "DC-003",
+    "DC-004",
+    "DC-005",
+    "DC-006",
+    "DC-007",
+    "DC-008",
+    "DC-009",
+    "DC-010",
+    "DC-011",
+    "DC-012",
+    "DC-013",
+    "DC-014"
+  ],
+  "evidence": [
+    {
+      "kind": "decision",
+      "path": "docs/operations/readiness-sprint-002.md",
+      "result": "passed",
+      "summary": "Manual Sprint 002 readiness passed before implementation; global implementation readiness remains blocked."
+    },
+    {
+      "kind": "command",
+      "path": "docs/operations/dependencies-sprint-002.md",
+      "result": "passed",
+      "summary": "Python 3.12.13 isolated editable install verified; jsonschema 4.26.0 and pinned transitive/build versions recorded."
+    },
+    {
+      "kind": "test",
+      "path": "docs/planning/sprints/sprint-002.md",
+      "result": "passed",
+      "summary": "All 45 local unittest cases passed, with zero failures or skips; compileall also passed."
+    },
+    {
+      "kind": "artifact",
+      "path": ".specforge/context/handoffs/hof-77f3d65f1296.json",
+      "result": "passed",
+      "summary": "First structured SpecForge checkpoint and provider-neutral handoff were created through the CLI; handoff read in a separate process returned VALID with permission_grant false."
+    },
+    {
+      "kind": "test",
+      "path": "tests/test_context_engine.py",
+      "result": "passed",
+      "summary": "Checkpoint and handoff schemas, fixtures, process-isolated restore/handoff cases and filesystem safety scenarios pass locally."
+    },
+    {
+      "kind": "artifact",
+      "path": "docs/operations/checkpoint-migration-s002.md",
+      "result": "passed",
+      "summary": "Previous Markdown checkpoint source commit and blob are preserved in Git history and migration evidence."
+    }
+  ],
+  "git": {
+    "branch": "feature/sprint-002-context-engine",
+    "context_commit": "8cb37929a3f884ad7ad8825c36ac966b303bd548",
+    "detached": false,
+    "unpersisted_paths": [],
+    "working_tree": "clean"
+  },
+  "next_action": "Commit and validate the final checkpoint artifacts, publish feature/sprint-002-context-engine, create a Draft pull request to main and stop for independent architecture review.",
+  "non_persisted_information": [],
+  "objective": "Persist the verified completion evidence for Sprint 002 implementation and hand the branch to an independent architecture reviewer without closing the sprint.",
+  "pending": [
+    {
+      "owner": "implementer",
+      "phase": "Sprint 002 delivery validation",
+      "summary": "Commit the current structured checkpoint, generated Markdown and handoff artifacts; rerun final restore/audit and repository scans."
+    },
+    {
+      "owner": "implementer",
+      "phase": "Sprint 002 review preparation",
+      "summary": "Publish only the authorized feature branch and create a Draft pull request to main."
+    },
+    {
+      "owner": "architect",
+      "phase": "Sprint 002 architecture review",
+      "summary": "Independently assess CA-002-01..CA-002-10 and return findings; implementation evidence is not independent acceptance."
+    },
+    {
+      "owner": "product owner",
+      "phase": "Sprint 002 closure",
+      "summary": "Decide Sprint 002 closure only after review; do not infer closure from the implementation or PR."
+    },
+    {
+      "owner": "independent reviewer",
+      "phase": "post-Sprint 002 validation",
+      "summary": "Empirically verify recovery across separate ChatGPT conversations using authorized GitHub access."
+    },
+    {
+      "owner": "architect",
+      "phase": "Sprint 006",
+      "summary": "Verify Codex/Claude Code empirical compatibility."
+    }
+  ],
+  "persistence": {
+    "revision": 1,
+    "state": "local"
+  },
+  "project": {
+    "id": "specforge",
+    "repository_identity": "https://github.com/SalvadorAndrade/SpecForge.git"
+  },
+  "references": [
+    {
+      "path": "README.md",
+      "purpose": "project entrypoint and local use",
+      "sha256": "acd5449694fe9a63541efc1ceeba4d548546b52fb3b6e37cd8583a1772a93144"
+    },
+    {
+      "path": "framework.yaml",
+      "purpose": "approved runtime and global readiness boundary",
+      "sha256": "33dda5f831231249d61a2cd39652affe35d82320e60fab0d7a916126884047b2"
+    },
+    {
+      "path": "docs/operations/readiness-sprint-002.md",
+      "purpose": "manual sprint-specific readiness evidence",
+      "sha256": "2eddfe142408faf66ef6d6cca285a1755e6f5a5d1e060b12385e8dc51435c1a5"
+    },
+    {
+      "path": "docs/architecture/context-persistence.md",
+      "purpose": "checkpoint and handoff contracts",
+      "sha256": "c14e80641df5fb684317183068d9be453558a9ae9765167f361832cb0cae14a8"
+    },
+    {
+      "path": "docs/operations/context-engine.md",
+      "purpose": "usage and recovery procedures",
+      "sha256": "f8c1aa22fc5df42fd7ba7e5d50a77b5f63b8bad019b68caf4ed785c592e8ef9d"
+    },
+    {
+      "path": "docs/operations/dependencies-sprint-002.md",
+      "purpose": "dependency provenance and versions",
+      "sha256": "cbc53f38a9df255e0c26d672bae9dc6fc3946501f81aae9e0d9758ee685efffc"
+    },
+    {
+      "path": "docs/operations/checkpoint-migration-s002.md",
+      "purpose": "legacy checkpoint preservation evidence",
+      "sha256": "5861276a20f5c6fb24a61185df5ed479b17388c25d2c836169f5f05fce359f5a"
+    },
+    {
+      "path": "docs/specifications/traceability.md",
+      "purpose": "acceptance and contract traceability",
+      "sha256": "adf098ac6ae1400e92afc00f2b03f0c9644169f4cae9b2233a475c59064f1779"
+    },
+    {
+      "path": "context/protocols/handoff.md",
+      "purpose": "agent-neutral transfer protocol",
+      "sha256": "320b3856a76f037608386c6cb8b181ad95e20df1637ccd1a45cf2a180a0ddae8"
+    },
+    {
+      "path": "docs/planning/sprints/sprint-002.md",
+      "purpose": "authorized sprint plan, weights, progress and acceptance state",
+      "sha256": "6078b48de691be07d4081a04a2211a43775c9f93a5fb334d664613f7e0431ca9"
+    },
+    {
+      "path": "docs/planning/roadmap.md",
+      "purpose": "current roadmap state and sprint boundaries",
+      "sha256": "8a1d022cc07cfb307daf992ce6ab25c8bfe9086dc27a9a120b0ce4a421981583"
+    },
+    {
+      "path": "tests/README.md",
+      "purpose": "test scope and invocation",
+      "sha256": "277053b04b2a886eced4caee975d8a5f1b885d3b67acf14906451cbf3efed4dd"
+    }
+  ],
+  "schema_version": "1.0",
+  "session": {
+    "actor_role": "implementer",
+    "session_id": "codex-sprint-002-review-preparation"
+  },
+  "sprint": {
+    "id": "S002",
+    "task_id": "S002-10"
+  }
+}
