@@ -1,4 +1,4 @@
-# Sprint 000 — Research & Benchmarking (aprobado técnicamente; cierre pendiente de merge)
+# Sprint 000 — Research & Benchmarking (cerrado)
 Goal: smallest reusable core capable of initializing Numera MX; avoid building the entire framework before pilot. Codex implements after approval; ChatGPT architecture and review.
 
 ## Research tasks
@@ -17,4 +17,4 @@ Acceptance: dated primary sources, compatibility and license evidence, alternati
 
 ## Estado de revisión
 
-Evidencia y remediación: [índice](../../research/README.md), [hallazgos](../../research/architecture-remediation.md). Decisiones aprobadas: [registro DC](../../architecture/adr/0001-approved-baseline.md). La segunda revisión técnica aprobó el commit b295a2919a5685f9881f759388a7cb68d3dc325f. DC-001..DC-010 aprobadas. H-001..H-007 aceptados o diferidos; H-008 resuelto en el checkpoint. Antes del merge: listo para cierre, aún abierto. Solo tras squash merge autorizado se reflejará cerrado; si falla o queda pendiente, permanece abierto. Compatibilidad empírica se valida en 006. Estado vigente y restricciones: [checkpoint](../../operations/checkpoint.md).
+Evidencia y remediación: [índice](../../research/README.md), [hallazgos](../../research/architecture-remediation.md). Decisiones aprobadas: [registro DC](../../architecture/adr/0001-approved-baseline.md). La segunda revisión técnica aprobó el commit b295a2919a5685f9881f759388a7cb68d3dc325f. DC-001..DC-010 aprobadas. H-001..H-007 aceptados o diferidos; H-008 resuelto en el checkpoint. PO autorizó cierre y merge el 2026-11-25. GitHub confirmó squash merge del [PR #1](https://github.com/SalvadorAndrade/SpecForge/pull/1): 4ab0a7fc454411e52ba596caba79fe2fe5c6e12a. Sprint cerrado con 10/10 tareas documentadas; las validaciones funcionales diferidas no se consideran ejecutadas. Compatibilidad empírica se valida en 006. Estado vigente y restricciones: [checkpoint](../../operations/checkpoint.md).
