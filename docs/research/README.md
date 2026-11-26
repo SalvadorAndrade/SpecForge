@@ -12,9 +12,9 @@ Consultation date: 2026-11-25. See each document for primary sources and limitat
 | S000-07 MCP | recommendations.md | Initial optional catalog |
 | S000-08 starters/deployment | benchmark.md | Documented; Numera fit not validated |
 | S000-09 architecture/roadmap | architecture-roadmap.md | Baseline consolidated; see canonical architecture/roadmap |
-| S000-10 risks/decisions/checkpoint | recommendations.md and ../operations/checkpoint.md | Documented, pending review |
+| S000-10 risks/decisions/checkpoint | recommendations.md and ../operations/checkpoint.md | Documented, accepted |
 
-Research artifact coverage: 10/10 tasks (100% documented synthesis). Remediation H-001..H-008 documented; Sprint 000 remains open pending second independent architecture review and acceptance. Approval of DC decisions does not imply sprint closure. GoalSpec and future quota/stack decisions do not block this documentary review.
+Research artifact coverage: 10/10 tasks (100% documented synthesis). Remediation H-001..H-008 documented; Sprint 000 closed after independent review, explicit PO approval and confirmed squash merge of PR #1; see checkpoint for evidence. Functional validation remains pending. GoalSpec and future quota/stack decisions do not block this documentary review.
 
 Limitations: no local Codex/Claude version test, no GitHub billing inspection, no starter trial. Compatibility in a vendor README is labeled “declared”, not independently verified. Pin tag/commit, checksum, license and security review before adoption.
 
