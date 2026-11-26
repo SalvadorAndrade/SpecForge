@@ -18,3 +18,18 @@ Official documentation reviewed 2026-11-25. Installed versions/flags were not ch
 Canonical schemas, evidence, states and transitions belong in project files. Each harness adapter only specifies supported filenames/commands, skill invocation, permission controls, hooks and status output. Unsupported means manual/unavailable, never “gate passed.” Prove both adapters on the same synthetic task before claiming parity.
 
 Sources: https://developers.openai.com/codex/ ; https://developers.openai.com/api/docs/guides/tools-skills ; https://code.claude.com/docs/en/overview ; https://code.claude.com/docs/en/skills ; https://code.claude.com/docs/en/hooks ; https://agentskills.io/specification .
+
+## Validación empírica diferida — H-006 / Sprint 006
+
+Plan sin ejecución actual. Usar mismo repo fixture sintético, commit inicial, tarea y aceptación; registrar versión/superficie de Codex y Claude Code, OS, configuración, modelo/esfuerzo y permisos efectivos. No usar credenciales o datos personales en fixture/evidencia.
+
+| Caso | Procedimiento futuro | Evidencia / criterio |
+|---|---|---|
+| Descubrimiento skills | Exponer skill mínimo y solicitar invocación en ambos agentes | Skill encontrado, archivo leído y salida esperada; registrar diferencias de paths |
+| Instrucciones | Configurar AGENTS.md/CLAUDE.md hacia un mismo canon | Ambos identifican alcance/restricciones y lo aplican a tarea |
+| Tarea equivalente | Partir del mismo commit aislado, ejecutar misma spec | Aceptación común pasa; comparar artefactos, permisos y consumo observado |
+| Checkpoint/restore | Persistir progreso, terminar sesión y abrir nueva con acceso repo | Recuperar branch/commit, evidencia, bloqueos y próxima tarea |
+| Handoff | Interrumpir tarea parcial Codex→Claude y Claude→Codex | Continuar sin pérdida del estado persistido ni repetir trabajo aceptado |
+| No soportado | Evaluar capacidades requeridas ausentes o divergentes | Marcar unsupported/manual con evidencia; no declarar gate satisfecho |
+
+Por caso guardar comandos/pasos, resultados esperados/reales, logs sanitizados, diff, estado pass/fail/unsupported y revisión independiente. Suscripción/límites no disponibles se reportan desconocidos. Si un caso requerido falla, compatibilidad permanece parcial y bloquea esa capacidad; documentar alternativa manual y aprobación. La matriz anterior sigue siendo documental, no certificación probada.

@@ -1,4 +1,4 @@
-# Sprint 000 — Research (authorized; evidence pending)
+# Sprint 000 — Research (abierto; remediación pendiente de segunda revisión)
 Goal: smallest reusable core capable of initializing Numera MX; avoid building the entire framework before pilot. Codex implements after approval; ChatGPT architecture and review.
 
 ## Research tasks
@@ -14,3 +14,7 @@ Goal: smallest reusable core capable of initializing Numera MX; avoid building t
 - S000-10 Record risks, unresolved decisions, evidence and checkpoint for owner review.
 
 Acceptance: dated primary sources, compatibility and license evidence, alternatives and costs, explicit unresolved questions, owner approval before implementation. Record findings in docs/research/ and update checkpoint. Report completed tasks out of 10, not implementation percentage. No paid CI, infrastructure, external installs, application code or production changes. Do not push or merge without owner approval. Numera MX uses synthetic datasets for portfolio validation, not verified active subscriber lists.
+
+## Estado de revisión
+
+Evidencia y remediación: [índice](../../research/README.md), [hallazgos](../../research/architecture-remediation.md). Decisiones aprobadas: [registro DC](../../architecture/adr/0001-approved-baseline.md). Sprint permanece abierto; compatibilidad empírica se valida en 006. Estado vigente y restricciones: [checkpoint](../../operations/checkpoint.md).

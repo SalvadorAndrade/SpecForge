@@ -1,28 +1,8 @@
-# Minimal architecture and accelerated Numera MX roadmap
-Proposal only: pending ChatGPT architecture review and Product Owner approval. No proposed modules are implemented.
+# Arquitectura y roadmap: referencias vigentes
 
-## Minimum reusable core
+La propuesta original de Sprint 000 está conservada en Git, commit 434786ead2532025a7283542aadfb126db103852. La línea base y separación Core/Advanced se consolidan en [arquitectura oficial](../architecture/overview.md), [decisiones aprobadas](../architecture/adr/0001-approved-baseline.md) y [roadmap oficial](../planning/roadmap.md). La aceptación se rastrea en [matriz AC](../specifications/traceability.md). Los módulos siguen sin implementación.
 
-1. Versioned project manifest: name/slug, objective, scope, maturity, chosen stack/deployment, configurable roles, budget, sources of truth and SpecForge version.
-2. Git-backed docs: vision, requirements/spec, ADR, sprint, acceptance, evidence, checkpoint. Stable IDs and explicit links.
-3. Small local readiness/progress verifier: validate schema, required fields, references, statuses and evidence; output READY/BLOCKED/NEEDS_REVIEW plus reasons. No AI or remote service as source of deterministic truth.
-4. Agent Skills as reusable neutral workflow content; brief AGENTS.md and CLAUDE.md adapters explain local invocation/limits and point to canonical docs.
-5. Standard checkpoint/handoff with branch+commit, state, decisions, evidence, validation, risks and next task.
-6. Bootstrap/update only after proving initialization; versioned, non-destructive, explicit upgrades.
-
-Defer dashboard, remote DB/embeddings, autonomous memory, required MCP, multiagent orchestration, mandatory hooks, autonomous loops, generated CI and hosted deployment.
-
-## SpecForge acceptance proposal
-
-- Initialize an isolated sample project with manifest and Git-backed docs.
-- Configure name, objective, roles, stack and deployment without hardcoded Numera-specific behavior.
-- Verifier blocks missing required fields/gates and gives repeatable reasons.
-- Progress derives from tasks and accepted evidence at a commit, not unsupported prose.
-- A new session/agent with authorized repo access restores from checkpoint.
-- Codex and Claude adapters point to common canonical docs; unsupported features remain explicit.
-- Upgrades never overwrite customization silently.
-- Fixtures are synthetic and marked as fictional.
-- No mandatory remote service or recurring cost.
+El camino funcional siguiente permanece orientativo hasta discovery y selección del piloto; el hito de inicialización ocurre tras Sprint 007. La definición exacta del dominio de Numera sigue pendiente: los ejemplos de numeración no son requisitos aprobados.
 
 ## Accelerated pilot path
 
@@ -35,9 +15,3 @@ Defer dashboard, remote DB/embeddings, autonomous memory, required MCP, multiage
 7. Build one local vertical slice after approval; proportional unit/integration tests; no real customers, authority integrations, payment or production.
 8. Verify acceptance, evidence, drift and reproducibility; checkpoint.
 9. Exit with reproducible demo, synthetic fixture generator, setup docs without secrets, visible deferred scope and PO acceptance.
-
-## Suggested SpecForge sequence for approval
-
-S001 architecture/schema and license/runtime decisions; S002 Git-first context/checkpoint; S003 discovery/readiness verifier; S004 stack/starter/deployment/cost; S005 specs/tasks/evidence/progress; S006 minimum Codex/Claude adapters; S007 optional skills/MCP registry security; S008 manual sprint workflow. Consider CI, services and loops only after pilot evidence and approval. This proposal does not replace roadmap.md automatically.
-
-Data graph: ProjectManifest → Requirements/Specs → SprintPlan → Tasks → AcceptanceEvidence → Checkpoint. ADRs record rationale, status, owner and source. Verifier output is reproducible from versioned inputs; indexes remain derived.

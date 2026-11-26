@@ -46,10 +46,10 @@ Deployment options: local workstation, on-premise, VPS/self-hosted, PaaS, server
 | /drift-audit | Compare specs, code and evidence |
 | /release | Prepare controlled release |
 
-Actual command syntax and adapter capabilities will be verified in Sprint 000. A future standalone CLI may expose equivalent commands.
+Command syntax and adapter capabilities remain documentary candidates; empirical compatibility validation is scheduled for Sprint 006. A future standalone CLI may expose equivalent commands.
 
 ## Design principles
 Git is authoritative; session memory is replaceable. No coding before applicable gates pass. Progress is weighted and evidence-based. Agent roles are configurable. CI/CD complexity and cost must match risk and maturity. Reuse before build. Local-first capability; remote memory and vector search are optional. No secrets in Git. No paid services or production changes without approval.
 
 ## Roadmap and continuity
-See docs/planning/roadmap.md and docs/operations/checkpoint.md once populated. First milestone: research and approved architecture, not a functional release. License undecided; no public distribution authorized.
+See [official roadmap](docs/planning/roadmap.md), [approved decisions](docs/architecture/adr/0001-approved-baseline.md) and [checkpoint](docs/operations/checkpoint.md). First milestone: research and approved architecture, not a functional release. License undecided; no public distribution authorized.
