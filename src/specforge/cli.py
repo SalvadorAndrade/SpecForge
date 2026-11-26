@@ -12,7 +12,7 @@ from specforge import __version__
 from specforge.context.audit import audit_context, restore_context
 from specforge.context.common import ContextError
 from specforge.context.handoff import create_handoff
-from specforge.context.store import ContextStore, prepare_checkpoint
+from specforge.context.store import ContextStore, UnverifiedLegacyHandoffError, prepare_checkpoint
 from specforge.git.inspector import GitInspectionError, GitInspector
 
 
@@ -149,7 +149,19 @@ def main(argv: list[str] | None = None) -> int:
             _emit(report, json_mode)
             return EXIT_OK
         if args.command == "handoff" and args.handoff_command == "show":
-            handoff_record = ContextStore(root).read_handoff(args.id)
+            store = ContextStore(root)
+            try:
+                handoff_record = store.read_handoff(args.id)
+            except UnverifiedLegacyHandoffError:
+                handoff_record, _ = store.read_handoff_artifact(args.id)
+                report = {
+                    "status": "UNVERIFIED_LEGACY",
+                    "handoff": handoff_record,
+                    "integrity": "unverified_legacy",
+                    "permission_grant": False,
+                }
+                _emit(report, json_mode)
+                return EXIT_NEEDS_REVIEW
             report = {"status": "VALID", "handoff": handoff_record, "permission_grant": False}
             _emit(report, json_mode)
             return EXIT_OK

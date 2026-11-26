@@ -14,14 +14,18 @@ ROOT = Path(__file__).parent / "fixtures/context"
 
 class SchemaTests(unittest.TestCase):
     def test_checkpoint_and_handoff_schemas_validate_against_meta_schema(self):
-        for name in ("context-checkpoint.schema.json", "context-handoff.schema.json"):
+        for name in ("context-checkpoint.schema.json", "context-handoff.schema.json", "context-handoff-v1.1.schema.json"):
             with self.subTest(schema=name):
                 schema = load_schema(name)
                 Draft202012Validator.check_schema(schema)
                 FormatChecker().check(schema["$id"], "uri")
 
     def test_valid_fixtures_pass(self):
-        for name, schema in (("checkpoint.valid.json", "context-checkpoint.schema.json"), ("handoff.valid.json", "context-handoff.schema.json")):
+        for name, schema in (
+            ("checkpoint.valid.json", "context-checkpoint.schema.json"),
+            ("handoff.valid.json", "context-handoff.schema.json"),
+            ("handoff.v1.1.valid.json", "context-handoff-v1.1.schema.json"),
+        ):
             with self.subTest(fixture=name):
                 value = json.loads((ROOT / name).read_text(encoding="utf-8"))
                 self.assertEqual([], validate_instance(schema, value))
@@ -30,6 +34,7 @@ class SchemaTests(unittest.TestCase):
         cases = (
             ("checkpoint.invalid-empty-objective.json", "context-checkpoint.schema.json"),
             ("handoff.invalid-no-authorization.json", "context-handoff.schema.json"),
+            ("handoff.v1.1.invalid-integrity.json", "context-handoff-v1.1.schema.json"),
         )
         for name, schema in cases:
             with self.subTest(fixture=name):

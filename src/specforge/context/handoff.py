@@ -7,7 +7,10 @@ from pathlib import Path
 from typing import Any
 
 from specforge.context.common import ContextError, require_valid, sha256_bytes, utc_now
-from specforge.context.store import ContextStore, local_project_id, verify_checkpoint_references
+from specforge.context.store import (
+    ContextStore, add_handoff_integrity, handoff_schema_name, local_project_id,
+    verify_checkpoint_references,
+)
 from specforge.git.inspector import GitInspector
 
 
@@ -33,14 +36,16 @@ def prepare_handoff(seed: dict[str, Any], root: Path) -> dict[str, Any]:
         raise ContextError("source checkpoint has stale evidence: " + ", ".join(stale_refs))
     handoff = {
         **seed,
-        "schema_version": "1.0",
+        "schema_version": "1.1",
         "handoff_id": "hof-" + uuid.uuid4().hex[:12],
         "created_at": utc_now(),
         "project": checkpoint["project"],
         "source_checkpoint": {"checkpoint_id": checkpoint["checkpoint_id"], "sha256": sha256_bytes(raw)},
         "git": {"branch": checkpoint["git"]["branch"], "context_commit": checkpoint["git"]["context_commit"]},
     }
-    require_valid("context-handoff.schema.json", handoff)
+    handoff = add_handoff_integrity(handoff)
+    require_valid(handoff_schema_name(handoff), handoff)
+    store._validate_handoff_scope(handoff, checkpoint)
     return handoff
 
 

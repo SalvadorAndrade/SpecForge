@@ -34,49 +34,49 @@ Weights are fixed before implementation and total 100%.
 | CA-002-01 | Package imports and runs on Python 3.12+ from a reproducible local isolated install. | Python/package versions; isolated install and import evidence. |
 | CA-002-02 | CLI help/version/all required commands work; invalid inputs and failures have stable exit codes; JSON and human outputs are available. | `unittest` CLI tests and command examples. |
 | CA-002-03 | Checkpoint contract/fixtures validate; context commit, saved artifact revision and containing commit are distinct; no circular SHA field. | Schema/meta-schema and fixture results; contract explanation. |
-| CA-002-04 | Handoff contract validates and is agent-neutral; integrity/scope are checkable; it cannot grant permissions. | Fixtures, schema results and policy tests. |
+| CA-002-04 | Handoff contract validates and is agent-neutral; content integrity, source digest, operation scope and expiry are checkable; it cannot grant permissions. | v1.1 schema and fixtures, tamper, scope and expiry regression tests; v1.0 stays readable as unverified legacy. |
 | CA-002-05 | Git Inspector correctly reports repository/branch/commit/status including detached HEAD and relevant refs; it never mutates Git or exposes remote credentials. | Synthetic repo tests, subprocess policy review and output redaction cases. |
-| CA-002-06 | Store validates, confines writes, preserves immutable history, handles collisions/interruption and never replaces current pointer on partial failure. | Temporary-root tests for traversal, symlink escape, collision, concurrent update and pointer failure. |
+| CA-002-06 | Store validates, confines writes, preserves immutable history, journals persistence phases, distinguishes valid history from incomplete artifacts and preserves the current pointer on pre-pointer partial failure. | Temporary-root tests for traversal, symlink escape, collision, lock conflict, history/pointer/Markdown failures, recovery, pointer inconsistency and orphan classification. |
 | CA-002-07 | A separate process can restore a valid checkpoint from Git/filesystem and explicitly reports unpersisted work; no destructive Git action occurs. | Subprocess/new-process integration test and restore evidence. |
-| CA-002-08 | Audit detects corrupt, stale, incomplete and mismatched context; unrelated commits do not stale linked evidence. | Synthetic scenarios with expected status and reasons. |
+| CA-002-08 | Audit detects corrupt, stale, incomplete and mismatched context; separates current from historical handoffs and distinguishes selected checkpoint validity from current-pointer integrity. Unrelated commits do not stale linked evidence. | Synthetic scenarios for expired/old handoffs, historical checkpoint selection, actual pointer integrity and expected status/reasons. |
 | CA-002-09 | A second independent process can validate/consume a handoff; wrong project/ref/scope or stale source is rejected; no other agent is launched. | Handoff create/read/rejection tests and example. |
 | CA-002-10 | The implementation passes a proportionate local suite and dogfoods the engine for SpecForge without replacing prior information silently. | Test counts, first real checkpoint, rendered Markdown comparison, links, secret/path scan and `git diff --check`. |
 
 ## Progress and acceptance state
 
-Implementation artifacts/evidence are tracked separately from validation and independent acceptance. Local implementation evidence is 100% weighted after the live-repository checkpoint and handoff were created and the handoff was read in a separate CLI process. The local suite passed 45 tests (0 failed, 0 skipped), including new-process restore and independent-process handoff cases. Final artifact-commit verification and publication are tracked as delivery steps; no criterion requiring the architect or Product Owner is self-approved.
+Implementation artifacts/evidence are tracked separately from validation and independent acceptance. The original 45 tests remain in the suite; nine additional regression tests address review findings H-01..H-06. The post-remediation suite has 54 passing tests (0 failed, 0 skipped), including new-process restore and independent-process handoff cases. The remediation checkpoint and v1.1 handoff are persisted as the final structured context for this branch; post-commit restore/audit evidence is recorded in that context. No criterion requiring the architect or Product Owner is self-approved.
 
 | Task | Weight | Implementation evidence | Validation evidence | Independent acceptance |
 |---|---:|---|---|---|
 | S002-01 | 5% | `src/specforge`, `pyproject.toml`, pinned environment and entry point | Python 3.12.13 editable install, import and module invocation | Pending |
 | S002-02 | 5% | CLI, human/JSON output and documented exit codes | Help/version, commands, valid/invalid inputs in unittest | Pending |
 | S002-03 | 10% | Versioned checkpoint JSON Schema, docs and positive/negative fixtures | Meta-schema and fixture validation; non-self-referential commit model | Pending |
-| S002-04 | 10% | Versioned neutral handoff schema, docs and fixtures | Valid/invalid fixture, scope and source-integrity tests | Pending |
+| S002-04 | 10% | Versioned neutral handoff schema v1.1 plus v1.0 legacy support, integrity docs and fixtures | Schema/meta-schema, digest tampering, operation scope and expiry regressions | Pending |
 | S002-05 | 15% | Read-only Git Inspector, porcelain v2 `-z`, remote redaction | Synthetic branch/staged/unstaged/untracked/rename/detached/ancestry cases | Pending |
-| S002-06 | 15% | Immutable history, digest pointer, lock, path confinement and generated Markdown | Collision, traversal, symlink, pointer interruption/failure and corruption cases | Pending |
+| S002-06 | 15% | Immutable history, digest pointer, operation journal, lock, path confinement and generated Markdown | History, pointer and Markdown failure; recovery; current/history/orphan and dirty context-store regressions | Pending |
 | S002-07 | 15% | Read-only restore and four status classifications | Separate-process restore, commit/branch/dirty/reference checks | Pending |
-| S002-08 | 10% | Deterministic context/handoff audit | Changed vs unrelated evidence, expiry, corrupt pointer and blockers | Pending |
-| S002-09 | 10% | Explicit immutable handoff create/read; no agent launch or permission grant | Separate-process consume, stale/expired/scope/digest rejection | Pending |
-| S002-10 | 5% | Complete: synthetic integration evidence plus first live SpecForge checkpoint and sample handoff | 45 passed, 0 failed, 0 skipped; local handoff read in a separate CLI process; final committed-artifact audit and delivery scans pending | Pending |
+| S002-08 | 10% | Deterministic context/handoff audit | Historical/expired handoffs, historical checkpoint selection, selected artifact vs actual pointer state, changed/unrelated evidence and incomplete operations | Pending |
+| S002-09 | 10% | Explicit immutable handoff create/read; v1.1 integrity and expiry enforcement; no agent launch or permission grant | Separate-process consume, stale/expired/scope/source/content-digest rejection | Pending |
+| S002-10 | 5% | Synthetic integration evidence plus first live SpecForge checkpoint and sample handoff; six review findings remediated | 54 passed, 0 failed, 0 skipped; original 45 plus nine regressions; final checkpoint/handoff restore and audit plus delivery scans verified | Pending |
 
 | Criterion | Current evidence state | Independent acceptance |
 |---|---|---|
 | CA-002-01 | Local Python 3.12.13 install/import and `python -m specforge` pass | Pending |
 | CA-002-02 | CLI help/version/errors and structured outputs tested | Pending |
 | CA-002-03 | Schema/fixtures and three distinct Git/persistence revisions documented | Pending |
-| CA-002-04 | Handoff schema/fixtures plus non-expansion and digest checks tested | Pending |
+| CA-002-04 | v1.1 schema/fixture, content digest, source digest, dual-scope and operation-expiry checks tested; v1.0 is explicitly unverified | Pending |
 | CA-002-05 | Synthetic Git states, unusual paths, detached head and credential redaction tested | Pending |
-| CA-002-06 | Storage collision, pointer failure, interrupted lock, traversal and symlink tested | Pending |
+| CA-002-06 | Storage collision, journaled history/pointer/Markdown failures, recovery, pointer consistency, valid history/orphan classification, dirty context files, traversal and symlink tested | Pending |
 | CA-002-07 | New-process restore passes and does not mutate Git/files | Pending |
-| CA-002-08 | Relevant-file stale and unrelated-commit ready states tested | Pending |
-| CA-002-09 | Second-process handoff validation and rejection cases pass | Pending |
-| CA-002-10 | 45 tests pass; first live checkpoint `chk-b94e2ae17373` (digest `96783dfa09f49ad8f8ebb9802d7d1bfdb368986d1be3a8808255388c2333a3f8`) and handoff `hof-77f3d65f1296` created; separate-process handoff read returns `VALID`; committed-artifact restore and final scans pending | Pending |
+| CA-002-08 | Historical/expired handoffs do not block a newer checkpoint; historic selection reports selected artifact and actual current pointer separately | Pending |
+| CA-002-09 | Second-process handoff validation, content mutation, dual-scope and expiry rejection cases pass | Pending |
+| CA-002-10 | 54 tests pass, retaining the previous 45; final remediation checkpoint/handoff are committed and post-commit restore/audit and delivery scans pass | Pending |
 
 Sprint 002 stays `active` until independent review and the Product Owner's later closure decision. The cross-conversation ChatGPT proof and Codex/Claude empirical parity remain untested; they are not claimed complete here.
 
 ## Data and persistence decisions
 
-- `.specforge/context/checkpoints/<checkpoint-id>.json` stores immutable checkpoint records; `.specforge/context/current.json` is a small validated pointer; `.specforge/context/handoffs/<handoff-id>.json` stores immutable handoffs.
+- `.specforge/context/checkpoints/<checkpoint-id>.json` stores immutable checkpoint records; `.specforge/context/current.json` is a small validated pointer; `.specforge/context/handoffs/<handoff-id>.json` stores immutable handoffs; `.specforge/context/operations/` records interrupted checkpoint-save phases for audit.
 - The structured checkpoint is authoritative. `docs/operations/checkpoint.md` is generated from the current structured checkpoint; do not edit it independently after migration.
 - A checkpoint stores the context/source commit and its own generated ID/revision. It never stores the Git commit ID that contains itself. The CLI derives the containing commit by looking up the artifact path in local Git history after a commit. It separately reports the checkpoint artifact's working-tree state and locally-known remote tracking refs; it does not claim a fresh remote verification without a network query.
 - Migration records the existing Markdown checkpoint's source commit/blob ID and summarizes its current accepted decisions, restrictions, pending work and next activity through references. Git history preserves the original document. Do not copy canonical documents or conversation transcripts into the JSON record.

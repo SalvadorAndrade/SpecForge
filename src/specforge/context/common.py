@@ -237,14 +237,17 @@ def storage_paths(root: Path, *, create: bool = False) -> dict[str, Path]:
         base = ensure_directory(root, ".specforge/context")
         checkpoints = ensure_directory(root, ".specforge/context/checkpoints")
         handoffs = ensure_directory(root, ".specforge/context/handoffs")
+        operations = ensure_directory(root, ".specforge/context/operations")
     else:
         base = safe_repo_path(root, ".specforge/context", allow_final_missing=True)
         checkpoints = safe_repo_path(root, ".specforge/context/checkpoints", allow_final_missing=True)
         handoffs = safe_repo_path(root, ".specforge/context/handoffs", allow_final_missing=True)
+        operations = safe_repo_path(root, ".specforge/context/operations", allow_final_missing=True)
     return {
         "base": base,
         "checkpoints": checkpoints,
         "handoffs": handoffs,
+        "operations": operations,
         "current": base / "current.json",
         "lock": base / ".lock",
         "markdown": safe_repo_path(root, "docs/operations/checkpoint.md", allow_final_missing=False),
