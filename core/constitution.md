@@ -1,6 +1,6 @@
-# SpecForge Constitution — propuesta definitiva
+# SpecForge Constitution — approved baseline
 
-Estado: propuesta S001-01 revisada tras H001-06; requiere aceptación arquitectónica. “MUST/DEBE” y “MUST NOT/NO DEBE” son requisitos normativos. Las excepciones documentales requieren alcance, motivo, vigencia y aprobador; nunca sustituyen enforcement técnico ni permisos efectivos.
+Estado: aceptada arquitectónicamente en Sprint 001 y aprobada para cierre por el PO; controles funcionales pendientes. “MUST/DEBE” y “MUST NOT/NO DEBE” son requisitos normativos. Las excepciones documentales requieren alcance, motivo, vigencia y aprobador; nunca sustituyen enforcement técnico ni permisos efectivos.
 
 | ID | Principio / requisito | Excepción y responsable | Cumplimiento |
 |---|---|---|---|
