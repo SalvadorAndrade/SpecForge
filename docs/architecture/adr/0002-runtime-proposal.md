@@ -1,6 +1,6 @@
 # ADR propuesta 0002 — Runtime de SpecForge
 
-Estado: propuesta S001-03; **no adoptado**. PO decide. Consulta 2026-11-25 local; no se ejecutaron benchmarks ni prototipos.
+Estado: comparación conservada como evidencia; runtime aprobado por DC-011. Consulta técnica verificada el 2026-11-25 local; no se ejecutaron benchmarks ni prototipos. La decisión no autoriza implementación funcional en este sprint.
 
 | Criterio | Python | Node.js/TypeScript | Go | Bash |
 |---|---|---|---|---|
@@ -17,15 +17,22 @@ Estado: propuesta S001-03; **no adoptado**. PO decide. Consulta 2026-11-25 local
 
 Puntuación cualitativa relativa, no benchmark. Ningún runtime cobra licencia de uso por el lenguaje según sus licencias abiertas habituales; esto no cubre soporte comercial, costos de mantenimiento, empaquetado, hosting de releases, API/modelos ni CI. No se presupuestaron horas ni servicios. Bash se descarta únicamente para el motor de estado Core por seguridad/mantenibilidad/paridad, no como wrapper.
 
-## Recomendación propuesta al PO
+## Baseline aprobado y validación del candidato de esquema
 
-Considerar Python para Core CLI si pesan iteración, manejo de documentos y lectura/mantenimiento. Riesgos: runtime y packaging Windows, dependencias para YAML/schema. Evitar claim de “sin dependencias” si usa validator externo. Go gana si binario único/footprint son prioritarios, con más código y release matrix. Node/TS gana si contributor ecosystem JS/plugins domina, con runtime y dependencias. Limitar Bash a wrappers Unix pequeños, no autoridad de manifest/estado.
+Por [DC-011](0001-approved-baseline.md), SpecForge Core usa Python 3.12+. La CLI inicial se define con `argparse`; el runner de pruebas inicial es `unittest`; el formato de empaquetado será `pyproject.toml`; la persistencia usa Git y filesystem. Se selecciona `jsonschema` como candidato para validar JSON Schema 2020-12, sujeto a revisión de dependencias antes de su incorporación al runtime. Es una decisión arquitectónica, no una instrucción para construir la CLI o módulos durante Sprint 001. No se introduce servidor web, base de datos, Docker obligatorio ni infraestructura adicional.
 
-Decisión final requiere confirmar entornos objetivo, distribución, familiaridad del mantenedor y JSON vs YAML canónico. Ninguna runtime/dependencia instalada ni elección hecha.
+Para validar el contrato JSON Schema 2020-12 se comprobó en un entorno virtual temporal aislado Python 3.12.13 con `jsonschema` 4.26.0. PyPI lo identifica como estable, MIT, compatible con Python 3.12 y con soporte completo de Draft 2020-12. Sus dependencias base instaladas fueron `attrs`, `jsonschema-specifications`, `referencing`, `rpds-py` y, transitivamente, `typing-extensions`. La comprobación de `format: uri` requiere habilitar explícitamente un `FormatChecker`; para esta validación se agregó el soporte opcional `rfc3986-validator` 0.1.1 (MIT). No se añadió ninguna dependencia al repositorio ni se implementó un validador del producto. El paquete de formato opcional se debe volver a evaluar por mantenimiento y licencia antes de adoptarlo en producción.
+
+La evidencia de PyPI indica que 4.26.0 es la versión estable publicada y que el wheel tiene procedencia de publicación verificada. La documentación del proyecto confirma Draft 2020-12 y advierte que `format` es una anotación salvo que se conecte un checker y estén instaladas las dependencias del formato. El smoke check local confirma que el checker URI estuvo registrado y que una URI inválida fue rechazada.
+
+La validación local no es un benchmark, auditoría de seguridad ni adopción global del paquete. Antes del Sprint 003, fijar versión y revisar el árbol de dependencias que vaya a quedar en la implementación; mantener biblioteca estándar donde cubra el requisito. Sin necesidad aprobada, no instalar ni configurar otros paquetes.
 
 Fuentes oficiales:
-- Python lifecycle/releases: https://devguide.python.org/versions/ y https://www.python.org/doc/versions/ . Python 3.14 bugfix hasta oct 2030 en consulta; 3.15 prerelease.
-- Node lifecycle: https://nodejs.org/en/about/previous-releases . Node 26 pasó a LTS en oct 2026; 24/26 LTS.
-- Go support/release: https://go.dev/doc/devel/release . Soporte hasta dos majors posteriores; Go 1.27.4 nov 10 2026.
+- Python lifecycle/releases: https://devguide.python.org/versions/ y https://www.python.org/doc/versions/ .
+- Node lifecycle: https://nodejs.org/en/about/previous-releases .
+- Go support/release: https://go.dev/doc/devel/release .
 - Bash/POSIX: https://www.gnu.org/software/bash/manual/bash.html .
-- JSON Schema: https://json-schema.org/specification .
+- JSON Schema specifications: https://json-schema.org/specification .
+- `jsonschema` package metadata, version, compatibility, MIT license and provenance: https://pypi.org/project/jsonschema/ .
+- `jsonschema` Draft 2020-12 and `format` behavior: https://python-jsonschema.readthedocs.io/en/stable/validate/ .
+- URI checker dependency and MIT license: https://pypi.org/project/rfc3986-validator/ .

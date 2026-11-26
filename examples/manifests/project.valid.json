@@ -4,22 +4,26 @@
     "version": "0.1.0"
   },
   "project": {
-    "id": "numera-mx",
-    "name": "Numera MX",
-    "slug": "numera-mx",
-    "type": "saas",
-    "maturity": "prototype",
-    "objective": "Validar un flujo de numeración con registros sintéticos."
+    "id": "sample-automation",
+    "name": "Synthetic automation sample",
+    "slug": "synthetic-automation",
+    "type": "automation",
+    "maturity": "beta",
+    "objective": "Evaluar un flujo local con registros sintéticos.",
+    "state": "discovering",
+    "risk_classification": "moderate",
+    "visibility": "private"
   },
   "stack": {
-    "status": "undecided"
+    "status": "proposed",
+    "language": "Python"
   },
   "deployment": {
-    "status": "undecided",
-    "target": "local"
+    "status": "undecided"
   },
   "starter": {
-    "status": "none"
+    "status": "candidate",
+    "id": "sample-starter"
   },
   "agents": {
     "implementer": {
@@ -47,7 +51,16 @@
     "source": "git",
     "remote_optional": true
   },
-  "skills": [],
+  "skills": [
+    {
+      "id": "local-planning",
+      "source": "https://example.org/skills/local-planning",
+      "version": "1.0.0",
+      "license": "MIT",
+      "agent_compatibility": [],
+      "approval": "candidate"
+    }
+  ],
   "mcp": [],
   "readiness_profile": "core-default-v1",
   "documentation": {

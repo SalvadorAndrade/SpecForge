@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0.0",
+  "specforge": {
+    "version": "0.1.0"
+  },
+  "project": {
+    "id": "sample-automation",
+    "name": "Synthetic automation sample",
+    "slug": "synthetic-automation",
+    "type": "automation",
+    "maturity": "beta",
+    "objective": "Evaluar un flujo local con registros sintéticos.",
+    "state": "discovering",
+    "risk_classification": "moderate",
+    "visibility": "private"
+  },
+  "stack": {
+    "status": "proposed",
+    "language": "Python"
+  },
+  "deployment": {
+    "status": "undecided"
+  },
+  "starter": {
+    "status": "approved",
+    "id": "incomplete-starter"
+  },
+  "agents": {
+    "implementer": {
+      "role": "implementer",
+      "provider": "codex"
+    },
+    "architect": {
+      "role": "architect",
+      "provider": "chatgpt"
+    },
+    "reviewer": {
+      "role": "reviewer",
+      "provider": "chatgpt"
+    }
+  },
+  "budgets": {
+    "cicd": {
+      "additional_monthly_usd": 0
+    },
+    "ai": {
+      "additional_monthly_usd": 0
+    }
+  },
+  "context": {
+    "source": "git",
+    "remote_optional": true
+  },
+  "skills": [
+    {
+      "id": "local-planning",
+      "source": "https://example.org/skills/local-planning",
+      "version": "1.0.0",
+      "license": "MIT",
+      "agent_compatibility": [],
+      "approval": "candidate"
+    }
+  ],
+  "mcp": [],
+  "readiness_profile": "core-default-v1",
+  "documentation": {
+    "product": "docs/product/vision.md",
+    "architecture": "docs/architecture/overview.md",
+    "acceptance": "docs/specifications/acceptance.md",
+    "operations": "docs/operations/checkpoint.md"
+  }
+}

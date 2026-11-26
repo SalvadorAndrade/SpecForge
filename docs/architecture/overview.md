@@ -2,6 +2,12 @@
 
 Estado: propuesta pendiente de revisión. Describe responsabilidades lógicas, no módulos ejecutables ni servicios. Base: [DC](adr/0001-approved-baseline.md), [constitución propuesta](../../core/constitution.md), [roadmap](../planning/roadmap.md).
 
+## Baseline de plataforma aprobada
+
+[DC-011..DC-014](adr/0001-approved-baseline.md) fijan Python 3.12+, `argparse` para la CLI inicial, `unittest` para pruebas iniciales, `pyproject.toml` para empaquetado y Git/filesystem para persistencia. `jsonschema` es el candidato validado para JSON Schema 2020-12; su integración de runtime se revisa en la fase de implementación. JSON es canónico para contratos estructurados; Markdown para documentación; YAML se conserva donde ya exista o una herramienta externa lo requiera. La validación será local y proporcional, con dependencias mínimas y sin CI obligatorio. No se añade servidor web, base de datos, Docker requerido ni infraestructura adicional.
+
+La decisión de licencia pública se difiere hasta después de validar Core mediante Numera MX. SpecForge sigue privado y no tiene autorización de distribución pública. Las decisiones de runtime/formato no implementan módulos ni autorizan iniciar Sprint 002.
+
 | Capacidad | Responsabilidad | Entradas → artefactos | Fase |
 |---|---|---|---|
 | Discovery | Objetivo, usuarios, requisitos, restricciones, incógnitas | Entrevista → brief | 003 |
@@ -10,7 +16,7 @@ Estado: propuesta pendiente de revisión. Describe responsabilidades lógicas, n
 | Deployment Advisor | Comparar local, self-hosted, hosted | Requisitos/costos → recomendación | 004 |
 | Starter Advisor | Fit, origen, licencia, dependencias | Stack/necesidades → candidato/risks | 004 |
 | CI/CD Governance | Estimar checks y gasto proporcionados | Riesgo/budget → plan, sin workflow automático | 004 |
-| AI Resource Governance | Limitar modelo/contexto/retries/costo y checkpoint | Tarea/riesgo/budget → uso autorizado | Transversal |
+| AI Resource Governance | Limitar esfuerzo/contexto/reintentos/costo y checkpoint según capacidad observada | Tarea/riesgo/budget/limites → preflight, reporte o escalamiento | Transversal; contrato en [AI Resource Governance](ai-resource-governance.md) |
 | Spec Engine | Relacionar requisitos, criterios y cambio | Brief/ADR → specs | 005 |
 | Sprint Engine | Tareas limitadas, aceptación y checkpoints | Specs → plan/estado | 005 |
 | Context Manager | Persistir/restaurar checkpoint y handoff Git | Docs/commit → checkpoint/handoff | 002 |
@@ -29,4 +35,4 @@ Límites de confianza: 1) input/approval PO explícito; 2) skill/MCP/starter/scr
 Advanced: loops/orquestación, drift avanzado, hooks/CI automáticos, memoria remota/vector, MCP propio y dashboard según [roadmap](../planning/roadmap.md). CA: [plan Sprint 001](../planning/sprints/sprint-001.md).
 
 
-Detailed draft contracts: [manifest](project-manifest.md), [module operations](module-contracts.md), [project layout and write safety](project-structure.md), [states and permissions](state-and-permissions.md), [validation strategy](../quality/validation-strategy.md), and [runtime](adr/0002-runtime-proposal.md)/[license](adr/0003-license-proposal.md) proposals.
+Detailed contracts: [manifest](project-manifest.md), [module operations](module-contracts.md), [project layout and write safety](project-structure.md), [states and permissions](state-and-permissions.md), [AI Resource Governance](ai-resource-governance.md), [validation strategy](../quality/validation-strategy.md), [runtime baseline/comparison](adr/0002-runtime-proposal.md) and [deferred license decision](adr/0003-license-proposal.md).
