@@ -44,7 +44,7 @@ Weights are fixed before implementation and total 100%.
 
 ## Progress and acceptance state
 
-Implementation artifacts/evidence are tracked separately from validation and independent acceptance. Local implementation evidence is 95% weighted; dogfooding in the live SpecForge repository is the remaining S002-10 item. The 45-test local suite passed (0 failed, 0 skipped), including a new-process restore and an independent-process handoff. No criterion requiring the architect or Product Owner is self-approved.
+Implementation artifacts/evidence are tracked separately from validation and independent acceptance. Local implementation evidence is 100% weighted after the live-repository checkpoint and handoff were created and the handoff was read in a separate CLI process. The local suite passed 45 tests (0 failed, 0 skipped), including new-process restore and independent-process handoff cases. Final artifact-commit verification and publication are tracked as delivery steps; no criterion requiring the architect or Product Owner is self-approved.
 
 | Task | Weight | Implementation evidence | Validation evidence | Independent acceptance |
 |---|---:|---|---|---|
@@ -57,7 +57,7 @@ Implementation artifacts/evidence are tracked separately from validation and ind
 | S002-07 | 15% | Read-only restore and four status classifications | Separate-process restore, commit/branch/dirty/reference checks | Pending |
 | S002-08 | 10% | Deterministic context/handoff audit | Changed vs unrelated evidence, expiry, corrupt pointer and blockers | Pending |
 | S002-09 | 10% | Explicit immutable handoff create/read; no agent launch or permission grant | Separate-process consume, stale/expired/scope/digest rejection | Pending |
-| S002-10 | 5% | **In progress:** synthetic integration evidence complete; live repository checkpoint and sample handoff still pending | 45 passed, 0 failed, 0 skipped; final dogfood and repository scans pending | Pending |
+| S002-10 | 5% | Complete: synthetic integration evidence plus first live SpecForge checkpoint and sample handoff | 45 passed, 0 failed, 0 skipped; local handoff read in a separate CLI process; final committed-artifact audit and delivery scans pending | Pending |
 
 | Criterion | Current evidence state | Independent acceptance |
 |---|---|---|
@@ -70,7 +70,7 @@ Implementation artifacts/evidence are tracked separately from validation and ind
 | CA-002-07 | New-process restore passes and does not mutate Git/files | Pending |
 | CA-002-08 | Relevant-file stale and unrelated-commit ready states tested | Pending |
 | CA-002-09 | Second-process handoff validation and rejection cases pass | Pending |
-| CA-002-10 | Test battery passes; dogfood checkpoint/handoff, document/link/secret scan and `git diff --check` pending | Pending |
+| CA-002-10 | 45 tests pass; first live checkpoint `chk-b94e2ae17373` (digest `96783dfa09f49ad8f8ebb9802d7d1bfdb368986d1be3a8808255388c2333a3f8`) and handoff `hof-77f3d65f1296` created; separate-process handoff read returns `VALID`; committed-artifact restore and final scans pending | Pending |
 
 Sprint 002 stays `active` until independent review and the Product Owner's later closure decision. The cross-conversation ChatGPT proof and Codex/Claude empirical parity remain untested; they are not claimed complete here.
 
