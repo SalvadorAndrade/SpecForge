@@ -1,6 +1,6 @@
 # Checkpoint — Sprint 001 Architecture Review Remediation
 
-Date: 2026-11-25 local (America/Mexico_City). Work is exclusively on `docs/sprint-001-architecture`. PR [#2](https://github.com/SalvadorAndrade/SpecForge/pull/2) remains the existing PR toward `main`, in Draft. The review baseline was commit `b2627c6a7af7f7c65ce9c9e301d6dcdad2061163`. Before remediation, GitHub reported the PR open and `MERGEABLE`; mergeability is dynamic and must be queried again after the final push.
+Date: 2026-11-25 local (America/Mexico_City). Work is exclusively on `docs/sprint-001-architecture`. Review baseline: `b2627c6a7af7f7c65ce9c9e301d6dcdad2061163`. Published remediation commit: `7d591a55ec46fc0da1353f5555d8729f651cfaca`. Existing [PR #2](https://github.com/SalvadorAndrade/SpecForge/pull/2) remains Open/Draft toward `main`; GitHub reported `MERGEABLE` after that push and after the PR description update. `main` remains at `8fc7f32e260dc88f62086d9e01c6bec0d9533cc9`; no merge occurred. Mergeability is a live GitHub property, not an architecture acceptance result.
 
 ## Scope and status
 
@@ -54,4 +54,4 @@ Executed using `Draft202012Validator.check_schema` and `Draft202012Validator(...
 2. PO records Sprint 001 acceptance/closure only after review; public-license decision remains deferred to after Core validation via Numera MX.
 3. Future sprints implement the semantic validator, state/evidence engine, AI-resource governance and filesystem/platform controls as assigned in the remediation matrix. These are not Sprint 001 blockers after the declarative contracts are accepted, but must be completed before the relevant functional release.
 
-Next activity: independent architect re-review of H001-01..H001-07 and CA-001..CA-010, followed by a separate PO acceptance/closure decision. PR #2 remains Draft against `main`; its mergeability is dynamic and is reported from the live GitHub query at publication. No merge, Sprint 001 closure or Sprint 002 start is authorized by this checkpoint.
+Next activity: independent architect re-review of H001-01..H001-07 and CA-001..CA-010, followed by a separate PO acceptance/closure decision. PR #2 remains Draft against `main`. This checkpoint and its commits do not authorize merge, Sprint 001 closure or Sprint 002 start.
