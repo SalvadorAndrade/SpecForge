@@ -1,6 +1,6 @@
 # Checkpoint — Sprint 001 Constitution & Architecture
 
-Date: 2026-11-25 local (America/Mexico_City). Sprint 000 is closed. Base main was verified at 8fc7f32e260dc88f62086d9e01c6bec0d9533cc9, equal to origin/main at start. Current work is on docs/sprint-001-architecture.
+Date: 2026-11-25 local (America/Mexico_City). Sprint 000 is closed. Base main was verified at 8fc7f32e260dc88f62086d9e01c6bec0d9533cc9, equal to origin/main at start. Current work is on docs/sprint-001-architecture; PR #2 is Draft toward main: https://github.com/SalvadorAndrade/SpecForge/pull/2.
 
 Scope authorized: formal S001 plan and documentary artifacts, declarative JSON Schema and synthetic fixtures, validation, push and Draft PR. No functional implementation. Sprint 002 not started.
 
