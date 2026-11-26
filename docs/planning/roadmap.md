@@ -1,12 +1,12 @@
 # Roadmap oficial
 
-Secuencia aprobada por [DC-010](../architecture/adr/0001-approved-baseline.md). Ningún sprint posterior está iniciado por esta actualización. Sprint 001 permanece pendiente de planificación y autorización explícita. El estado de Sprint 000 antes del merge es “listo para cierre, abierto”; después de un squash merge exitoso pasa a “cerrado”, con SHA/URL de merge registrados en checkpoint.
+Secuencia aprobada por [DC-010](../architecture/adr/0001-approved-baseline.md). Ningún sprint posterior está iniciado por esta actualización. Sprint 001 permanece pendiente de planificación y autorización explícita. Sprint 000 cerrado; evidencia en [checkpoint](../operations/checkpoint.md).
 
 ## SpecForge Core
 
 | Sprint | Alcance |
 |---|---|
-| 000 | Research & Benchmarking — dictamen técnico aprobado; listo para cierre; hasta squash merge exitoso y autorizado permanece abierto. Después del merge se registra cerrado con evidencia del merge. |
+| 000 | Research & Benchmarking — cerrado; PR #1 integrado |
 | 001 | Constitución y arquitectura |
 | 002 | Contexto y continuidad |
 | 003 | Discovery y Readiness Gate |
