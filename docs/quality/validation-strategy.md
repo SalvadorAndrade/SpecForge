@@ -1,6 +1,6 @@
-# SpecForge Core validation strategy — S001-09
+# SpecForge Core validation strategy — baseline plus Sprint 002 evidence
 
-Status: local validation plan under [DC-014](../architecture/adr/0001-approved-baseline.md). Prefer Python standard library; add the smallest justified dependency set. Use `unittest` for initial tests when Core implementation is authorized. Testing effort follows risk and project maturity. CI is optional and never a Sprint 001 prerequisite. Additional spend remains USD 0.
+Status: validation plan under [DC-014](../architecture/adr/0001-approved-baseline.md). Sprint 002 uses Python 3.12.13, `unittest` and an isolated environment. The JSON Schema validator is pinned to `jsonschema==4.26.0`; exact dependency versions and license evidence are in the [dependency record](../operations/dependencies-sprint-002.md) and [lock file](../../requirements-lock.txt). Prefer Python standard library and the smallest justified dependency set. Testing effort follows risk and project maturity. CI remains optional. Additional spend remains USD 0.
 
 ## Test layers by risk
 
@@ -22,6 +22,6 @@ Acceptance is an observable postcondition, not a coverage percentage. A failed P
 
 ## Execution and evidence
 
-Start with available built-in tools. Record interpreter and validator versions, dependency/license evidence, URI checker configuration, fixture revision, command and result. Use a local virtual environment for an explicitly authorized validator review; never install globally or commit the environment. Pin dependencies only when implementation scope is authorized and repeat provenance/license review then. Do not introduce an automatic workflow in this baseline. If CI is considered later, estimate cost and request approval first.
+For Sprint 002, record interpreter/validator versions, dependency/license evidence, `FormatChecker` configuration, fixtures, commands and results. Installation is local in an isolated environment; never install globally or commit the environment. The implementation has no workflow and no CI is required. If CI is considered later, estimate cost and request approval first.
 
-Schema can prove shape, enumerations, nonblank values and simple conditional requirements. Semantic cross-record checks and filesystem/platform controls need distinct tests in their responsible sprints; see [manifest contract](../architecture/project-manifest.md). No test runner or validator is implemented as part of this planning document.
+Schemas prove shape, enumerations, nonblank values and simple conditional requirements. Cross-record identity/hash checks and filesystem/platform controls are distinct Python checks and tests; JSON Schema does not claim to prove them. Sprint 002 separates these responsibilities in the [checkpoint contract](../architecture/context-persistence.md). Filesystem atomic replacement is per-file and platform-dependent; no universal multi-file transaction is claimed.

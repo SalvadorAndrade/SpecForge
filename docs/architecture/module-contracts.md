@@ -1,6 +1,6 @@
 # Contratos lógicos entre capacidades — S001-07 accepted baseline
 
-Status: accepted conceptual interfaces, no executable API. A grouped in-process module boundary is sufficient; no service/network contract is implied. Canonical data structures are Git documents plus manifest schema. Ownership of acceptance remains with reviewer/PO.
+Status: conceptual interfaces accepted in S001; the Context Manager row has a local implementation in S002, pending independent acceptance. A grouped in-process module boundary is sufficient; no service/network contract is implied. Canonical data structures are Git documents plus JSON schemas. Ownership of acceptance remains with reviewer/PO.
 
 | Capability / operation | Inputs and preconditions | Output / postcondition | Dependencies and errors | Authorized effects |
 |---|---|---|---|---|
@@ -9,7 +9,7 @@ Status: accepted conceptual interfaces, no executable API. A grouped in-process 
 | Readiness / evaluate | Manifest and required docs present; profile known | READY/BLOCKED/NEEDS_REVIEW and reasons, source commit | Schema/reference checker; malformed/missing input fails closed | Read-only; report artifact only when authorized |
 | Spec Engine / define | Accepted brief/decision and scope | Spec and acceptance IDs linked to sources | Manifest and requirement conventions; contradictory requirements -> BLOCKED | Local draft |
 | Sprint Engine / plan-transition | Accepted scope, task weights sum 100, dependencies resolved | Sprint plan/status proposal and transition reason | State policy; invalid transition rejected | Local plan; start/close status requires authorized actor |
-| Context Manager / checkpoint-restore | Git identity/status and task state; references resolvable | Checkpoint/handoff with branch+commit, state, decisions, next step | Git/filesystem; stale HEAD or missing evidence -> STALE/BLOCKED | Read files; checkpoint writes only inside approved repo |
+| Context Manager / checkpoint-restore | Git identity/status and task state; references resolvable | Immutable, versioned checkpoint/handoff with branch+commit, state, decisions, next step; JSON authoritative and Markdown rendered | Git/filesystem and packaged Draft 2020-12 schemas; stale linked evidence -> STALE, incompatible branch -> NEEDS_REVIEW, unverifiable identity/commit -> BLOCKED | Reads are read-only; explicit checkpoint/handoff writes only inside the authorized repository. No commit, push, remote fetch or rollback |
 | Progress Tracker / calculate | Sprint plan, weights, acceptance status and evidence | Coverage, validated items, accepted progress separately | Reviewer evidence; unknown acceptance stays 0 accepted | Read-only calculated report |
 | Registry / recommend-skill | Project type/stack/requirements/maturity/risk and candidate metadata | Ranked candidates, license/dependency/security/cost/agent fit | Approved allowlist/source; incomplete metadata => NEEDS_REVIEW | Read-only; no install/activation |
 | Registry / select-MCP | Specific need and candidate/server/tool scopes | Inactive selection plan and permission matrix | Auth/transport policy; missing scope => BLOCKED | No connection or activation unless separately authorized |

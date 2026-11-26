@@ -1,2 +1,7 @@
-# Session handoff (draft)
-Persist approved decisions, completed tasks, blockers and changes incrementally. Handoff includes project, session, objective, task, evidence, Git ref, decisions, restrictions, pending items and next action. Restore verifies current Git and source validity. No reliance on automatic chat-close hooks. Remote index optional; isolate projects and exclude secrets. Git remains authoritative.
+# Session handoff protocol — Sprint 002
+
+The JSON contract is [context-handoff.schema.json](../../src/specforge/schemas/context-handoff.schema.json); examples and operational commands are documented in [Context Engine operations](../../docs/operations/context-engine.md). A handoff is an immutable, local record that identifies a source checkpoint by ID and SHA-256 and carries project, branch/commit, logical sender/recipient, current task, authorized scope, completed/pending work, evidence, blockers, constraints and next action.
+
+The sender/recipient fields are neutral logical roles/identifiers. They do not assume a specific AI vendor or execute/launch another agent. Each listed operation requires an authorization reference, destination and optional expiry. Those fields record claimed scope and provenance only: a handoff grants no permission, authenticates no actor, and cannot override Product Owner approval or effective host/platform permissions. The recipient must verify the checkpoint digest, repository identity, Git reference, expiry and current context before acting.
+
+No conversation transcript, secrets, environment values or unnecessary private content should be copied. Git/filesystem records are authoritative; a handoff does not depend on chat history or a close-session hook. Remote indexes and automated orchestration are outside this sprint. Read/restore operations never roll back code. If work is unpersisted, report it explicitly as not recoverable from the saved checkpoint.

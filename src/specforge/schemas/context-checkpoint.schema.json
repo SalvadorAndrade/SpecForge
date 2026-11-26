@@ -1,0 +1,118 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://specforge.local/schemas/context-checkpoint-v1.schema.json",
+  "title": "SpecForge Context Checkpoint v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "checkpoint_id", "created_at", "project", "git",
+    "session", "sprint", "objective", "authorized_scope", "decision_refs",
+    "acceptance_refs", "references", "evidence", "changes", "blockers",
+    "pending", "constraints", "next_action", "persistence",
+    "non_persisted_information"
+  ],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "checkpoint_id": {"type": "string", "pattern": "^chk-[a-f0-9]{12}$"},
+    "created_at": {"type": "string", "format": "date-time"},
+    "project": {"$ref": "#/$defs/project"},
+    "git": {"$ref": "#/$defs/git"},
+    "session": {
+      "type": "object", "additionalProperties": false,
+      "required": ["session_id", "actor_role"],
+      "properties": {
+        "session_id": {"$ref": "#/$defs/nonempty"},
+        "actor_role": {"enum": ["product_owner", "implementer", "architect", "reviewer", "other"]}
+      }
+    },
+    "sprint": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "task_id"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^S[0-9]{3}$"},
+        "task_id": {"oneOf": [{"type": "string", "pattern": "^S[0-9]{3}-[0-9]{2}$"}, {"type": "null"}]}
+      }
+    },
+    "objective": {"$ref": "#/$defs/nonempty"},
+    "authorized_scope": {"$ref": "#/$defs/nonemptyList"},
+    "decision_refs": {"type": "array", "items": {"type": "string", "pattern": "^DC-[0-9]{3}$"}, "uniqueItems": true},
+    "acceptance_refs": {"type": "array", "items": {"type": "string", "pattern": "^AC-[0-9]{3}$"}, "uniqueItems": true},
+    "references": {"type": "array", "items": {"$ref": "#/$defs/documentReference"}, "uniqueItems": true},
+    "evidence": {"type": "array", "items": {"$ref": "#/$defs/evidence"}},
+    "changes": {"type": "array", "items": {"$ref": "#/$defs/change"}},
+    "blockers": {"type": "array", "items": {"$ref": "#/$defs/blocker"}},
+    "pending": {"type": "array", "items": {"$ref": "#/$defs/pending"}},
+    "constraints": {"$ref": "#/$defs/nonemptyList"},
+    "next_action": {"$ref": "#/$defs/nonempty"},
+    "persistence": {
+      "type": "object", "additionalProperties": false,
+      "required": ["state", "revision"],
+      "properties": {"state": {"const": "local"}, "revision": {"type": "integer", "minimum": 1}}
+    },
+    "non_persisted_information": {"$ref": "#/$defs/stringList"}
+  },
+  "$defs": {
+    "nonempty": {"type": "string", "minLength": 1, "pattern": "\\S"},
+    "stringList": {"type": "array", "items": {"$ref": "#/$defs/nonempty"}},
+    "nonemptyList": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/nonempty"}},
+    "project": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "repository_identity"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{0,63}$"},
+        "repository_identity": {"type": "string", "minLength": 8, "pattern": "^(https?://|ssh://|git-local:)[^\\s]+$"}
+      }
+    },
+    "git": {
+      "type": "object", "additionalProperties": false,
+      "required": ["branch", "context_commit", "detached", "working_tree", "unpersisted_paths"],
+      "properties": {
+        "branch": {"oneOf": [{"$ref": "#/$defs/nonempty"}, {"type": "null"}]},
+        "context_commit": {"type": "string", "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"},
+        "detached": {"type": "boolean"},
+        "working_tree": {"enum": ["clean", "dirty"]},
+        "unpersisted_paths": {"$ref": "#/$defs/stringList"}
+      }
+    },
+    "repoPath": {"type": "string", "minLength": 1, "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.?/)(?!.*\\\\)[^\\u0000]+$"},
+    "documentReference": {
+      "type": "object", "additionalProperties": false,
+      "required": ["path", "sha256", "purpose"],
+      "properties": {
+        "path": {"$ref": "#/$defs/repoPath"},
+        "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+        "purpose": {"$ref": "#/$defs/nonempty"}
+      }
+    },
+    "evidence": {
+      "type": "object", "additionalProperties": false,
+      "required": ["summary", "kind", "result", "path"],
+      "properties": {
+        "summary": {"$ref": "#/$defs/nonempty"},
+        "kind": {"enum": ["decision", "command", "test", "review", "artifact"]},
+        "result": {"enum": ["passed", "failed", "pending", "informational"]},
+        "path": {"oneOf": [{"$ref": "#/$defs/repoPath"}, {"type": "null"}]}
+      }
+    },
+    "change": {
+      "type": "object", "additionalProperties": false,
+      "required": ["path", "summary"],
+      "properties": {"path": {"$ref": "#/$defs/repoPath"}, "summary": {"$ref": "#/$defs/nonempty"}}
+    },
+    "blocker": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "summary", "owner", "recovery"],
+      "properties": {
+        "id": {"$ref": "#/$defs/nonempty"}, "summary": {"$ref": "#/$defs/nonempty"},
+        "owner": {"$ref": "#/$defs/nonempty"}, "recovery": {"$ref": "#/$defs/nonempty"}
+      }
+    },
+    "pending": {
+      "type": "object", "additionalProperties": false,
+      "required": ["summary", "owner", "phase"],
+      "properties": {
+        "summary": {"$ref": "#/$defs/nonempty"}, "owner": {"$ref": "#/$defs/nonempty"}, "phase": {"$ref": "#/$defs/nonempty"}
+      }
+    }
+  }
+}

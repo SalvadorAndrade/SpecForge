@@ -23,4 +23,4 @@ Suggested layout:
 
 Canonicalize authorized root and targets; reject absolute paths, traversal, symlinks and targets resolving outside root. Inventory collisions and ownership, show dry-run. Default all-or-nothing abort on any existing unowned/custom path. Stage output under destination filesystem, validate, recheck collisions to reduce TOCTOU, then atomic per-file/transaction rename where supported. If no atomic multi-file transaction exists, journal and rollback; rollback failure is BLOCKED. Any replacement of generator-owned file requires separately approved preview and recoverable backup/commit.
 
-Future tests cover traversal, symlink escape, nested collision, concurrent file creation and rollback. This contract is accepted; protection is not implemented.
+Sprint 002 implements and tests these controls for its local checkpoint/handoff store. General project bootstrap/write protection remains unimplemented and is owned by its later authorized phase. Filesystem behavior is platform-dependent; the context store does not claim universal multi-file transactions or hostile concurrent filesystem protection.

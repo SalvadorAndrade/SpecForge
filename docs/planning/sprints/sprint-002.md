@@ -42,6 +42,38 @@ Weights are fixed before implementation and total 100%.
 | CA-002-09 | A second independent process can validate/consume a handoff; wrong project/ref/scope or stale source is rejected; no other agent is launched. | Handoff create/read/rejection tests and example. |
 | CA-002-10 | The implementation passes a proportionate local suite and dogfoods the engine for SpecForge without replacing prior information silently. | Test counts, first real checkpoint, rendered Markdown comparison, links, secret/path scan and `git diff --check`. |
 
+## Progress and acceptance state
+
+Implementation artifacts/evidence are tracked separately from validation and independent acceptance. Local implementation evidence is 95% weighted; dogfooding in the live SpecForge repository is the remaining S002-10 item. The 45-test local suite passed (0 failed, 0 skipped), including a new-process restore and an independent-process handoff. No criterion requiring the architect or Product Owner is self-approved.
+
+| Task | Weight | Implementation evidence | Validation evidence | Independent acceptance |
+|---|---:|---|---|---|
+| S002-01 | 5% | `src/specforge`, `pyproject.toml`, pinned environment and entry point | Python 3.12.13 editable install, import and module invocation | Pending |
+| S002-02 | 5% | CLI, human/JSON output and documented exit codes | Help/version, commands, valid/invalid inputs in unittest | Pending |
+| S002-03 | 10% | Versioned checkpoint JSON Schema, docs and positive/negative fixtures | Meta-schema and fixture validation; non-self-referential commit model | Pending |
+| S002-04 | 10% | Versioned neutral handoff schema, docs and fixtures | Valid/invalid fixture, scope and source-integrity tests | Pending |
+| S002-05 | 15% | Read-only Git Inspector, porcelain v2 `-z`, remote redaction | Synthetic branch/staged/unstaged/untracked/rename/detached/ancestry cases | Pending |
+| S002-06 | 15% | Immutable history, digest pointer, lock, path confinement and generated Markdown | Collision, traversal, symlink, pointer interruption/failure and corruption cases | Pending |
+| S002-07 | 15% | Read-only restore and four status classifications | Separate-process restore, commit/branch/dirty/reference checks | Pending |
+| S002-08 | 10% | Deterministic context/handoff audit | Changed vs unrelated evidence, expiry, corrupt pointer and blockers | Pending |
+| S002-09 | 10% | Explicit immutable handoff create/read; no agent launch or permission grant | Separate-process consume, stale/expired/scope/digest rejection | Pending |
+| S002-10 | 5% | **In progress:** synthetic integration evidence complete; live repository checkpoint and sample handoff still pending | 45 passed, 0 failed, 0 skipped; final dogfood and repository scans pending | Pending |
+
+| Criterion | Current evidence state | Independent acceptance |
+|---|---|---|
+| CA-002-01 | Local Python 3.12.13 install/import and `python -m specforge` pass | Pending |
+| CA-002-02 | CLI help/version/errors and structured outputs tested | Pending |
+| CA-002-03 | Schema/fixtures and three distinct Git/persistence revisions documented | Pending |
+| CA-002-04 | Handoff schema/fixtures plus non-expansion and digest checks tested | Pending |
+| CA-002-05 | Synthetic Git states, unusual paths, detached head and credential redaction tested | Pending |
+| CA-002-06 | Storage collision, pointer failure, interrupted lock, traversal and symlink tested | Pending |
+| CA-002-07 | New-process restore passes and does not mutate Git/files | Pending |
+| CA-002-08 | Relevant-file stale and unrelated-commit ready states tested | Pending |
+| CA-002-09 | Second-process handoff validation and rejection cases pass | Pending |
+| CA-002-10 | Test battery passes; dogfood checkpoint/handoff, document/link/secret scan and `git diff --check` pending | Pending |
+
+Sprint 002 stays `active` until independent review and the Product Owner's later closure decision. The cross-conversation ChatGPT proof and Codex/Claude empirical parity remain untested; they are not claimed complete here.
+
 ## Data and persistence decisions
 
 - `.specforge/context/checkpoints/<checkpoint-id>.json` stores immutable checkpoint records; `.specforge/context/current.json` is a small validated pointer; `.specforge/context/handoffs/<handoff-id>.json` stores immutable handoffs.
@@ -63,7 +95,7 @@ The first real checkpoint is created through the CLI only after synthetic tests 
 |---|---|
 | Git porcelain output parsed incorrectly across filenames | Use NUL-delimited porcelain v2; tests include spaces, tabs/newlines and non-ASCII paths. Do not parse diffs for status. |
 | Remote URL contains credentials | Normalize/redact username, password, query and fragment before returning repository identity; test secret-like remotes. |
-| Symlink/traversal or concurrent filesystem changes escape root | Resolve and validate root/parents, reject symlinks in controlled paths, use exclusive lock and same-directory temp/replace, recheck before pointer update; test POSIX symlink and document platform limits. |
+| Symlink/traversal or concurrent filesystem changes escape root | Resolve and validate root/parents, reject absolute/drive/UNC/traversal paths and symlinks in controlled paths, use exclusive lock and same-directory temp/replace, recheck before pointer update; test POSIX symlink and document platform limits. |
 | Current pointer changes mid-write or storage is interrupted | Compare expected pointer digest under lock; write immutable checkpoint first and atomically replace pointer; preserve prior pointer on failure. |
 | Markdown and JSON become divergent sources | JSON is canonical and Markdown is rendered; tests compare rendered output and the migration records source blob. |
 | Checkpoint embeds its own commit SHA | Store source/context commit only; derive containing commit through Git history after commit. |

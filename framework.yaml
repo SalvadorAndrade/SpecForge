@@ -47,5 +47,5 @@ runtime:
 
 sprint:
   current: "002"
-  state: in_progress
+  state: active
   implementation: in_progress

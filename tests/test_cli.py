@@ -1,0 +1,74 @@
+from __future__ import annotations
+
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+
+from tests.helpers import checkpoint_seed, init_repo
+
+
+class CliTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.root = init_repo(Path(self.temp.name) / "repo")
+
+    def tearDown(self):
+        self.temp.cleanup()
+
+    def run_cli(self, *args: str, input_text: str | None = None):
+        return subprocess.run([sys.executable, "-m", "specforge", *args], cwd=self.root, input=input_text, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, check=False, timeout=20)
+
+    def test_version_and_help(self):
+        version = self.run_cli("--version")
+        help_result = self.run_cli("--help")
+        self.assertEqual(0, version.returncode)
+        self.assertIn("0.0.1.dev0", version.stdout)
+        self.assertEqual(0, help_result.returncode)
+        for command in ("checkpoint", "restore", "handoff", "context-audit"):
+            self.assertIn(command, help_result.stdout)
+
+    def test_invalid_command_has_stable_usage_error(self):
+        result = self.run_cli("not-a-command")
+        self.assertEqual(2, result.returncode)
+        self.assertIn("usage:", result.stderr)
+
+    def test_context_status_is_read_only_when_checkpoint_missing(self):
+        result = self.run_cli("context", "status", "--json")
+        self.assertEqual(5, result.returncode)
+        report = json.loads(result.stdout)
+        self.assertEqual("BLOCKED", report["status"])
+        self.assertFalse((self.root / ".specforge").exists())
+
+    def test_checkpoint_command_validates_seed_and_persists(self):
+        seed = json.dumps(checkpoint_seed())
+        result = self.run_cli("checkpoint", "--input", "-", "--json", input_text=seed)
+        self.assertEqual(0, result.returncode, result.stderr + result.stdout)
+        report = json.loads(result.stdout)
+        self.assertEqual("SAVED_LOCAL", report["status"])
+        self.assertFalse(report["commit_push_performed"])
+        self.assertTrue((self.root / report["historical_path"]).exists())
+        self.assertTrue((self.root / report["current_pointer"]).exists())
+
+    def test_invalid_checkpoint_seed_has_no_persistence_side_effect(self):
+        seed = checkpoint_seed()
+        seed["objective"] = "   "
+        result = self.run_cli("checkpoint", "--input", "-", "--json", input_text=json.dumps(seed))
+        self.assertEqual(6, result.returncode)
+        report = json.loads(result.stdout)
+        self.assertEqual("BLOCKED", report["status"])
+        self.assertFalse((self.root / ".specforge").exists())
+
+    def test_restore_and_audit_commands_report_missing_context(self):
+        restore = self.run_cli("restore", "--json")
+        audit = self.run_cli("context-audit", "--json")
+        self.assertEqual(5, restore.returncode)
+        self.assertEqual(5, audit.returncode)
+        self.assertEqual("BLOCKED", json.loads(restore.stdout)["status"])
+        self.assertEqual("BLOCKED", json.loads(audit.stdout)["status"])
+
+
+if __name__ == "__main__":
+    unittest.main()
