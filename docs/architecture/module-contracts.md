@@ -1,6 +1,6 @@
-# Contratos lógicos entre capacidades — S001-07 proposal
+# Contratos lógicos entre capacidades — S001-07 accepted baseline
 
-Status: conceptual interfaces for review, no executable API. A grouped in-process module boundary is sufficient; no service/network contract is implied. Canonical data structures are Git documents plus manifest schema. Ownership of acceptance remains with reviewer/PO.
+Status: accepted conceptual interfaces, no executable API. A grouped in-process module boundary is sufficient; no service/network contract is implied. Canonical data structures are Git documents plus manifest schema. Ownership of acceptance remains with reviewer/PO.
 
 | Capability / operation | Inputs and preconditions | Output / postcondition | Dependencies and errors | Authorized effects |
 |---|---|---|---|---|
