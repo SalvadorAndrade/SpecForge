@@ -1,6 +1,6 @@
 name: SpecForge
 version: 0.0.1-dev
-status: architecture-planning
+status: architecture-complete
 visibility: private
 agents:
   implementer: codex
@@ -47,5 +47,5 @@ runtime:
 
 sprint:
   current: "001"
-  state: planning
+  state: closed
   implementation: not_started
