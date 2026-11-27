@@ -50,7 +50,7 @@ sprint:
   previous: "002"
   previous_state: closed
   current: "003"
-  state: active
+  state: closed
   implementation: complete
   acceptance: accepted_95_percent
   next: "004"
