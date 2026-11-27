@@ -16,10 +16,11 @@ Assessment date: 2026-11-27. Scope: `feature/sprint-005-specs-sprints-progress`.
 | Budget and exclusions | PASS | Additional budget USD 0. No new permanent dependencies, services, infrastructure, workflows, MCP, APIs, merge or Sprint 006 work. |
 | Global readiness | PASS (unchanged) | `framework.yaml` global `readiness.implementation` stays `blocked`; this manual result applies only to Sprint 005. |
 
-**Scoped decision: READY TO IMPLEMENT** after the plan, DC records, declarative approval and this assessment are committed on the authorized feature branch. This result is not a readiness-engine output, merge authorization, sprint-close authorization, authentication claim or proof of effective GitHub/filesystem permissions.
+**Scoped decision at preparation: READY TO IMPLEMENT.** The plan, DC records, declarative approval and this assessment were committed on the authorized feature branch before implementation. This was a manual result, not a readiness-engine output, merge authorization, sprint-close authorization, authentication claim or proof of effective GitHub/filesystem permissions. Sprint implementation is now active; this historical gate result does not assert current G3 readiness.
 
 ## Conditions and recovery
 
 - Stop on dirty local work outside this task, branch/HEAD mismatch, missing permission for an authorized external action, material schema incompatibility, or inability to preserve append-only history.
 - Keep G4/G5 `NOT_IMPLEMENTED/BLOCKED`; retain G0/G1/G2 behavior and the global blocked state.
-- Next action: commit the preparation records on the authorized branch; only then begin S005-01.
+- At the time of preparation, the next action was to commit the preparation records before S005-01. That step was completed in commit `a418c3fd0e74dded2125a7dba5acdd0da445f326`.
+- Current activity: validate the implementation and its actual evidence on the authorized branch; independent acceptance and final continuity remain pending.

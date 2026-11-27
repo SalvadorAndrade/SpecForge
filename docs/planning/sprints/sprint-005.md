@@ -1,6 +1,6 @@
 # Sprint 005 — Spec Engine, Sprint Management & Verified Progress
 
-Status: `APPROVED; MANUAL SCOPED READINESS PASSED; IMPLEMENTATION NOT STARTED`. The Product Owner approved the design, DC-022..DC-028, all ten criteria and local implementation on 2026-11-27. Work is restricted to `feature/sprint-005-specs-sprints-progress`; commits, branch publication and a Draft PR to `main` are authorized. Merge, sprint closure and planning/starting Sprint 006 are not authorized. See the [approval record](../../operations/authorizations/sprint-005-product-owner-approval.md) and [manual scoped readiness](../../operations/readiness-sprint-005.md). Global `framework.yaml` implementation readiness remains `blocked`.
+Status: `ACTIVE; IMPLEMENTATION IN PROGRESS; ACCEPTANCE PENDING`. The Product Owner approved the design, DC-022..DC-028, all ten criteria and local implementation on 2026-11-27. Work is restricted to `feature/sprint-005-specs-sprints-progress`; commits, branch publication and a Draft PR to `main` are authorized. Merge, sprint closure and planning/starting Sprint 006 are not authorized. See the [approval record](../../operations/authorizations/sprint-005-product-owner-approval.md) and [manual scoped readiness](../../operations/readiness-sprint-005.md). Global `framework.yaml` implementation readiness remains `blocked`.
 
 ## Goal and boundaries
 
@@ -55,6 +55,14 @@ Use `unittest`, temporary independent repositories and versioned fixtures. Requi
 
 ## Readiness and state
 
-Manual Sprint 005 readiness passed on 2026-11-27; evidence is in the [readiness record](../../operations/readiness-sprint-005.md). This is a task-specific manual assessment, not an implemented general readiness engine. The baseline remains Python 3.12+, `argparse`, `unittest`, `jsonschema==4.26.0`, JSON, Git and filesystem. No new permanent dependency, external spend, service, workflow or infrastructure is authorized. The initial sprint state is `approved`; implementation begins only on this branch after these plan, decision and readiness records are committed. Sprint 005 remains open and awaiting independent architectural review at delivery; no merge/closure occurs in this authorization.
+Manual Sprint 005 readiness passed on 2026-11-27; evidence is in the [readiness record](../../operations/readiness-sprint-005.md). This is a task-specific manual assessment, not an implemented general readiness engine. The baseline remains Python 3.12+, `argparse`, `unittest`, `jsonschema==4.26.0`, JSON, Git and filesystem. No new permanent dependency, external spend, service, workflow or infrastructure is authorized. The initial sprint state was `approved`; implementation began after the preparation records were committed as `a418c3fd0e74dded2125a7dba5acdd0da445f326`. Sprint 005 remains open and awaiting independent architectural review at delivery; no merge/closure occurs in this authorization.
 
 Sprint 006 remains `not_started` and is not authorized or planned by this sprint.
+
+## Implemented surface and acceptance boundary
+
+The branch now contains packaged contracts and local engines for requirements/specifications and trace auditing, immutable versioned records, sprint plan/dependency/state validation, explicit transition preview/application, Git-bound evidence and independent review, Decimal progress, and G3 pre-close/final-close. CLI forms and operational limits are documented in [the architecture contract](../../architecture/spec-engine.md). Global implementation readiness remains `blocked`.
+
+The synthetic regression fixtures are separately labeled and create isolated temporary Git repositories. They cover successful G3 without close/merge authority, inconsistent scope/evidence/self-acceptance, approved scope changes with cancellation weight retained and selective evidence invalidation, and squash continuity with original records preserved and explicit evidence revalidation. These fixtures do not create or accept real historical Sprint 005 evidence.
+
+No task is independently accepted by this implementation. In particular, a calculated implementation/verified percentage, passing test suite, G3 report, and declarative Product Owner authorization are distinct evidence types; none substitutes for the independent architectural review required by the delivery conditions. Real repository dogfooding and final validation evidence are recorded separately in the Sprint 005 delivery report before publication.

@@ -98,6 +98,22 @@ class CliTests(unittest.TestCase):
             self.assertEqual(0, help_result.returncode, help_result.stderr)
             self.assertIn("--input", help_result.stdout)
 
+    def test_sprint005_command_families_expose_structured_inputs_and_explicit_apply(self):
+        commands = [
+            ("spec", "validate"), ("trace", "audit"), ("sprint", "validate"),
+            ("sprint", "status"), ("sprint", "next"), ("sprint", "transition"),
+            ("evidence", "validate"), ("progress",), ("readiness", "evaluate"),
+        ]
+        for command in commands:
+            with self.subTest(command=command):
+                result = self.run_cli(*command, "--help")
+                self.assertEqual(0, result.returncode, result.stderr)
+                self.assertIn("--input", result.stdout)
+                if command == ("sprint", "transition"):
+                    self.assertIn("--apply", result.stdout)
+                elif command[0] == "sprint":
+                    self.assertNotIn("--apply", result.stdout)
+
 
 if __name__ == "__main__":
     unittest.main()

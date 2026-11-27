@@ -54,8 +54,8 @@ sprint:
   previous_merge_commit: "47de961f034197e91595b2b67491979d80b3185a"
   current: "005"
   current_branch: "feature/sprint-005-specs-sprints-progress"
-  state: approved
-  implementation: not_started
+  state: active
+  implementation: in_progress
   acceptance: pending_independent_review
   scoped_readiness: passed_manual
   authorization_reference: "docs/operations/authorizations/sprint-005-product-owner-approval.md"

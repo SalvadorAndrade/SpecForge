@@ -1,4 +1,4 @@
-"""Small deterministic G0/G1/G2 evaluator; a READY result never grants permission."""
+"""Deterministic G0-G3 readiness evaluator; READY never grants permission."""
 
 from __future__ import annotations
 
@@ -19,7 +19,7 @@ from specforge.manifest import validate_manifest
 from specforge.references import validate_references
 
 
-IMPLEMENTED_GATES = {"G0", "G1", "G2"}
+IMPLEMENTED_GATES = {"G0", "G1", "G2", "G3"}
 POLICY_ID = "specforge-core-readiness-minimums"
 POLICY_VERSION = "1.0.0"
 _DIMENSIONS = {
@@ -570,6 +570,64 @@ def _observed_reference_report(report: dict[str, Any], declarations: list[Any]) 
     }
 
 
+def _g3_close_gate(root: Path, bundle: Any, stage: str, as_of: str) -> dict[str, Any]:
+    """Evaluate sprint close readiness without authorizing close or merge."""
+    from specforge.progress import calculate_progress
+    from specforge.spec_engine import audit_traceability
+    from specforge.sprint_engine import validate_sprint_plan
+
+    if stage not in {"pre_close", "final_close"}:
+        return _result("G3", [_check("G3-STAGE", "G3", "FAIL", "stage must be pre_close or final_close")], details={"implemented": True, "close_authorized": False, "merge_authorized": False})
+    if not isinstance(bundle, dict) or not isinstance(bundle.get("sprint_plan"), dict):
+        return _result("G3", [_check("G3-BUNDLE", "G3", "FAIL", "G3 requires an evaluation bundle with an approved sprint plan")], details={"implemented": True, "close_authorized": False, "merge_authorized": False})
+    plan = bundle["sprint_plan"]
+    plan_report = validate_sprint_plan(root, plan, approval_check=True, as_of=as_of)
+    trace = audit_traceability(root, bundle, as_of=as_of)
+    progress = calculate_progress(root, bundle, scope_revisions=bundle.get("scope_revisions", []), as_of=as_of)
+    checks: list[dict[str, Any]] = []
+    plan_ok = plan_report["status"] == "VALID"
+    checks.append(_check("G3-APPROVED-SCOPE", "G3", "PASS" if plan_ok else "FAIL", "approved sprint scope, weights and dependencies are valid" if plan_ok else "sprint plan or scope approval is invalid", evidence=[plan.get("approval_reference", "sprint plan")]))
+    trace_ok = trace.get("status") == "READY"
+    checks.append(_check("G3-TRACEABILITY", "G3", "PASS" if trace_ok else ("NEEDS_REVIEW" if trace.get("status") == "NEEDS_REVIEW" else "FAIL"), f"traceability audit reports {trace.get('status')}", evidence=["REQ→SPEC→AC→TASK→TEST→EVD→REVIEW"]))
+    accepted = progress.get("progress", {}).get("accepted", {}) if isinstance(progress, dict) else {}
+    accepted_pct = accepted.get("percent")
+    acceptance_ok = accepted_pct == "100.00"
+    checks.append(_check("G3-INDEPENDENT-ACCEPTANCE", "G3", "PASS" if acceptance_ok else "FAIL", f"current accepted effort is {accepted_pct if accepted_pct is not None else 'unknown'}%; all required scope must be independently accepted", evidence=["verified reviews", "task states"]))
+    canceled_required = [
+        task["task_id"] for task in progress.get("tasks", [])
+        if task.get("required_for_closure") and task.get("canceled_in_current_scope")
+    ]
+    checks.append(_check("G3-CLOSURE-SCOPE", "G3", "PASS" if not canceled_required else "FAIL", "no closure-required task is excluded by an approved scope revision" if not canceled_required else "closure-required tasks were cancelled and remain in the denominator", evidence=canceled_required or [plan["scope_revision"]]))
+    try:
+        context = restore_context(root)
+        context_status = context.get("status")
+    except (ContextError, GitInspectionError, OSError, ValueError, TypeError):
+        context_status = "BLOCKED"
+    checks.append(_check("G3-CONTEXT-CONTINUITY", "G3", "PASS" if context_status == "READY" else "FAIL", f"Context Engine restore reports {context_status}", evidence=["current checkpoint", "linked references"]))
+    if stage == "final_close" and plan.get("integration_policy") in {"pull_request", "squash_merge"}:
+        integration = bundle.get("integration")
+        verified = False
+        evidence_path = None
+        if isinstance(integration, dict) and integration.get("status") == "verified" and isinstance(integration.get("evidence_reference"), dict):
+            reference = integration["evidence_reference"]
+            evidence_path = reference.get("path")
+            observed = validate_references(root, [{**reference, "purpose": "post-integration evidence"}])
+            verified = bool(integration.get("commit")) and observed.get("status") == "READY" and reference.get("source_commit") == integration.get("commit")
+        checks.append(_check("G3-POST-INTEGRATION", "G3", "PASS" if verified else "FAIL", "post-integration evidence digest and commit are verified" if verified else "post-integration evidence digest, source commit and integration policy must be verified", evidence=[evidence_path] if evidence_path else ["integration evidence"], owner="implementer/reviewer"))
+    if stage == "final_close":
+        handoff_id = bundle.get("context", {}).get("handoff_id") if isinstance(bundle.get("context"), dict) else None
+        handoff_status = "BLOCKED"
+        if isinstance(handoff_id, str):
+            try:
+                from specforge.context.store import ContextStore
+                ContextStore(root).read_handoff(handoff_id)
+                handoff_status = "VALID"
+            except (ContextError, OSError, ValueError):
+                pass
+        checks.append(_check("G3-HANDOFF", "G3", "PASS" if handoff_status == "VALID" else "FAIL", f"current handoff validation reports {handoff_status}", evidence=[handoff_id] if handoff_id else ["Context Engine handoff"]))
+    return _result("G3", checks, details={"implemented": True, "stage": stage, "plan": plan_report, "traceability": trace, "progress": progress, "context_status": context_status, "close_authorized": False, "merge_authorized": False})
+
+
 def _input_digest(value: Any) -> str | None:
     if value is None:
         return None
@@ -589,18 +647,22 @@ def _evaluation_identity(
     controls: dict[str, Any] | None,
     evidence_observations: dict[str, Any] | None,
     evaluation_status: str,
+    evaluation_bundle: Any = None,
 ) -> dict[str, Any]:
     project_id = None
     if isinstance(manifest, dict):
         project_id = manifest.get("project", {}).get("id") if isinstance(manifest.get("project"), dict) else None
     if project_id is None and isinstance(discovery, dict):
         project_id = discovery.get("project", {}).get("id") if isinstance(discovery.get("project"), dict) else None
+    if project_id is None and isinstance(evaluation_bundle, dict) and isinstance(evaluation_bundle.get("project"), dict):
+        project_id = evaluation_bundle["project"].get("id")
     input_digests = {
         "discovery_brief_sha256": _input_digest(discovery),
         "project_manifest_sha256": _input_digest(manifest),
         "readiness_profile_sha256": _input_digest(profile),
         "acceptance_catalog_sha256": _input_digest(acceptance_catalog),
         "evidence_sha256": _input_digest(evidence),
+        "evaluation_bundle_sha256": _input_digest(evaluation_bundle),
     }
     refs = []
     if isinstance(evidence, list):
@@ -653,18 +715,20 @@ def evaluate_readiness(
     root: Path,
     gate: str,
     *,
-    profile: Any,
+    profile: Any = None,
     discovery: Any = None,
     manifest: Any = None,
     evidence: Any = None,
     acceptance_catalog: Any = None,
     acceptance_catalog_path: str | None = None,
+    evaluation_bundle: Any = None,
+    stage: str = "pre_close",
     as_of: str | None = None,
 ) -> dict[str, Any]:
     gate = gate.upper() if isinstance(gate, str) else "INVALID"
     if gate not in {"G0", "G1", "G2", "G3", "G4", "G5"}:
         return {"gate": gate, "status": "BLOCKED", "error": "unknown gate; supported values are G0..G5", "authorization_granted": False, "effective_permissions": "not_checked"}
-    profile_errors = _validate_profile(profile)
+    profile_errors = [] if gate == "G3" else _validate_profile(profile)
     if profile_errors:
         return {"gate": gate, "status": "BLOCKED", "errors": profile_errors, "authorization_granted": False, "effective_permissions": "not_checked", "policy": {"id": POLICY_ID, "version": POLICY_VERSION}}
     observed_at = as_of or datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
@@ -678,10 +742,12 @@ def evaluate_readiness(
         root = root.resolve(strict=True)
         inspector = GitInspector(root)
         snapshot = inspector.inspect()
-        controls = _effective_controls(profile)
+        controls = None if gate == "G3" else _effective_controls(profile)
         if gate not in IMPLEMENTED_GATES:
             check = _check(f"{gate}-NOT-IMPLEMENTED", gate, "NOT_IMPLEMENTED", f"{gate} is outside Sprint 003 and is not implemented", owner="roadmap")
             result = _result(gate, [check], details={"implemented": False})
+        elif gate == "G3":
+            result = _g3_close_gate(root, evaluation_bundle, stage, observed_at)
         elif gate == "G0":
             result = _discovery_gate(root, discovery, profile, controls, observed_at)
         elif gate == "G1":
@@ -689,12 +755,15 @@ def evaluate_readiness(
         else:
             result = _readiness_gate(root, manifest, discovery, profile, controls, gate, evidence, acceptance_catalog, observed_at, inspector, snapshot)
         observations = result.get("evidence_observations", {})
-        identity = _evaluation_identity(snapshot, gate, profile, discovery, manifest, evidence, acceptance_catalog, acceptance_catalog_path, observed_at, controls, observations, result["status"])
+        identity = _evaluation_identity(snapshot, gate, profile, discovery, manifest, evidence, acceptance_catalog, acceptance_catalog_path, observed_at, controls, observations, result["status"], evaluation_bundle=evaluation_bundle)
         result["evaluation_identity"] = identity
         result["evaluated_at"] = observed_at
         result["input_fingerprint"] = identity["input_fingerprint"]
         result["declared_input_fingerprint"] = identity["declared_input_fingerprint"]
-        result["effective_controls"] = {key: controls[key] for key in ("activity", "risk_classification", "required_discovery_fields", "non_waivable_discovery_fields", "conditional_discovery_fields", "require_context", "require_evidence", "require_stack", "require_deployment", "require_starter", "require_authorization", "require_acceptance", "required_acceptance_refs", "minimum_python")}
+        if controls:
+            result["effective_controls"] = {key: controls[key] for key in ("activity", "risk_classification", "required_discovery_fields", "non_waivable_discovery_fields", "conditional_discovery_fields", "require_context", "require_evidence", "require_stack", "require_deployment", "require_starter", "require_authorization", "require_acceptance", "required_acceptance_refs", "minimum_python")}
+        if gate == "G3":
+            result["evaluation_bundle_sha256"] = _input_digest(evaluation_bundle)
         result["policy"] = identity["policy"]
         result["authorization_granted"] = False
         result["effective_permissions"] = "not_checked"

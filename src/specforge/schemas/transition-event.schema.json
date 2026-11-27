@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:specforge:schema:transition-event:1.0.0",
+  "title": "Append-only declared entity state transition event",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "event_id", "entity_type", "entity_id", "sequence", "from_state", "to_state", "actor", "recorded_by", "occurred_at", "reason", "plan_revision", "scope_revision", "source_commit", "evidence_refs", "approval_reference"],
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "event_id": {"type": "string", "pattern": "^EVT-[A-Za-z0-9][A-Za-z0-9._-]*$"},
+    "entity_type": {"enum": ["sprint", "task", "evidence", "review", "scope_revision"]},
+    "entity_id": {"type": "string", "minLength": 1, "pattern": "\\S"},
+    "sequence": {"type": "integer", "minimum": 1},
+    "from_state": {"type": "string", "minLength": 1, "pattern": "\\S"},
+    "to_state": {"type": "string", "minLength": 1, "pattern": "\\S"},
+    "actor": {"$ref": "#/$defs/party"},
+    "recorded_by": {"$ref": "#/$defs/party"},
+    "occurred_at": {"type": "string", "format": "date-time"},
+    "reason": {"type": "string", "minLength": 1, "pattern": "\\S"},
+    "plan_revision": {"type": "integer", "minimum": 1},
+    "scope_revision": {"type": "string", "pattern": "^SCOPE-r[1-9][0-9]*$"},
+    "source_commit": {"type": "string", "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"},
+    "evidence_refs": {"type": "array", "items": {"$ref": "#/$defs/reference"}, "uniqueItems": true},
+    "approval_reference": {"oneOf": [{"type": "string", "minLength": 1, "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.?/)(?!.*\\\\)[^\\u0000]+$"}, {"type": "null"}]}
+  },
+  "$defs": {
+    "party": {"type": "object", "additionalProperties": false, "required": ["identity", "role"], "properties": {"identity": {"type": "string", "minLength": 1, "pattern": "\\S"}, "role": {"enum": ["product_owner", "implementer", "architect", "reviewer", "other"]}}},
+    "reference": {"type": "object", "additionalProperties": false, "required": ["id", "revision"], "properties": {"id": {"type": "string", "minLength": 1, "pattern": "\\S"}, "revision": {"type": "integer", "minimum": 1}}}
+  }
+}

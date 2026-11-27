@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:specforge:schema:scope-revision:1.0.0",
+  "title": "Approved append-only sprint scope revision",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "revision_id", "sprint_id", "base_plan_revision", "approval_reference", "reason", "created_at", "changes"],
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "revision_id": {"type": "string", "pattern": "^SCOPE-r[1-9][0-9]*$"},
+    "sprint_id": {"type": "string", "pattern": "^S[0-9]{3}$"},
+    "base_plan_revision": {"type": "integer", "minimum": 1},
+    "approval_reference": {"type": "string", "minLength": 1, "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.?/)(?!.*\\\\)[^\\u0000]+$"},
+    "reason": {"type": "string", "minLength": 1, "pattern": "\\S"},
+    "created_at": {"type": "string", "format": "date-time"},
+    "changes": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/change"}}
+  },
+  "$defs": {
+    "nonempty": {"type": "string", "minLength": 1, "pattern": "\\S"},
+    "change": {
+      "type": "object", "additionalProperties": false,
+      "required": ["task_id", "action", "rationale"],
+      "properties": {
+        "task_id": {"type": "string", "pattern": "^TASK-[A-Z0-9][A-Z0-9._-]*$"},
+        "action": {"enum": ["add", "cancel", "reweight"]},
+        "previous_weight": {"type": ["number", "null"], "minimum": 0},
+        "new_weight": {"type": ["number", "null"], "minimum": 0},
+        "rationale": {"$ref": "#/$defs/nonempty"},
+        "new_task": {"type": "object"}
+      },
+      "allOf": [
+        {"if": {"properties": {"action": {"const": "add"}}, "required": ["action"]}, "then": {"required": ["new_weight", "new_task"], "properties": {"previous_weight": {"const": null}}}},
+        {"if": {"properties": {"action": {"const": "cancel"}}, "required": ["action"]}, "then": {"required": ["previous_weight"], "properties": {"new_weight": {"const": null}}}},
+        {"if": {"properties": {"action": {"const": "reweight"}}, "required": ["action"]}, "then": {"required": ["previous_weight", "new_weight"]}}
+      ]
+    }
+  }
+}

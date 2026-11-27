@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:specforge:schema:review-record:1.0.0",
+  "title": "Independent review of criterion-bound evidence",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "id", "revision", "project", "reviewer", "implementer", "decision", "criteria", "evidence_refs", "rationale", "reviewed_at", "source_commit"],
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "id": {"type": "string", "pattern": "^REV-[A-Z0-9][A-Z0-9._-]*$"},
+    "revision": {"type": "integer", "minimum": 1},
+    "project": {"type": "object", "additionalProperties": false, "required": ["id", "repository_identity"], "properties": {"id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{0,63}$"}, "repository_identity": {"type": "string", "minLength": 8, "pattern": "^(https?://|ssh://|git-local:)[^\\s]+$"}}},
+    "reviewer": {"$ref": "#/$defs/party"},
+    "implementer": {"$ref": "#/$defs/party"},
+    "decision": {"enum": ["accepted", "rejected"]},
+    "criteria": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/criterion"}, "uniqueItems": true},
+    "evidence_refs": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/reference"}, "uniqueItems": true},
+    "rationale": {"type": "string", "minLength": 1, "pattern": "\\S"},
+    "reviewed_at": {"type": "string", "format": "date-time"},
+    "source_commit": {"type": "string", "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"},
+    "approval_reference": {"type": ["string", "null"], "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.?/)(?!.*\\\\)[^\\u0000]+$"}
+  },
+  "$defs": {
+    "party": {"type": "object", "additionalProperties": false, "required": ["identity", "role"], "properties": {"identity": {"type": "string", "minLength": 1, "pattern": "\\S"}, "role": {"enum": ["product_owner", "implementer", "architect", "reviewer", "other"]}}},
+    "reference": {"type": "object", "additionalProperties": false, "required": ["id", "revision"], "properties": {"id": {"type": "string", "minLength": 1, "pattern": "\\S"}, "revision": {"type": "integer", "minimum": 1}}},
+    "criterion": {"type": "object", "additionalProperties": false, "required": ["id", "revision", "decision"], "properties": {"id": {"type": "string", "minLength": 1, "pattern": "\\S"}, "revision": {"type": "integer", "minimum": 1}, "decision": {"enum": ["accepted", "rejected"]}}}
+  }
+}
