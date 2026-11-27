@@ -52,12 +52,12 @@ This remediation continues the existing Sprint 003 scope on PR #4. It does not c
 | Finding | Remediation evidence required | Current implementation record |
 |---|---|---|
 | H003-01 | `src/specforge/readiness.py` activity/risk minimums and policy categories; negative profile and non-applicable-control regressions in `tests/test_discovery_readiness.py` | Initial remediation reported accepted by PO; R1 corrected below and awaits final independent review |
-| H003-02 | Exact acceptance-catalog contract and confined CLI input in `src/specforge/acceptance.py`, `src/specforge/schemas/acceptance-catalog.schema.json`, and independent-project API/CLI regressions | Implemented; independent review pending |
-| H003-03 | Historical commit existence, ancestry and blob digest in `src/specforge/references.py` / `src/specforge/git/inspector.py`; historical mismatch and dirty-worktree regressions | Implemented; independent review pending |
+| H003-02 | Exact acceptance-catalog contract and confined CLI input in `src/specforge/acceptance.py`, `src/specforge/schemas/acceptance-catalog.schema.json`, and independent-project API/CLI regressions | Second review acceptance reported by PO; no GitHub review object verified |
+| H003-03 | Historical commit existence, ancestry and blob digest in `src/specforge/references.py` / `src/specforge/git/inspector.py`; historical mismatch and dirty-worktree regressions | Second review acceptance reported by PO; no GitHub review object verified |
 | H003-04 | Declared-input fingerprint plus effective evaluation identity containing result status and observed evidence/context digests and validation statuses; re-evaluation regressions | Initial remediation reported accepted by PO; R1 corrected below and awaits final independent review |
-| H003-05 | Canonical manifest schema read from SpecForge source/package and evaluated-project override rejection plus installed-package fallback regressions | Implemented; independent review pending |
-| H003-06 | Canonical [CACCP](../../../context/protocols/continuity.md), agent adapters and recovery procedures; provider claims bounded to reported/verified evidence | Documented; independent review pending |
-| H003-07 | `framework.yaml` and roadmap show S002 closed, S003 active with acceptance pending, S004 not started, global readiness blocked | Implemented; independent review pending |
+| H003-05 | Canonical manifest schema read from SpecForge source/package and evaluated-project override rejection plus installed-package fallback regressions | Second review acceptance reported by PO; no GitHub review object verified |
+| H003-06 | Canonical [CACCP](../../../context/protocols/continuity.md), agent adapters and recovery procedures; provider claims bounded to reported/verified evidence | Second review acceptance reported by PO; no GitHub review object verified |
+| H003-07 | `framework.yaml` and roadmap show S002 closed, S003 active with acceptance pending, S004 not started, global readiness blocked | Second review acceptance reported by PO; no GitHub review object verified |
 
 CACCP-001..CACCP-012 are policy rules, not new functional subsystems. CACCP records the Product Owner's favorable report of new-session Codex recovery as **reported** evidence. It does not claim independent cross-conversation ChatGPT recovery or Codex/Claude parity before Sprint 006.
 
