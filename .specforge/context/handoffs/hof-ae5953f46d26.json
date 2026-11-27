@@ -1,0 +1,73 @@
+{
+  "allowed_operations": [],
+  "authorized_scope": [
+    "Corregir semántica de atributos críticos de asesores",
+    "Propagar incertidumbre de almacenamiento a totales CI/CD",
+    "Validar semánticamente la proyección CI/CD contra Discovery y Manifest canónicos",
+    "Completar evaluación integral del presupuesto AI por escenarios y moneda",
+    "Actualizar evidencia y pruebas del PR #5 existente",
+    "Publicar solo feature/sprint-004-advisors-cost-governance y mantener el PR #5 Draft"
+  ],
+  "blockers": [],
+  "completed": [
+    "Implementé las cuatro correcciones R1 dentro de la rama autorizada",
+    "Conservé 144 pruebas y agregué 15 regresiones proporcionales; suite completa: 159 aprobadas",
+    "Actualicé la arquitectura y la evidencia de entrega"
+  ],
+  "constraints": [
+    "Mantener PR #5 Draft; no hacer merge ni cerrar Sprint 004",
+    "No modificar main ni iniciar Sprint 005",
+    "Mantener bloqueada la readiness global de implementación",
+    "Sin dependencias, servicios, infraestructura, workflows, MCP o costos adicionales; presupuesto adicional USD 0",
+    "No autocertificar aceptación arquitectónica"
+  ],
+  "created_at": "2026-11-27T20:33:06Z",
+  "evidence": [
+    {
+      "reference": "docs/operations/sprint-004-delivery-evidence.md",
+      "summary": "Suite unittest local: 159 aprobadas, 0 fallidas, 0 omitidas"
+    },
+    {
+      "reference": "docs/operations/sprint-004-delivery-evidence.md",
+      "summary": "Compileall, esquemas Draft 2020-12, catálogo, enlaces, diff check y escaneo sensible aprobados"
+    },
+    {
+      "reference": "docs/operations/sprint-004-delivery-evidence.md",
+      "summary": "El Product Owner reporta aceptación de H004-04, H004-06 y H004-07 para Core; la revisión independiente de R1 sigue pendiente"
+    }
+  ],
+  "expires_at": null,
+  "git": {
+    "branch": "feature/sprint-004-advisors-cost-governance",
+    "context_commit": "b3e675ed6037bb30d67bb3f49ba66879b6fff6f6"
+  },
+  "handoff_id": "hof-ae5953f46d26",
+  "integrity": {
+    "algorithm": "sha256",
+    "digest": "7ab54e5dbc5c1f753b60fc314960acb4b4a83534eb39f3ea847c1444d3963d8d"
+  },
+  "next_action": "Persistir y publicar los artefactos de continuidad, actualizar la evidencia del PR #5, verificar HEAD remoto y estado Draft, y detenerse para revisión independiente.",
+  "pending": [
+    "Publicar checkpoint y handoff generados en la rama existente",
+    "Actualizar la descripción del PR #5 y conservar su estado Draft",
+    "Revisión y aceptación arquitectónica independiente de R1 y de los criterios CA-004 afectados"
+  ],
+  "project": {
+    "id": "specforge",
+    "repository_identity": "https://github.com/SalvadorAndrade/SpecForge.git"
+  },
+  "recipient": {
+    "logical_id": "independent-review",
+    "role": "architect"
+  },
+  "schema_version": "1.1",
+  "sender": {
+    "logical_id": "codex-sprint-004-remediation-r1-2026-11-27",
+    "role": "implementer"
+  },
+  "source_checkpoint": {
+    "checkpoint_id": "chk-6fcadbc8a465",
+    "sha256": "c268c6406cbe3a1e9cdc0bf7bc0ac3ef64d3ad7e0dafd15ba37852917c857f20"
+  },
+  "task": "Independent final architectural review of Sprint 004 targeted remediation R1."
+}
