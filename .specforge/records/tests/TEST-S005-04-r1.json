@@ -1,0 +1,22 @@
+{
+  "artifacts": [
+    "src/specforge/sprint_engine.py"
+  ],
+  "command": ".venv/bin/python -m unittest discover -s tests -q",
+  "criterion_refs": [
+    {
+      "id": "CA-005-04",
+      "revision": 1
+    }
+  ],
+  "id": "TEST-S005-04",
+  "method": "automated",
+  "project": {
+    "id": "specforge",
+    "repository_identity": "https://github.com/SalvadorAndrade/SpecForge.git"
+  },
+  "required": true,
+  "revision": 1,
+  "schema_version": "1.0.0",
+  "statement": "Transition preview/apply and recovery role checks run in isolated repositories."
+}

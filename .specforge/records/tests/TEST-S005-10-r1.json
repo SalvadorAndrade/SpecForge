@@ -1,0 +1,22 @@
+{
+  "artifacts": [
+    "docs/architecture/spec-engine.md"
+  ],
+  "command": ".venv/bin/python -m unittest discover -s tests -q",
+  "criterion_refs": [
+    {
+      "id": "CA-005-10",
+      "revision": 1
+    }
+  ],
+  "id": "TEST-S005-10",
+  "method": "automated",
+  "project": {
+    "id": "specforge",
+    "repository_identity": "https://github.com/SalvadorAndrade/SpecForge.git"
+  },
+  "required": true,
+  "revision": 1,
+  "schema_version": "1.0.0",
+  "statement": "CLI command tests, documentation-link checks, dogfooding and package checks run locally."
+}

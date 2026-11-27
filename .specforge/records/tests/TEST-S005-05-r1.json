@@ -1,0 +1,22 @@
+{
+  "artifacts": [
+    "src/specforge/evidence.py"
+  ],
+  "command": ".venv/bin/python -m unittest discover -s tests -q",
+  "criterion_refs": [
+    {
+      "id": "CA-005-05",
+      "revision": 1
+    }
+  ],
+  "id": "TEST-S005-05",
+  "method": "automated",
+  "project": {
+    "id": "specforge",
+    "repository_identity": "https://github.com/SalvadorAndrade/SpecForge.git"
+  },
+  "required": true,
+  "revision": 1,
+  "schema_version": "1.0.0",
+  "statement": "Evidence, review and squash continuity regressions run on synthetic Git histories."
+}

@@ -1,0 +1,22 @@
+{
+  "artifacts": [
+    "src/specforge/readiness.py"
+  ],
+  "command": ".venv/bin/python -m unittest discover -s tests -q",
+  "criterion_refs": [
+    {
+      "id": "CA-005-07",
+      "revision": 1
+    }
+  ],
+  "id": "TEST-S005-07",
+  "method": "automated",
+  "project": {
+    "id": "specforge",
+    "repository_identity": "https://github.com/SalvadorAndrade/SpecForge.git"
+  },
+  "required": true,
+  "revision": 1,
+  "schema_version": "1.0.0",
+  "statement": "G3 fixture checks pre-close and final-close conditions without authority."
+}

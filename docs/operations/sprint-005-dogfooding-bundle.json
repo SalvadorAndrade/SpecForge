@@ -1,0 +1,2605 @@
+{
+  "acceptance_catalog": {
+    "catalog_revision": 1,
+    "criteria": [
+      {
+        "applicability": "applicable",
+        "evidence": [
+          {
+            "path": "docs/planning/sprints/sprint-005.md",
+            "sha256": "26e760771c664455d80669c639277385b03e7e5da3d6e4a308b0298450dfb46c",
+            "source_commit": "14a86c2376afa48cccaf72e9fbe2a82b5b2c8f05"
+          }
+        ],
+        "id": "CA-005-01",
+        "mandatory": true,
+        "namespace": {
+          "kind": "sprint",
+          "scope": "S005"
+        },
+        "revision": 1,
+        "statement": "Versioned contracts, unambiguous IDs, canonical sources and prior-consumer compatibility.",
+        "validation_methods": [
+          "automated",
+          "documentary"
+        ]
+      },
+      {
+        "applicability": "applicable",
+        "evidence": [
+          {
+            "path": "docs/planning/sprints/sprint-005.md",
+            "sha256": "26e760771c664455d80669c639277385b03e7e5da3d6e4a308b0298450dfb46c",
+            "source_commit": "14a86c2376afa48cccaf72e9fbe2a82b5b2c8f05"
+          }
+        ],
+        "id": "CA-005-02",
+        "mandatory": true,
+        "namespace": {
+          "kind": "sprint",
+          "scope": "S005"
+        },
+        "revision": 1,
+        "statement": "Requirements, specifications and criteria are coherent, versioned and traceable to approved scope.",
+        "validation_methods": [
+          "automated",
+          "documentary"
+        ]
+      },
+      {
+        "applicability": "applicable",
+        "evidence": [
+          {
+            "path": "docs/planning/sprints/sprint-005.md",
+            "sha256": "26e760771c664455d80669c639277385b03e7e5da3d6e4a308b0298450dfb46c",
+            "source_commit": "14a86c2376afa48cccaf72e9fbe2a82b5b2c8f05"
+          }
+        ],
+        "id": "CA-005-03",
+        "mandatory": true,
+        "namespace": {
+          "kind": "sprint",
+          "scope": "S005"
+        },
+        "revision": 1,
+        "statement": "Deterministic trace and dependency audit finds invalid references and cycles without external execution.",
+        "validation_methods": [
+          "automated",
+          "documentary"
+        ]
+      },
+      {
+        "applicability": "applicable",
+        "evidence": [
+          {
+            "path": "docs/planning/sprints/sprint-005.md",
+            "sha256": "26e760771c664455d80669c639277385b03e7e5da3d6e4a308b0298450dfb46c",
+            "source_commit": "14a86c2376afa48cccaf72e9fbe2a82b5b2c8f05"
+          }
+        ],
+        "id": "CA-005-04",
+        "mandatory": true,
+        "namespace": {
+          "kind": "sprint",
+          "scope": "S005"
+        },
+        "revision": 1,
+        "statement": "Valid authorized transitions, safe recovery, immutable history and non-executing task selection.",
+        "validation_methods": [
+          "automated",
+          "documentary"
+        ]
+      },
+      {
+        "applicability": "applicable",
+        "evidence": [
+          {
+            "path": "docs/planning/sprints/sprint-005.md",
+            "sha256": "26e760771c664455d80669c639277385b03e7e5da3d6e4a308b0298450dfb46c",
+            "source_commit": "14a86c2376afa48cccaf72e9fbe2a82b5b2c8f05"
+          }
+        ],
+        "id": "CA-005-05",
+        "mandatory": true,
+        "namespace": {
+          "kind": "sprint",
+          "scope": "S005"
+        },
+        "revision": 1,
+        "statement": "Git-linked evidence and independent reviews with selective, reproducible invalidation.",
+        "validation_methods": [
+          "automated",
+          "documentary"
+        ]
+      },
+      {
+        "applicability": "applicable",
+        "evidence": [
+          {
+            "path": "docs/planning/sprints/sprint-005.md",
+            "sha256": "26e760771c664455d80669c639277385b03e7e5da3d6e4a308b0298450dfb46c",
+            "source_commit": "14a86c2376afa48cccaf72e9fbe2a82b5b2c8f05"
+          }
+        ],
+        "id": "CA-005-06",
+        "mandatory": true,
+        "namespace": {
+          "kind": "sprint",
+          "scope": "S005"
+        },
+        "revision": 1,
+        "statement": "Reproducible weighted progress with scope revisions, no double counting and no invented global denominator.",
+        "validation_methods": [
+          "automated",
+          "documentary"
+        ]
+      },
+      {
+        "applicability": "applicable",
+        "evidence": [
+          {
+            "path": "docs/planning/sprints/sprint-005.md",
+            "sha256": "26e760771c664455d80669c639277385b03e7e5da3d6e4a308b0298450dfb46c",
+            "source_commit": "14a86c2376afa48cccaf72e9fbe2a82b5b2c8f05"
+          }
+        ],
+        "id": "CA-005-07",
+        "mandatory": true,
+        "namespace": {
+          "kind": "sprint",
+          "scope": "S005"
+        },
+        "revision": 1,
+        "statement": "G3 pre-close/final-close conditions work without granting merge/close authority; G0-G2 remain compatible.",
+        "validation_methods": [
+          "automated",
+          "documentary"
+        ]
+      },
+      {
+        "applicability": "applicable",
+        "evidence": [
+          {
+            "path": "docs/planning/sprints/sprint-005.md",
+            "sha256": "26e760771c664455d80669c639277385b03e7e5da3d6e4a308b0298450dfb46c",
+            "source_commit": "14a86c2376afa48cccaf72e9fbe2a82b5b2c8f05"
+          }
+        ],
+        "id": "CA-005-08",
+        "mandatory": true,
+        "namespace": {
+          "kind": "sprint",
+          "scope": "S005"
+        },
+        "revision": 1,
+        "statement": "Existing AI/CI/context contracts are linked without duplicate catalogs, budgets or memory.",
+        "validation_methods": [
+          "automated",
+          "documentary"
+        ]
+      },
+      {
+        "applicability": "applicable",
+        "evidence": [
+          {
+            "path": "docs/planning/sprints/sprint-005.md",
+            "sha256": "26e760771c664455d80669c639277385b03e7e5da3d6e4a308b0298450dfb46c",
+            "source_commit": "14a86c2376afa48cccaf72e9fbe2a82b5b2c8f05"
+          }
+        ],
+        "id": "CA-005-09",
+        "mandatory": true,
+        "namespace": {
+          "kind": "sprint",
+          "scope": "S005"
+        },
+        "revision": 1,
+        "statement": "Prior tests remain passing and adversarial regressions cover the authorized scope.",
+        "validation_methods": [
+          "automated",
+          "documentary"
+        ]
+      },
+      {
+        "applicability": "applicable",
+        "evidence": [
+          {
+            "path": "docs/planning/sprints/sprint-005.md",
+            "sha256": "26e760771c664455d80669c639277385b03e7e5da3d6e4a308b0298450dfb46c",
+            "source_commit": "14a86c2376afa48cccaf72e9fbe2a82b5b2c8f05"
+          }
+        ],
+        "id": "CA-005-10",
+        "mandatory": true,
+        "namespace": {
+          "kind": "sprint",
+          "scope": "S005"
+        },
+        "revision": 1,
+        "statement": "CLI, documentation and verifiable dogfooding reflect real implementation, evidence and pending reviews.",
+        "validation_methods": [
+          "automated",
+          "documentary"
+        ]
+      }
+    ],
+    "project": {
+      "id": "specforge",
+      "repository_identity": "https://github.com/SalvadorAndrade/SpecForge.git"
+    },
+    "schema_version": "1.1.0"
+  },
+  "evaluated_at": "2026-11-27T23:38:47Z",
+  "evidence": [
+    {
+      "actor": {
+        "identity": "Codex",
+        "role": "implementer"
+      },
+      "artifacts": [
+        {
+          "path": "src/specforge/schemas/evaluation-bundle.schema.json",
+          "purpose": "Draft 2020-12 schema meta-validation and immutable record-store regressions.",
+          "sha256": "73647bcd8883b13d077c6b179975981d3efb9430907f9b730d2bd3ee11198f86",
+          "source_commit": "14a86c2376afa48cccaf72e9fbe2a82b5b2c8f05"
+        }
+      ],
+      "criteria": [
+        {
+          "id": "CA-005-01",
+          "namespace": "sprint:S005",
+          "revision": 1
+        }
+      ],
+      "evidence_class": "execution_recorded",
+      "id": "EVD-S005-01",
+      "limitations": [
+        "Implementer-recorded execution; source and artifact bytes are Git-verified, but human identity, host authenticity and independent acceptance are not verified."
+      ],
+      "outcome": "passed",
+      "project": {
+        "id": "specforge",
+        "repository_identity": "https://github.com/SalvadorAndrade/SpecForge.git"
+      },
+      "recorded_at": "2026-11-27T23:38:47Z",
+      "requirement_refs": [
+        {
+          "id": "REQ-S005-01",
+          "revision": 1
+        }
+      ],
+      "revision": 1,
+      "schema_version": "1.0.0",
+      "source_commit": "14a86c2376afa48cccaf72e9fbe2a82b5b2c8f05",
+      "specification_refs": [
+        {
+          "id": "SPEC-S005-01",
+          "revision": 1
+        }
+      ],
+      "task_ref": {
+        "id": "TASK-S005-01",
+        "revision": 1
+      },
+      "test_refs": [
+        {
+          "id": "TEST-S005-01",
+          "revision": 1
+        }
+      ],
+      "tool": "Python unittest and local validators",
+      "tool_version": "3.12.13",
+      "validation_method": "automated"
+    },
+    {
+      "actor": {
+        "identity": "Codex",
+        "role": "implementer"
+      },
+      "artifacts": [
+        {
+          "path": "src/specforge/spec_engine.py",
+          "purpose": "Spec validation checks exact requirement/specification/acceptance references.",
+          "sha256": "8a37b2a25cbb478863f3e05fb35e1f972ca5828cadb280f2eaa97ea597094f45",
+          "source_commit": "14a86c2376afa48cccaf72e9fbe2a82b5b2c8f05"
+        }
+      ],
+      "criteria": [
+        {
+          "id": "CA-005-02",
+          "namespace": "sprint:S005",
+          "revision": 1
+        }
+      ],
+      "evidence_class": "execution_recorded",
+      "id": "EVD-S005-02",
+      "limitations": [
+        "Implementer-recorded execution; source and artifact bytes are Git-verified, but human identity, host authenticity and independent acceptance are not verified."
+      ],
+      "outcome": "passed",
+      "project": {
+        "id": "specforge",
+        "repository_identity": "https://github.com/SalvadorAndrade/SpecForge.git"
+      },
+      "recorded_at": "2026-11-27T23:38:47Z",
+      "requirement_refs": [
+        {
+          "id": "REQ-S005-02",
+          "revision": 1
+        }
+      ],
+      "revision": 1,
+      "schema_version": "1.0.0",
+      "source_commit": "14a86c2376afa48cccaf72e9fbe2a82b5b2c8f05",
+      "specification_refs": [
+        {
+          "id": "SPEC-S005-02",
+          "revision": 1
+        }
+      ],
+      "task_ref": {
+        "id": "TASK-S005-02",
+        "revision": 1
+      },
+      "test_refs": [
+        {
+          "id": "TEST-S005-02",
+          "revision": 1
+        }
+      ],
+      "tool": "Python unittest and local validators",
+      "tool_version": "3.12.13",
+      "validation_method": "automated"
+    },
+    {
+      "actor": {
+        "identity": "Codex",
+        "role": "implementer"
+      },
+      "artifacts": [
+        {
+          "path": "src/specforge/spec_engine.py",
+          "purpose": "Trace audit checks relationship integrity and synthetic cycle/missing-record cases.",
+          "sha256": "8a37b2a25cbb478863f3e05fb35e1f972ca5828cadb280f2eaa97ea597094f45",
+          "source_commit": "14a86c2376afa48cccaf72e9fbe2a82b5b2c8f05"
+        }
+      ],
+      "criteria": [
+        {
+          "id": "CA-005-03",
+          "namespace": "sprint:S005",
+          "revision": 1
+        }
+      ],
+      "evidence_class": "execution_recorded",
+      "id": "EVD-S005-03",
+      "limitations": [
+        "Implementer-recorded execution; source and artifact bytes are Git-verified, but human identity, host authenticity and independent acceptance are not verified."
+      ],
+      "outcome": "passed",
+      "project": {
+        "id": "specforge",
+        "repository_identity": "https://github.com/SalvadorAndrade/SpecForge.git"
+      },
+      "recorded_at": "2026-11-27T23:38:47Z",
+      "requirement_refs": [
+        {
+          "id": "REQ-S005-03",
+          "revision": 1
+        }
+      ],
+      "revision": 1,
+      "schema_version": "1.0.0",
+      "source_commit": "14a86c2376afa48cccaf72e9fbe2a82b5b2c8f05",
+      "specification_refs": [
+        {
+          "id": "SPEC-S005-03",
+          "revision": 1
+        }
+      ],
+      "task_ref": {
+        "id": "TASK-S005-03",
+        "revision": 1
+      },
+      "test_refs": [
+        {
+          "id": "TEST-S005-03",
+          "revision": 1
+        }
+      ],
+      "tool": "Python unittest and local validators",
+      "tool_version": "3.12.13",
+      "validation_method": "automated"
+    },
+    {
+      "actor": {
+        "identity": "Codex",
+        "role": "implementer"
+      },
+      "artifacts": [
+        {
+          "path": "src/specforge/sprint_engine.py",
+          "purpose": "Transition preview/apply and recovery role checks run in isolated repositories.",
+          "sha256": "aa8415d995e3dcbf33f34c7b8802fa0d9e311306c03aa30bae46e07ad52e7613",
+          "source_commit": "14a86c2376afa48cccaf72e9fbe2a82b5b2c8f05"
+        }
+      ],
+      "criteria": [
+        {
+          "id": "CA-005-04",
+          "namespace": "sprint:S005",
+          "revision": 1
+        }
+      ],
+      "evidence_class": "execution_recorded",
+      "id": "EVD-S005-04",
+      "limitations": [
+        "Implementer-recorded execution; source and artifact bytes are Git-verified, but human identity, host authenticity and independent acceptance are not verified."
+      ],
+      "outcome": "passed",
+      "project": {
+        "id": "specforge",
+        "repository_identity": "https://github.com/SalvadorAndrade/SpecForge.git"
+      },
+      "recorded_at": "2026-11-27T23:38:47Z",
+      "requirement_refs": [
+        {
+          "id": "REQ-S005-04",
+          "revision": 1
+        }
+      ],
+      "revision": 1,
+      "schema_version": "1.0.0",
+      "source_commit": "14a86c2376afa48cccaf72e9fbe2a82b5b2c8f05",
+      "specification_refs": [
+        {
+          "id": "SPEC-S005-04",
+          "revision": 1
+        }
+      ],
+      "task_ref": {
+        "id": "TASK-S005-04",
+        "revision": 1
+      },
+      "test_refs": [
+        {
+          "id": "TEST-S005-04",
+          "revision": 1
+        }
+      ],
+      "tool": "Python unittest and local validators",
+      "tool_version": "3.12.13",
+      "validation_method": "automated"
+    },
+    {
+      "actor": {
+        "identity": "Codex",
+        "role": "implementer"
+      },
+      "artifacts": [
+        {
+          "path": "src/specforge/evidence.py",
+          "purpose": "Evidence, review and squash continuity regressions run on synthetic Git histories.",
+          "sha256": "6e9f93abb23ba2c962e419a635406971176c0141c1e53ba0fb0e76cd9465a9c8",
+          "source_commit": "14a86c2376afa48cccaf72e9fbe2a82b5b2c8f05"
+        }
+      ],
+      "criteria": [
+        {
+          "id": "CA-005-05",
+          "namespace": "sprint:S005",
+          "revision": 1
+        }
+      ],
+      "evidence_class": "execution_recorded",
+      "id": "EVD-S005-05",
+      "limitations": [
+        "Implementer-recorded execution; source and artifact bytes are Git-verified, but human identity, host authenticity and independent acceptance are not verified."
+      ],
+      "outcome": "passed",
+      "project": {
+        "id": "specforge",
+        "repository_identity": "https://github.com/SalvadorAndrade/SpecForge.git"
+      },
+      "recorded_at": "2026-11-27T23:38:47Z",
+      "requirement_refs": [
+        {
+          "id": "REQ-S005-05",
+          "revision": 1
+        }
+      ],
+      "revision": 1,
+      "schema_version": "1.0.0",
+      "source_commit": "14a86c2376afa48cccaf72e9fbe2a82b5b2c8f05",
+      "specification_refs": [
+        {
+          "id": "SPEC-S005-05",
+          "revision": 1
+        }
+      ],
+      "task_ref": {
+        "id": "TASK-S005-05",
+        "revision": 1
+      },
+      "test_refs": [
+        {
+          "id": "TEST-S005-05",
+          "revision": 1
+        }
+      ],
+      "tool": "Python unittest and local validators",
+      "tool_version": "3.12.13",
+      "validation_method": "automated"
+    },
+    {
+      "actor": {
+        "identity": "Codex",
+        "role": "implementer"
+      },
+      "artifacts": [
+        {
+          "path": "src/specforge/progress.py",
+          "purpose": "Progress scope-change, evidence freshness and global-baseline regressions run.",
+          "sha256": "5310b0b950939183b4d0bca8d0b73fb9b71c0ee7f966d40689a4887cf5038972",
+          "source_commit": "14a86c2376afa48cccaf72e9fbe2a82b5b2c8f05"
+        }
+      ],
+      "criteria": [
+        {
+          "id": "CA-005-06",
+          "namespace": "sprint:S005",
+          "revision": 1
+        }
+      ],
+      "evidence_class": "execution_recorded",
+      "id": "EVD-S005-06",
+      "limitations": [
+        "Implementer-recorded execution; source and artifact bytes are Git-verified, but human identity, host authenticity and independent acceptance are not verified."
+      ],
+      "outcome": "passed",
+      "project": {
+        "id": "specforge",
+        "repository_identity": "https://github.com/SalvadorAndrade/SpecForge.git"
+      },
+      "recorded_at": "2026-11-27T23:38:47Z",
+      "requirement_refs": [
+        {
+          "id": "REQ-S005-06",
+          "revision": 1
+        }
+      ],
+      "revision": 1,
+      "schema_version": "1.0.0",
+      "source_commit": "14a86c2376afa48cccaf72e9fbe2a82b5b2c8f05",
+      "specification_refs": [
+        {
+          "id": "SPEC-S005-06",
+          "revision": 1
+        }
+      ],
+      "task_ref": {
+        "id": "TASK-S005-06",
+        "revision": 1
+      },
+      "test_refs": [
+        {
+          "id": "TEST-S005-06",
+          "revision": 1
+        }
+      ],
+      "tool": "Python unittest and local validators",
+      "tool_version": "3.12.13",
+      "validation_method": "automated"
+    },
+    {
+      "actor": {
+        "identity": "Codex",
+        "role": "implementer"
+      },
+      "artifacts": [
+        {
+          "path": "src/specforge/readiness.py",
+          "purpose": "G3 fixture checks pre-close and final-close conditions without authority.",
+          "sha256": "31fa52817e6f75aac7375de3b68965a5da27685cb054c5c62474730e8d512d44",
+          "source_commit": "14a86c2376afa48cccaf72e9fbe2a82b5b2c8f05"
+        }
+      ],
+      "criteria": [
+        {
+          "id": "CA-005-07",
+          "namespace": "sprint:S005",
+          "revision": 1
+        }
+      ],
+      "evidence_class": "execution_recorded",
+      "id": "EVD-S005-07",
+      "limitations": [
+        "Implementer-recorded execution; source and artifact bytes are Git-verified, but human identity, host authenticity and independent acceptance are not verified."
+      ],
+      "outcome": "passed",
+      "project": {
+        "id": "specforge",
+        "repository_identity": "https://github.com/SalvadorAndrade/SpecForge.git"
+      },
+      "recorded_at": "2026-11-27T23:38:47Z",
+      "requirement_refs": [
+        {
+          "id": "REQ-S005-07",
+          "revision": 1
+        }
+      ],
+      "revision": 1,
+      "schema_version": "1.0.0",
+      "source_commit": "14a86c2376afa48cccaf72e9fbe2a82b5b2c8f05",
+      "specification_refs": [
+        {
+          "id": "SPEC-S005-07",
+          "revision": 1
+        }
+      ],
+      "task_ref": {
+        "id": "TASK-S005-07",
+        "revision": 1
+      },
+      "test_refs": [
+        {
+          "id": "TEST-S005-07",
+          "revision": 1
+        }
+      ],
+      "tool": "Python unittest and local validators",
+      "tool_version": "3.12.13",
+      "validation_method": "automated"
+    },
+    {
+      "actor": {
+        "identity": "Codex",
+        "role": "implementer"
+      },
+      "artifacts": [
+        {
+          "path": "src/specforge/evidence.py",
+          "purpose": "Resource record tests preserve unknown host/consumption and enforce retry/budget checks.",
+          "sha256": "6e9f93abb23ba2c962e419a635406971176c0141c1e53ba0fb0e76cd9465a9c8",
+          "source_commit": "14a86c2376afa48cccaf72e9fbe2a82b5b2c8f05"
+        }
+      ],
+      "criteria": [
+        {
+          "id": "CA-005-08",
+          "namespace": "sprint:S005",
+          "revision": 1
+        }
+      ],
+      "evidence_class": "execution_recorded",
+      "id": "EVD-S005-08",
+      "limitations": [
+        "Implementer-recorded execution; source and artifact bytes are Git-verified, but human identity, host authenticity and independent acceptance are not verified."
+      ],
+      "outcome": "passed",
+      "project": {
+        "id": "specforge",
+        "repository_identity": "https://github.com/SalvadorAndrade/SpecForge.git"
+      },
+      "recorded_at": "2026-11-27T23:38:47Z",
+      "requirement_refs": [
+        {
+          "id": "REQ-S005-08",
+          "revision": 1
+        }
+      ],
+      "revision": 1,
+      "schema_version": "1.0.0",
+      "source_commit": "14a86c2376afa48cccaf72e9fbe2a82b5b2c8f05",
+      "specification_refs": [
+        {
+          "id": "SPEC-S005-08",
+          "revision": 1
+        }
+      ],
+      "task_ref": {
+        "id": "TASK-S005-08",
+        "revision": 1
+      },
+      "test_refs": [
+        {
+          "id": "TEST-S005-08",
+          "revision": 1
+        }
+      ],
+      "tool": "Python unittest and local validators",
+      "tool_version": "3.12.13",
+      "validation_method": "automated"
+    },
+    {
+      "actor": {
+        "identity": "Codex",
+        "role": "implementer"
+      },
+      "artifacts": [
+        {
+          "path": "tests/test_sprint005_engines.py",
+          "purpose": "Complete unittest suite runs locally without external services.",
+          "sha256": "a097f18d0ccc9dd2e2902cb0c277170ccc130f6bbf88aee38e72fe3fdfaf9f65",
+          "source_commit": "14a86c2376afa48cccaf72e9fbe2a82b5b2c8f05"
+        }
+      ],
+      "criteria": [
+        {
+          "id": "CA-005-09",
+          "namespace": "sprint:S005",
+          "revision": 1
+        }
+      ],
+      "evidence_class": "execution_recorded",
+      "id": "EVD-S005-09",
+      "limitations": [
+        "Implementer-recorded execution; source and artifact bytes are Git-verified, but human identity, host authenticity and independent acceptance are not verified."
+      ],
+      "outcome": "passed",
+      "project": {
+        "id": "specforge",
+        "repository_identity": "https://github.com/SalvadorAndrade/SpecForge.git"
+      },
+      "recorded_at": "2026-11-27T23:38:47Z",
+      "requirement_refs": [
+        {
+          "id": "REQ-S005-09",
+          "revision": 1
+        }
+      ],
+      "revision": 1,
+      "schema_version": "1.0.0",
+      "source_commit": "14a86c2376afa48cccaf72e9fbe2a82b5b2c8f05",
+      "specification_refs": [
+        {
+          "id": "SPEC-S005-09",
+          "revision": 1
+        }
+      ],
+      "task_ref": {
+        "id": "TASK-S005-09",
+        "revision": 1
+      },
+      "test_refs": [
+        {
+          "id": "TEST-S005-09",
+          "revision": 1
+        }
+      ],
+      "tool": "Python unittest and local validators",
+      "tool_version": "3.12.13",
+      "validation_method": "automated"
+    },
+    {
+      "actor": {
+        "identity": "Codex",
+        "role": "implementer"
+      },
+      "artifacts": [
+        {
+          "path": "docs/architecture/spec-engine.md",
+          "purpose": "CLI command tests, documentation-link checks, dogfooding and package checks run locally.",
+          "sha256": "fa36d8aa8668588f21afc293a6011f11727ff0cef6c3d4ef707994dc8f0bbb8b",
+          "source_commit": "14a86c2376afa48cccaf72e9fbe2a82b5b2c8f05"
+        }
+      ],
+      "criteria": [
+        {
+          "id": "CA-005-10",
+          "namespace": "sprint:S005",
+          "revision": 1
+        }
+      ],
+      "evidence_class": "execution_recorded",
+      "id": "EVD-S005-10",
+      "limitations": [
+        "Implementer-recorded execution; source and artifact bytes are Git-verified, but human identity, host authenticity and independent acceptance are not verified."
+      ],
+      "outcome": "passed",
+      "project": {
+        "id": "specforge",
+        "repository_identity": "https://github.com/SalvadorAndrade/SpecForge.git"
+      },
+      "recorded_at": "2026-11-27T23:38:47Z",
+      "requirement_refs": [
+        {
+          "id": "REQ-S005-10",
+          "revision": 1
+        }
+      ],
+      "revision": 1,
+      "schema_version": "1.0.0",
+      "source_commit": "14a86c2376afa48cccaf72e9fbe2a82b5b2c8f05",
+      "specification_refs": [
+        {
+          "id": "SPEC-S005-10",
+          "revision": 1
+        }
+      ],
+      "task_ref": {
+        "id": "TASK-S005-10",
+        "revision": 1
+      },
+      "test_refs": [
+        {
+          "id": "TEST-S005-10",
+          "revision": 1
+        }
+      ],
+      "tool": "Python unittest and local validators",
+      "tool_version": "3.12.13",
+      "validation_method": "automated"
+    }
+  ],
+  "project": {
+    "id": "specforge",
+    "repository_identity": "https://github.com/SalvadorAndrade/SpecForge.git"
+  },
+  "resource_records": [],
+  "reviews": [],
+  "schema_version": "1.0.0",
+  "scope_revisions": [],
+  "spec_records": {
+    "project": {
+      "id": "specforge",
+      "repository_identity": "https://github.com/SalvadorAndrade/SpecForge.git"
+    },
+    "record_revision": 1,
+    "requirements": [
+      {
+        "constraints": [
+          "local-first",
+          "no additional spend",
+          "no external side effects"
+        ],
+        "decision_refs": [
+          "DC-022",
+          "DC-023",
+          "DC-024",
+          "DC-025",
+          "DC-026",
+          "DC-027",
+          "DC-028"
+        ],
+        "description": "Deliver Sprint 005 task S005-01: Contracts and canonical models.",
+        "id": "REQ-S005-01",
+        "origin": {
+          "kind": "product_owner",
+          "reference": "docs/operations/authorizations/sprint-005-product-owner-approval.md"
+        },
+        "priority": "must",
+        "revision": 1,
+        "scope": [
+          "S005"
+        ],
+        "status": "approved"
+      },
+      {
+        "constraints": [
+          "local-first",
+          "no additional spend",
+          "no external side effects"
+        ],
+        "decision_refs": [
+          "DC-022",
+          "DC-023",
+          "DC-024",
+          "DC-025",
+          "DC-026",
+          "DC-027",
+          "DC-028"
+        ],
+        "description": "Deliver Sprint 005 task S005-02: Spec Engine.",
+        "id": "REQ-S005-02",
+        "origin": {
+          "kind": "product_owner",
+          "reference": "docs/operations/authorizations/sprint-005-product-owner-approval.md"
+        },
+        "priority": "must",
+        "revision": 1,
+        "scope": [
+          "S005"
+        ],
+        "status": "approved"
+      },
+      {
+        "constraints": [
+          "local-first",
+          "no additional spend",
+          "no external side effects"
+        ],
+        "decision_refs": [
+          "DC-022",
+          "DC-023",
+          "DC-024",
+          "DC-025",
+          "DC-026",
+          "DC-027",
+          "DC-028"
+        ],
+        "description": "Deliver Sprint 005 task S005-03: Traceability and dependencies.",
+        "id": "REQ-S005-03",
+        "origin": {
+          "kind": "product_owner",
+          "reference": "docs/operations/authorizations/sprint-005-product-owner-approval.md"
+        },
+        "priority": "must",
+        "revision": 1,
+        "scope": [
+          "S005"
+        ],
+        "status": "approved"
+      },
+      {
+        "constraints": [
+          "local-first",
+          "no additional spend",
+          "no external side effects"
+        ],
+        "decision_refs": [
+          "DC-022",
+          "DC-023",
+          "DC-024",
+          "DC-025",
+          "DC-026",
+          "DC-027",
+          "DC-028"
+        ],
+        "description": "Deliver Sprint 005 task S005-04: Sprint Engine and transitions.",
+        "id": "REQ-S005-04",
+        "origin": {
+          "kind": "product_owner",
+          "reference": "docs/operations/authorizations/sprint-005-product-owner-approval.md"
+        },
+        "priority": "must",
+        "revision": 1,
+        "scope": [
+          "S005"
+        ],
+        "status": "approved"
+      },
+      {
+        "constraints": [
+          "local-first",
+          "no additional spend",
+          "no external side effects"
+        ],
+        "decision_refs": [
+          "DC-022",
+          "DC-023",
+          "DC-024",
+          "DC-025",
+          "DC-026",
+          "DC-027",
+          "DC-028"
+        ],
+        "description": "Deliver Sprint 005 task S005-05: Evidence and independent review.",
+        "id": "REQ-S005-05",
+        "origin": {
+          "kind": "product_owner",
+          "reference": "docs/operations/authorizations/sprint-005-product-owner-approval.md"
+        },
+        "priority": "must",
+        "revision": 1,
+        "scope": [
+          "S005"
+        ],
+        "status": "approved"
+      },
+      {
+        "constraints": [
+          "local-first",
+          "no additional spend",
+          "no external side effects"
+        ],
+        "decision_refs": [
+          "DC-022",
+          "DC-023",
+          "DC-024",
+          "DC-025",
+          "DC-026",
+          "DC-027",
+          "DC-028"
+        ],
+        "description": "Deliver Sprint 005 task S005-06: Progress Tracker.",
+        "id": "REQ-S005-06",
+        "origin": {
+          "kind": "product_owner",
+          "reference": "docs/operations/authorizations/sprint-005-product-owner-approval.md"
+        },
+        "priority": "must",
+        "revision": 1,
+        "scope": [
+          "S005"
+        ],
+        "status": "approved"
+      },
+      {
+        "constraints": [
+          "local-first",
+          "no additional spend",
+          "no external side effects"
+        ],
+        "decision_refs": [
+          "DC-022",
+          "DC-023",
+          "DC-024",
+          "DC-025",
+          "DC-026",
+          "DC-027",
+          "DC-028"
+        ],
+        "description": "Deliver Sprint 005 task S005-07: Readiness G3.",
+        "id": "REQ-S005-07",
+        "origin": {
+          "kind": "product_owner",
+          "reference": "docs/operations/authorizations/sprint-005-product-owner-approval.md"
+        },
+        "priority": "must",
+        "revision": 1,
+        "scope": [
+          "S005"
+        ],
+        "status": "approved"
+      },
+      {
+        "constraints": [
+          "local-first",
+          "no additional spend",
+          "no external side effects"
+        ],
+        "decision_refs": [
+          "DC-022",
+          "DC-023",
+          "DC-024",
+          "DC-025",
+          "DC-026",
+          "DC-027",
+          "DC-028"
+        ],
+        "description": "Deliver Sprint 005 task S005-08: AI/CI/context integration.",
+        "id": "REQ-S005-08",
+        "origin": {
+          "kind": "product_owner",
+          "reference": "docs/operations/authorizations/sprint-005-product-owner-approval.md"
+        },
+        "priority": "must",
+        "revision": 1,
+        "scope": [
+          "S005"
+        ],
+        "status": "approved"
+      },
+      {
+        "constraints": [
+          "local-first",
+          "no additional spend",
+          "no external side effects"
+        ],
+        "decision_refs": [
+          "DC-022",
+          "DC-023",
+          "DC-024",
+          "DC-025",
+          "DC-026",
+          "DC-027",
+          "DC-028"
+        ],
+        "description": "Deliver Sprint 005 task S005-09: Tests and regressions.",
+        "id": "REQ-S005-09",
+        "origin": {
+          "kind": "product_owner",
+          "reference": "docs/operations/authorizations/sprint-005-product-owner-approval.md"
+        },
+        "priority": "must",
+        "revision": 1,
+        "scope": [
+          "S005"
+        ],
+        "status": "approved"
+      },
+      {
+        "constraints": [
+          "local-first",
+          "no additional spend",
+          "no external side effects"
+        ],
+        "decision_refs": [
+          "DC-022",
+          "DC-023",
+          "DC-024",
+          "DC-025",
+          "DC-026",
+          "DC-027",
+          "DC-028"
+        ],
+        "description": "Deliver Sprint 005 task S005-10: CLI, documentation and dogfooding.",
+        "id": "REQ-S005-10",
+        "origin": {
+          "kind": "product_owner",
+          "reference": "docs/operations/authorizations/sprint-005-product-owner-approval.md"
+        },
+        "priority": "must",
+        "revision": 1,
+        "scope": [
+          "S005"
+        ],
+        "status": "approved"
+      }
+    ],
+    "schema_version": "1.0.0",
+    "specifications": [
+      {
+        "acceptance_refs": [
+          "CA-005-01"
+        ],
+        "cases": [
+          "valid input",
+          "malformed or stale input",
+          "no implicit authorization"
+        ],
+        "expected_behavior": [
+          "Versioned contracts, unambiguous IDs, canonical sources and prior-consumer compatibility."
+        ],
+        "functional_constraints": [
+          "Use canonical versioned JSON records and existing validation contracts."
+        ],
+        "id": "SPEC-S005-01",
+        "nonfunctional_constraints": [
+          "Deterministic local behavior; no new permanent dependency or service."
+        ],
+        "requirement_refs": [
+          {
+            "id": "REQ-S005-01",
+            "revision": 1
+          }
+        ],
+        "revision": 1,
+        "status": "approved"
+      },
+      {
+        "acceptance_refs": [
+          "CA-005-02"
+        ],
+        "cases": [
+          "valid input",
+          "malformed or stale input",
+          "no implicit authorization"
+        ],
+        "expected_behavior": [
+          "Requirements, specifications and criteria are coherent, versioned and traceable to approved scope."
+        ],
+        "functional_constraints": [
+          "Use canonical versioned JSON records and existing validation contracts."
+        ],
+        "id": "SPEC-S005-02",
+        "nonfunctional_constraints": [
+          "Deterministic local behavior; no new permanent dependency or service."
+        ],
+        "requirement_refs": [
+          {
+            "id": "REQ-S005-02",
+            "revision": 1
+          }
+        ],
+        "revision": 1,
+        "status": "approved"
+      },
+      {
+        "acceptance_refs": [
+          "CA-005-03"
+        ],
+        "cases": [
+          "valid input",
+          "malformed or stale input",
+          "no implicit authorization"
+        ],
+        "expected_behavior": [
+          "Deterministic trace and dependency audit finds invalid references and cycles without external execution."
+        ],
+        "functional_constraints": [
+          "Use canonical versioned JSON records and existing validation contracts."
+        ],
+        "id": "SPEC-S005-03",
+        "nonfunctional_constraints": [
+          "Deterministic local behavior; no new permanent dependency or service."
+        ],
+        "requirement_refs": [
+          {
+            "id": "REQ-S005-03",
+            "revision": 1
+          }
+        ],
+        "revision": 1,
+        "status": "approved"
+      },
+      {
+        "acceptance_refs": [
+          "CA-005-04"
+        ],
+        "cases": [
+          "valid input",
+          "malformed or stale input",
+          "no implicit authorization"
+        ],
+        "expected_behavior": [
+          "Valid authorized transitions, safe recovery, immutable history and non-executing task selection."
+        ],
+        "functional_constraints": [
+          "Use canonical versioned JSON records and existing validation contracts."
+        ],
+        "id": "SPEC-S005-04",
+        "nonfunctional_constraints": [
+          "Deterministic local behavior; no new permanent dependency or service."
+        ],
+        "requirement_refs": [
+          {
+            "id": "REQ-S005-04",
+            "revision": 1
+          }
+        ],
+        "revision": 1,
+        "status": "approved"
+      },
+      {
+        "acceptance_refs": [
+          "CA-005-05"
+        ],
+        "cases": [
+          "valid input",
+          "malformed or stale input",
+          "no implicit authorization"
+        ],
+        "expected_behavior": [
+          "Git-linked evidence and independent reviews with selective, reproducible invalidation."
+        ],
+        "functional_constraints": [
+          "Use canonical versioned JSON records and existing validation contracts."
+        ],
+        "id": "SPEC-S005-05",
+        "nonfunctional_constraints": [
+          "Deterministic local behavior; no new permanent dependency or service."
+        ],
+        "requirement_refs": [
+          {
+            "id": "REQ-S005-05",
+            "revision": 1
+          }
+        ],
+        "revision": 1,
+        "status": "approved"
+      },
+      {
+        "acceptance_refs": [
+          "CA-005-06"
+        ],
+        "cases": [
+          "valid input",
+          "malformed or stale input",
+          "no implicit authorization"
+        ],
+        "expected_behavior": [
+          "Reproducible weighted progress with scope revisions, no double counting and no invented global denominator."
+        ],
+        "functional_constraints": [
+          "Use canonical versioned JSON records and existing validation contracts."
+        ],
+        "id": "SPEC-S005-06",
+        "nonfunctional_constraints": [
+          "Deterministic local behavior; no new permanent dependency or service."
+        ],
+        "requirement_refs": [
+          {
+            "id": "REQ-S005-06",
+            "revision": 1
+          }
+        ],
+        "revision": 1,
+        "status": "approved"
+      },
+      {
+        "acceptance_refs": [
+          "CA-005-07"
+        ],
+        "cases": [
+          "valid input",
+          "malformed or stale input",
+          "no implicit authorization"
+        ],
+        "expected_behavior": [
+          "G3 pre-close/final-close conditions work without granting merge/close authority; G0-G2 remain compatible."
+        ],
+        "functional_constraints": [
+          "Use canonical versioned JSON records and existing validation contracts."
+        ],
+        "id": "SPEC-S005-07",
+        "nonfunctional_constraints": [
+          "Deterministic local behavior; no new permanent dependency or service."
+        ],
+        "requirement_refs": [
+          {
+            "id": "REQ-S005-07",
+            "revision": 1
+          }
+        ],
+        "revision": 1,
+        "status": "approved"
+      },
+      {
+        "acceptance_refs": [
+          "CA-005-08"
+        ],
+        "cases": [
+          "valid input",
+          "malformed or stale input",
+          "no implicit authorization"
+        ],
+        "expected_behavior": [
+          "Existing AI/CI/context contracts are linked without duplicate catalogs, budgets or memory."
+        ],
+        "functional_constraints": [
+          "Use canonical versioned JSON records and existing validation contracts."
+        ],
+        "id": "SPEC-S005-08",
+        "nonfunctional_constraints": [
+          "Deterministic local behavior; no new permanent dependency or service."
+        ],
+        "requirement_refs": [
+          {
+            "id": "REQ-S005-08",
+            "revision": 1
+          }
+        ],
+        "revision": 1,
+        "status": "approved"
+      },
+      {
+        "acceptance_refs": [
+          "CA-005-09"
+        ],
+        "cases": [
+          "valid input",
+          "malformed or stale input",
+          "no implicit authorization"
+        ],
+        "expected_behavior": [
+          "Prior tests remain passing and adversarial regressions cover the authorized scope."
+        ],
+        "functional_constraints": [
+          "Use canonical versioned JSON records and existing validation contracts."
+        ],
+        "id": "SPEC-S005-09",
+        "nonfunctional_constraints": [
+          "Deterministic local behavior; no new permanent dependency or service."
+        ],
+        "requirement_refs": [
+          {
+            "id": "REQ-S005-09",
+            "revision": 1
+          }
+        ],
+        "revision": 1,
+        "status": "approved"
+      },
+      {
+        "acceptance_refs": [
+          "CA-005-10"
+        ],
+        "cases": [
+          "valid input",
+          "malformed or stale input",
+          "no implicit authorization"
+        ],
+        "expected_behavior": [
+          "CLI, documentation and verifiable dogfooding reflect real implementation, evidence and pending reviews."
+        ],
+        "functional_constraints": [
+          "Use canonical versioned JSON records and existing validation contracts."
+        ],
+        "id": "SPEC-S005-10",
+        "nonfunctional_constraints": [
+          "Deterministic local behavior; no new permanent dependency or service."
+        ],
+        "requirement_refs": [
+          {
+            "id": "REQ-S005-10",
+            "revision": 1
+          }
+        ],
+        "revision": 1,
+        "status": "approved"
+      }
+    ]
+  },
+  "sprint_plan": {
+    "approval_reference": ".specforge/records/approvals/sprint-005-scope.json",
+    "integration_policy": "pull_request",
+    "project": {
+      "id": "specforge",
+      "repository_identity": "https://github.com/SalvadorAndrade/SpecForge.git"
+    },
+    "schema_version": "1.0.0",
+    "scope_revision": "SCOPE-r1",
+    "sprint": {
+      "id": "S005",
+      "revision": 1,
+      "title": "Spec Engine, Sprint Management & Verified Progress"
+    },
+    "tasks": [
+      {
+        "acceptance_refs": [
+          "CA-005-01"
+        ],
+        "assigned_actor": "Codex",
+        "assigned_role": "implementer",
+        "dependencies": [],
+        "effort_weight": 10,
+        "id": "TASK-S005-01",
+        "required_for_closure": true,
+        "requirement_refs": [
+          {
+            "id": "REQ-S005-01",
+            "revision": 1
+          }
+        ],
+        "revision": 1,
+        "specification_refs": [
+          {
+            "id": "SPEC-S005-01",
+            "revision": 1
+          }
+        ],
+        "test_refs": [
+          {
+            "id": "TEST-S005-01",
+            "revision": 1
+          }
+        ],
+        "title": "Contracts and canonical models",
+        "validation_methods": [
+          "automated",
+          "documentary"
+        ]
+      },
+      {
+        "acceptance_refs": [
+          "CA-005-02"
+        ],
+        "assigned_actor": "Codex",
+        "assigned_role": "implementer",
+        "dependencies": [
+          "TASK-S005-01"
+        ],
+        "effort_weight": 15,
+        "id": "TASK-S005-02",
+        "required_for_closure": true,
+        "requirement_refs": [
+          {
+            "id": "REQ-S005-02",
+            "revision": 1
+          }
+        ],
+        "revision": 1,
+        "specification_refs": [
+          {
+            "id": "SPEC-S005-02",
+            "revision": 1
+          }
+        ],
+        "test_refs": [
+          {
+            "id": "TEST-S005-02",
+            "revision": 1
+          }
+        ],
+        "title": "Spec Engine",
+        "validation_methods": [
+          "automated",
+          "documentary"
+        ]
+      },
+      {
+        "acceptance_refs": [
+          "CA-005-03"
+        ],
+        "assigned_actor": "Codex",
+        "assigned_role": "implementer",
+        "dependencies": [
+          "TASK-S005-01",
+          "TASK-S005-02"
+        ],
+        "effort_weight": 10,
+        "id": "TASK-S005-03",
+        "required_for_closure": true,
+        "requirement_refs": [
+          {
+            "id": "REQ-S005-03",
+            "revision": 1
+          }
+        ],
+        "revision": 1,
+        "specification_refs": [
+          {
+            "id": "SPEC-S005-03",
+            "revision": 1
+          }
+        ],
+        "test_refs": [
+          {
+            "id": "TEST-S005-03",
+            "revision": 1
+          }
+        ],
+        "title": "Traceability and dependencies",
+        "validation_methods": [
+          "automated",
+          "documentary"
+        ]
+      },
+      {
+        "acceptance_refs": [
+          "CA-005-04"
+        ],
+        "assigned_actor": "Codex",
+        "assigned_role": "implementer",
+        "dependencies": [
+          "TASK-S005-01",
+          "TASK-S005-02",
+          "TASK-S005-03"
+        ],
+        "effort_weight": 15,
+        "id": "TASK-S005-04",
+        "required_for_closure": true,
+        "requirement_refs": [
+          {
+            "id": "REQ-S005-04",
+            "revision": 1
+          }
+        ],
+        "revision": 1,
+        "specification_refs": [
+          {
+            "id": "SPEC-S005-04",
+            "revision": 1
+          }
+        ],
+        "test_refs": [
+          {
+            "id": "TEST-S005-04",
+            "revision": 1
+          }
+        ],
+        "title": "Sprint Engine and transitions",
+        "validation_methods": [
+          "automated",
+          "documentary"
+        ]
+      },
+      {
+        "acceptance_refs": [
+          "CA-005-05"
+        ],
+        "assigned_actor": "Codex",
+        "assigned_role": "implementer",
+        "dependencies": [
+          "TASK-S005-01",
+          "TASK-S005-03",
+          "TASK-S005-04"
+        ],
+        "effort_weight": 15,
+        "id": "TASK-S005-05",
+        "required_for_closure": true,
+        "requirement_refs": [
+          {
+            "id": "REQ-S005-05",
+            "revision": 1
+          }
+        ],
+        "revision": 1,
+        "specification_refs": [
+          {
+            "id": "SPEC-S005-05",
+            "revision": 1
+          }
+        ],
+        "test_refs": [
+          {
+            "id": "TEST-S005-05",
+            "revision": 1
+          }
+        ],
+        "title": "Evidence and independent review",
+        "validation_methods": [
+          "automated",
+          "documentary"
+        ]
+      },
+      {
+        "acceptance_refs": [
+          "CA-005-06"
+        ],
+        "assigned_actor": "Codex",
+        "assigned_role": "implementer",
+        "dependencies": [
+          "TASK-S005-02",
+          "TASK-S005-03",
+          "TASK-S005-04",
+          "TASK-S005-05"
+        ],
+        "effort_weight": 15,
+        "id": "TASK-S005-06",
+        "required_for_closure": true,
+        "requirement_refs": [
+          {
+            "id": "REQ-S005-06",
+            "revision": 1
+          }
+        ],
+        "revision": 1,
+        "specification_refs": [
+          {
+            "id": "SPEC-S005-06",
+            "revision": 1
+          }
+        ],
+        "test_refs": [
+          {
+            "id": "TEST-S005-06",
+            "revision": 1
+          }
+        ],
+        "title": "Progress Tracker",
+        "validation_methods": [
+          "automated",
+          "documentary"
+        ]
+      },
+      {
+        "acceptance_refs": [
+          "CA-005-07"
+        ],
+        "assigned_actor": "Codex",
+        "assigned_role": "implementer",
+        "dependencies": [
+          "TASK-S005-03",
+          "TASK-S005-04",
+          "TASK-S005-05",
+          "TASK-S005-06"
+        ],
+        "effort_weight": 5,
+        "id": "TASK-S005-07",
+        "required_for_closure": true,
+        "requirement_refs": [
+          {
+            "id": "REQ-S005-07",
+            "revision": 1
+          }
+        ],
+        "revision": 1,
+        "specification_refs": [
+          {
+            "id": "SPEC-S005-07",
+            "revision": 1
+          }
+        ],
+        "test_refs": [
+          {
+            "id": "TEST-S005-07",
+            "revision": 1
+          }
+        ],
+        "title": "Readiness G3",
+        "validation_methods": [
+          "automated",
+          "documentary"
+        ]
+      },
+      {
+        "acceptance_refs": [
+          "CA-005-08"
+        ],
+        "assigned_actor": "Codex",
+        "assigned_role": "implementer",
+        "dependencies": [
+          "TASK-S005-04",
+          "TASK-S005-05",
+          "TASK-S005-06",
+          "TASK-S005-07"
+        ],
+        "effort_weight": 5,
+        "id": "TASK-S005-08",
+        "required_for_closure": true,
+        "requirement_refs": [
+          {
+            "id": "REQ-S005-08",
+            "revision": 1
+          }
+        ],
+        "revision": 1,
+        "specification_refs": [
+          {
+            "id": "SPEC-S005-08",
+            "revision": 1
+          }
+        ],
+        "test_refs": [
+          {
+            "id": "TEST-S005-08",
+            "revision": 1
+          }
+        ],
+        "title": "AI/CI/context integration",
+        "validation_methods": [
+          "automated",
+          "documentary"
+        ]
+      },
+      {
+        "acceptance_refs": [
+          "CA-005-09"
+        ],
+        "assigned_actor": "Codex",
+        "assigned_role": "implementer",
+        "dependencies": [
+          "TASK-S005-01",
+          "TASK-S005-02",
+          "TASK-S005-03",
+          "TASK-S005-04",
+          "TASK-S005-05",
+          "TASK-S005-06",
+          "TASK-S005-07",
+          "TASK-S005-08"
+        ],
+        "effort_weight": 5,
+        "id": "TASK-S005-09",
+        "required_for_closure": true,
+        "requirement_refs": [
+          {
+            "id": "REQ-S005-09",
+            "revision": 1
+          }
+        ],
+        "revision": 1,
+        "specification_refs": [
+          {
+            "id": "SPEC-S005-09",
+            "revision": 1
+          }
+        ],
+        "test_refs": [
+          {
+            "id": "TEST-S005-09",
+            "revision": 1
+          }
+        ],
+        "title": "Tests and regressions",
+        "validation_methods": [
+          "automated",
+          "documentary"
+        ]
+      },
+      {
+        "acceptance_refs": [
+          "CA-005-10"
+        ],
+        "assigned_actor": "Codex",
+        "assigned_role": "implementer",
+        "dependencies": [
+          "TASK-S005-01",
+          "TASK-S005-02",
+          "TASK-S005-03",
+          "TASK-S005-04",
+          "TASK-S005-05",
+          "TASK-S005-06",
+          "TASK-S005-07",
+          "TASK-S005-08",
+          "TASK-S005-09"
+        ],
+        "effort_weight": 5,
+        "id": "TASK-S005-10",
+        "required_for_closure": true,
+        "requirement_refs": [
+          {
+            "id": "REQ-S005-10",
+            "revision": 1
+          }
+        ],
+        "revision": 1,
+        "specification_refs": [
+          {
+            "id": "SPEC-S005-10",
+            "revision": 1
+          }
+        ],
+        "test_refs": [
+          {
+            "id": "TEST-S005-10",
+            "revision": 1
+          }
+        ],
+        "title": "CLI, documentation and dogfooding",
+        "validation_methods": [
+          "automated",
+          "documentary"
+        ]
+      }
+    ]
+  },
+  "test_definitions": [
+    {
+      "artifacts": [
+        "src/specforge/schemas/evaluation-bundle.schema.json"
+      ],
+      "command": ".venv/bin/python -m unittest discover -s tests -q",
+      "criterion_refs": [
+        {
+          "id": "CA-005-01",
+          "revision": 1
+        }
+      ],
+      "id": "TEST-S005-01",
+      "method": "automated",
+      "project": {
+        "id": "specforge",
+        "repository_identity": "https://github.com/SalvadorAndrade/SpecForge.git"
+      },
+      "required": true,
+      "revision": 1,
+      "schema_version": "1.0.0",
+      "statement": "Draft 2020-12 schema meta-validation and immutable record-store regressions."
+    },
+    {
+      "artifacts": [
+        "src/specforge/spec_engine.py"
+      ],
+      "command": ".venv/bin/python -m unittest discover -s tests -q",
+      "criterion_refs": [
+        {
+          "id": "CA-005-02",
+          "revision": 1
+        }
+      ],
+      "id": "TEST-S005-02",
+      "method": "automated",
+      "project": {
+        "id": "specforge",
+        "repository_identity": "https://github.com/SalvadorAndrade/SpecForge.git"
+      },
+      "required": true,
+      "revision": 1,
+      "schema_version": "1.0.0",
+      "statement": "Spec validation checks exact requirement/specification/acceptance references."
+    },
+    {
+      "artifacts": [
+        "src/specforge/spec_engine.py"
+      ],
+      "command": ".venv/bin/python -m unittest discover -s tests -q",
+      "criterion_refs": [
+        {
+          "id": "CA-005-03",
+          "revision": 1
+        }
+      ],
+      "id": "TEST-S005-03",
+      "method": "automated",
+      "project": {
+        "id": "specforge",
+        "repository_identity": "https://github.com/SalvadorAndrade/SpecForge.git"
+      },
+      "required": true,
+      "revision": 1,
+      "schema_version": "1.0.0",
+      "statement": "Trace audit checks relationship integrity and synthetic cycle/missing-record cases."
+    },
+    {
+      "artifacts": [
+        "src/specforge/sprint_engine.py"
+      ],
+      "command": ".venv/bin/python -m unittest discover -s tests -q",
+      "criterion_refs": [
+        {
+          "id": "CA-005-04",
+          "revision": 1
+        }
+      ],
+      "id": "TEST-S005-04",
+      "method": "automated",
+      "project": {
+        "id": "specforge",
+        "repository_identity": "https://github.com/SalvadorAndrade/SpecForge.git"
+      },
+      "required": true,
+      "revision": 1,
+      "schema_version": "1.0.0",
+      "statement": "Transition preview/apply and recovery role checks run in isolated repositories."
+    },
+    {
+      "artifacts": [
+        "src/specforge/evidence.py"
+      ],
+      "command": ".venv/bin/python -m unittest discover -s tests -q",
+      "criterion_refs": [
+        {
+          "id": "CA-005-05",
+          "revision": 1
+        }
+      ],
+      "id": "TEST-S005-05",
+      "method": "automated",
+      "project": {
+        "id": "specforge",
+        "repository_identity": "https://github.com/SalvadorAndrade/SpecForge.git"
+      },
+      "required": true,
+      "revision": 1,
+      "schema_version": "1.0.0",
+      "statement": "Evidence, review and squash continuity regressions run on synthetic Git histories."
+    },
+    {
+      "artifacts": [
+        "src/specforge/progress.py"
+      ],
+      "command": ".venv/bin/python -m unittest discover -s tests -q",
+      "criterion_refs": [
+        {
+          "id": "CA-005-06",
+          "revision": 1
+        }
+      ],
+      "id": "TEST-S005-06",
+      "method": "automated",
+      "project": {
+        "id": "specforge",
+        "repository_identity": "https://github.com/SalvadorAndrade/SpecForge.git"
+      },
+      "required": true,
+      "revision": 1,
+      "schema_version": "1.0.0",
+      "statement": "Progress scope-change, evidence freshness and global-baseline regressions run."
+    },
+    {
+      "artifacts": [
+        "src/specforge/readiness.py"
+      ],
+      "command": ".venv/bin/python -m unittest discover -s tests -q",
+      "criterion_refs": [
+        {
+          "id": "CA-005-07",
+          "revision": 1
+        }
+      ],
+      "id": "TEST-S005-07",
+      "method": "automated",
+      "project": {
+        "id": "specforge",
+        "repository_identity": "https://github.com/SalvadorAndrade/SpecForge.git"
+      },
+      "required": true,
+      "revision": 1,
+      "schema_version": "1.0.0",
+      "statement": "G3 fixture checks pre-close and final-close conditions without authority."
+    },
+    {
+      "artifacts": [
+        "src/specforge/evidence.py"
+      ],
+      "command": ".venv/bin/python -m unittest discover -s tests -q",
+      "criterion_refs": [
+        {
+          "id": "CA-005-08",
+          "revision": 1
+        }
+      ],
+      "id": "TEST-S005-08",
+      "method": "automated",
+      "project": {
+        "id": "specforge",
+        "repository_identity": "https://github.com/SalvadorAndrade/SpecForge.git"
+      },
+      "required": true,
+      "revision": 1,
+      "schema_version": "1.0.0",
+      "statement": "Resource record tests preserve unknown host/consumption and enforce retry/budget checks."
+    },
+    {
+      "artifacts": [
+        "tests/test_sprint005_engines.py"
+      ],
+      "command": ".venv/bin/python -m unittest discover -s tests -q",
+      "criterion_refs": [
+        {
+          "id": "CA-005-09",
+          "revision": 1
+        }
+      ],
+      "id": "TEST-S005-09",
+      "method": "automated",
+      "project": {
+        "id": "specforge",
+        "repository_identity": "https://github.com/SalvadorAndrade/SpecForge.git"
+      },
+      "required": true,
+      "revision": 1,
+      "schema_version": "1.0.0",
+      "statement": "Complete unittest suite runs locally without external services."
+    },
+    {
+      "artifacts": [
+        "docs/architecture/spec-engine.md"
+      ],
+      "command": ".venv/bin/python -m unittest discover -s tests -q",
+      "criterion_refs": [
+        {
+          "id": "CA-005-10",
+          "revision": 1
+        }
+      ],
+      "id": "TEST-S005-10",
+      "method": "automated",
+      "project": {
+        "id": "specforge",
+        "repository_identity": "https://github.com/SalvadorAndrade/SpecForge.git"
+      },
+      "required": true,
+      "revision": 1,
+      "schema_version": "1.0.0",
+      "statement": "CLI command tests, documentation-link checks, dogfooding and package checks run locally."
+    }
+  ],
+  "transition_events": [
+    {
+      "actor": {
+        "identity": "Codex",
+        "role": "implementer"
+      },
+      "approval_reference": null,
+      "entity_id": "S005",
+      "entity_type": "sprint",
+      "event_id": "EVT-S005-PLAN",
+      "evidence_refs": [],
+      "from_state": "proposed",
+      "occurred_at": "2026-11-27T23:38:47Z",
+      "plan_revision": 1,
+      "reason": "Record the current Sprint 005 authorized work state for dogfooding; independent acceptance is pending.",
+      "recorded_by": {
+        "identity": "Codex",
+        "role": "implementer"
+      },
+      "schema_version": "1.0.0",
+      "scope_revision": "SCOPE-r1",
+      "sequence": 1,
+      "source_commit": "14a86c2376afa48cccaf72e9fbe2a82b5b2c8f05",
+      "to_state": "planned"
+    },
+    {
+      "actor": {
+        "identity": "Product Owner",
+        "role": "product_owner"
+      },
+      "approval_reference": ".specforge/records/approvals/sprint-005-scope.json",
+      "entity_id": "S005",
+      "entity_type": "sprint",
+      "event_id": "EVT-S005-APPROVE",
+      "evidence_refs": [],
+      "from_state": "planned",
+      "occurred_at": "2026-11-27T23:38:47Z",
+      "plan_revision": 1,
+      "reason": "Record the current Sprint 005 authorized work state for dogfooding; independent acceptance is pending.",
+      "recorded_by": {
+        "identity": "Codex",
+        "role": "implementer"
+      },
+      "schema_version": "1.0.0",
+      "scope_revision": "SCOPE-r1",
+      "sequence": 2,
+      "source_commit": "14a86c2376afa48cccaf72e9fbe2a82b5b2c8f05",
+      "to_state": "approved"
+    },
+    {
+      "actor": {
+        "identity": "Codex",
+        "role": "implementer"
+      },
+      "approval_reference": null,
+      "entity_id": "S005",
+      "entity_type": "sprint",
+      "event_id": "EVT-S005-ACTIVE",
+      "evidence_refs": [],
+      "from_state": "approved",
+      "occurred_at": "2026-11-27T23:38:47Z",
+      "plan_revision": 1,
+      "reason": "Record the current Sprint 005 authorized work state for dogfooding; independent acceptance is pending.",
+      "recorded_by": {
+        "identity": "Codex",
+        "role": "implementer"
+      },
+      "schema_version": "1.0.0",
+      "scope_revision": "SCOPE-r1",
+      "sequence": 3,
+      "source_commit": "14a86c2376afa48cccaf72e9fbe2a82b5b2c8f05",
+      "to_state": "active"
+    },
+    {
+      "actor": {
+        "identity": "Product Owner",
+        "role": "product_owner"
+      },
+      "approval_reference": ".specforge/records/approvals/sprint-005-scope.json",
+      "entity_id": "TASK-S005-01",
+      "entity_type": "task",
+      "event_id": "EVT-S005-01-READY",
+      "evidence_refs": [],
+      "from_state": "proposed",
+      "occurred_at": "2026-11-27T23:38:47Z",
+      "plan_revision": 1,
+      "reason": "Record the current Sprint 005 authorized work state for dogfooding; independent acceptance is pending.",
+      "recorded_by": {
+        "identity": "Codex",
+        "role": "implementer"
+      },
+      "schema_version": "1.0.0",
+      "scope_revision": "SCOPE-r1",
+      "sequence": 1,
+      "source_commit": "14a86c2376afa48cccaf72e9fbe2a82b5b2c8f05",
+      "to_state": "ready"
+    },
+    {
+      "actor": {
+        "identity": "Codex",
+        "role": "implementer"
+      },
+      "approval_reference": null,
+      "entity_id": "TASK-S005-01",
+      "entity_type": "task",
+      "event_id": "EVT-S005-01-START",
+      "evidence_refs": [],
+      "from_state": "ready",
+      "occurred_at": "2026-11-27T23:38:47Z",
+      "plan_revision": 1,
+      "reason": "Record the current Sprint 005 authorized work state for dogfooding; independent acceptance is pending.",
+      "recorded_by": {
+        "identity": "Codex",
+        "role": "implementer"
+      },
+      "schema_version": "1.0.0",
+      "scope_revision": "SCOPE-r1",
+      "sequence": 2,
+      "source_commit": "14a86c2376afa48cccaf72e9fbe2a82b5b2c8f05",
+      "to_state": "in_progress"
+    },
+    {
+      "actor": {
+        "identity": "Product Owner",
+        "role": "product_owner"
+      },
+      "approval_reference": ".specforge/records/approvals/sprint-005-scope.json",
+      "entity_id": "TASK-S005-02",
+      "entity_type": "task",
+      "event_id": "EVT-S005-02-READY",
+      "evidence_refs": [],
+      "from_state": "proposed",
+      "occurred_at": "2026-11-27T23:38:47Z",
+      "plan_revision": 1,
+      "reason": "Record the current Sprint 005 authorized work state for dogfooding; independent acceptance is pending.",
+      "recorded_by": {
+        "identity": "Codex",
+        "role": "implementer"
+      },
+      "schema_version": "1.0.0",
+      "scope_revision": "SCOPE-r1",
+      "sequence": 1,
+      "source_commit": "14a86c2376afa48cccaf72e9fbe2a82b5b2c8f05",
+      "to_state": "ready"
+    },
+    {
+      "actor": {
+        "identity": "Codex",
+        "role": "implementer"
+      },
+      "approval_reference": null,
+      "entity_id": "TASK-S005-02",
+      "entity_type": "task",
+      "event_id": "EVT-S005-02-START",
+      "evidence_refs": [],
+      "from_state": "ready",
+      "occurred_at": "2026-11-27T23:38:47Z",
+      "plan_revision": 1,
+      "reason": "Record the current Sprint 005 authorized work state for dogfooding; independent acceptance is pending.",
+      "recorded_by": {
+        "identity": "Codex",
+        "role": "implementer"
+      },
+      "schema_version": "1.0.0",
+      "scope_revision": "SCOPE-r1",
+      "sequence": 2,
+      "source_commit": "14a86c2376afa48cccaf72e9fbe2a82b5b2c8f05",
+      "to_state": "in_progress"
+    },
+    {
+      "actor": {
+        "identity": "Product Owner",
+        "role": "product_owner"
+      },
+      "approval_reference": ".specforge/records/approvals/sprint-005-scope.json",
+      "entity_id": "TASK-S005-03",
+      "entity_type": "task",
+      "event_id": "EVT-S005-03-READY",
+      "evidence_refs": [],
+      "from_state": "proposed",
+      "occurred_at": "2026-11-27T23:38:47Z",
+      "plan_revision": 1,
+      "reason": "Record the current Sprint 005 authorized work state for dogfooding; independent acceptance is pending.",
+      "recorded_by": {
+        "identity": "Codex",
+        "role": "implementer"
+      },
+      "schema_version": "1.0.0",
+      "scope_revision": "SCOPE-r1",
+      "sequence": 1,
+      "source_commit": "14a86c2376afa48cccaf72e9fbe2a82b5b2c8f05",
+      "to_state": "ready"
+    },
+    {
+      "actor": {
+        "identity": "Codex",
+        "role": "implementer"
+      },
+      "approval_reference": null,
+      "entity_id": "TASK-S005-03",
+      "entity_type": "task",
+      "event_id": "EVT-S005-03-START",
+      "evidence_refs": [],
+      "from_state": "ready",
+      "occurred_at": "2026-11-27T23:38:47Z",
+      "plan_revision": 1,
+      "reason": "Record the current Sprint 005 authorized work state for dogfooding; independent acceptance is pending.",
+      "recorded_by": {
+        "identity": "Codex",
+        "role": "implementer"
+      },
+      "schema_version": "1.0.0",
+      "scope_revision": "SCOPE-r1",
+      "sequence": 2,
+      "source_commit": "14a86c2376afa48cccaf72e9fbe2a82b5b2c8f05",
+      "to_state": "in_progress"
+    },
+    {
+      "actor": {
+        "identity": "Product Owner",
+        "role": "product_owner"
+      },
+      "approval_reference": ".specforge/records/approvals/sprint-005-scope.json",
+      "entity_id": "TASK-S005-04",
+      "entity_type": "task",
+      "event_id": "EVT-S005-04-READY",
+      "evidence_refs": [],
+      "from_state": "proposed",
+      "occurred_at": "2026-11-27T23:38:47Z",
+      "plan_revision": 1,
+      "reason": "Record the current Sprint 005 authorized work state for dogfooding; independent acceptance is pending.",
+      "recorded_by": {
+        "identity": "Codex",
+        "role": "implementer"
+      },
+      "schema_version": "1.0.0",
+      "scope_revision": "SCOPE-r1",
+      "sequence": 1,
+      "source_commit": "14a86c2376afa48cccaf72e9fbe2a82b5b2c8f05",
+      "to_state": "ready"
+    },
+    {
+      "actor": {
+        "identity": "Codex",
+        "role": "implementer"
+      },
+      "approval_reference": null,
+      "entity_id": "TASK-S005-04",
+      "entity_type": "task",
+      "event_id": "EVT-S005-04-START",
+      "evidence_refs": [],
+      "from_state": "ready",
+      "occurred_at": "2026-11-27T23:38:47Z",
+      "plan_revision": 1,
+      "reason": "Record the current Sprint 005 authorized work state for dogfooding; independent acceptance is pending.",
+      "recorded_by": {
+        "identity": "Codex",
+        "role": "implementer"
+      },
+      "schema_version": "1.0.0",
+      "scope_revision": "SCOPE-r1",
+      "sequence": 2,
+      "source_commit": "14a86c2376afa48cccaf72e9fbe2a82b5b2c8f05",
+      "to_state": "in_progress"
+    },
+    {
+      "actor": {
+        "identity": "Product Owner",
+        "role": "product_owner"
+      },
+      "approval_reference": ".specforge/records/approvals/sprint-005-scope.json",
+      "entity_id": "TASK-S005-05",
+      "entity_type": "task",
+      "event_id": "EVT-S005-05-READY",
+      "evidence_refs": [],
+      "from_state": "proposed",
+      "occurred_at": "2026-11-27T23:38:47Z",
+      "plan_revision": 1,
+      "reason": "Record the current Sprint 005 authorized work state for dogfooding; independent acceptance is pending.",
+      "recorded_by": {
+        "identity": "Codex",
+        "role": "implementer"
+      },
+      "schema_version": "1.0.0",
+      "scope_revision": "SCOPE-r1",
+      "sequence": 1,
+      "source_commit": "14a86c2376afa48cccaf72e9fbe2a82b5b2c8f05",
+      "to_state": "ready"
+    },
+    {
+      "actor": {
+        "identity": "Codex",
+        "role": "implementer"
+      },
+      "approval_reference": null,
+      "entity_id": "TASK-S005-05",
+      "entity_type": "task",
+      "event_id": "EVT-S005-05-START",
+      "evidence_refs": [],
+      "from_state": "ready",
+      "occurred_at": "2026-11-27T23:38:47Z",
+      "plan_revision": 1,
+      "reason": "Record the current Sprint 005 authorized work state for dogfooding; independent acceptance is pending.",
+      "recorded_by": {
+        "identity": "Codex",
+        "role": "implementer"
+      },
+      "schema_version": "1.0.0",
+      "scope_revision": "SCOPE-r1",
+      "sequence": 2,
+      "source_commit": "14a86c2376afa48cccaf72e9fbe2a82b5b2c8f05",
+      "to_state": "in_progress"
+    },
+    {
+      "actor": {
+        "identity": "Product Owner",
+        "role": "product_owner"
+      },
+      "approval_reference": ".specforge/records/approvals/sprint-005-scope.json",
+      "entity_id": "TASK-S005-06",
+      "entity_type": "task",
+      "event_id": "EVT-S005-06-READY",
+      "evidence_refs": [],
+      "from_state": "proposed",
+      "occurred_at": "2026-11-27T23:38:47Z",
+      "plan_revision": 1,
+      "reason": "Record the current Sprint 005 authorized work state for dogfooding; independent acceptance is pending.",
+      "recorded_by": {
+        "identity": "Codex",
+        "role": "implementer"
+      },
+      "schema_version": "1.0.0",
+      "scope_revision": "SCOPE-r1",
+      "sequence": 1,
+      "source_commit": "14a86c2376afa48cccaf72e9fbe2a82b5b2c8f05",
+      "to_state": "ready"
+    },
+    {
+      "actor": {
+        "identity": "Codex",
+        "role": "implementer"
+      },
+      "approval_reference": null,
+      "entity_id": "TASK-S005-06",
+      "entity_type": "task",
+      "event_id": "EVT-S005-06-START",
+      "evidence_refs": [],
+      "from_state": "ready",
+      "occurred_at": "2026-11-27T23:38:47Z",
+      "plan_revision": 1,
+      "reason": "Record the current Sprint 005 authorized work state for dogfooding; independent acceptance is pending.",
+      "recorded_by": {
+        "identity": "Codex",
+        "role": "implementer"
+      },
+      "schema_version": "1.0.0",
+      "scope_revision": "SCOPE-r1",
+      "sequence": 2,
+      "source_commit": "14a86c2376afa48cccaf72e9fbe2a82b5b2c8f05",
+      "to_state": "in_progress"
+    },
+    {
+      "actor": {
+        "identity": "Product Owner",
+        "role": "product_owner"
+      },
+      "approval_reference": ".specforge/records/approvals/sprint-005-scope.json",
+      "entity_id": "TASK-S005-07",
+      "entity_type": "task",
+      "event_id": "EVT-S005-07-READY",
+      "evidence_refs": [],
+      "from_state": "proposed",
+      "occurred_at": "2026-11-27T23:38:47Z",
+      "plan_revision": 1,
+      "reason": "Record the current Sprint 005 authorized work state for dogfooding; independent acceptance is pending.",
+      "recorded_by": {
+        "identity": "Codex",
+        "role": "implementer"
+      },
+      "schema_version": "1.0.0",
+      "scope_revision": "SCOPE-r1",
+      "sequence": 1,
+      "source_commit": "14a86c2376afa48cccaf72e9fbe2a82b5b2c8f05",
+      "to_state": "ready"
+    },
+    {
+      "actor": {
+        "identity": "Codex",
+        "role": "implementer"
+      },
+      "approval_reference": null,
+      "entity_id": "TASK-S005-07",
+      "entity_type": "task",
+      "event_id": "EVT-S005-07-START",
+      "evidence_refs": [],
+      "from_state": "ready",
+      "occurred_at": "2026-11-27T23:38:47Z",
+      "plan_revision": 1,
+      "reason": "Record the current Sprint 005 authorized work state for dogfooding; independent acceptance is pending.",
+      "recorded_by": {
+        "identity": "Codex",
+        "role": "implementer"
+      },
+      "schema_version": "1.0.0",
+      "scope_revision": "SCOPE-r1",
+      "sequence": 2,
+      "source_commit": "14a86c2376afa48cccaf72e9fbe2a82b5b2c8f05",
+      "to_state": "in_progress"
+    },
+    {
+      "actor": {
+        "identity": "Product Owner",
+        "role": "product_owner"
+      },
+      "approval_reference": ".specforge/records/approvals/sprint-005-scope.json",
+      "entity_id": "TASK-S005-08",
+      "entity_type": "task",
+      "event_id": "EVT-S005-08-READY",
+      "evidence_refs": [],
+      "from_state": "proposed",
+      "occurred_at": "2026-11-27T23:38:47Z",
+      "plan_revision": 1,
+      "reason": "Record the current Sprint 005 authorized work state for dogfooding; independent acceptance is pending.",
+      "recorded_by": {
+        "identity": "Codex",
+        "role": "implementer"
+      },
+      "schema_version": "1.0.0",
+      "scope_revision": "SCOPE-r1",
+      "sequence": 1,
+      "source_commit": "14a86c2376afa48cccaf72e9fbe2a82b5b2c8f05",
+      "to_state": "ready"
+    },
+    {
+      "actor": {
+        "identity": "Codex",
+        "role": "implementer"
+      },
+      "approval_reference": null,
+      "entity_id": "TASK-S005-08",
+      "entity_type": "task",
+      "event_id": "EVT-S005-08-START",
+      "evidence_refs": [],
+      "from_state": "ready",
+      "occurred_at": "2026-11-27T23:38:47Z",
+      "plan_revision": 1,
+      "reason": "Record the current Sprint 005 authorized work state for dogfooding; independent acceptance is pending.",
+      "recorded_by": {
+        "identity": "Codex",
+        "role": "implementer"
+      },
+      "schema_version": "1.0.0",
+      "scope_revision": "SCOPE-r1",
+      "sequence": 2,
+      "source_commit": "14a86c2376afa48cccaf72e9fbe2a82b5b2c8f05",
+      "to_state": "in_progress"
+    },
+    {
+      "actor": {
+        "identity": "Product Owner",
+        "role": "product_owner"
+      },
+      "approval_reference": ".specforge/records/approvals/sprint-005-scope.json",
+      "entity_id": "TASK-S005-09",
+      "entity_type": "task",
+      "event_id": "EVT-S005-09-READY",
+      "evidence_refs": [],
+      "from_state": "proposed",
+      "occurred_at": "2026-11-27T23:38:47Z",
+      "plan_revision": 1,
+      "reason": "Record the current Sprint 005 authorized work state for dogfooding; independent acceptance is pending.",
+      "recorded_by": {
+        "identity": "Codex",
+        "role": "implementer"
+      },
+      "schema_version": "1.0.0",
+      "scope_revision": "SCOPE-r1",
+      "sequence": 1,
+      "source_commit": "14a86c2376afa48cccaf72e9fbe2a82b5b2c8f05",
+      "to_state": "ready"
+    },
+    {
+      "actor": {
+        "identity": "Codex",
+        "role": "implementer"
+      },
+      "approval_reference": null,
+      "entity_id": "TASK-S005-09",
+      "entity_type": "task",
+      "event_id": "EVT-S005-09-START",
+      "evidence_refs": [],
+      "from_state": "ready",
+      "occurred_at": "2026-11-27T23:38:47Z",
+      "plan_revision": 1,
+      "reason": "Record the current Sprint 005 authorized work state for dogfooding; independent acceptance is pending.",
+      "recorded_by": {
+        "identity": "Codex",
+        "role": "implementer"
+      },
+      "schema_version": "1.0.0",
+      "scope_revision": "SCOPE-r1",
+      "sequence": 2,
+      "source_commit": "14a86c2376afa48cccaf72e9fbe2a82b5b2c8f05",
+      "to_state": "in_progress"
+    },
+    {
+      "actor": {
+        "identity": "Product Owner",
+        "role": "product_owner"
+      },
+      "approval_reference": ".specforge/records/approvals/sprint-005-scope.json",
+      "entity_id": "TASK-S005-10",
+      "entity_type": "task",
+      "event_id": "EVT-S005-10-READY",
+      "evidence_refs": [],
+      "from_state": "proposed",
+      "occurred_at": "2026-11-27T23:38:47Z",
+      "plan_revision": 1,
+      "reason": "Record the current Sprint 005 authorized work state for dogfooding; independent acceptance is pending.",
+      "recorded_by": {
+        "identity": "Codex",
+        "role": "implementer"
+      },
+      "schema_version": "1.0.0",
+      "scope_revision": "SCOPE-r1",
+      "sequence": 1,
+      "source_commit": "14a86c2376afa48cccaf72e9fbe2a82b5b2c8f05",
+      "to_state": "ready"
+    },
+    {
+      "actor": {
+        "identity": "Codex",
+        "role": "implementer"
+      },
+      "approval_reference": null,
+      "entity_id": "TASK-S005-10",
+      "entity_type": "task",
+      "event_id": "EVT-S005-10-START",
+      "evidence_refs": [],
+      "from_state": "ready",
+      "occurred_at": "2026-11-27T23:38:47Z",
+      "plan_revision": 1,
+      "reason": "Record the current Sprint 005 authorized work state for dogfooding; independent acceptance is pending.",
+      "recorded_by": {
+        "identity": "Codex",
+        "role": "implementer"
+      },
+      "schema_version": "1.0.0",
+      "scope_revision": "SCOPE-r1",
+      "sequence": 2,
+      "source_commit": "14a86c2376afa48cccaf72e9fbe2a82b5b2c8f05",
+      "to_state": "in_progress"
+    }
+  ]
+}
