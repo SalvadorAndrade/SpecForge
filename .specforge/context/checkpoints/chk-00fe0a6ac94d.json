@@ -1,0 +1,205 @@
+{
+  "acceptance_refs": [
+    "AC-002",
+    "AC-003",
+    "AC-004",
+    "AC-008"
+  ],
+  "authorized_scope": [
+    "Remediate H003-01..H003-07 and establish CACCP-001..CACCP-012 on the existing Sprint 003 branch.",
+    "Commit and publish only feature/sprint-003-discovery-readiness, update existing PR #4, and keep that PR Draft.",
+    "Generate and publish the final Context Engine checkpoint and agent-neutral handoff on the same branch.",
+    "Prepare the remediation for independent architecture review; the architect may inspect PR #4 and record findings for the Product Owner, without merge, Sprint 003 closure, or Sprint 004 work."
+  ],
+  "blockers": [],
+  "changes": [
+    {
+      "path": "src/specforge/discovery.py",
+      "summary": "Classify non-waivable and conditional not-applicable field exceptions without silent readiness bypass."
+    },
+    {
+      "path": "src/specforge/readiness.py",
+      "summary": "Expose activity field classes and bind effective evaluation identity to observed evidence, validation status and context refs."
+    },
+    {
+      "path": "src/specforge/cli.py",
+      "summary": "Pass activity minimum classifications through the discover CLI and map NEEDS_REVIEW to its stable review exit."
+    },
+    {
+      "path": "tests/test_discovery_readiness.py",
+      "summary": "Add field-waiver, conditional-review, CLI, evidence-mutation and context/acceptance observation regressions."
+    },
+    {
+      "path": "docs/architecture/discovery-readiness.md",
+      "summary": "Document non-waivable fields and declared versus observed evaluation identity."
+    },
+    {
+      "path": "docs/operations/discovery-readiness.md",
+      "summary": "Document exception handling and effective evaluation identity behavior."
+    },
+    {
+      "path": "docs/planning/sprints/sprint-003.md",
+      "summary": "Record PO-reported second-review decisions, R1 evidence, 83-test result and pending independent review."
+    }
+  ],
+  "checkpoint_id": "chk-00fe0a6ac94d",
+  "constraints": [
+    "Keep PR #4 Draft; do not merge or close Sprint 003.",
+    "Do not start Sprint 004.",
+    "Do not modify DC-001..DC-014.",
+    "No new dependencies, spend, services, infrastructure, workflows, MCP, or public distribution.",
+    "A checkpoint and evaluation identity grant no permissions; effective platform permissions remain unverified."
+  ],
+  "created_at": "2026-11-27T05:24:26Z",
+  "decision_refs": [
+    "DC-001",
+    "DC-002",
+    "DC-003",
+    "DC-004",
+    "DC-005",
+    "DC-006",
+    "DC-007",
+    "DC-008",
+    "DC-009",
+    "DC-010",
+    "DC-011",
+    "DC-012",
+    "DC-013",
+    "DC-014"
+  ],
+  "evidence": [
+    {
+      "kind": "test",
+      "path": "tests/test_discovery_readiness.py",
+      "result": "passed",
+      "summary": "Full unittest suite: 83 passed, 0 failed, 0 skipped using Python 3.12.13 and existing jsonschema 4.26.0."
+    },
+    {
+      "kind": "test",
+      "path": "tests/test_discovery_readiness.py",
+      "result": "passed",
+      "summary": "Negative regressions prove implementation fields and acceptance criterion IDs cannot be removed by reference-backed not_applicable decisions; profile-added exceptions require independent review."
+    },
+    {
+      "kind": "test",
+      "path": "tests/test_discovery_readiness.py",
+      "result": "passed",
+      "summary": "Evidence mutation regression preserves the declared-input fingerprint, changes the observed SHA-256 and effective evaluation ID, and prevents READY; context and acceptance evidence digests/statuses are also asserted."
+    },
+    {
+      "kind": "command",
+      "path": "src/specforge/readiness.py",
+      "result": "passed",
+      "summary": "compileall, relative Markdown link validation for three changed documents, and git diff --check passed."
+    },
+    {
+      "kind": "command",
+      "path": "docs/planning/sprints/sprint-003.md",
+      "result": "passed",
+      "summary": "Changed-line scan found no credential patterns or personal absolute paths; no dependencies, workflows, or infrastructure were added."
+    },
+    {
+      "kind": "review",
+      "path": null,
+      "result": "informational",
+      "summary": "At https://github.com/SalvadorAndrade/SpecForge/pull/4, Product Owner reports H003-02, H003-03, H003-05, H003-06 and H003-07 accepted in second review. H003-01-R1 and H003-04-R1 await final independent review; no matching GitHub review object was present at initial verification."
+    },
+    {
+      "kind": "artifact",
+      "path": null,
+      "result": "passed",
+      "summary": "Commit 5524afe is published on the authorized feature branch; https://github.com/SalvadorAndrade/SpecForge/pull/4 remains OPEN as Draft toward main."
+    }
+  ],
+  "git": {
+    "branch": "feature/sprint-003-discovery-readiness",
+    "context_commit": "5524afe686902477926b3c387c6479abba48f3db",
+    "detached": false,
+    "unpersisted_paths": [],
+    "working_tree": "clean"
+  },
+  "next_action": "Wait for the architect to independently review the updated Draft PR #4; respond only to any new findings within separately authorized scope.",
+  "non_persisted_information": [],
+  "objective": "Persist H003-01-R1 and H003-04-R1 corrections and their validation evidence for independent final review of PR #4.",
+  "pending": [
+    {
+      "owner": "architect",
+      "phase": "independent-review",
+      "summary": "Perform final independent review of H003-01-R1 and H003-04-R1 and the updated Sprint 003 evidence on PR #4."
+    },
+    {
+      "owner": "architect/product_owner",
+      "phase": "AC-002/AC-008 independent validation",
+      "summary": "Distinct-conversation ChatGPT recovery with authorized GitHub access remains unverified."
+    },
+    {
+      "owner": "implementer/reviewer",
+      "phase": "Sprint 006",
+      "summary": "Empirical Codex/Claude parity remains unverified until Sprint 006."
+    },
+    {
+      "owner": "product_owner",
+      "phase": "future planning",
+      "summary": "Sprint 004 remains not started and requires separate authorization after Sprint 003 acceptance and closure."
+    }
+  ],
+  "persistence": {
+    "revision": 1,
+    "state": "local"
+  },
+  "project": {
+    "id": "specforge",
+    "repository_identity": "https://github.com/SalvadorAndrade/SpecForge.git"
+  },
+  "references": [
+    {
+      "path": "docs/planning/sprints/sprint-003.md",
+      "purpose": "Sprint state, R1 correction evidence and independent acceptance boundary",
+      "sha256": "403a1fe00e9a39686bfd0e9a31df01c1ba4762b26cd08aace1e4d2ac1110b705"
+    },
+    {
+      "path": "docs/architecture/discovery-readiness.md",
+      "purpose": "Non-waivable activity minimums and effective evaluation identity contract",
+      "sha256": "70115a07c790998467050e05d9b75a8a68677c14f0c4c1eff3819d4226e09574"
+    },
+    {
+      "path": "docs/operations/discovery-readiness.md",
+      "purpose": "CLI behavior and operator guidance for exceptions and evaluation identities",
+      "sha256": "31692098894f8f4f4a3accd3764a1960559a1fe06710ab29399585eb8c010e5e"
+    },
+    {
+      "path": "src/specforge/discovery.py",
+      "purpose": "Discovery field exception handling",
+      "sha256": "767a30d8b4bbf3b0b6605520d6a8688dc7d1cdd1e1760cdac2292103c1d3f47f"
+    },
+    {
+      "path": "src/specforge/readiness.py",
+      "purpose": "Activity minimums and observed evidence evaluation identity",
+      "sha256": "6bb691563dbb8405046840cf46e85a3f58e19d88a1008b409f6ef3f933c907dd"
+    },
+    {
+      "path": "src/specforge/cli.py",
+      "purpose": "Profile-aware discover command behavior",
+      "sha256": "aeccab4a3f58f3d636bab29b1057a2e566e461b7c9be2a96e0d9157768ae84f6"
+    },
+    {
+      "path": "tests/test_discovery_readiness.py",
+      "purpose": "Negative and evidence identity regression coverage",
+      "sha256": "e921d263b4a924ebd83b2e25315b8537aba58d3760dc68564bb61e03e4f29dbd"
+    },
+    {
+      "path": "context/protocols/continuity.md",
+      "purpose": "Canonical CACCP recovery protocol",
+      "sha256": "93949bcdd8f4a723181c55f9701fdf9f09c4828858f663a5320f43310ddd4601"
+    }
+  ],
+  "schema_version": "1.0",
+  "session": {
+    "actor_role": "implementer",
+    "session_id": "sprint-003-r1-final-review"
+  },
+  "sprint": {
+    "id": "S003",
+    "task_id": null
+  }
+}

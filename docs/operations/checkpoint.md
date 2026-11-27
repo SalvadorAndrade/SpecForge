@@ -4,19 +4,19 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 
 ## Identity and Git
 
-- Checkpoint: `chk-408a4a203159` (schema 1.0).
-- Created (UTC): `2026-11-27T04:07:53Z`.
+- Checkpoint: `chk-00fe0a6ac94d` (schema 1.0).
+- Created (UTC): `2026-11-27T05:24:26Z`.
 - Project: `specforge`; repository: `https://github.com/SalvadorAndrade/SpecForge.git`.
-- Branch: `feature/sprint-003-discovery-readiness`; context commit: `8f611237076a0de29e203b353df941f9bae4e169`.
+- Branch: `feature/sprint-003-discovery-readiness`; context commit: `5524afe686902477926b3c387c6479abba48f3db`.
 - Working tree at capture: `clean`.
 - Commit containing this checkpoint is derived from Git after the artifact is committed; it is not embedded here.
 - Persistence: `local`; local revision `1`.
 
 ## Session and goal
 
-- Session: `sprint-003-independent-review-handoff`; role: `implementer`.
+- Session: `sprint-003-r1-final-review`; role: `implementer`.
 - Sprint/task: `S003` / `unspecified`.
-- Objective: Persist the completed H003-01..H003-07 remediation and CACCP evidence for second independent review of Draft PR #4.
+- Objective: Persist H003-01-R1 and H003-04-R1 corrections and their validation evidence for independent final review of PR #4.
 
 ## Authorized scope and references
 
@@ -29,29 +29,31 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 
 ## Evidence
 
-- [passed/test] Full local unittest suite: 80 passed, 0 failed, 0 skipped using Python 3.12.13 and existing jsonschema 4.26.0. (`tests/test_discovery_readiness.py`)
-- [passed/command] Python source and test compileall completed without errors. (`src/specforge/readiness.py`)
-- [passed/test] Schema/fixture, activity minimum, malformed input, historical Git evidence, independent acceptance, and G3-G5 regressions passed. (`tests/test_discovery_readiness.py`)
-- [passed/test] Framework YAML parse/state, 14 changed-document relative links, git diff --check, and changed-file credential/personal-path scans passed. (`framework.yaml`)
-- [passed/artifact] Account SalvadorAndrade verified; PR #4 is OPEN, Draft, based on main and points to the authorized feature branch at 8f611237076a0de29e203b353df941f9bae4e169. (`docs/planning/sprints/sprint-003.md`)
-- [passed/command] No new dependencies installed, no added spend, and no workflow or ADR/DC files changed.
+- [passed/test] Full unittest suite: 83 passed, 0 failed, 0 skipped using Python 3.12.13 and existing jsonschema 4.26.0. (`tests/test_discovery_readiness.py`)
+- [passed/test] Negative regressions prove implementation fields and acceptance criterion IDs cannot be removed by reference-backed not_applicable decisions; profile-added exceptions require independent review. (`tests/test_discovery_readiness.py`)
+- [passed/test] Evidence mutation regression preserves the declared-input fingerprint, changes the observed SHA-256 and effective evaluation ID, and prevents READY; context and acceptance evidence digests/statuses are also asserted. (`tests/test_discovery_readiness.py`)
+- [passed/command] compileall, relative Markdown link validation for three changed documents, and git diff --check passed. (`src/specforge/readiness.py`)
+- [passed/command] Changed-line scan found no credential patterns or personal absolute paths; no dependencies, workflows, or infrastructure were added. (`docs/planning/sprints/sprint-003.md`)
+- [informational/review] At https://github.com/SalvadorAndrade/SpecForge/pull/4, Product Owner reports H003-02, H003-03, H003-05, H003-06 and H003-07 accepted in second review. H003-01-R1 and H003-04-R1 await final independent review; no matching GitHub review object was present at initial verification.
+- [passed/artifact] Commit 5524afe is published on the authorized feature branch; https://github.com/SalvadorAndrade/SpecForge/pull/4 remains OPEN as Draft toward main.
 
 ## Changes and unpersisted information
 
-- `src/specforge/readiness.py` — Enforce deterministic activity/risk minimum controls and point-in-time evaluation identity.
-- `src/specforge/references.py` — Verify source commit existence, ancestry and historical artifact SHA-256.
-- `src/specforge/acceptance.py` — Resolve project-owned exact acceptance IDs and evidence without claiming criterion satisfaction.
-- `context/protocols/continuity.md` — Define canonical CACCP policy and Codex, Claude Code, and GitHub-only ChatGPT recovery procedures.
-- `framework.yaml` — Show S002 closed, S003 active, S004 not started, and global readiness blocked.
-- `docs/operations/checkpoint.md` — Generate the human-readable view of the current structured checkpoint.
+- `src/specforge/discovery.py` — Classify non-waivable and conditional not-applicable field exceptions without silent readiness bypass.
+- `src/specforge/readiness.py` — Expose activity field classes and bind effective evaluation identity to observed evidence, validation status and context refs.
+- `src/specforge/cli.py` — Pass activity minimum classifications through the discover CLI and map NEEDS_REVIEW to its stable review exit.
+- `tests/test_discovery_readiness.py` — Add field-waiver, conditional-review, CLI, evidence-mutation and context/acceptance observation regressions.
+- `docs/architecture/discovery-readiness.md` — Document non-waivable fields and declared versus observed evaluation identity.
+- `docs/operations/discovery-readiness.md` — Document exception handling and effective evaluation identity behavior.
+- `docs/planning/sprints/sprint-003.md` — Record PO-reported second-review decisions, R1 evidence, 83-test result and pending independent review.
 
 ## Blockers and pending work
 
 - No active implementation blockers recorded.
-- Second independent architecture review of H003-01..H003-07 and CA-003-01..CA-003-10 on PR #4. (owner: architect; phase: independent-review)
-- Distinct-conversation ChatGPT recovery with authorized GitHub access has not been demonstrated. (owner: architect/product_owner; phase: AC-002/AC-008 independent validation)
-- Empirical Codex/Claude parity remains unverified until its planned validation phase. (owner: implementer/reviewer; phase: Sprint 006)
-- Plan Sprint 004 only after Sprint 003 review, acceptance and separate Product Owner authorization. (owner: product_owner; phase: future planning)
+- Perform final independent review of H003-01-R1 and H003-04-R1 and the updated Sprint 003 evidence on PR #4. (owner: architect; phase: independent-review)
+- Distinct-conversation ChatGPT recovery with authorized GitHub access remains unverified. (owner: architect/product_owner; phase: AC-002/AC-008 independent validation)
+- Empirical Codex/Claude parity remains unverified until Sprint 006. (owner: implementer/reviewer; phase: Sprint 006)
+- Sprint 004 remains not started and requires separate authorization after Sprint 003 acceptance and closure. (owner: product_owner; phase: future planning)
 
 ## Constraints
 
@@ -59,11 +61,11 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 - Do not start Sprint 004.
 - Do not modify DC-001..DC-014.
 - No new dependencies, spend, services, infrastructure, workflows, MCP, or public distribution.
-- Approvals and handoffs do not grant permission; effective platform permissions remain unverified.
+- A checkpoint and evaluation identity grant no permissions; effective platform permissions remain unverified.
 
 ## Next action
 
-Wait for the second independent architecture review of PR #4; respond only to reviewed findings within separately authorized scope.
+Wait for the architect to independently review the updated Draft PR #4; respond only to any new findings within separately authorized scope.
 
 ## Integrity and recovery
 
