@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools==84.2.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "specforge"
+version = "0.0.1.dev0"
+description = "Local-first context persistence engine for SpecForge"
+requires-python = ">=3.12"
+dependencies = [
+  "jsonschema==4.26.0",
+]
+
+[project.scripts]
+specforge = "specforge.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+specforge = ["schemas/*.json"]

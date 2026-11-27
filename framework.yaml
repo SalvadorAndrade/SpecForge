@@ -46,6 +46,6 @@ runtime:
     additional_services: false
 
 sprint:
-  current: "001"
-  state: closed
-  implementation: not_started
+  current: "002"
+  state: active
+  implementation: in_progress

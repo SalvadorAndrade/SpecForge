@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "handoff_id": "hof-0123456789ab",
+  "created_at": "2026-11-25T12:05:00Z",
+  "expires_at": null,
+  "project": {"id": "specforge", "repository_identity": "https://github.com/SalvadorAndrade/SpecForge.git"},
+  "source_checkpoint": {"checkpoint_id": "chk-0123456789ab", "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"},
+  "sender": {"role": "implementer", "logical_id": "session-a"},
+  "recipient": {"role": "architect", "logical_id": "review"},
+  "git": {"branch": "main", "context_commit": "0123456789012345678901234567890123456789"},
+  "task": "Review",
+  "authorized_scope": ["Read"],
+  "completed": [],
+  "pending": [],
+  "evidence": [],
+  "blockers": [],
+  "constraints": ["No merge"],
+  "allowed_operations": [{"operation": "push", "destination": "main", "valid_until": null}],
+  "next_action": "Review."
+}

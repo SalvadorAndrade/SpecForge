@@ -1,0 +1,188 @@
+{
+  "acceptance_refs": [
+    "AC-002",
+    "AC-003",
+    "AC-008",
+    "AC-009"
+  ],
+  "authorized_scope": [
+    "Complete Sprint 002 local implementation, validation and dogfooding on feature/sprint-002-context-engine.",
+    "Commit and publish only feature/sprint-002-context-engine and create its Draft pull request to main for independent review.",
+    "Review Sprint 002 evidence against CA-002-01..CA-002-10 without merging, closing Sprint 002 or starting Sprint 003."
+  ],
+  "blockers": [],
+  "changes": [
+    {
+      "path": "src/specforge",
+      "summary": "Implemented the local CLI, safe Git inspection, versioned checkpoint and handoff persistence, restore and context audit."
+    },
+    {
+      "path": "tests",
+      "summary": "Added schemas, fixtures and 45 local unit/integration tests using synthetic repositories."
+    },
+    {
+      "path": "docs/planning/sprints/sprint-002.md",
+      "summary": "Recorded fixed task weights, acceptance criteria, implementation evidence and independent-acceptance status."
+    }
+  ],
+  "checkpoint_id": "chk-b94e2ae17373",
+  "constraints": [
+    "No merge, no Sprint 002 closure, and no Sprint 003.",
+    "No remote memory, database, embeddings, MCP, server, Docker requirement, infrastructure, workflows, hooks, or agent orchestration.",
+    "No public distribution, license publication, external service, or additional spend; budget is USD 0.",
+    "Do not use employer or third-party confidential data."
+  ],
+  "created_at": "2026-11-26T04:56:54Z",
+  "decision_refs": [
+    "DC-001",
+    "DC-002",
+    "DC-003",
+    "DC-004",
+    "DC-005",
+    "DC-006",
+    "DC-007",
+    "DC-008",
+    "DC-009",
+    "DC-010",
+    "DC-011",
+    "DC-012",
+    "DC-013",
+    "DC-014"
+  ],
+  "evidence": [
+    {
+      "kind": "decision",
+      "path": "docs/operations/readiness-sprint-002.md",
+      "result": "passed",
+      "summary": "Manual Sprint 002 readiness passed before functional implementation; global readiness remains blocked."
+    },
+    {
+      "kind": "command",
+      "path": "docs/operations/dependencies-sprint-002.md",
+      "result": "passed",
+      "summary": "Python 3.12.13 isolated editable installation, imports and module entrypoint verified; dependency versions recorded."
+    },
+    {
+      "kind": "test",
+      "path": "docs/planning/sprints/sprint-002.md",
+      "result": "passed",
+      "summary": "45 unittest cases passed with zero failures and zero skips, including schema, synthetic Git/filesystem, CLI, restore and handoff cases."
+    },
+    {
+      "kind": "test",
+      "path": "tests/test_context_engine.py",
+      "result": "passed",
+      "summary": "Independent-process restore and agent-neutral handoff round-trip covered by local integration tests."
+    },
+    {
+      "kind": "artifact",
+      "path": "docs/operations/checkpoint-migration-s002.md",
+      "result": "passed",
+      "summary": "Legacy Sprint 001 checkpoint source commit and blob preserved and referenced."
+    }
+  ],
+  "git": {
+    "branch": "feature/sprint-002-context-engine",
+    "context_commit": "d023101a3ac32ee5c9063dbdb5cf5c8eacd08f3d",
+    "detached": false,
+    "unpersisted_paths": [],
+    "working_tree": "clean"
+  },
+  "next_action": "Create a provider-neutral handoff for independent architecture review, finish the dogfooding evidence, publish the authorized feature branch and Draft PR, then stop for review.",
+  "non_persisted_information": [
+    "Conversation history is not stored by the engine and is not part of the recoverable project context.",
+    "Cross-conversation ChatGPT recovery has not been independently demonstrated."
+  ],
+  "objective": "Dogfood SpecForge's context persistence engine on its own repository and prepare the implementation evidence for independent architecture review.",
+  "pending": [
+    {
+      "owner": "implementer",
+      "phase": "Sprint 002 S002-10",
+      "summary": "Create and independently verify a real handoff from this checkpoint, then finalize the dogfooding evidence."
+    },
+    {
+      "owner": "implementer",
+      "phase": "Sprint 002 review preparation",
+      "summary": "Publish the authorized branch and Draft PR; request independent architecture review."
+    },
+    {
+      "owner": "architect and product_owner",
+      "phase": "Sprint 002 review and closure",
+      "summary": "Accept or return findings and decide Sprint 002 closure after independent review."
+    },
+    {
+      "owner": "independent reviewer",
+      "phase": "post-Sprint 002 validation",
+      "summary": "Empirically verify recovery across separate ChatGPT conversations using authorized GitHub access."
+    },
+    {
+      "owner": "architect",
+      "phase": "Sprint 006",
+      "summary": "Verify Codex/Claude Code empirical compatibility."
+    }
+  ],
+  "persistence": {
+    "revision": 1,
+    "state": "local"
+  },
+  "project": {
+    "id": "specforge",
+    "repository_identity": "https://github.com/SalvadorAndrade/SpecForge.git"
+  },
+  "references": [
+    {
+      "path": "README.md",
+      "purpose": "project entrypoint and local use",
+      "sha256": "acd5449694fe9a63541efc1ceeba4d548546b52fb3b6e37cd8583a1772a93144"
+    },
+    {
+      "path": "framework.yaml",
+      "purpose": "approved runtime and global readiness boundary",
+      "sha256": "33dda5f831231249d61a2cd39652affe35d82320e60fab0d7a916126884047b2"
+    },
+    {
+      "path": "docs/operations/readiness-sprint-002.md",
+      "purpose": "manual sprint-specific readiness evidence",
+      "sha256": "2eddfe142408faf66ef6d6cca285a1755e6f5a5d1e060b12385e8dc51435c1a5"
+    },
+    {
+      "path": "docs/architecture/context-persistence.md",
+      "purpose": "checkpoint and handoff contracts",
+      "sha256": "c14e80641df5fb684317183068d9be453558a9ae9765167f361832cb0cae14a8"
+    },
+    {
+      "path": "docs/operations/context-engine.md",
+      "purpose": "usage and recovery procedures",
+      "sha256": "f8c1aa22fc5df42fd7ba7e5d50a77b5f63b8bad019b68caf4ed785c592e8ef9d"
+    },
+    {
+      "path": "docs/operations/dependencies-sprint-002.md",
+      "purpose": "dependency provenance and versions",
+      "sha256": "cbc53f38a9df255e0c26d672bae9dc6fc3946501f81aae9e0d9758ee685efffc"
+    },
+    {
+      "path": "docs/operations/checkpoint-migration-s002.md",
+      "purpose": "legacy checkpoint preservation evidence",
+      "sha256": "5861276a20f5c6fb24a61185df5ed479b17388c25d2c836169f5f05fce359f5a"
+    },
+    {
+      "path": "docs/specifications/traceability.md",
+      "purpose": "acceptance and contract traceability",
+      "sha256": "adf098ac6ae1400e92afc00f2b03f0c9644169f4cae9b2233a475c59064f1779"
+    },
+    {
+      "path": "context/protocols/handoff.md",
+      "purpose": "agent-neutral transfer protocol",
+      "sha256": "320b3856a76f037608386c6cb8b181ad95e20df1637ccd1a45cf2a180a0ddae8"
+    }
+  ],
+  "schema_version": "1.0",
+  "session": {
+    "actor_role": "implementer",
+    "session_id": "codex-sprint-002-dogfood"
+  },
+  "sprint": {
+    "id": "S002",
+    "task_id": "S002-10"
+  }
+}

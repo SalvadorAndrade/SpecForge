@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://specforge.local/schemas/context-handoff-v1.schema.json",
+  "title": "SpecForge Context Handoff v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "handoff_id", "created_at", "expires_at", "project",
+    "source_checkpoint", "sender", "recipient", "git", "task", "authorized_scope",
+    "completed", "pending", "evidence", "blockers", "constraints",
+    "allowed_operations", "next_action"
+  ],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "handoff_id": {"type": "string", "pattern": "^hof-[a-f0-9]{12}$"},
+    "created_at": {"type": "string", "format": "date-time"},
+    "expires_at": {"oneOf": [{"type": "string", "format": "date-time"}, {"type": "null"}]},
+    "project": {"$ref": "#/$defs/project"},
+    "source_checkpoint": {
+      "type": "object", "additionalProperties": false,
+      "required": ["checkpoint_id", "sha256"],
+      "properties": {"checkpoint_id": {"type": "string", "pattern": "^chk-[a-f0-9]{12}$"}, "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}}
+    },
+    "sender": {"$ref": "#/$defs/party"},
+    "recipient": {"$ref": "#/$defs/party"},
+    "git": {
+      "type": "object", "additionalProperties": false,
+      "required": ["branch", "context_commit"],
+      "properties": {"branch": {"oneOf": [{"$ref": "#/$defs/nonempty"}, {"type": "null"}]}, "context_commit": {"type": "string", "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"}}
+    },
+    "task": {"$ref": "#/$defs/nonempty"},
+    "authorized_scope": {"$ref": "#/$defs/nonemptyList"},
+    "completed": {"$ref": "#/$defs/stringList"},
+    "pending": {"$ref": "#/$defs/stringList"},
+    "evidence": {"$ref": "#/$defs/evidenceList"},
+    "blockers": {"$ref": "#/$defs/stringList"},
+    "constraints": {"$ref": "#/$defs/nonemptyList"},
+    "allowed_operations": {"type": "array", "items": {"$ref": "#/$defs/operation"}},
+    "next_action": {"$ref": "#/$defs/nonempty"}
+  },
+  "$defs": {
+    "nonempty": {"type": "string", "minLength": 1, "pattern": "\\S"},
+    "stringList": {"type": "array", "items": {"$ref": "#/$defs/nonempty"}},
+    "nonemptyList": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/nonempty"}},
+    "project": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "repository_identity"],
+      "properties": {"id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{0,63}$"}, "repository_identity": {"type": "string", "minLength": 8, "pattern": "^(https?://|ssh://|git-local:)[^\\s]+$"}}
+    },
+    "party": {
+      "type": "object", "additionalProperties": false,
+      "required": ["role", "logical_id"],
+      "properties": {"role": {"enum": ["product_owner", "implementer", "architect", "reviewer", "other"]}, "logical_id": {"$ref": "#/$defs/nonempty"}}
+    },
+    "evidenceList": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["summary", "reference"], "properties": {"summary": {"$ref": "#/$defs/nonempty"}, "reference": {"$ref": "#/$defs/nonempty"}}}},
+    "operation": {
+      "type": "object", "additionalProperties": false,
+      "required": ["operation", "destination", "authorization_ref", "valid_until"],
+      "properties": {
+        "operation": {"$ref": "#/$defs/nonempty"}, "destination": {"$ref": "#/$defs/nonempty"},
+        "authorization_ref": {"$ref": "#/$defs/nonempty"},
+        "valid_until": {"oneOf": [{"type": "string", "format": "date-time"}, {"type": "null"}]}
+      }
+    }
+  }
+}

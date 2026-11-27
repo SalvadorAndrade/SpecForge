@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "checkpoint_id": "chk-0123456789ab",
+  "created_at": "2026-11-25T12:00:00Z",
+  "project": {"id": "specforge", "repository_identity": "https://github.com/SalvadorAndrade/SpecForge.git"},
+  "git": {
+    "branch": "feature/sprint-002-context-engine",
+    "context_commit": "0123456789012345678901234567890123456789",
+    "detached": false,
+    "working_tree": "clean",
+    "unpersisted_paths": []
+  },
+  "session": {"session_id": "fixture-session", "actor_role": "implementer"},
+  "sprint": {"id": "S002", "task_id": "S002-03"},
+  "objective": "Persist verified project context.",
+  "authorized_scope": ["Validate fixture shape"],
+  "decision_refs": ["DC-001", "DC-011", "DC-013", "DC-014"],
+  "acceptance_refs": ["AC-002", "AC-008"],
+  "references": [
+    {"path": "docs/planning/sprints/sprint-002.md", "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "purpose": "scope"}
+  ],
+  "evidence": [{"summary": "Fixture schema validation", "kind": "test", "result": "passed", "path": null}],
+  "changes": [],
+  "blockers": [],
+  "pending": [{"summary": "Independent architecture review", "owner": "architect", "phase": "Sprint 002 review"}],
+  "constraints": ["No merge"],
+  "next_action": "Review the implementation.",
+  "persistence": {"state": "local", "revision": 1},
+  "non_persisted_information": []
+}

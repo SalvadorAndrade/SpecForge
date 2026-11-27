@@ -1,0 +1,53 @@
+{
+  "allowed_operations": [],
+  "authorized_scope": [
+    "Read checkpoint and review draft PR"
+  ],
+  "blockers": [],
+  "completed": [
+    "Persisted implementation checkpoint"
+  ],
+  "constraints": [
+    "No merge",
+    "Do not start Sprint 003"
+  ],
+  "created_at": "2026-11-25T12:05:00Z",
+  "evidence": [
+    {
+      "reference": "tests/fixtures/context/checkpoint.valid.json",
+      "summary": "Checkpoint fixture"
+    }
+  ],
+  "expires_at": null,
+  "git": {
+    "branch": "feature/sprint-002-context-engine",
+    "context_commit": "0123456789012345678901234567890123456789"
+  },
+  "handoff_id": "hof-0123456789ab",
+  "integrity": {
+    "algorithm": "sha256",
+    "digest": "991fd1258f4661547a48b37052d8e95c274c4962ac211908bb7372a05c3c9945"
+  },
+  "next_action": "Review the Draft PR and return findings.",
+  "pending": [
+    "Independent architectural review"
+  ],
+  "project": {
+    "id": "specforge",
+    "repository_identity": "https://github.com/SalvadorAndrade/SpecForge.git"
+  },
+  "recipient": {
+    "logical_id": "independent-review",
+    "role": "architect"
+  },
+  "schema_version": "1.1",
+  "sender": {
+    "logical_id": "session-a",
+    "role": "implementer"
+  },
+  "source_checkpoint": {
+    "checkpoint_id": "chk-0123456789ab",
+    "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+  },
+  "task": "Review Sprint 002 implementation"
+}

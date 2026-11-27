@@ -1,0 +1,11 @@
+# Python 3.12.13 isolated validation environment, 2026-11-25.
+# Runtime validator and its complete transitive dependency set.
+jsonschema==4.26.0
+attrs==26.1.0
+jsonschema-specifications==2025.9.1
+referencing==0.37.0
+rpds-py==2026.9.1
+typing-extensions==4.16.0
+
+# PEP 517/660 build backend, build-time only.
+setuptools==84.2.1

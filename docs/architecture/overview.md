@@ -1,12 +1,12 @@
 # Arquitectura lógica de SpecForge Core — baseline S001-02
 
-Estado: arquitectura documental aceptada en Sprint 001. Describe responsabilidades lógicas, no módulos ejecutables ni servicios. Base: [DC](adr/0001-approved-baseline.md), [constitución aprobada](../../core/constitution.md), [roadmap](../planning/roadmap.md).
+Estado: arquitectura declarativa aceptada en Sprint 001; el Context Manager tiene una implementación inicial en Sprint 002, pendiente de aceptación arquitectónica independiente. El resto describe responsabilidades lógicas, no módulos ejecutables ni servicios. Base: [DC](adr/0001-approved-baseline.md), [constitución aprobada](../../core/constitution.md), [roadmap](../planning/roadmap.md).
 
 ## Baseline de plataforma aprobada
 
 [DC-011..DC-014](adr/0001-approved-baseline.md) fijan Python 3.12+, `argparse` para la CLI inicial, `unittest` para pruebas iniciales, `pyproject.toml` para empaquetado y Git/filesystem para persistencia. `jsonschema` es el candidato validado para JSON Schema 2020-12; su integración de runtime se revisa en la fase de implementación. JSON es canónico para contratos estructurados; Markdown para documentación; YAML se conserva donde ya exista o una herramienta externa lo requiera. La validación será local y proporcional, con dependencias mínimas y sin CI obligatorio. No se añade servidor web, base de datos, Docker requerido ni infraestructura adicional.
 
-La decisión de licencia pública se difiere hasta después de validar Core mediante Numera MX. SpecForge sigue privado y no tiene autorización de distribución pública. Las decisiones de runtime/formato no implementan módulos ni autorizan iniciar Sprint 002.
+La decisión de licencia pública se difiere hasta después de validar Core mediante Numera MX. SpecForge sigue privado y no tiene autorización de distribución pública. Las decisiones de runtime/formato por sí solas no autorizaron implementación; el Product Owner autorizó Sprint 002 mediante un encargo independiente. La implementación inicial del Context Manager aún requiere revisión arquitectónica.
 
 | Capacidad | Responsabilidad | Entradas → artefactos | Fase |
 |---|---|---|---|
@@ -19,7 +19,7 @@ La decisión de licencia pública se difiere hasta después de validar Core medi
 | AI Resource Governance | Limitar esfuerzo/contexto/reintentos/costo y checkpoint según capacidad observada | Tarea/riesgo/budget/limites → preflight, reporte o escalamiento | Transversal; contrato en [AI Resource Governance](ai-resource-governance.md) |
 | Spec Engine | Relacionar requisitos, criterios y cambio | Brief/ADR → specs | 005 |
 | Sprint Engine | Tareas limitadas, aceptación y checkpoints | Specs → plan/estado | 005 |
-| Context Manager | Persistir/restaurar checkpoint y handoff Git | Docs/commit → checkpoint/handoff | 002 |
+| Context Manager | Persistir/restaurar checkpoint y handoff Git | Docs/commit → checkpoint/handoff | 002 — implementación local inicial; ver [contrato operativo](context-persistence.md) |
 | Progress Tracker | Calcular desde tareas aceptadas/evidencia | Sprint/evidence → reporte | 005 |
 | Skills Registry | Filtrar skills por proyecto/agente/policy | Requisitos/registry → recomendaciones | 006 |
 | MCP Registry | Catálogo de servidores, scopes, approval | Necesidad/candidatos → selección inactiva | 006 |
