@@ -4,10 +4,10 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 
 ## Identity and Git
 
-- Checkpoint: `chk-dc43b5a4d38c` (schema 1.0).
-- Created (UTC): `2026-11-27T23:48:08Z`.
+- Checkpoint: `chk-13cfedd77216` (schema 1.0).
+- Created (UTC): `2026-11-27T23:50:03Z`.
 - Project: `specforge`; repository: `https://github.com/SalvadorAndrade/SpecForge.git`.
-- Branch: `feature/sprint-005-specs-sprints-progress`; context commit: `e5d47e4f4946481057b8666d31d35cab0bddd542`.
+- Branch: `feature/sprint-005-specs-sprints-progress`; context commit: `292d2c27569f43b2d652f7b528efb1c9f83d910b`.
 - Working tree at capture: `clean`.
 - Commit containing this checkpoint is derived from Git after the artifact is committed; it is not embedded here.
 - Persistence: `local`; local revision `1`.
@@ -32,6 +32,7 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 - [passed/command] All 21 packaged JSON schemas passed Draft 2020-12 meta-schema validation; compileall passed. (`src/specforge/schemas`)
 - [informational/artifact] Dogfooding bundle validates; progress reports 100.00 implementation, 100.00 verified, 0.00 accepted, and UNKNOWN global progress. (`docs/operations/sprint-005-dogfooding-bundle.json`)
 - [informational/decision] The Product Owner authorized local implementation, commits, branch publication and a Draft PR; the declaration does not prove human authenticity or effective host permission. (`docs/operations/authorizations/sprint-005-product-owner-approval.md`)
+- [informational/command] G3 evaluated before this checkpoint was refreshed and blocked on independent acceptance plus the previous checkpoint branch context; rerun against this persisted checkpoint before reporting current G3. (`docs/operations/readiness-sprint-005.md`)
 
 ## Changes and unpersisted information
 
@@ -43,11 +44,11 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 
 ## Blockers and pending work
 
-- INDEPENDENT_ARCHITECTURAL_REVIEW — No independent review records exist; accepted progress is 0.00% and G3 cannot authorize close. (owner: Architect / independent reviewer; recovery: Review the published Draft PR and record criterion-specific review evidence.)
-- Create and validate the final Context Engine handoff and checkpoint after commit. (owner: Implementer; phase: S005-10 continuity delivery)
-- Persist delivery evidence, publish the authorized branch, and create or update its Draft PR. (owner: Implementer; phase: S005-10 delivery)
+- No active implementation blockers recorded.
+- Validate this current checkpoint and create the matching handoff, then persist the delivery report and context artifacts. (owner: Implementer; phase: S005-10 continuity delivery)
+- Publish the authorized branch and create or update a Draft PR toward main. (owner: Implementer; phase: S005-10 delivery)
 - Independent architectural review of CA-005-01..CA-005-10; do not self-accept. (owner: Architect / independent reviewer; phase: Sprint 005 acceptance)
-- Cross-conversation ChatGPT recovery and empirical Codex/Claude parity remain unverified per global traceability. (owner: Future independent validation; phase: AC-002 / AC-003 existing assignments)
+- Cross-conversation ChatGPT recovery and empirical Codex/Claude parity remain unverified per global traceability. (owner: Future independent validation; phase: Existing AC-002 / AC-003 assignments)
 
 ## Constraints
 
@@ -59,7 +60,7 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 
 ## Next action
 
-Commit and publish the final delivery evidence with this branch as a Draft PR, verify remote HEAD and continuity, then wait for independent architectural review.
+Verify restore, context-audit and the new handoff after persisting them; then create the delivery report, publish this branch and wait for independent review.
 
 ## Integrity and recovery
 
