@@ -1,0 +1,68 @@
+{
+  "allowed_operations": [],
+  "authorized_scope": [
+    "Prepare the remediation for independent architecture review; the architect may inspect PR #4 and record findings for the Product Owner, without merge, Sprint 003 closure, or Sprint 004 work."
+  ],
+  "blockers": [],
+  "completed": [
+    "H003-01-R1 makes activity-minimum Discovery fields non-waivable; conditional profile-field exceptions require independent review.",
+    "H003-04-R1 separates declared-input fingerprint from effective evaluation identity and includes observed evidence/context digests and validation status.",
+    "83 local tests pass, including CLI, negative waiver, evidence mutation, acceptance evidence and context-reference regressions.",
+    "PR #4 is OPEN Draft toward main at head 76c7bef550a24bf73c274ee13036643d47389f37; the same SHA is on the authorized feature branch."
+  ],
+  "constraints": [
+    "allowed_operations is empty; this handoff conveys no permission.",
+    "Keep PR #4 Draft; no merge, Sprint 003 closure or Sprint 004 start.",
+    "No new dependencies, costs, services, infrastructure, workflows, MCP or public distribution."
+  ],
+  "created_at": "2026-11-27T05:28:31Z",
+  "evidence": [
+    {
+      "reference": "docs/planning/sprints/sprint-003.md",
+      "summary": "Sprint status, reported review acceptance provenance, R1 corrections and test evidence."
+    },
+    {
+      "reference": "tests/test_discovery_readiness.py",
+      "summary": "Regression coverage for the two final corrections."
+    },
+    {
+      "reference": "https://github.com/SalvadorAndrade/SpecForge/pull/4",
+      "summary": "Updated existing Draft PR for independent review."
+    }
+  ],
+  "expires_at": null,
+  "git": {
+    "branch": "feature/sprint-003-discovery-readiness",
+    "context_commit": "76c7bef550a24bf73c274ee13036643d47389f37"
+  },
+  "handoff_id": "hof-df45d6ae31ce",
+  "integrity": {
+    "algorithm": "sha256",
+    "digest": "cccc3d80dbfd2f786dd00e4bf4295fc9d155953790fc621a0c5b5c539a87d19b"
+  },
+  "next_action": "Review the updated PR #4 independently and return findings to the Product Owner; wait for separately authorized changes and do not merge.",
+  "pending": [
+    "Architect to perform final independent review; H003-01-R1 and H003-04-R1 acceptance remains pending.",
+    "PO-reported acceptance of H003-02, H003-03, H003-05, H003-06 and H003-07 is recorded in the Sprint 003 plan; no matching review object was observed in GitHub at initial verification.",
+    "Do not merge or close Sprint 003; do not start Sprint 004.",
+    "Distinct-conversation ChatGPT recovery is not proven; Codex/Claude parity remains for Sprint 006."
+  ],
+  "project": {
+    "id": "specforge",
+    "repository_identity": "https://github.com/SalvadorAndrade/SpecForge.git"
+  },
+  "recipient": {
+    "logical_id": "independent-reviewer",
+    "role": "architect"
+  },
+  "schema_version": "1.1",
+  "sender": {
+    "logical_id": "implementer-session",
+    "role": "implementer"
+  },
+  "source_checkpoint": {
+    "checkpoint_id": "chk-f08ae3725ac1",
+    "sha256": "134186b4be8599e916ad40c59a8edaa9f4f3ec64c866ac3904f9d6cbaa7a44d4"
+  },
+  "task": "Final independent review of H003-01-R1 and H003-04-R1 on PR #4."
+}

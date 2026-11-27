@@ -4,10 +4,10 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 
 ## Identity and Git
 
-- Checkpoint: `chk-00fe0a6ac94d` (schema 1.0).
-- Created (UTC): `2026-11-27T05:24:26Z`.
+- Checkpoint: `chk-f08ae3725ac1` (schema 1.0).
+- Created (UTC): `2026-11-27T05:28:15Z`.
 - Project: `specforge`; repository: `https://github.com/SalvadorAndrade/SpecForge.git`.
-- Branch: `feature/sprint-003-discovery-readiness`; context commit: `5524afe686902477926b3c387c6479abba48f3db`.
+- Branch: `feature/sprint-003-discovery-readiness`; context commit: `76c7bef550a24bf73c274ee13036643d47389f37`.
 - Working tree at capture: `clean`.
 - Commit containing this checkpoint is derived from Git after the artifact is committed; it is not embedded here.
 - Persistence: `local`; local revision `1`.
@@ -16,7 +16,7 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 
 - Session: `sprint-003-r1-final-review`; role: `implementer`.
 - Sprint/task: `S003` / `unspecified`.
-- Objective: Persist H003-01-R1 and H003-04-R1 corrections and their validation evidence for independent final review of PR #4.
+- Objective: Persist H003-01-R1 and H003-04-R1 corrections, current review provenance, and validation evidence for independent final review of PR #4.
 
 ## Authorized scope and references
 
@@ -34,8 +34,8 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 - [passed/test] Evidence mutation regression preserves the declared-input fingerprint, changes the observed SHA-256 and effective evaluation ID, and prevents READY; context and acceptance evidence digests/statuses are also asserted. (`tests/test_discovery_readiness.py`)
 - [passed/command] compileall, relative Markdown link validation for three changed documents, and git diff --check passed. (`src/specforge/readiness.py`)
 - [passed/command] Changed-line scan found no credential patterns or personal absolute paths; no dependencies, workflows, or infrastructure were added. (`docs/planning/sprints/sprint-003.md`)
-- [informational/review] At https://github.com/SalvadorAndrade/SpecForge/pull/4, Product Owner reports H003-02, H003-03, H003-05, H003-06 and H003-07 accepted in second review. H003-01-R1 and H003-04-R1 await final independent review; no matching GitHub review object was present at initial verification.
-- [passed/artifact] Commit 5524afe is published on the authorized feature branch; https://github.com/SalvadorAndrade/SpecForge/pull/4 remains OPEN as Draft toward main.
+- [informational/review] Product Owner reports H003-02, H003-03, H003-05, H003-06 and H003-07 accepted in second review. The plan records this attribution; no matching GitHub review object was present at initial verification. H003-01-R1 and H003-04-R1 await final independent review.
+- [passed/artifact] PR #4 is OPEN Draft toward main at head 76c7bef550a24bf73c274ee13036643d47389f37 on the authorized feature branch.
 
 ## Changes and unpersisted information
 
@@ -45,7 +45,7 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 - `tests/test_discovery_readiness.py` — Add field-waiver, conditional-review, CLI, evidence-mutation and context/acceptance observation regressions.
 - `docs/architecture/discovery-readiness.md` — Document non-waivable fields and declared versus observed evaluation identity.
 - `docs/operations/discovery-readiness.md` — Document exception handling and effective evaluation identity behavior.
-- `docs/planning/sprints/sprint-003.md` — Record PO-reported second-review decisions, R1 evidence, 83-test result and pending independent review.
+- `docs/planning/sprints/sprint-003.md` — Record PO-reported second-review acceptances, R1 evidence, 83-test result and pending independent review.
 
 ## Blockers and pending work
 
