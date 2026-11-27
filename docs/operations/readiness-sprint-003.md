@@ -1,6 +1,6 @@
 # Manual readiness — Sprint 003
 
-Status: `READY_FOR_SPRINT_003_IMPLEMENTATION` for the scope in the Product Owner's Sprint 003 kickoff brief. This is a one-sprint manual assessment, not the general SpecForge readiness engine and not a change to global `framework.yaml` readiness (`implementation: blocked`). Recorded on `feature/sprint-003-discovery-readiness` before functional implementation, from synchronized `main` at `61bf911c79044437d64f04852c0e14c0696c92d4`.
+Historical initial gate: `READY_FOR_SPRINT_003_IMPLEMENTATION` for the scope in the Product Owner's Sprint 003 kickoff brief. This was a one-sprint manual assessment, not the general SpecForge readiness engine and not a change to global `framework.yaml` readiness (`implementation: blocked`). It was recorded on `feature/sprint-003-discovery-readiness` before functional implementation, from synchronized `main` at `61bf911c79044437d64f04852c0e14c0696c92d4`.
 
 | Readiness prerequisite | Evidence and decision | Result |
 |---|---|---|
@@ -19,4 +19,4 @@ Status: `READY_FOR_SPRINT_003_IMPLEMENTATION` for the scope in the Product Owner
 
 The installed `jsonschema==4.26.0` `FormatChecker` did not register `uri`. Sprint 003 added an explicit RFC 3986 syntax checker using only the standard library and registered it with the shared checker. Tests reject relative references, invalid schemes, spaces, malformed percent escapes and invalid IPv6 literals; canonical schema validation asserts URI format rather than treating it as an annotation. No package was installed or added to `pyproject.toml` or the lock. The checker performs no network lookup or safety/authenticity claim.
 
-This assessment authorizes only the manually scoped Sprint 003 work already specified by the Product Owner. A `READY` result is not a permission grant, does not unblock the global framework, and does not authorize merge or Sprint 004.
+At the time it was recorded, this assessment covered only the manually scoped Sprint 003 implementation; a `READY` result did not grant permissions, unblock the global framework, authorize merge, or authorize Sprint 004. A separate explicit Product Owner authorization later permitted conditional closure and squash merge of PR #4. The final merge and continuity evidence is in [Sprint 003 closure evidence](sprint-003-delivery-evidence.md). Global implementation readiness remains blocked; Sprint 004 remains unstarted and unplanned by this closure.

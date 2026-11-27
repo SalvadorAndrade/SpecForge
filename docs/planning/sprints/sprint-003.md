@@ -1,6 +1,6 @@
 # Sprint 003 — Discovery & Readiness Gate
 
-Status: `ACTIVE — PRE-MERGE ACCEPTANCE RECORDED (95%)`. The Product Owner reports that the architect accepted H003-01..H003-07 and CA-003-01..CA-003-09 on audited HEAD `301ab72ebfc8fff1c24ef3991d6047f59cffe4f5`. The Product Owner explicitly authorized closure and squash merge of PR #4, conditional on final continuity validation. Sprint 003 remains active until the merge and post-merge continuity evidence are verified; CA-003-10 is conditional. Global `framework.yaml` readiness remains `implementation: blocked`. Sprint 004 is not authorized, planned, or started. See [Sprint 003 closure evidence](../../operations/sprint-003-delivery-evidence.md).
+Status: `ACTIVE — POST-MERGE CONTINUITY VALIDATION`. PR #4 was squash-merged by explicit Product Owner authorization at `287f31a50fa88c4528dbc979af2bfb292fa062e1`. The architect's 95% weighted acceptance of H003-01..H003-07 and CA-003-01..CA-003-09 on audited HEAD `301ab72ebfc8fff1c24ef3991d6047f59cffe4f5` was reported by the Product Owner. CA-003-10 remains conditional on final main checkpoint, handoff and recovery checks. Global `framework.yaml` readiness remains `implementation: blocked`. Sprint 004 has not started and is not planned in this closure.
 
 ## Baseline and scope
 
@@ -47,7 +47,7 @@ Global AC-001..AC-011 remain in force. Sprint 003 implementation of AC-004 requi
 
 ## Architecture remediation H003-01..H003-07
 
-This remediation continued the existing Sprint 003 scope on PR #4. It did not create new weighted sprint tasks or change the original S003/CA-003 weights. The architect's independent acceptance on audited HEAD `301ab72ebfc8fff1c24ef3991d6047f59cffe4f5` is reported by the Product Owner; the acceptance record and synthetic continuity evidence are in [Sprint 003 closure evidence](../../operations/sprint-003-delivery-evidence.md). Closure remains conditional on the authorized squash merge and post-merge validation.
+This remediation continued the existing Sprint 003 scope on PR #4. It did not create new weighted sprint tasks or change the original S003/CA-003 weights. The architect's independent acceptance on audited HEAD `301ab72ebfc8fff1c24ef3991d6047f59cffe4f5` is reported by the Product Owner; the acceptance record and synthetic continuity evidence are in [Sprint 003 closure evidence](../../operations/sprint-003-delivery-evidence.md). The effective closure record will be finalized after post-merge recovery passes.
 
 | Finding | Remediation evidence required | Current implementation record |
 |---|---|---|
@@ -80,7 +80,7 @@ The entries below track evidence prepared by the implementer; they do not record
 | CA-003-07 | Context Engine restore integration and stale/relevant-reference regressions without a second persistence source | Architecturally accepted on audited HEAD `301ab72ebfc8fff1c24ef3991d6047f59cffe4f5`; verdict reported by PO |
 | CA-003-08 | Structured readiness CLI, project-confined acceptance catalog option and existing command compatibility tests | Architecturally accepted on audited HEAD `301ab72ebfc8fff1c24ef3991d6047f59cffe4f5`; verdict reported by PO |
 | CA-003-09 | Full local unittest suite including not-applicable bypass and evidence-observation identity regressions on synthetic repositories | Architecturally accepted on audited HEAD `301ab72ebfc8fff1c24ef3991d6047f59cffe4f5`; verdict reported by PO |
-| CA-003-10 | CACCP, operations/architecture docs, branch checkpoint and handoff; post-merge recovery and final closure evidence | Conditional; requires successful authorized merge and post-merge continuity validation |
+| CA-003-10 | CACCP, operations/architecture docs, branch checkpoint and handoff; post-merge recovery and final closure evidence | Conditional; post-merge final continuity validation is in progress |
 
 ## Risks and controls
 
@@ -95,8 +95,8 @@ The entries below track evidence prepared by the implementer; they do not record
 | Dimension | Initial state | Rule |
 |---|---|---|
 | Implementation | 100% implementation evidence recorded for S003-01..S003-10 on the feature branch | Weighted task evidence only; this is implementation progress, not sprint closure |
-| Validation | Previous checkpoint: 80 tests. Targeted corrections: full `.venv/bin/python -m unittest discover -s tests` ran 83 tests, 0 failed, 0 skipped on Python 3.12.13 with existing `jsonschema==4.26.0`; focused acceptance-observation regression and `compileall` passed. Relative Markdown links in 3 changed documents and `git diff --check` passed; changed-file secret/personal-path scan found no matches | Earlier 73/80-test results remain historical evidence; latest 83-test and listed checks were executed for this remediation; no dependency installed |
-| Independent acceptance | 95% weighted architectural acceptance reported by PO on audited HEAD `301ab72ebfc8fff1c24ef3991d6047f59cffe4f5`; CA-003-10 conditional | Architect acceptance is attributed as PO-reported because no GitHub PR review object was returned by the review API. CA-003-10 can be satisfied only by the post-merge continuity evidence; this is not yet sprint closure |
+| Validation | Previous checkpoint: 80 tests. Targeted corrections: full `.venv/bin/python -m unittest discover -s tests` ran 83 tests, 0 failed, 0 skipped on Python 3.12.13 with existing `jsonschema==4.26.0`; the suite was re-executed before closure with the same result. Synthetic squash continuity passed; final main restore, audit, handoff, pointer and history checks are in progress | No dependency installed; additional spend USD 0 |
+| Independent acceptance | 95% weighted architectural acceptance reported by PO on audited HEAD `301ab72ebfc8fff1c24ef3991d6047f59cffe4f5`; CA-003-10 conditional | Architect acceptance is attributed as PO-reported because GitHub returned no submitted review object; implementation acceptance and verification evidence are recorded separately |
 | Blockers | No implementation blocker identified | The built-in URI checker lacked a `uri` format; the project registered and tested a strict standard-library checker without adding dependencies. Approval authenticity/effective platform permission remain explicitly unverified by design. |
 
 Dogfooding on the SpecForge repository with synthetic fixtures: incomplete G0 returned `BLOCKED` (exit 5); the sufficiently prepared automation `local_read` profile returned G0/G1/G2 `READY`; all reports kept authorization false and permissions unchecked. `manifest validate` returned `VALID` for the structurally and semantically valid discovery fixture; requesting G3 returned `BLOCKED` / `NOT_IMPLEMENTED`. Approved-component fixtures return G1 `NEEDS_REVIEW` because unsigned actor authenticity cannot be verified. The latest checkpoint and handoff for this R1 delivery are generated by the CLI and stored as immutable history; their identifiers, digest and post-persistence restore/audit results are recorded in the updated PR #4 description.

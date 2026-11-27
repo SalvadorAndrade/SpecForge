@@ -38,6 +38,7 @@ The authorized merge completed; the final checkpoint, handoff and post-merge rea
 - On post-merge `main`, checkpoint `chk-784856bbacb4` (context commit `fef5ecbdd2bd6c9c4ce10a829402be83f775edad`) returned `STALE`; restore and historical audit both included `COMMIT_NOT_ANCESTOR`. `git merge-base --is-ancestor` returned false; the original context commit object remains present. No ancestry rule was changed.
 - Comparing the merge result to pre-merge `main` `61bf911c79044437d64f04852c0e14c0696c92d4` showed context checkpoint/handoff history added, only the current pointer modified, and no existing checkpoint or handoff artifact modified.
 - The full local 83-test suite passed before merge; the corrected synthetic continuity scenario passed as recorded above.
+- A transition checkpoint `chk-8c04ae0e0829` (SHA-256 `fd6e25f786fe266cb78962e30822f49c8da84d6dad4a8c23ff3e1527fce223fc`, context commit `efa4754e40107f48bb68ef5e4546e7a8ea22af4a`, containing commit `45a33b922304ef314ea10c810d36c008b7fbfba7`) was created from clean `main` while closure remained pending. After committing it, restore and context-audit returned `READY`, pointer digest verified, zero issues, and a clean tree. This transition artifact is preserved as history; final closure artifacts will supersede it.
 - Post-merge final checkpoint and pointer digest: pending.
 - Post-merge handoff: pending.
 - Final restore, context-audit, handoff, hashes and clean remote synchronization: pending.
