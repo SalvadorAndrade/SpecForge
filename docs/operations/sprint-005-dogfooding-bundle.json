@@ -1,14 +1,14 @@
 {
   "acceptance_catalog": {
-    "catalog_revision": 1,
+    "catalog_revision": 2,
     "criteria": [
       {
         "applicability": "applicable",
         "evidence": [
           {
             "path": "docs/planning/sprints/sprint-005.md",
-            "sha256": "26e760771c664455d80669c639277385b03e7e5da3d6e4a308b0298450dfb46c",
-            "source_commit": "14a86c2376afa48cccaf72e9fbe2a82b5b2c8f05"
+            "sha256": "fd7dab845ff581f84cc4b775fd3382b1e01450ef2bba960f798bfacc502194c2",
+            "source_commit": "e5d47e4f4946481057b8666d31d35cab0bddd542"
           }
         ],
         "id": "CA-005-01",
@@ -29,8 +29,8 @@
         "evidence": [
           {
             "path": "docs/planning/sprints/sprint-005.md",
-            "sha256": "26e760771c664455d80669c639277385b03e7e5da3d6e4a308b0298450dfb46c",
-            "source_commit": "14a86c2376afa48cccaf72e9fbe2a82b5b2c8f05"
+            "sha256": "fd7dab845ff581f84cc4b775fd3382b1e01450ef2bba960f798bfacc502194c2",
+            "source_commit": "e5d47e4f4946481057b8666d31d35cab0bddd542"
           }
         ],
         "id": "CA-005-02",
@@ -51,8 +51,8 @@
         "evidence": [
           {
             "path": "docs/planning/sprints/sprint-005.md",
-            "sha256": "26e760771c664455d80669c639277385b03e7e5da3d6e4a308b0298450dfb46c",
-            "source_commit": "14a86c2376afa48cccaf72e9fbe2a82b5b2c8f05"
+            "sha256": "fd7dab845ff581f84cc4b775fd3382b1e01450ef2bba960f798bfacc502194c2",
+            "source_commit": "e5d47e4f4946481057b8666d31d35cab0bddd542"
           }
         ],
         "id": "CA-005-03",
@@ -73,8 +73,8 @@
         "evidence": [
           {
             "path": "docs/planning/sprints/sprint-005.md",
-            "sha256": "26e760771c664455d80669c639277385b03e7e5da3d6e4a308b0298450dfb46c",
-            "source_commit": "14a86c2376afa48cccaf72e9fbe2a82b5b2c8f05"
+            "sha256": "fd7dab845ff581f84cc4b775fd3382b1e01450ef2bba960f798bfacc502194c2",
+            "source_commit": "e5d47e4f4946481057b8666d31d35cab0bddd542"
           }
         ],
         "id": "CA-005-04",
@@ -95,8 +95,8 @@
         "evidence": [
           {
             "path": "docs/planning/sprints/sprint-005.md",
-            "sha256": "26e760771c664455d80669c639277385b03e7e5da3d6e4a308b0298450dfb46c",
-            "source_commit": "14a86c2376afa48cccaf72e9fbe2a82b5b2c8f05"
+            "sha256": "fd7dab845ff581f84cc4b775fd3382b1e01450ef2bba960f798bfacc502194c2",
+            "source_commit": "e5d47e4f4946481057b8666d31d35cab0bddd542"
           }
         ],
         "id": "CA-005-05",
@@ -117,8 +117,8 @@
         "evidence": [
           {
             "path": "docs/planning/sprints/sprint-005.md",
-            "sha256": "26e760771c664455d80669c639277385b03e7e5da3d6e4a308b0298450dfb46c",
-            "source_commit": "14a86c2376afa48cccaf72e9fbe2a82b5b2c8f05"
+            "sha256": "fd7dab845ff581f84cc4b775fd3382b1e01450ef2bba960f798bfacc502194c2",
+            "source_commit": "e5d47e4f4946481057b8666d31d35cab0bddd542"
           }
         ],
         "id": "CA-005-06",
@@ -139,8 +139,8 @@
         "evidence": [
           {
             "path": "docs/planning/sprints/sprint-005.md",
-            "sha256": "26e760771c664455d80669c639277385b03e7e5da3d6e4a308b0298450dfb46c",
-            "source_commit": "14a86c2376afa48cccaf72e9fbe2a82b5b2c8f05"
+            "sha256": "fd7dab845ff581f84cc4b775fd3382b1e01450ef2bba960f798bfacc502194c2",
+            "source_commit": "e5d47e4f4946481057b8666d31d35cab0bddd542"
           }
         ],
         "id": "CA-005-07",
@@ -161,8 +161,8 @@
         "evidence": [
           {
             "path": "docs/planning/sprints/sprint-005.md",
-            "sha256": "26e760771c664455d80669c639277385b03e7e5da3d6e4a308b0298450dfb46c",
-            "source_commit": "14a86c2376afa48cccaf72e9fbe2a82b5b2c8f05"
+            "sha256": "fd7dab845ff581f84cc4b775fd3382b1e01450ef2bba960f798bfacc502194c2",
+            "source_commit": "e5d47e4f4946481057b8666d31d35cab0bddd542"
           }
         ],
         "id": "CA-005-08",
@@ -183,8 +183,8 @@
         "evidence": [
           {
             "path": "docs/planning/sprints/sprint-005.md",
-            "sha256": "26e760771c664455d80669c639277385b03e7e5da3d6e4a308b0298450dfb46c",
-            "source_commit": "14a86c2376afa48cccaf72e9fbe2a82b5b2c8f05"
+            "sha256": "fd7dab845ff581f84cc4b775fd3382b1e01450ef2bba960f798bfacc502194c2",
+            "source_commit": "e5d47e4f4946481057b8666d31d35cab0bddd542"
           }
         ],
         "id": "CA-005-09",
@@ -205,8 +205,8 @@
         "evidence": [
           {
             "path": "docs/planning/sprints/sprint-005.md",
-            "sha256": "26e760771c664455d80669c639277385b03e7e5da3d6e4a308b0298450dfb46c",
-            "source_commit": "14a86c2376afa48cccaf72e9fbe2a82b5b2c8f05"
+            "sha256": "fd7dab845ff581f84cc4b775fd3382b1e01450ef2bba960f798bfacc502194c2",
+            "source_commit": "e5d47e4f4946481057b8666d31d35cab0bddd542"
           }
         ],
         "id": "CA-005-10",
@@ -229,6 +229,7 @@
     },
     "schema_version": "1.1.0"
   },
+  "acceptance_catalog_path": ".specforge/records/acceptance/acceptance-r2.json",
   "evaluated_at": "2026-11-27T23:38:47Z",
   "evidence": [
     {
