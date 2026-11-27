@@ -2,7 +2,7 @@
 
 AI-native, spec-driven software engineering framework for reusable project initialization with Claude Code and Codex.
 
-**Status:** private, pre-alpha. Sprint 002 implements the first local context-persistence CLI on `feature/sprint-002-context-engine`; independent architecture acceptance and the Draft PR review are pending. The general SpecForge framework, readiness engine and slash commands remain unimplemented.
+**Status:** private, pre-alpha. Sprint 002's implementation received 95% weighted architectural acceptance; its authorized squash merge and post-merge continuity validation are in progress through PR #3. The general SpecForge framework, readiness engine and slash commands remain unimplemented.
 
 ## Purpose and audience
 For solo developers, founders, architects and small teams who want repeatable, cost-aware development without rebuilding authentication, deployment, documentation or agent workflows for every product. Supports SaaS, internal systems, websites, APIs, mobile apps and libraries; no mandatory language or cloud provider.
@@ -67,4 +67,4 @@ The remaining framework command syntax and adapter capabilities remain documenta
 Git is authoritative; session memory is replaceable. No coding before applicable gates pass. Progress is weighted and evidence-based. Agent roles are configurable. CI/CD complexity and cost must match risk and maturity. Reuse before build. Local-first capability; remote memory and vector search are optional. No secrets in Git. No paid services or production changes without approval.
 
 ## Roadmap and continuity
-See [official roadmap](docs/planning/roadmap.md), [approved decisions](docs/architecture/adr/0001-approved-baseline.md), [Sprint 002 plan](docs/planning/sprints/sprint-002.md) and the generated [checkpoint](docs/operations/checkpoint.md). Sprint 002 remains subject to independent architecture review. Public license selection is deferred until after Core validation via Numera MX; the repository is private and public distribution is not authorized.
+See [official roadmap](docs/planning/roadmap.md), [approved decisions](docs/architecture/adr/0001-approved-baseline.md), [Sprint 002 plan](docs/planning/sprints/sprint-002.md) and the generated [checkpoint](docs/operations/checkpoint.md). Sprint 002 closure remains conditional on the post-merge continuity evidence. Sprint 003 has not started, global implementation readiness remains blocked, and public distribution is not authorized.

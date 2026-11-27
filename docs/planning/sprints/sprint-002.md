@@ -1,6 +1,6 @@
 # Sprint 002 — Context Persistence Engine
 
-Status: authorized for local implementation by the Product Owner's Sprint 002 brief. Manual sprint-specific readiness is recorded in [readiness-sprint-002.md](../../operations/readiness-sprint-002.md). Global `framework.yaml` readiness remains `implementation: blocked`; this sprint does not implement or claim the general readiness engine. No Sprint 003 work, merge or Sprint 002 closure is authorized here.
+Status: implementation received 95% weighted architectural acceptance on audited commit `56f4830be7d546c842f8487aaf86eaaeaca91605`. The Product Owner's current brief explicitly authorizes the squash merge and Sprint 002 closure, conditional on the synthetic and post-merge continuity validations. Before merge, Sprint 002 remains active; closure becomes effective only after the post-merge evidence passes. Manual sprint-specific readiness is recorded in [readiness-sprint-002.md](../../operations/readiness-sprint-002.md). Global `framework.yaml` readiness remains `implementation: blocked`; Sprint 003 is not started.
 
 ## Goal and boundaries
 
@@ -19,7 +19,7 @@ Weights are fixed before implementation and total 100%.
 | S002-01 | Minimal Python package — 5% | Manual readiness | `src/specforge` package, `pyproject.toml`, Python minimum, version, entry point, local isolated install and `python -m specforge`; no public publication. |
 | S002-02 | Minimal CLI — 5% | S002-01 | Stable help/version/commands, human and JSON output, documented argument/error behavior, and tests for valid/invalid invocations. |
 | S002-03 | Checkpoint contract — 10% | None; implementation uses S002-01 | Versioned JSON Schema, docs, valid/invalid fixtures; explicit IDs/references, source context commit, saved artifact revision and no containing-commit self-reference. |
-| S002-04 | Handoff contract — 10% | S002-03 | Versioned JSON Schema, docs and valid/invalid fixtures; neutral sender/recipient, scope/authorization references and verified source checkpoint. |
+| S002-04 | Handoff contract — 10% | S002-03 | Versioned JSON Schema, docs and fixtures; neutral sender/recipient, scope/authorization references and verified source checkpoint. |
 | S002-05 | Git Inspector — 15% | S002-01 | Safe argv-only subprocess calls, timeouts, NUL-safe status parsing, sanitized repository identity and tests for clean/dirty/staged/untracked/branch/detached/invalid refs. Read-only. |
 | S002-06 | Checkpoint persistence — 15% | S002-01, 03, 05 | Immutable history and current pointer, validated inputs, confinement, collision and concurrent-write handling, atomic single-file writes where supported, interruption/recovery tests. No implicit Git commit/push. |
 | S002-07 | Restore Engine — 15% | S002-03, 05, 06 | New-process restore of current/historical checkpoint; schema/project/Git/doc/evidence/dirty-state checks; `READY`, `NEEDS_REVIEW`, `STALE` or `BLOCKED`; no rollback. |
@@ -48,31 +48,31 @@ Implementation artifacts/evidence are tracked separately from validation and ind
 
 | Task | Weight | Implementation evidence | Validation evidence | Independent acceptance |
 |---|---:|---|---|---|
-| S002-01 | 5% | `src/specforge`, `pyproject.toml`, pinned environment and entry point | Python 3.12.13 editable install, import and module invocation | Pending |
-| S002-02 | 5% | CLI, human/JSON output and documented exit codes | Help/version, commands, valid/invalid inputs in unittest | Pending |
-| S002-03 | 10% | Versioned checkpoint JSON Schema, docs and positive/negative fixtures | Meta-schema and fixture validation; non-self-referential commit model | Pending |
-| S002-04 | 10% | Versioned neutral handoff schema v1.1 plus v1.0 legacy support, integrity docs and fixtures | Schema/meta-schema, digest tampering, operation scope and expiry regressions | Pending |
-| S002-05 | 15% | Read-only Git Inspector, porcelain v2 `-z`, remote redaction | Synthetic branch/staged/unstaged/untracked/rename/detached/ancestry cases | Pending |
-| S002-06 | 15% | Immutable history, digest pointer, operation journal, lock, path confinement and generated Markdown | History, pointer and Markdown failure; recovery; current/history/orphan and dirty context-store regressions | Pending |
-| S002-07 | 15% | Read-only restore and four status classifications | Separate-process restore, commit/branch/dirty/reference checks | Pending |
-| S002-08 | 10% | Deterministic context/handoff audit | Historical/expired handoffs, historical checkpoint selection, selected artifact vs actual pointer state, changed/unrelated evidence and incomplete operations | Pending |
-| S002-09 | 10% | Explicit immutable handoff create/read; v1.1 integrity and expiry enforcement; no agent launch or permission grant | Separate-process consume, stale/expired/scope/source/content-digest rejection | Pending |
-| S002-10 | 5% | Synthetic integration evidence plus first live SpecForge checkpoint and sample handoff; six review findings remediated | 54 passed, 0 failed, 0 skipped; original 45 plus nine regressions; final checkpoint/handoff restore and audit plus delivery scans verified | Pending |
+| S002-01 | 5% | `src/specforge`, `pyproject.toml`, pinned environment and entry point | Python 3.12.13 editable install, import and module invocation | Accepted by architecture |
+| S002-02 | 5% | CLI, human/JSON output and documented exit codes | Help/version, commands, valid/invalid inputs in unittest | Accepted by architecture |
+| S002-03 | 10% | Versioned checkpoint JSON Schema, docs and positive/negative fixtures | Meta-schema and fixture validation; non-self-referential commit model | Accepted by architecture |
+| S002-04 | 10% | Versioned neutral handoff schema v1.1 plus v1.0 legacy support, integrity docs and fixtures | Schema/meta-schema, digest tampering, operation scope and expiry regressions | Accepted by architecture |
+| S002-05 | 15% | Read-only Git Inspector, porcelain v2 `-z`, remote redaction | Synthetic branch/staged/unstaged/untracked/rename/detached/ancestry cases | Accepted by architecture |
+| S002-06 | 15% | Immutable history, digest pointer, operation journal, lock, path confinement and generated Markdown | History, pointer and Markdown failure; recovery; current/history/orphan and dirty context-store regressions | Accepted by architecture |
+| S002-07 | 15% | Read-only restore and four status classifications | Separate-process restore, commit/branch/dirty/reference checks | Accepted by architecture |
+| S002-08 | 10% | Deterministic context/handoff audit | Historical/expired handoffs, historical checkpoint selection, selected artifact vs actual pointer state, changed/unrelated evidence and incomplete operations | Accepted by architecture |
+| S002-09 | 10% | Explicit immutable handoff create/read; v1.1 integrity and expiry enforcement; no agent launch or permission grant | Separate-process consume, stale/expired/scope/source/content-digest rejection | Accepted by architecture |
+| S002-10 | 5% | Synthetic integration evidence plus first live SpecForge checkpoint and sample handoff; six review findings remediated | 54 passed, 0 failed, 0 skipped; original 45 plus nine regressions; final checkpoint/handoff restore and audit plus delivery scans verified | Conditional: closure evidence required after merge |
 
 | Criterion | Current evidence state | Independent acceptance |
 |---|---|---|
-| CA-002-01 | Local Python 3.12.13 install/import and `python -m specforge` pass | Pending |
-| CA-002-02 | CLI help/version/errors and structured outputs tested | Pending |
-| CA-002-03 | Schema/fixtures and three distinct Git/persistence revisions documented | Pending |
-| CA-002-04 | v1.1 schema/fixture, content digest, source digest, dual-scope and operation-expiry checks tested; v1.0 is explicitly unverified | Pending |
-| CA-002-05 | Synthetic Git states, unusual paths, detached head and credential redaction tested | Pending |
-| CA-002-06 | Storage collision, journaled history/pointer/Markdown failures, recovery, pointer consistency, valid history/orphan classification, dirty context files, traversal and symlink tested | Pending |
-| CA-002-07 | New-process restore passes and does not mutate Git/files | Pending |
-| CA-002-08 | Historical/expired handoffs do not block a newer checkpoint; historic selection reports selected artifact and actual current pointer separately | Pending |
-| CA-002-09 | Second-process handoff validation, content mutation, dual-scope and expiry rejection cases pass | Pending |
-| CA-002-10 | 54 tests pass, retaining the previous 45; final remediation checkpoint/handoff are committed and post-commit restore/audit and delivery scans pass | Pending |
+| CA-002-01 | Local Python 3.12.13 install/import and `python -m specforge` pass | Accepted by architecture |
+| CA-002-02 | CLI help/version/errors and structured outputs tested | Accepted by architecture |
+| CA-002-03 | Schema/fixtures and three distinct Git/persistence revisions documented | Accepted by architecture |
+| CA-002-04 | v1.1 schema/fixture, content digest, source digest, dual-scope and operation-expiry checks tested; v1.0 is explicitly unverified | Accepted by architecture |
+| CA-002-05 | Synthetic Git states, unusual paths, detached head and credential redaction tested | Accepted by architecture |
+| CA-002-06 | Storage collision, journaled history/pointer/Markdown failures, recovery, pointer consistency, valid history/orphan classification, dirty context files, traversal and symlink tested | Accepted by architecture |
+| CA-002-07 | New-process restore passes and does not mutate Git/files | Accepted by architecture |
+| CA-002-08 | Historical/expired handoffs do not block a newer checkpoint; historic selection reports selected artifact and actual current pointer separately | Accepted by architecture |
+| CA-002-09 | Second-process handoff validation, content mutation, dual-scope and expiry rejection cases pass | Accepted by architecture |
+| CA-002-10 | 54 tests pass, retaining the previous 45; final remediation checkpoint/handoff are committed and post-commit restore/audit and delivery scans pass | Conditional: post-merge continuity and final closure evidence required |
 
-Sprint 002 stays `active` until independent review and the Product Owner's later closure decision. The cross-conversation ChatGPT proof and Codex/Claude empirical parity remain untested; they are not claimed complete here.
+Architectural acceptance is 95% and covers H-01..H-06 and CA-002-01..CA-002-09 on the audited feature commit. The synthetic squash continuity scenario passed before the real merge: the pre-squash feature checkpoint correctly classified `STALE` (`COMMIT_NOT_ANCESTOR`), and a new checkpoint on synthetic `main` restored and audited `READY`; previous checkpoint and handoff bytes remained unchanged. The real PR merge and post-merge continuity proof are pending at this pre-merge checkpoint. Cross-conversation ChatGPT recovery and Codex/Claude empirical parity remain independent validations for later phases and are not claimed complete.
 
 ## Data and persistence decisions
 
