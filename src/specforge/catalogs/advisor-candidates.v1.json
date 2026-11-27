@@ -1065,7 +1065,12 @@
         "License presence is not legal advice and does not cover dependencies or linked services."
       ],
       "confidence": 1.0,
-      "observed_on": "2026-11-27"
+      "observed_on": "2026-11-27",
+      "dimension": "license",
+      "subject_id": "starter-wasp-open-saas",
+      "supports": [
+        "dimension:license"
+      ]
     },
     {
       "id": "wasp-stack",
@@ -1121,7 +1126,12 @@
         "License presence is not legal advice and does not cover dependencies or linked services."
       ],
       "confidence": 1.0,
-      "observed_on": "2026-11-27"
+      "observed_on": "2026-11-27",
+      "dimension": "license",
+      "subject_id": "starter-nextjs-saas",
+      "supports": [
+        "dimension:license"
+      ]
     },
     {
       "id": "nextjs-stack",
@@ -1261,7 +1271,12 @@
         "License presence is not legal advice and does not cover dependencies or linked services."
       ],
       "confidence": 1.0,
-      "observed_on": "2026-11-27"
+      "observed_on": "2026-11-27",
+      "dimension": "license",
+      "subject_id": "starter-fastapi-full-stack",
+      "supports": [
+        "dimension:license"
+      ]
     },
     {
       "id": "fastapi-stack",

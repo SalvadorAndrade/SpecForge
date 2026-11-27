@@ -286,6 +286,7 @@
         },
         "dimension": {
           "enum": [
+            "general",
             "license",
             "security",
             "cost",

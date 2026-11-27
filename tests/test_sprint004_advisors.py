@@ -5,10 +5,11 @@ import hashlib
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
 from jsonschema import Draft202012Validator
 
-from specforge.advisors import evaluate_advice, load_candidate_catalog, validate_candidate_catalog
+from specforge.advisors import _result_evidence_errors, _score_candidate, evaluate_advice, load_candidate_catalog, validate_candidate_catalog
 from specforge.contracts import packaged_schema
 from specforge.governance import audit_cicd, estimate_cicd, plan_ai
 
@@ -22,13 +23,50 @@ def load(name):
 def add_synthetic_component_facts(assessment, component_ids):
     catalog, _ = load_candidate_catalog()
     candidates = {item["id"]: item for item in catalog["candidates"]}
-    assessment["evidence"] = [item for item in assessment["evidence"] if not item.get("dimension")]
+    assessment["evidence"] = [item for item in assessment["evidence"] if item.get("id", "").endswith("-assessment") or not item.get("dimension")]
+    for item in assessment["evidence"]:
+        if item.get("state") == "synthetic":
+            item["subject_id"] = assessment["candidate_id"]
     for candidate_id in component_ids:
         candidate = candidates[candidate_id]
-        for dimension, value in candidate["attributes"].items():
+        for dimension in ("compatibility", "license", "security", "cost", "version", "maintenance", "dependencies"):
+            value = candidate["attributes"].get(dimension)
             if value != "UNKNOWN":
                 continue
-            assessment["evidence"].append({"id": f"fixture-{candidate_id}-dimension-{dimension}", "claim": f"Synthetic-only {dimension} scenario.", "value": "synthetic scoped evaluation", "state": "synthetic", "source": None, "observed_on": "2026-11-27", "revision": "fixture-v1", "validity": "synthetic_fixture", "limitations": ["Synthetic evaluation only."], "confidence": None, "dimension": dimension, "subject_id": candidate_id, "supports": [f"dimension:{dimension}"]})
+            values = {"license": "MIT", "security": "no_known_findings", "cost": {"amount": "0", "currency": "USD"}, "compatibility": "compatible", "version": "1.0.0", "maintenance": "active", "dependencies": []}
+            assessment["evidence"].append({"id": f"fixture-{candidate_id}-dimension-{dimension}", "claim": f"Synthetic-only {dimension} scenario.", "value": values[dimension], "state": "synthetic", "source": None, "observed_on": "2026-11-27", "revision": "fixture-v1", "validity": "synthetic_fixture", "limitations": ["Synthetic evaluation only."], "confidence": None, "dimension": dimension, "subject_id": candidate_id, "supports": [f"dimension:{dimension}"]})
+
+
+def synthetic_pair_evidence(candidate, pair):
+    item = next(item for item in candidate["evidence"] if item.get("dimension") == "compatibility" and item.get("subject_id") in pair)
+    support = "compatibility:" + "+".join(sorted(pair))
+    if support not in item["supports"]:
+        item["supports"].append(support)
+    return item["id"]
+
+
+def write_discovery_projection(root, data, *, canonical_risk="moderate", projected_risk=None, reference_exists=True):
+    project_dir = root / "project"
+    project_dir.mkdir(exist_ok=True)
+    discovery_ref = "project/discovery.json"
+    discovery = {"schema_version": "1.0.0", "project": {"id": "synthetic-cicd-fixture", "type": "automation", "maturity": "mvp", "risk_classification": canonical_risk}}
+    discovery_raw = json.dumps(discovery, ensure_ascii=False, indent=2).encode()
+    if reference_exists:
+        (project_dir / "discovery.json").write_bytes(discovery_raw)
+    data["context"].update(simulation=False, project_id="synthetic-cicd-fixture", project_type="automation", maturity="mvp", risk="moderate", activity="implementation", sensitive_activities=["payments"], discovery_reference=discovery_ref, projection_reference="project/projection.json")
+    source_digest = hashlib.sha256(discovery_raw).hexdigest()
+    projection = {
+        "schema_version": "1.0.0",
+        "project": {"id": "synthetic-cicd-fixture", "type": "automation", "maturity": "mvp", "risk": projected_risk or data["context"]["risk"]},
+        "activity": data["context"]["activity"],
+        "sensitive_activities": list(data["context"]["sensitive_activities"]),
+        "sources": {"discovery": {"reference": discovery_ref, "sha256": source_digest}},
+        "sensitive_activities_source": {"reference": discovery_ref, "sha256": source_digest, "reviewed_on": data["evaluated_on"]},
+    }
+    projection_raw = json.dumps(projection, ensure_ascii=False, indent=2).encode()
+    (project_dir / "projection.json").write_bytes(projection_raw)
+    data["context"]["projection_sha256"] = hashlib.sha256(projection_raw).hexdigest()
+    return discovery_ref
 
 
 class Sprint004AdvisorTests(unittest.TestCase):
@@ -94,7 +132,7 @@ class Sprint004AdvisorTests(unittest.TestCase):
     def test_missing_component_metadata_keeps_candidates_in_needs_review(self):
         data = load("fixture-a-stack.json")
         for candidate in data["candidates"]:
-            candidate["evidence"] = [item for item in candidate["evidence"] if not item.get("dimension")]
+            candidate["evidence"] = [item for item in candidate["evidence"] if item.get("id", "").endswith("-assessment") or not item.get("dimension")]
         report = evaluate_advice("stack", data)
         self.assertEqual("NEEDS_REVIEW", report["status"])
         self.assertIsNone(report["recommendation"])
@@ -113,8 +151,8 @@ class Sprint004AdvisorTests(unittest.TestCase):
             candidate["candidate_id"] = ids[index]
             candidate["components"] = {"stack_id": "stack-typescript-node-web", "deployment_id": None, "starter_id": None}
             add_synthetic_component_facts(candidate, [ids[index], "stack-typescript-node-web"])
-            candidate["compatibility"] = [{"reference_id": f"{ids[index]}+stack-typescript-node-web", "status": "compatible" if index == 0 else "incompatible", "rationale": "Synthetic fixture compatibility only.", "evidence_ids": [candidate["evidence"][0]["id"]]}]
-            candidate["evidence"][0]["supports"].append(f"compatibility:{ids[index]}+stack-typescript-node-web")
+            pair = {ids[index], "stack-typescript-node-web"}
+            candidate["compatibility"] = [{"reference_id": f"{ids[index]}+stack-typescript-node-web", "status": "compatible" if index == 0 else "incompatible", "rationale": "Synthetic fixture compatibility only.", "evidence_ids": [synthetic_pair_evidence(candidate, pair)]}]
         report = evaluate_advice("deployment", data)
         self.assertEqual("RECOMMENDED", report["status"])
         self.assertEqual("deployment-paas", report["recommendation"])
@@ -187,12 +225,49 @@ class Sprint004AdvisorTests(unittest.TestCase):
             candidate["components"] = {"stack_id":"stack-typescript-node-web","deployment_id":None,"starter_id":None}
             add_synthetic_component_facts(candidate, [candidate["candidate_id"], "stack-typescript-node-web"])
             reference = f"{candidate['candidate_id']}+stack-typescript-node-web"
-            candidate["compatibility"] = [{"reference_id":reference,"status":"compatible","rationale":"fixture","evidence_ids":[candidate["evidence"][0]["id"]]}]
-            candidate["evidence"][0]["supports"].append(f"compatibility:{reference}")
+            pair = set(reference.split("+"))
+            candidate["compatibility"] = [{"reference_id":reference,"status":"compatible","rationale":"fixture","evidence_ids":[synthetic_pair_evidence(candidate, pair)]}]
         evidence_id = compatibility["candidates"][0]["compatibility"][0]["evidence_ids"][0]
         evidence = next(item for item in compatibility["candidates"][0]["evidence"] if item["id"] == evidence_id)
         evidence["value"] = False
         self.assertEqual("INVALID", evaluate_advice("deployment", compatibility)["status"])
+
+    def test_partial_compatibility_evidence_cannot_confirm_a_positive_result(self):
+        evidence = {"id": "partial", "state": "verified", "value": "partial", "dimension": "compatibility", "subject_id": "stack-a", "supports": ["compatibility:stack-a+deployment-a"], "observed_on": "2026-11-27", "validity": "current_on_evaluation_date"}
+        errors = _result_evidence_errors(candidate_id="architecture-a", result={"status": "compatible", "reference_id": "stack-a+deployment-a", "evidence_ids": ["partial"]}, evidence={"partial": evidence}, result_type="compatibility", evaluated_on="2026-11-27", synthetic_project=False, selected_subjects={"stack-a", "deployment-a"}, expected_dimension="compatibility")
+        self.assertTrue(any("insufficient" in item for item in errors))
+
+    def test_known_negative_critical_attribute_excludes_candidate(self):
+        catalog, _ = load_candidate_catalog()
+        candidate = next(item for item in catalog["candidates"] if item["id"] == "starter-wasp-open-saas")
+        candidate["attributes"]["maintenance"] = "archived"
+        fact = {"id": "wasp-maintenance", "dimension": "maintenance", "subject_id": candidate["id"], "supports": ["dimension:maintenance"], "value": "archived", "state": "verified", "source": "synthetic test record", "observed_on": "2026-11-27", "revision": candidate["revision"], "validity": "revision_pinned", "limitations": ["Test only."], "confidence": 1.0}
+        candidate["evidence_ids"].append(fact["id"])
+        catalog["evidence"].append(fact)
+        assessment = {"requirements": [], "compatibility": [], "scores": [], "components": {}, "evidence": []}
+        result = _score_candidate(assessment, {}, {}, domain="starter", catalog_candidate=candidate, evidence_records=catalog["evidence"], evaluated_on="2026-11-27")
+        self.assertEqual("EXCLUDED", result["status"])
+        self.assertTrue(any("unfavorable" in reason for reason in result["reasons"]))
+
+    def test_contradictory_critical_evidence_requires_review(self):
+        assessment = {"requirements": [], "compatibility": [], "scores": [], "components": {}, "evidence": [
+            {"id": "security-positive", "dimension": "security", "subject_id": "stack-a", "supports": ["dimension:security"], "value": "no_known_findings", "state": "verified", "observed_on": "2026-11-27", "validity": "current_on_evaluation_date"},
+            {"id": "security-negative", "dimension": "security", "subject_id": "stack-a", "supports": ["dimension:security"], "value": "findings", "state": "verified", "observed_on": "2026-11-27", "validity": "current_on_evaluation_date"},
+        ]}
+        candidate = {"id": "stack-a", "kind": "stack", "label": "Stack A", "attributes": {"security": "UNKNOWN"}, "features": {}, "evidence_ids": []}
+        result = _score_candidate(assessment, {}, {}, domain="stack", catalog_candidate=candidate, synthetic_project=False, evaluated_on="2026-11-27")
+        self.assertEqual("NEEDS_REVIEW", result["status"])
+        self.assertTrue(any("conflicting_evidence" in reason for reason in result["reasons"]))
+
+    def test_obsolete_critical_catalog_attribute_requires_review(self):
+        catalog, _ = load_candidate_catalog()
+        candidate = next(item for item in catalog["candidates"] if item["id"] == "starter-wasp-open-saas")
+        fact = next(item for item in catalog["evidence"] if item["id"] == "wasp-license")
+        fact["observed_on"] = "2026-11-26"
+        assessment = {"requirements": [], "compatibility": [], "scores": [], "components": {}, "evidence": []}
+        result = _score_candidate(assessment, {}, {}, domain="starter", catalog_candidate=candidate, evidence_records=catalog["evidence"], evaluated_on="2026-11-27")
+        self.assertEqual("NEEDS_REVIEW", result["status"])
+        self.assertTrue(any("license" in reason for reason in result["reasons"]))
 
     def test_stale_catalog_snapshot_prevents_current_recommendation(self):
         data = load("fixture-a-stack.json")
@@ -265,7 +340,65 @@ class Sprint004AdvisorTests(unittest.TestCase):
             (root / "project/projection.json").write_text('{"risk":"moderate"}', encoding="utf-8")
             report = audit_cicd(data, root=root)
         row = next(item for item in report["policy_requirements"] if item["requirement"] == "project-context-projection")
+        self.assertEqual("BLOCKED", row["state"])
+
+    def test_ci_projection_hash_cannot_hide_contradictory_project_values(self):
+        data = load("cicd-shared-quota.json")
+        with TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            write_discovery_projection(root, data, projected_risk="low")
+            report = audit_cicd(data, root=root)
+        row = next(item for item in report["policy_requirements"] if item["requirement"] == "project-context-projection")
+        self.assertEqual("BLOCKED", row["state"])
+        self.assertIn("contradict", row["evidence"]["validation_error"])
+
+    def test_ci_simulation_flag_cannot_bypass_context_for_a_real_project_id(self):
+        data = load("cicd-shared-quota.json")
+        data["context"]["project_id"] = "real-project"
+        report = audit_cicd(data)
+        row = next(item for item in report["policy_requirements"] if item["requirement"] == "project-context-projection")
+        self.assertEqual("BLOCKED", row["state"])
+        self.assertEqual("BLOCKED", report["status"])
+
+    def test_ci_projection_rejects_missing_reference_and_reduced_canonical_risk(self):
+        for reference_exists, canonical_risk in ((False, "moderate"), (True, "critical")):
+            data = load("cicd-shared-quota.json")
+            if canonical_risk == "critical":
+                data["context"]["risk"] = "low"
+            with TemporaryDirectory() as temporary:
+                root = Path(temporary)
+                write_discovery_projection(root, data, canonical_risk=canonical_risk, reference_exists=reference_exists)
+                if canonical_risk == "critical":
+                    data["context"]["risk"] = "low"
+                    projection_path = root / data["context"]["projection_reference"]
+                    projection = json.loads(projection_path.read_text())
+                    projection["project"]["risk"] = "low"
+                    raw = json.dumps(projection, ensure_ascii=False, indent=2).encode()
+                    projection_path.write_bytes(raw)
+                    data["context"]["projection_sha256"] = hashlib.sha256(raw).hexdigest()
+                report = audit_cicd(data, root=root)
+            row = next(item for item in report["policy_requirements"] if item["requirement"] == "project-context-projection")
+            self.assertEqual("BLOCKED", row["state"])
+            expected_error = "missing" if not reference_exists else "canonical"
+            self.assertIn(expected_error, row["evidence"]["validation_error"])
+
+    def test_ci_valid_deployment_declaration_still_requires_independent_review(self):
+        data = load("cicd-shared-quota.json")
+        data["proposed"]["jobs"][0]["deployment_scope"] = "production"
+        data["context"]["deployment_approval_reference"] = "approval.json"
+        data["shared_usage"].update(included_compute_usd="10", other_repositories_usd="0", project_other_usage_usd="0", evidence_state="synthetic", evidence=["synthetic-shared"], observed_on="2026-11-27", validity="current_on_evaluation_date")
+        for pipe in (data["baseline"], data["proposed"]):
+            pipe["storage"].update(artifact_gb_month=0, cache_gb_month=0, custom_image_gb_month=0)
+        with TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            (root / "approval-source.txt").write_text("synthetic declaration source")
+            approval = {"schema_version":"1.0.0","approval_id":"deployment-fixture","declared_by":{"actor":"PO fixture","role":"product_owner"},"action":"deployment","scope":["project:synthetic-cicd-fixture","deployment:production"],"destination":"production","source_reference":"approval-source.txt","valid_from":"2026-11-01T00:00:00Z","expires_at":"2026-12-01T00:00:00Z","authenticity":"not_verified","effective_permission":"not_verified"}
+            (root / "approval.json").write_text(json.dumps(approval))
+            report = audit_cicd(data, root=root)
+        row = next(item for item in report["policy_requirements"] if item["requirement"] == "deployment-scope-expansion")
         self.assertEqual("NEEDS_REVIEW", row["state"])
+        self.assertEqual("not_verified", row["evidence"]["authenticity"])
+        self.assertEqual("NEEDS_REVIEW", report["status"])
 
     def test_ci_risk_policy_is_proportional_and_reports_local_vs_remote(self):
         data = load("cicd-shared-quota.json")
@@ -387,6 +520,54 @@ class Sprint004AdvisorTests(unittest.TestCase):
         self.assertEqual("0.01", report["metered_estimate"]["total_by_currency"]["USD"])
         self.assertFalse(report["execution_authorized"])
 
+    def test_ai_mixed_currency_known_positive_spend_blocks_zero_budget_without_fx(self):
+        data = load("ai-bounded-plan.json")
+        data["consumption"].update(mode="metered", additional_budget_usd="0", budget_evidence_state="verified", budget_evidence=["declared-zero"], simulation=True, metered_charges=[
+            {"unit":"input_tokens","quantity":"1000","rate":"0.000001","currency":"EUR","observed_on":"2026-11-27","source":"synthetic rate","evidence_state":"synthetic","scenario":"base","validity":"current_on_evaluation_date","evidence_reference":None,"evidence_sha256":None}
+        ])
+        report = plan_ai(data)
+        self.assertEqual("BLOCKED", report["status"])
+        self.assertEqual({"EUR": "0.001"}, report["budget_result"]["scenario_assessments"]["base"]["known_non_usd_subtotals"])
+        self.assertEqual("not_performed", report["budget_result"]["scenario_assessments"]["base"]["currency_conversion"])
+
+    def test_ai_unknown_budget_is_not_verified_zero(self):
+        data = load("ai-bounded-plan.json")
+        data["consumption"].update(mode="metered", additional_budget_usd=None, budget_evidence_state="unknown", budget_evidence=[], metered_charges=[])
+        report = plan_ai(data)
+        self.assertEqual("NEEDS_REVIEW", report["status"])
+        self.assertEqual("unknown", report["budget_result"]["budget_effective_state"])
+        self.assertIsNone(report["budget_result"]["declared_authorized_additional_usd"])
+
+    def test_ai_high_scenario_over_budget_blocks_even_when_base_is_below_limit(self):
+        data = load("ai-bounded-plan.json")
+        data["consumption"].update(mode="metered", additional_budget_usd="0.005", requested_additional_usd="0", budget_evidence_state="reported", budget_evidence=["synthetic-budget"], simulation=True, metered_charges=[
+            {"unit":"input_tokens","quantity":"1000","rate":"0.000001","currency":"USD","observed_on":"2026-11-27","source":"synthetic rate","evidence_state":"synthetic","scenario":"base","validity":"current_on_evaluation_date","evidence_reference":None,"evidence_sha256":None},
+            {"unit":"output_tokens","quantity":"1000","rate":"0.00001","currency":"USD","observed_on":"2026-11-27","source":"synthetic rate","evidence_state":"synthetic","scenario":"high","validity":"current_on_evaluation_date","evidence_reference":None,"evidence_sha256":None}
+        ])
+        report = plan_ai(data)
+        self.assertEqual("BLOCKED", report["status"])
+        self.assertEqual("WITHIN_DECLARED_BUDGET", report["budget_result"]["scenario_assessments"]["base"]["state"])
+        self.assertEqual("BLOCKED", report["budget_result"]["scenario_assessments"]["high"]["state"])
+
+    def test_ai_foreign_currency_without_conversion_requires_review_for_positive_budget(self):
+        data = load("ai-bounded-plan.json")
+        data["consumption"].update(mode="metered", additional_budget_usd="1", requested_additional_usd="0", budget_evidence_state="reported", budget_evidence=["synthetic-budget"], simulation=True, metered_charges=[
+            {"unit":"input_tokens","quantity":"1000","rate":"0.000001","currency":"EUR","observed_on":"2026-11-27","source":"synthetic rate","evidence_state":"synthetic","scenario":"base","validity":"current_on_evaluation_date","evidence_reference":None,"evidence_sha256":None}
+        ])
+        report = plan_ai(data)
+        self.assertEqual("NEEDS_REVIEW", report["budget_result"]["state"])
+        self.assertEqual("NEEDS_REVIEW", report["budget_result"]["scenario_assessments"]["base"]["state"])
+        self.assertFalse(report["execution_authorized"])
+
+    def test_ai_missing_selected_scenario_requires_review_even_when_high_is_priced(self):
+        data = load("ai-bounded-plan.json")
+        data["consumption"].update(mode="metered", additional_budget_usd="1", requested_additional_usd="0", budget_evidence_state="reported", budget_evidence=["synthetic-budget"], simulation=True, metered_charges=[
+            {"unit":"output_tokens","quantity":"1000","rate":"0.00001","currency":"USD","observed_on":"2026-11-27","source":"synthetic rate","evidence_state":"synthetic","scenario":"high","validity":"current_on_evaluation_date","evidence_reference":None,"evidence_sha256":None}
+        ])
+        report = plan_ai(data)
+        self.assertEqual("unknown", report["metered_estimate"]["state"])
+        self.assertEqual("NEEDS_REVIEW", report["budget_result"]["state"])
+
     def test_ai_positive_project_budget_requires_scoped_approval(self):
         data = load("ai-bounded-plan.json")
         data["consumption"].update(additional_budget_usd="2", requested_additional_usd="1", budget_evidence_state="reported", budget_evidence=["budget-claim"], simulation=False, project_id="project-a", destination="local-model")
@@ -426,8 +607,8 @@ class Sprint004AdvisorTests(unittest.TestCase):
             cand["label"] = f"Stack with deployment {i}"
             cand["components"] = {"stack_id": "stack-typescript-node-web", "deployment_id": "deployment-local", "starter_id": None}
             add_synthetic_component_facts(cand, ["stack-typescript-node-web", "deployment-local"])
-            cand["compatibility"] = [{"reference_id": "deployment-local+stack-typescript-node-web", "status": "incompatible" if i == 0 else "compatible", "rationale": "Synthetic compatibility fixture.", "evidence_ids": [cand["evidence"][0]["id"]]}]
-            cand["evidence"][0]["supports"].append("compatibility:deployment-local+stack-typescript-node-web")
+            pair = {"deployment-local", "stack-typescript-node-web"}
+            cand["compatibility"] = [{"reference_id": "deployment-local+stack-typescript-node-web", "status": "incompatible" if i == 0 else "compatible", "rationale": "Synthetic compatibility fixture.", "evidence_ids": [synthetic_pair_evidence(cand, pair)]}]
         report = evaluate_advice("architecture", data)
         self.assertEqual("RECOMMENDED", report["status"])
         self.assertEqual("arch-1", report["recommendation"])
@@ -440,7 +621,10 @@ class Sprint004AdvisorTests(unittest.TestCase):
         data["candidates"][0]["candidate_id"] = "starter-wasp-open-saas"
         data["candidates"][1]["candidate_id"] = "starter-laravel-react"
         for cand in data["candidates"]:
-            cand["evidence"] = [item for item in cand["evidence"] if not item.get("dimension")]
+            cand["evidence"] = [item for item in cand["evidence"] if item.get("id", "").endswith("-assessment") or not item.get("dimension")]
+            for item in cand["evidence"]:
+                if item.get("state") == "synthetic":
+                    item["subject_id"] = cand["candidate_id"]
             cand["compatibility"] = []
         report = evaluate_advice("starter", data)
         self.assertEqual("NEEDS_REVIEW", report["status"])
@@ -455,8 +639,8 @@ class Sprint004AdvisorTests(unittest.TestCase):
             starter = "starter-wasp-open-saas" if i == 0 else "starter-nextjs-saas"
             candidate["components"] = {"stack_id": "stack-typescript-node-web", "deployment_id": None, "starter_id": starter}
             add_synthetic_component_facts(candidate, ["stack-typescript-node-web"])
-            candidate["compatibility"] = [{"reference_id": f"stack-typescript-node-web+{starter}", "status": "compatible", "rationale": "Synthetic input only.", "evidence_ids": [candidate["evidence"][0]["id"]]}]
-            candidate["evidence"][0]["supports"].append(f"compatibility:stack-typescript-node-web+{starter}")
+            pair = {"stack-typescript-node-web", starter}
+            candidate["compatibility"] = [{"reference_id": f"stack-typescript-node-web+{starter}", "status": "compatible", "rationale": "Synthetic input only.", "evidence_ids": [synthetic_pair_evidence(candidate, pair)]}]
         self.assertEqual("NEEDS_REVIEW", evaluate_advice("architecture", data)["status"])
 
     def test_no_external_starter_can_be_recommended_as_an_explicit_approach(self):
@@ -465,7 +649,10 @@ class Sprint004AdvisorTests(unittest.TestCase):
         data["candidates"] = data["candidates"][:2]
         for index, candidate in enumerate(data["candidates"]):
             candidate["candidate_id"] = "starter-none" if index == 0 else "starter-wasp-open-saas"
-            candidate["evidence"] = [item for item in candidate["evidence"] if not item.get("dimension")]
+            candidate["evidence"] = [item for item in candidate["evidence"] if item.get("id", "").endswith("-assessment") or not item.get("dimension")]
+            for item in candidate["evidence"]:
+                if item.get("state") == "synthetic":
+                    item["subject_id"] = candidate["candidate_id"]
             candidate["compatibility"] = []
             if index == 1:
                 candidate["requirements"][0]["status"] = "not_satisfied"
@@ -513,6 +700,31 @@ class Sprint004AdvisorTests(unittest.TestCase):
         report = estimate_cicd(data)
         self.assertIsNone(report["scenarios"]["proposed"]["base"]["storage_gross_usd"])
         self.assertIn("artifact_gb_month", report["scenarios"]["proposed"]["base"]["unknown_storage"])
+
+    def test_null_storage_preserves_compute_but_propagates_unknown_total_and_delta(self):
+        data = load("cicd-shared-quota.json")
+        data["shared_usage"].update(included_compute_usd="0", other_repositories_usd="0", project_other_usage_usd="0", evidence_state="synthetic", evidence=["synthetic-shared"], observed_on="2026-11-27", validity="current_on_evaluation_date")
+        data["baseline"]["storage"].update(artifact_gb_month=0, cache_gb_month=0, custom_image_gb_month=0)
+        data["proposed"]["storage"]["artifact_gb_month"] = None
+        report = estimate_cicd(data)
+        proposed = report["scenarios"]["proposed"]["base"]
+        self.assertEqual("unknown", proposed["storage_usage_state"])
+        self.assertIsNotNone(proposed["compute_gross_usd"])
+        self.assertIsNone(proposed["gross_total_usd"])
+        self.assertIsNotNone(report["comparison"]["base"]["incremental_compute_overage_usd"])
+        self.assertIsNone(report["comparison"]["base"]["incremental_additional_usd"])
+
+    def test_unknown_storage_evidence_is_not_treated_as_known_zero(self):
+        data = load("cicd-shared-quota.json")
+        data["shared_usage"].update(included_compute_usd="0", other_repositories_usd="0", project_other_usage_usd="0", evidence_state="synthetic", evidence=["synthetic-shared"], observed_on="2026-11-27", validity="current_on_evaluation_date")
+        for pipe in (data["baseline"], data["proposed"]):
+            pipe["storage"].update(artifact_gb_month=0, cache_gb_month=0, custom_image_gb_month=0)
+        data["proposed"]["storage"]["evidence_state"] = "unknown"
+        report = estimate_cicd(data)
+        self.assertEqual("known_zero", report["scenarios"]["baseline"]["base"]["storage_usage_state"])
+        self.assertEqual("unknown", report["scenarios"]["proposed"]["base"]["storage_usage_state"])
+        self.assertIsNone(report["scenarios"]["proposed"]["base"]["account_total_overage_usd"])
+        self.assertIsNone(report["comparison"]["base"]["incremental_additional_usd"])
 
     def test_unknown_budget_evidence_does_not_authorize_zero(self):
         data = load("cicd-shared-quota.json")

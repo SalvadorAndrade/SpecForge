@@ -88,12 +88,14 @@
             "requirement:mobile-client",
             "requirement:qr-support",
             "requirement:wallet-compatibility-when-applicable"
-          ]
+          ],
+          "subject_id": "stack-mobile-client",
+          "dimension": "general"
         },
         {
           "id": "fixture-stack-mobile-client-dimension-license",
           "claim": "Synthetic test fixture only: license assessment scoped to this stack candidate.",
-          "value": "synthetic scoped evaluation",
+          "value": "MIT",
           "state": "synthetic",
           "source": null,
           "observed_on": "2026-11-27",
@@ -112,7 +114,7 @@
         {
           "id": "fixture-stack-mobile-client-dimension-version",
           "claim": "Synthetic test fixture only: version assessment scoped to this stack candidate.",
-          "value": "synthetic scoped evaluation",
+          "value": "1.0.0",
           "state": "synthetic",
           "source": null,
           "observed_on": "2026-11-27",
@@ -131,7 +133,7 @@
         {
           "id": "fixture-stack-mobile-client-dimension-security",
           "claim": "Synthetic test fixture only: security assessment scoped to this stack candidate.",
-          "value": "synthetic scoped evaluation",
+          "value": "no_known_findings",
           "state": "synthetic",
           "source": null,
           "observed_on": "2026-11-27",
@@ -150,7 +152,10 @@
         {
           "id": "fixture-stack-mobile-client-dimension-cost",
           "claim": "Synthetic test fixture only: cost assessment scoped to this stack candidate.",
-          "value": "synthetic scoped evaluation",
+          "value": {
+            "amount": "0",
+            "currency": "USD"
+          },
           "state": "synthetic",
           "source": null,
           "observed_on": "2026-11-27",
@@ -169,7 +174,7 @@
         {
           "id": "fixture-stack-mobile-client-dimension-compatibility",
           "claim": "Synthetic test fixture only: compatibility assessment scoped to this stack candidate.",
-          "value": "synthetic scoped evaluation",
+          "value": "compatible",
           "state": "synthetic",
           "source": null,
           "observed_on": "2026-11-27",
@@ -188,7 +193,7 @@
         {
           "id": "fixture-stack-mobile-client-dimension-maintenance",
           "claim": "Synthetic test fixture only: maintenance assessment scoped to this stack candidate.",
-          "value": "synthetic scoped evaluation",
+          "value": "active",
           "state": "synthetic",
           "source": null,
           "observed_on": "2026-11-27",
@@ -207,7 +212,7 @@
         {
           "id": "fixture-stack-mobile-client-dimension-dependencies",
           "claim": "Synthetic test fixture only: dependencies assessment scoped to this stack candidate.",
-          "value": "synthetic scoped evaluation",
+          "value": [],
           "state": "synthetic",
           "source": null,
           "observed_on": "2026-11-27",
@@ -311,12 +316,14 @@
             "requirement:mobile-client",
             "requirement:qr-support",
             "requirement:wallet-compatibility-when-applicable"
-          ]
+          ],
+          "subject_id": "stack-typescript-node-web",
+          "dimension": "general"
         },
         {
           "id": "fixture-stack-typescript-node-web-dimension-license",
           "claim": "Synthetic test fixture only: license assessment scoped to this stack candidate.",
-          "value": "synthetic scoped evaluation",
+          "value": "MIT",
           "state": "synthetic",
           "source": null,
           "observed_on": "2026-11-27",
@@ -335,7 +342,7 @@
         {
           "id": "fixture-stack-typescript-node-web-dimension-version",
           "claim": "Synthetic test fixture only: version assessment scoped to this stack candidate.",
-          "value": "synthetic scoped evaluation",
+          "value": "1.0.0",
           "state": "synthetic",
           "source": null,
           "observed_on": "2026-11-27",
@@ -354,7 +361,7 @@
         {
           "id": "fixture-stack-typescript-node-web-dimension-security",
           "claim": "Synthetic test fixture only: security assessment scoped to this stack candidate.",
-          "value": "synthetic scoped evaluation",
+          "value": "no_known_findings",
           "state": "synthetic",
           "source": null,
           "observed_on": "2026-11-27",
@@ -373,7 +380,10 @@
         {
           "id": "fixture-stack-typescript-node-web-dimension-cost",
           "claim": "Synthetic test fixture only: cost assessment scoped to this stack candidate.",
-          "value": "synthetic scoped evaluation",
+          "value": {
+            "amount": "0",
+            "currency": "USD"
+          },
           "state": "synthetic",
           "source": null,
           "observed_on": "2026-11-27",
@@ -392,7 +402,7 @@
         {
           "id": "fixture-stack-typescript-node-web-dimension-compatibility",
           "claim": "Synthetic test fixture only: compatibility assessment scoped to this stack candidate.",
-          "value": "synthetic scoped evaluation",
+          "value": "compatible",
           "state": "synthetic",
           "source": null,
           "observed_on": "2026-11-27",
@@ -411,7 +421,7 @@
         {
           "id": "fixture-stack-typescript-node-web-dimension-maintenance",
           "claim": "Synthetic test fixture only: maintenance assessment scoped to this stack candidate.",
-          "value": "synthetic scoped evaluation",
+          "value": "active",
           "state": "synthetic",
           "source": null,
           "observed_on": "2026-11-27",
@@ -430,7 +440,7 @@
         {
           "id": "fixture-stack-typescript-node-web-dimension-dependencies",
           "claim": "Synthetic test fixture only: dependencies assessment scoped to this stack candidate.",
-          "value": "synthetic scoped evaluation",
+          "value": [],
           "state": "synthetic",
           "source": null,
           "observed_on": "2026-11-27",

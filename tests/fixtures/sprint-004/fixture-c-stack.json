@@ -81,12 +81,14 @@
             "requirement:file-processing",
             "requirement:no-required-cloud-service",
             "requirement:offline-operation"
-          ]
+          ],
+          "subject_id": "stack-python-local-automation",
+          "dimension": "general"
         },
         {
           "id": "fixture-stack-python-local-automation-dimension-license",
           "claim": "Synthetic test fixture only: license assessment scoped to this stack candidate.",
-          "value": "synthetic scoped evaluation",
+          "value": "MIT",
           "state": "synthetic",
           "source": null,
           "observed_on": "2026-11-27",
@@ -105,7 +107,7 @@
         {
           "id": "fixture-stack-python-local-automation-dimension-version",
           "claim": "Synthetic test fixture only: version assessment scoped to this stack candidate.",
-          "value": "synthetic scoped evaluation",
+          "value": "1.0.0",
           "state": "synthetic",
           "source": null,
           "observed_on": "2026-11-27",
@@ -124,7 +126,7 @@
         {
           "id": "fixture-stack-python-local-automation-dimension-security",
           "claim": "Synthetic test fixture only: security assessment scoped to this stack candidate.",
-          "value": "synthetic scoped evaluation",
+          "value": "no_known_findings",
           "state": "synthetic",
           "source": null,
           "observed_on": "2026-11-27",
@@ -143,7 +145,10 @@
         {
           "id": "fixture-stack-python-local-automation-dimension-cost",
           "claim": "Synthetic test fixture only: cost assessment scoped to this stack candidate.",
-          "value": "synthetic scoped evaluation",
+          "value": {
+            "amount": "0",
+            "currency": "USD"
+          },
           "state": "synthetic",
           "source": null,
           "observed_on": "2026-11-27",
@@ -162,7 +167,7 @@
         {
           "id": "fixture-stack-python-local-automation-dimension-compatibility",
           "claim": "Synthetic test fixture only: compatibility assessment scoped to this stack candidate.",
-          "value": "synthetic scoped evaluation",
+          "value": "compatible",
           "state": "synthetic",
           "source": null,
           "observed_on": "2026-11-27",
@@ -181,7 +186,7 @@
         {
           "id": "fixture-stack-python-local-automation-dimension-maintenance",
           "claim": "Synthetic test fixture only: maintenance assessment scoped to this stack candidate.",
-          "value": "synthetic scoped evaluation",
+          "value": "active",
           "state": "synthetic",
           "source": null,
           "observed_on": "2026-11-27",
@@ -200,7 +205,7 @@
         {
           "id": "fixture-stack-python-local-automation-dimension-dependencies",
           "claim": "Synthetic test fixture only: dependencies assessment scoped to this stack candidate.",
-          "value": "synthetic scoped evaluation",
+          "value": [],
           "state": "synthetic",
           "source": null,
           "observed_on": "2026-11-27",
@@ -295,12 +300,14 @@
             "requirement:file-processing",
             "requirement:no-required-cloud-service",
             "requirement:offline-operation"
-          ]
+          ],
+          "subject_id": "stack-python-web",
+          "dimension": "general"
         },
         {
           "id": "fixture-stack-python-web-dimension-license",
           "claim": "Synthetic test fixture only: license assessment scoped to this stack candidate.",
-          "value": "synthetic scoped evaluation",
+          "value": "MIT",
           "state": "synthetic",
           "source": null,
           "observed_on": "2026-11-27",
@@ -319,7 +326,7 @@
         {
           "id": "fixture-stack-python-web-dimension-version",
           "claim": "Synthetic test fixture only: version assessment scoped to this stack candidate.",
-          "value": "synthetic scoped evaluation",
+          "value": "1.0.0",
           "state": "synthetic",
           "source": null,
           "observed_on": "2026-11-27",
@@ -338,7 +345,7 @@
         {
           "id": "fixture-stack-python-web-dimension-security",
           "claim": "Synthetic test fixture only: security assessment scoped to this stack candidate.",
-          "value": "synthetic scoped evaluation",
+          "value": "no_known_findings",
           "state": "synthetic",
           "source": null,
           "observed_on": "2026-11-27",
@@ -357,7 +364,10 @@
         {
           "id": "fixture-stack-python-web-dimension-cost",
           "claim": "Synthetic test fixture only: cost assessment scoped to this stack candidate.",
-          "value": "synthetic scoped evaluation",
+          "value": {
+            "amount": "0",
+            "currency": "USD"
+          },
           "state": "synthetic",
           "source": null,
           "observed_on": "2026-11-27",
@@ -376,7 +386,7 @@
         {
           "id": "fixture-stack-python-web-dimension-compatibility",
           "claim": "Synthetic test fixture only: compatibility assessment scoped to this stack candidate.",
-          "value": "synthetic scoped evaluation",
+          "value": "compatible",
           "state": "synthetic",
           "source": null,
           "observed_on": "2026-11-27",
@@ -395,7 +405,7 @@
         {
           "id": "fixture-stack-python-web-dimension-maintenance",
           "claim": "Synthetic test fixture only: maintenance assessment scoped to this stack candidate.",
-          "value": "synthetic scoped evaluation",
+          "value": "active",
           "state": "synthetic",
           "source": null,
           "observed_on": "2026-11-27",
@@ -414,7 +424,7 @@
         {
           "id": "fixture-stack-python-web-dimension-dependencies",
           "claim": "Synthetic test fixture only: dependencies assessment scoped to this stack candidate.",
-          "value": "synthetic scoped evaluation",
+          "value": [],
           "state": "synthetic",
           "source": null,
           "observed_on": "2026-11-27",

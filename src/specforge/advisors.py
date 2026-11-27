@@ -81,6 +81,19 @@ def validate_candidate_catalog(catalog: Any) -> list[str]:
         for attribute in _CRITICAL_BY_KIND.get(candidate["kind"], ()):
             if attribute not in candidate["attributes"] or candidate["attributes"].get(attribute) is None:
                 errors.append(f"candidate {identifier} must explicitly mark applicable {attribute} metadata as known, UNKNOWN or not applicable")
+            value = candidate.get("attributes", {}).get(attribute)
+            if value not in (None, "UNKNOWN", "not_applicable_for_external_starter"):
+                bindings = [
+                    evidence_by_id[evidence_id] for evidence_id in candidate.get("evidence_ids", [])
+                    if evidence_id in evidence_by_id
+                    and evidence_by_id[evidence_id].get("dimension") == attribute
+                    and evidence_by_id[evidence_id].get("subject_id") == identifier
+                    and evidence_by_id[evidence_id].get("supports") == [f"dimension:{attribute}"]
+                    and evidence_by_id[evidence_id].get("state") == "verified"
+                    and _normalized_evidence_value(evidence_by_id[evidence_id].get("value")) == _normalized_evidence_value(value)
+                ]
+                if not bindings:
+                    errors.append(f"candidate {identifier} known {attribute} metadata must match scoped canonical evidence")
         for evidence_id in candidate["evidence_ids"]:
             if evidence_id not in evidence_by_id:
                 errors.append(f"candidate {identifier} references absent evidence {evidence_id}")
@@ -137,7 +150,7 @@ def _evidence_map(catalog: dict[str, Any], candidate: dict[str, Any], assessment
 
 
 _STATE_RANK = {"unknown": 0, "reported": 1, "estimated": 2, "verified": 3}
-_NEGATIVE_VALUES = {"false", "no", "incompatible", "findings", "unsupported", "denied", "blocked", "absent", "invalid", "not_available", "not_licensed", "inactive", "not_assessed"}
+_NEGATIVE_VALUES = {"false", "no", "incompatible", "findings", "unsupported", "denied", "blocked", "absent", "invalid", "not_available", "not_licensed", "inactive", "archived", "not_assessed"}
 
 
 def _is_negative(value: Any) -> bool:
@@ -180,6 +193,35 @@ def _valid_dimension_value(dimension: str, value: Any) -> bool:
     return False
 
 
+def _dimension_supports_positive(dimension: str, value: Any) -> bool:
+    """Whether a typed value can support a favorable result for this dimension."""
+    if not _valid_dimension_value(dimension, value) or _is_negative(value):
+        return False
+    if dimension == "compatibility":
+        return value is True or value == "compatible" or isinstance(value, dict) and value.get("status") == "compatible"
+    if dimension == "security":
+        return value is True or value == "no_known_findings" or isinstance(value, dict) and value.get("status") == "no_known_findings"
+    if dimension == "maintenance":
+        return value == "active"
+    return True
+
+
+def _dimension_is_unfavorable(dimension: str, value: Any) -> bool:
+    if dimension == "compatibility":
+        return value is False or value == "incompatible" or isinstance(value, dict) and value.get("status") == "incompatible"
+    if dimension == "security":
+        return value is False or value == "findings" or isinstance(value, dict) and value.get("status") == "findings"
+    if dimension == "license":
+        return isinstance(value, str) and value.strip().lower().replace(" ", "_") in {"not_licensed", "unlicensed", "denied"}
+    if dimension == "maintenance":
+        return value in {"inactive", "archived"}
+    return False
+
+
+def _normalized_evidence_value(value: Any) -> str:
+    return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+
+
 def _evidence_is_current(item: dict[str, Any], evaluated_on: str) -> bool:
     observed = item.get("observed_on")
     if not observed or observed > evaluated_on:
@@ -217,27 +259,33 @@ def _result_evidence_errors(
             continue
         if not _evidence_is_current(item, evaluated_on):
             errors.append(f"candidate {candidate_id} {support} cites future, stale, or insufficiently valid evidence {item['id']}")
+        if expected_dimension and item.get("dimension") != expected_dimension:
+            errors.append(f"candidate {candidate_id} {support} requires evidence for dimension {expected_dimension}")
+        if expected_dimension is None and item.get("dimension") not in (None, "general"):
+            errors.append(f"candidate {candidate_id} {support} evidence dimension does not match a general result")
+        if positive and expected_dimension and not _dimension_supports_positive(expected_dimension, item.get("value")):
+            errors.append(f"candidate {candidate_id} evidence value is insufficient for positive {expected_dimension} result {support}")
         if positive and _is_negative(item.get("value")):
             errors.append(f"candidate {candidate_id} negative evidence cannot support positive result {support}")
+        if item.get("subject_id") not in selected_subjects:
+            errors.append(f"candidate {candidate_id} {support} evidence must identify a selected subject")
+        if support not in item.get("supports", []):
+            errors.append(f"candidate {candidate_id} evidence {item['id']} does not explicitly support {support}")
         if state == "synthetic":
             if not synthetic_project or item.get("validity") != "synthetic_fixture":
                 errors.append(f"candidate {candidate_id} synthetic evidence cannot support a real-project result")
-            elif support not in item.get("supports", []):
-                errors.append(f"candidate {candidate_id} synthetic evidence {item['id']} is not scoped to {support}")
             continue
         if state not in _STATE_RANK or _STATE_RANK[state] < _STATE_RANK["verified"]:
             errors.append(f"candidate {candidate_id} {support} requires explicitly verified evidence, not {state}")
-        if item.get("subject_id") not in selected_subjects:
-            errors.append(f"candidate {candidate_id} {support} evidence must identify a selected subject")
-        if expected_dimension and item.get("dimension") not in {None, expected_dimension}:
-            errors.append(f"candidate {candidate_id} {support} cites evidence for dimension {item.get('dimension')}, expected {expected_dimension}")
         dimension = item.get("dimension")
-        if dimension and not _valid_dimension_value(dimension, item.get("value")):
+        if dimension and dimension != "general" and not _valid_dimension_value(dimension, item.get("value")):
             errors.append(f"candidate {candidate_id} evidence {item['id']} has a value outside the declared {dimension} domain")
-        if support not in item.get("supports", []):
-            errors.append(f"candidate {candidate_id} evidence {item['id']} does not explicitly support {support}")
         if negative and not _is_negative(item.get("value")):
             errors.append(f"candidate {candidate_id} negative result {support} requires a typed negative evidence value")
+    if positive:
+        values = [_normalized_evidence_value(item.get("value")) for item in records]
+        if len(set(values)) > 1:
+            errors.append(f"candidate {candidate_id} conflicting evidence cannot confirm positive result {support}")
     return errors
 
 
@@ -317,7 +365,7 @@ def _validate_assessment(data: Any, catalog: dict[str, Any]) -> tuple[list[str],
                 errors.append(f"candidate {identifier} synthetic evidence is restricted to explicitly named synthetic fixtures")
             if evidence_item.get("dimension") and evidence_item["state"] != "unknown" and evidence_item["value"] in (None, "UNKNOWN"):
                 errors.append(f"candidate {identifier} assurance evidence for {evidence_item['dimension']} requires an explicit value")
-            if evidence_item.get("dimension") and evidence_item["state"] not in {"unknown", "synthetic"} and not _valid_dimension_value(evidence_item["dimension"], evidence_item["value"]):
+            if evidence_item.get("dimension") not in (None, "general") and evidence_item["state"] not in {"unknown", "synthetic"} and not _valid_dimension_value(evidence_item["dimension"], evidence_item["value"]):
                 errors.append(f"candidate {identifier} evidence {evidence_item['id']} value is outside the {evidence_item['dimension']} domain")
             if evidence_item.get("dimension"):
                 selected_subjects = {identifier, *(value for value in assessment["components"].values() if value is not None)}
@@ -449,6 +497,7 @@ def _score_candidate(
     if unknown_scores:
         reasons.append("scores are unknown: " + ", ".join(sorted(unknown_scores)))
     meta_unknowns: list[str] = []
+    meta_failures: list[str] = []
     metadata_candidates = []
     if domain in {"stack", "deployment", "starter"}:
         metadata_candidates.append(catalog_candidate)
@@ -463,18 +512,52 @@ def _score_candidate(
         # Its feature/security/cost obligations remain project requirements and readiness checks.
         if component["id"] == "starter-none":
             continue
+        component_id = component["id"]
         for attr in _CRITICAL_BY_KIND.get(component["kind"], ()):
-            if component["attributes"].get(attr) not in (None, "UNKNOWN"):
+            declared = component["attributes"].get(attr)
+            if declared == "not_applicable_for_external_starter":
                 continue
-            acceptable_states = {"verified", "estimated"} if attr == "cost" else {"verified"}
-            if synthetic_project:
-                acceptable_states.add("synthetic")
-            scoped = [item for item in assessment["evidence"] if item.get("dimension") == attr and item.get("subject_id") == component["id"] and item["state"] in acceptable_states and item["value"] not in (None, "UNKNOWN") and not _is_negative(item["value"]) and _evidence_is_current(item, evaluated_on)]
-            if not scoped:
-                meta_unknowns.append(f"{component['id']}:{attr}")
+            declared_unknown = declared in (None, "UNKNOWN")
+            assessed = [item for item in assessment["evidence"] if item.get("dimension") == attr and item.get("subject_id") == component_id]
+            eligible = [
+                item for item in assessed
+                if f"dimension:{attr}" in item.get("supports", [])
+                and item.get("state") in ({"verified", "synthetic"} if synthetic_project else {"verified"})
+                and (item.get("state") != "synthetic" or item.get("validity") == "synthetic_fixture")
+                and _valid_dimension_value(attr, item.get("value"))
+                and _dimension_supports_positive(attr, item.get("value"))
+                and _evidence_is_current(item, evaluated_on)
+            ]
+            if declared_unknown:
+                usable = eligible
+            else:
+                canonical_ids = set(component.get("evidence_ids", []))
+                canonical_facts = [
+                    item for item in evidence_records or []
+                    if item.get("id") in canonical_ids
+                    and item.get("dimension") == attr
+                    and item.get("subject_id") == component_id
+                    and f"dimension:{attr}" in item.get("supports", [])
+                    and item.get("state") == "verified"
+                    and _normalized_evidence_value(item.get("value")) == _normalized_evidence_value(declared)
+                    and _dimension_supports_positive(attr, item.get("value"))
+                    and _evidence_is_current(item, evaluated_on)
+                ]
+                usable = canonical_facts
+                if _dimension_is_unfavorable(attr, declared):
+                    meta_failures.append(f"{component_id}:{attr}")
+                if assessed and any(_normalized_evidence_value(item.get("value")) != _normalized_evidence_value(declared) for item in assessed):
+                    meta_unknowns.append(f"{component_id}:{attr}:conflicting_evidence")
+            if not usable:
+                meta_unknowns.append(f"{component_id}:{attr}")
+            values = {_normalized_evidence_value(item.get("value")) for item in [*eligible, *assessed]}
+            if len(values) > 1:
+                meta_unknowns.append(f"{component_id}:{attr}:conflicting_evidence")
     if meta_unknowns:
         reasons.append("component metadata requires independent verification: " + ", ".join(sorted(meta_unknowns)))
-    excluded = bool(hard_failures or incompatible)
+    if meta_failures:
+        reasons.append("critical component attributes are known to be unfavorable: " + ", ".join(sorted(meta_failures)))
+    excluded = bool(hard_failures or incompatible or meta_failures)
     needs_review = bool(hard_unknowns or unknown_compatibility or unknown_scores or meta_unknowns)
     weights = {key: Decimal(str(item["weight"])) for key, item in criteria.items()}
     assessed_weight = sum((weights[key] for key, score in score_results.items() if score["state"] != "unknown" and score["value"] is not None), Decimal(0))

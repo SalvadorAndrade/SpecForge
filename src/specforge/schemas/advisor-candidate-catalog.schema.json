@@ -26,7 +26,10 @@
         "revision": {"type": ["string", "null"]},
         "validity": {"enum": ["snapshot_only", "scope_snapshot", "policy_snapshot", "revalidate_before_use", "unknown", "not_applicable"]},
         "limitations": {"type": "array", "items": {"type": "string", "minLength": 1}},
-        "confidence": {"type": ["number", "null"], "minimum": 0, "maximum": 1}
+        "confidence": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+        "dimension": {"enum": ["license", "security", "cost", "compatibility", "version", "maintenance", "dependencies"]},
+        "subject_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{0,79}$"},
+        "supports": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1, "pattern": "\\S"}}
       }
     },
     "feature": {

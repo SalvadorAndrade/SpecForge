@@ -36,7 +36,7 @@ La suma de pesos es 100%. El estado siguiente informa implementación y evidenci
 | S004-06 — CI/CD Governance | 10% | Escenarios bajo/base/alto, cuotas compartidas desconocidas, precios por runner, costo incremental y auditoría de cambios | Completa; revisión independiente pendiente |
 | S004-07 — AI Resource Governance | 10% | Plan acotado neutral al proveedor, presupuesto, incertidumbre, límites, escalamiento y parada | Completa; revisión independiente pendiente |
 | S004-08 — Integración Manifest/Readiness | 5% | Integración aditiva para decisión consciente “sin starter”; aprobación, readiness y ejecución continúan separadas | Completa; revisión independiente pendiente |
-| S004-09 — Pruebas y regresiones | 5% | Conserva las 112 pruebas anteriores y añade 32 regresiones H004 | Completa localmente; 144 aprobadas |
+| S004-09 — Pruebas y regresiones | 5% | Conserva las 144 pruebas anteriores al R1 y añade 15 regresiones dirigidas | Completa localmente; 159 aprobadas |
 | S004-10 — Docs, CLI y continuidad | 5% | CLI, documentación, fixtures y wheel verificado; checkpoint/handoff final se generarán después de publicar | Implementada; recuperación final posterior a publicación pendiente |
 
 ## Matriz de aceptación CA-004
@@ -45,28 +45,28 @@ Los estados describen evidencia preparada para el revisor. El implementador no a
 
 | Criterio | Evidencia en esta entrega | Estado para revisión |
 |---|---|---|
-| CA-004-01 | 13 esquemas verificados contra Draft 2020-12; fixtures y catálogo versionado/procedente, UNKNOWN explícito | Evidencia preparada; arquitecto pendiente |
-| CA-004-02 | Regresiones para pesos, duplicados, no finitos, restricciones, compatibilidad, cobertura, desconocidos y empates | Evidencia preparada; arquitecto pendiente |
+| CA-004-01 | Contratos Draft 2020-12; atributos críticos conocidos vinculados a evidencia canónica con dimensión, sujeto, valor, vigencia y alcance | Evidencia R1 preparada; aceptación independiente pendiente |
+| CA-004-02 | Regresiones para pesos, restricciones, compatibilidad parcial, atributos desfavorables/obsoletos y evidencia contradictoria | Evidencia R1 preparada; aceptación independiente pendiente |
 | CA-004-03 | Fixtures A/B/C producen tres recomendaciones diferenciadas con puntajes sintéticos y limitaciones declaradas | Evidencia preparada; arquitecto pendiente |
 | CA-004-04 | Deployment `NOT_APPLICABLE` cuando no aplica y casos compatibles/incompatibles evaluados | Evidencia preparada; arquitecto pendiente |
 | CA-004-05 | Fuentes/pins, licencia y funcionalidades con estado por propiedad; evidencia incompleta produce `NEEDS_REVIEW`; “sin starter externo” distinto de “indeciso” | Evidencia preparada; arquitecto pendiente |
-| CA-004-06 | Cálculo Decimal reproducible por runner, escenarios, cuota compartida, almacenamiento separado, unknowns y rechazo contra USD 0 | Evidencia preparada; arquitecto pendiente |
-| CA-004-07 | Plan de IA neutral; UNKNOWN no se interpreta como cuota disponible y no autoriza gasto/ejecución | Evidencia preparada; arquitecto pendiente |
-| CA-004-08 | Contratos Manifest/Readiness extendidos mínimamente; no se muta manifiesto ni se evaden controles mínimos | Evidencia preparada; arquitecto pendiente |
-| CA-004-09 | `.venv/bin/python -m unittest discover -s tests -q`: 144 aprobadas, 0 fallidas, 0 omitidas; conserva las 112 anteriores | Ejecutado; pendiente revisión arquitectónica |
-| CA-004-10 | Comandos CLI, documentación, enlaces, wheel y ejecución `--version` desde fuera del checkout; checkpoint/handoff y recuperación posteriores a publicación | Evidencia local reproducida; verificación final CACCP pendiente tras publicar |
+| CA-004-06 | Cálculo Decimal por runner y escenarios; distingue almacenamiento cero/positivo/desconocido, conserva compute calculable y propaga unknowns al total y delta | Evidencia R1 preparada; aceptación independiente pendiente |
+| CA-004-07 | Plan AI por unidad/moneda y todos los escenarios presentes; presupuesto unknown no se declara verificado; no hay conversión FX ni permisos | Evidencia R1 preparada; aceptación independiente pendiente |
+| CA-004-08 | Integración conserva mínimos; proyección digest-bound también se compara semánticamente con Discovery/Manifest canónicos | Evidencia R1 preparada; aceptación independiente pendiente |
+| CA-004-09 | Suite completa conserva las 144 pruebas previas al R1 y agrega 15 regresiones; 159 aprobadas, 0 fallidas, 0 omitidas | Ejecutado; aceptación independiente pendiente |
+| CA-004-10 | CLI/documentación previas conservadas; enlaces y continuidad R1 verificados con Context Engine tras publicar | Evidencia local reproducida; aceptación independiente pendiente |
 
 ## Matriz de remediación H004
 
 | Hallazgo | Remediación y evidencia | Estado del implementador |
 |---|---|---|
-| H004-01 — Semántica de evidencia | `advisors.py` valida dominio, sujeto, dimensión, ámbito `supports`, vigencia, estado y consistencia de evidencia; unknown, negativa, insuficiente, futura, obsoleta o sintética para proyecto real no confirma; candidatos excluidos no compiten. Regresiones adversariales en `tests/test_sprint004_advisors.py`. | Corregido y probado; aceptación independiente pendiente |
-| H004-02 — Costos CI/CD | `governance.py` separa costo bruto, consumo ajeno, cuota compartida, overage total baseline/proposed y delta incremental con Decimal/tarifas SKU; audit conserva matriz aun bloqueado y admite baseline vacío; almacenamiento/account usage no observado queda unknown. Regresiones para excesos previos, deltas positivos/negativos/cero, runners, almacenamiento y baseline vacío. | Corregido y probado; aceptación independiente pendiente |
-| H004-03 — Política CI/CD por riesgo | Contexto de tipo/madurez/riesgo/actividad, controles locales y remotos, deployment/protecciones, proyección Discovery/Manifest digest-bound, controles mínimos proporcionales y recuperación por gaps/weakening/duplication/unknown impact. Pruebas incluyen MVP sensible y baseline inseguro; no se crean workflows. | Corregido y probado; aceptación independiente pendiente |
-| H004-04 — Presupuestos/aprobaciones | Presupuesto adicional predeterminado USD 0; importes solicitados y declarados separados; importes positivos reales requieren la evidencia compartida de aprobación con proyecto, alcance, monto, vigencia y destino. Simulaciones positivas están marcadas; reportes no conceden autorización ni ejecución. | Corregido y probado; autenticidad y permisos efectivos permanecen no verificados |
-| H004-05 — Gobernanza de IA | Estimación Decimal por unidad/escenario/moneda con fuente, fecha, tarifa y digest; capacidad y cuota requieren observación vigente con integridad local; esfuerzo requerido separado de disponibilidad; unknown/insuficiente escala a revisión; límites/reintentos explícitos. | Corregido y probado; no hay llamadas, runtime ni monitor de cuota |
-| H004-06 — Vigencia/procedencia | `evaluated_on` gobierna evidencia de catálogos, tarifas, cuota y capacidades; observaciones futuras o no actuales no respaldan recomendación/costo vigente. Los reportes de costo contienen identidad, versión, fecha y digest del catálogo. Pins inmutables se distinguen de hechos comerciales mutables. | Corregido y probado con fechas fijas; autenticidad de fuentes no se certifica |
-| H004-07 — Empaquetado | Wheel construido con setuptools ya disponible (`84.2.1`) desde copia temporal fuera del checkout; 35 recursos cotejados byte a byte; incluye módulos, esquemas, catálogos, Project Manifest Schema canónico y entry point. `python -m specforge --version` ejecutado desde directorio ajeno al checkout, usando el wheel por `PYTHONPATH`. | Construcción/ejecución aislada aprobadas; instalación limpia en entorno nuevo no ejecutada |
+| H004-01-R1 — Semántica de atributos críticos | `advisors.py` distingue dominio válido de valor suficiente/favorable; compatibilidad parcial no confirma. Evidencia positiva requiere dimensión, sujeto, referencia, estado y vigencia aplicables; evidencia crítica contradictoria mantiene revisión; hechos canónicos obsoletos no sostienen elegibilidad; fallas claras se excluyen antes de competir. Regresiones de partial, atributo negativo, contradicción y hecho obsoleto. | Corrección implementada; 4 regresiones ejecutadas; aceptación independiente pendiente |
+| H004-02-R1 — Propagación de almacenamiento desconocido | `governance.py` distingue uso conocido cero/positivo/desconocido y costo por tarifa/uso desconocidos. Compute gross y delta de compute permanecen visibles; total, overage e incremental quedan desconocidos cuando storage null/desconocido afecta esos totales. Dos regresiones ejecutadas. | Corrección implementada; 2 regresiones ejecutadas; aceptación independiente pendiente |
+| H004-03-R1 — Integridad de la proyección CI/CD | Proyección digest-bound se compara semánticamente con identidad/tipo/madurez/riesgo canónicos, referencias confinadas y datos validados por Sprint 003. Fuente sensible queda explícita y mantiene revisión independiente porque Discovery/Manifest carecen de campo estructurado; proyección contradictoria, referencia inexistente, riesgo reducido o simulación con identidad real bloquean. Aprobación declarada de deployment refleja `NEEDS_REVIEW` mientras autenticidad/permisos no se verifican. Cuatro regresiones ejecutadas. | Corrección implementada; 4 regresiones ejecutadas; aceptación independiente pendiente |
+| H004-04 — Presupuestos/aprobaciones | Presupuesto adicional predeterminado USD 0; importes solicitados/declarados separados; importes positivos reales reutilizan aprobación compartida y requieren proyecto, alcance, monto, vigencia y destino. | Aceptado por la segunda revisión para el alcance de Core, según dictamen reportado por PO; autenticidad/permisos efectivos siguen fuera de la verificación local |
+| H004-05-R1 — Presupuesto integral de IA | Estimación por escenario y moneda; gasto positivo conocido contra USD 0 bloquea; moneda extranjera sin conversión requiere revisión salvo que USD 0 permita concluir que ya excede el límite; presupuesto explícitamente desconocido y escenario seleccionado ausente no se vuelven límites verificados. No se consulta FX/API ni se autorizan ejecuciones. Cinco regresiones ejecutadas. | Corrección implementada; 5 regresiones ejecutadas; aceptación independiente pendiente |
+| H004-06 — Vigencia/procedencia | `evaluated_on` y digests identifican evidencia/catálogos; fecha futura o snapshot mutable no vigente no respalda recomendación. | Aceptado por la segunda revisión para el alcance de Core, según dictamen reportado por PO; fuentes/capacidades externas no se autentican localmente |
+| H004-07 — Empaquetado | Wheel construido con setuptools existente; recursos cotejados y ejecución desde fuera del checkout reportados en entrega previa. | Aceptado para el alcance de Core según dictamen reportado por PO. Instalación completa en entorno nuevo queda pendiente de Sprint 007 |
 
 ## Arquitectura implementada
 
@@ -81,7 +81,7 @@ Las recomendaciones devuelven propuesta, no aprobación ni readiness. Los candid
 
 ## Catálogos, procedencia y ejemplos
 
-El catálogo técnico versionado contiene 23 candidatos y 96 registros de evidencia; SHA-256 actual `cdf09addf09a7c8976906c0053e94b8b277d91ef7bb5c52d3691ad6eb84a2840`. El catálogo de tarifas CI/CD tiene SHA-256 `4e60ca3b5413c4889caa4bf10e7022adc61786cbcda509f6aa426f1ad8fc9217`. Los desconocidos se representan explícitamente. Las fuentes externas de starters fueron páginas/repositorios oficiales con revisión fechada y pins de commit cuando estaban disponibles. No se clonó, descargó, instaló ni ejecutó código de terceros. Licencias, seguridad, compatibilidad y costos sin evidencia suficiente permanecen `UNKNOWN` y no pasan a selección confirmada. Los detalles, fuentes, limitaciones y fórmulas se documentan en [asesores y gobernanza de costos](../architecture/advisors-and-cost-governance.md).
+El catálogo técnico versionado contiene 23 candidatos y 96 registros de evidencia; SHA-256 tras R1 `d821931f513effe94c82f149226a8c655f18c6ec7bfbeb585f9c21d02d7c051d`. Los tres hechos de licencia conocidos se enlazan ahora a evidencia canónica con dimensión, sujeto y ámbito explícitos. El catálogo de tarifas CI/CD conserva SHA-256 `4e60ca3b5413c4889caa4bf10e7022adc61786cbcda509f6aa426f1ad8fc9217`. Los desconocidos se representan explícitamente. Las fuentes externas de starters fueron páginas/repositorios oficiales con revisión fechada y pins de commit cuando estaban disponibles. No se clonó, descargó, instaló ni ejecutó código de terceros. Licencias, seguridad, compatibilidad y costos sin evidencia suficiente permanecen `UNKNOWN` y no pasan a selección confirmada. Los detalles, fuentes, limitaciones y fórmulas se documentan en [asesores y gobernanza de costos](../architecture/advisors-and-cost-governance.md).
 
 Resultados reproducidos en los fixtures sintéticos, no aplicables a Numera MX ni a un proyecto real:
 
@@ -106,7 +106,7 @@ Entorno local ya existente: Python `3.12.13`, `jsonschema==4.26.0`, `setuptools=
 
 | Validación | Comando/alcance | Resultado |
 |---|---|---|
-| Suite completa | `.venv/bin/python -m unittest discover -s tests -q` | 144 pruebas; 144 aprobadas, 0 fallidas, 0 omitidas |
+| Suite completa | `.venv/bin/python -m unittest discover -s tests -q` | 159 pruebas; 159 aprobadas, 0 fallidas, 0 omitidas; incluye las 144 previas y 15 regresiones R1 |
 | Sintaxis/bytecode | `.venv/bin/python -m compileall -q src tests` | Aprobado |
 | Esquemas | `Draft202012Validator.check_schema` sobre Project Manifest y todos los esquemas de `src/specforge/schemas/` | 13 válidos |
 | Fixtures positivos | `FormatChecker` directo sobre cuatro escenarios de asesores, CI/CD, AI, checkpoint y handoff | 8 válidos; regresiones negativas/semánticas en suite completa |
