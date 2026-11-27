@@ -1,0 +1,196 @@
+{
+  "acceptance_refs": [
+    "AC-004"
+  ],
+  "authorized_scope": [
+    "Corregir semántica de atributos críticos de asesores",
+    "Propagar incertidumbre de almacenamiento a totales CI/CD",
+    "Validar semánticamente la proyección CI/CD contra Discovery y Manifest canónicos",
+    "Completar evaluación integral del presupuesto AI por escenarios y moneda",
+    "Actualizar evidencia y pruebas del PR #5 existente",
+    "Publicar solo feature/sprint-004-advisors-cost-governance y mantener el PR #5 Draft"
+  ],
+  "blockers": [],
+  "changes": [
+    {
+      "path": "docs/architecture/advisors-and-cost-governance.md",
+      "summary": "Semántica de atributos, proyección CI/CD, almacenamiento y presupuesto AI documentados"
+    },
+    {
+      "path": "docs/operations/sprint-004-delivery-evidence.md",
+      "summary": "Matriz CA/H actualizada con 159 pruebas y límites de aceptación"
+    },
+    {
+      "path": "src/specforge/advisors.py",
+      "summary": "Correspondencia, suficiencia, vigencia y contradicción de evidencia crítica"
+    },
+    {
+      "path": "src/specforge/catalogs/advisor-candidates.v1.json",
+      "summary": "Evidencia canónica de licencia enlazada a dimensión, sujeto y alcance"
+    },
+    {
+      "path": "src/specforge/governance.py",
+      "summary": "Propagación storage, proyección semántica y presupuesto AI por escenario/moneda"
+    },
+    {
+      "path": "src/specforge/schemas/advisor-candidate-catalog.schema.json",
+      "summary": "Vínculos de dimensión/sujeto/alcance permitidos en evidencia canónica"
+    },
+    {
+      "path": "src/specforge/schemas/advisor-evaluation.schema.json",
+      "summary": "Dimensión general declarativa para evidencia no crítica"
+    },
+    {
+      "path": "tests/fixtures/sprint-004/fixture-a-stack.json",
+      "summary": "Valores de evidencia sintética tipados y con dimensión general explícita"
+    },
+    {
+      "path": "tests/fixtures/sprint-004/fixture-b-stack.json",
+      "summary": "Valores de evidencia sintética tipados y con dimensión general explícita"
+    },
+    {
+      "path": "tests/fixtures/sprint-004/fixture-c-stack.json",
+      "summary": "Valores de evidencia sintética tipados y con dimensión general explícita"
+    },
+    {
+      "path": "tests/test_sprint004_advisors.py",
+      "summary": "15 regresiones R1 para los cuatro hallazgos"
+    }
+  ],
+  "checkpoint_id": "chk-6fcadbc8a465",
+  "constraints": [
+    "Mantener DC-001..DC-021 y CACCP-001..CACCP-012",
+    "No modificar main; no hacer merge; no cerrar Sprint 004; no iniciar Sprint 005",
+    "Mantener readiness global implementation: blocked",
+    "Mantener el PR #5 en Draft",
+    "No añadir dependencias, servicios, infraestructura, workflows, MCP ni costos",
+    "Presupuesto adicional USD 0",
+    "No autocertificar aceptación arquitectónica"
+  ],
+  "created_at": "2026-11-27T20:30:51Z",
+  "decision_refs": [
+    "DC-001",
+    "DC-002",
+    "DC-003",
+    "DC-004",
+    "DC-005",
+    "DC-006",
+    "DC-007",
+    "DC-008",
+    "DC-009",
+    "DC-010",
+    "DC-011",
+    "DC-012",
+    "DC-013",
+    "DC-014",
+    "DC-015",
+    "DC-016",
+    "DC-017",
+    "DC-018",
+    "DC-019",
+    "DC-020",
+    "DC-021"
+  ],
+  "evidence": [
+    {
+      "kind": "test",
+      "path": "docs/operations/sprint-004-delivery-evidence.md",
+      "result": "passed",
+      "summary": "Unittest completo: 159 aprobadas, 0 fallidas, 0 omitidas; conserva 144 pruebas y agrega 15 regresiones R1"
+    },
+    {
+      "kind": "command",
+      "path": "docs/operations/sprint-004-delivery-evidence.md",
+      "result": "passed",
+      "summary": "Compileall, esquemas Draft 2020-12 y catálogo canónico de 23 candidatos/96 evidencias validados"
+    },
+    {
+      "kind": "test",
+      "path": "docs/operations/sprint-004-delivery-evidence.md",
+      "result": "passed",
+      "summary": "205 enlaces relativos, git diff --check y escaneo de secretos/rutas personales sin errores"
+    },
+    {
+      "kind": "review",
+      "path": "docs/operations/sprint-004-delivery-evidence.md",
+      "result": "informational",
+      "summary": "Product Owner reporta que la segunda revisión acepta H004-04, H004-06 y H004-07 para el alcance de Core; H004 R1 espera revisión independiente"
+    }
+  ],
+  "git": {
+    "branch": "feature/sprint-004-advisors-cost-governance",
+    "context_commit": "b3e675ed6037bb30d67bb3f49ba66879b6fff6f6",
+    "detached": false,
+    "unpersisted_paths": [],
+    "working_tree": "clean"
+  },
+  "next_action": "El arquitecto independiente debe recuperar el contexto desde la rama autorizada del PR #5 y revisar H004-01-R1, H004-02-R1, H004-03-R1, H004-05-R1 y los criterios CA-004 afectados.",
+  "non_persisted_information": [],
+  "objective": "Entregar las correcciones R1 de H004-01, H004-02, H004-03 y H004-05 para revisión arquitectónica independiente, sin cerrar el sprint.",
+  "pending": [
+    {
+      "owner": "Architect / Independent Reviewer",
+      "phase": "Revisión final independiente de Sprint 004",
+      "summary": "Revisar H004-01-R1, H004-02-R1, H004-03-R1, H004-05-R1 y CA-004 afectados en el Draft PR #5"
+    },
+    {
+      "owner": "Implementer",
+      "phase": "Sprint 007",
+      "summary": "Instalación completa del wheel en un entorno nuevo permanece pendiente; no se repitió ni instaló ninguna dependencia"
+    }
+  ],
+  "persistence": {
+    "revision": 1,
+    "state": "local"
+  },
+  "project": {
+    "id": "specforge",
+    "repository_identity": "https://github.com/SalvadorAndrade/SpecForge.git"
+  },
+  "references": [
+    {
+      "path": "AGENTS.md",
+      "purpose": "Instrucciones de trabajo y recuperación CACCP",
+      "sha256": "3e5980ae896a2b201db968f8ebfbef8a3ae1a7ccb6596b20d4ac273670280ad9"
+    },
+    {
+      "path": "framework.yaml",
+      "purpose": "Readiness global y estado de sprints",
+      "sha256": "e8c99e66c58b9a35ca1370e289a124592caf4a3107670eedf5f32d57e9629f30"
+    },
+    {
+      "path": "docs/architecture/adr/0001-approved-baseline.md",
+      "purpose": "Decisiones aprobadas DC-001..DC-021",
+      "sha256": "c63b2ff109e4e64d51f94c177a83aad17a2c70ed3984672e5e90000673dbd2aa"
+    },
+    {
+      "path": "docs/planning/sprints/sprint-004.md",
+      "purpose": "Criterios y pesos originales del sprint",
+      "sha256": "93300467e4a5d35fc047ea2f056c55f7869c096e819bcc82bf7c81a48e0382e1"
+    },
+    {
+      "path": "docs/architecture/advisors-and-cost-governance.md",
+      "purpose": "Contratos y semántica remediada",
+      "sha256": "57a3a28ab6df448841bf5ac8ae727aa026a6f8554dcca1ff1e37a92b80644c2d"
+    },
+    {
+      "path": "docs/operations/sprint-004-delivery-evidence.md",
+      "purpose": "Hallazgos, regresiones y validaciones ejecutadas",
+      "sha256": "85188171dc883cf9caf70fa8f2f20b46e30b3a556d363d89d1aa25ded358da0c"
+    },
+    {
+      "path": "tests/test_sprint004_advisors.py",
+      "purpose": "Regresiones específicas de Sprint 004 y R1",
+      "sha256": "3fc57ad1f6f44fe03420cf53b2ccfa9e481010da172d227c535cfe20893c0fbb"
+    }
+  ],
+  "schema_version": "1.0",
+  "session": {
+    "actor_role": "implementer",
+    "session_id": "codex-sprint-004-remediation-r1-2026-11-27"
+  },
+  "sprint": {
+    "id": "S004",
+    "task_id": null
+  }
+}

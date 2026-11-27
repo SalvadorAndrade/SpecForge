@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0.0",
+  "plan_id": "fixture-ai-bounded-review",
+  "evaluated_on": "2026-11-27",
+  "task": {
+    "id": "synthetic-review",
+    "scope": [
+      "review local documentation"
+    ],
+    "destination": "local fixture",
+    "risk": "moderate",
+    "complexity": "moderate",
+    "acceptance_criteria": [
+      "report findings"
+    ],
+    "allowed_effect": "READ"
+  },
+  "model": {
+    "requested_identifier": null,
+    "requested_effort": "medium",
+    "capability_state": "unknown",
+    "capability_evidence": [],
+    "host_verified_effort_levels": []
+  },
+  "consumption": {
+    "mode": "included",
+    "additional_budget_usd": "0",
+    "budget_evidence_state": "verified",
+    "included_manual_work_authorized": true,
+    "quota_state": "unknown",
+    "quota_evidence": [],
+    "metered_rate_usd": null,
+    "credit_units": null,
+    "budget_evidence": [
+      "sprint-004-zero-additional-budget-scope"
+    ]
+  },
+  "limits": {
+    "maximum_iterations": 4,
+    "maximum_retries": 1,
+    "maximum_minutes": 30
+  },
+  "preconditions": [
+    "local input is available"
+  ],
+  "escalation": [
+    "escalate if evidence is missing"
+  ],
+  "stop_conditions": [
+    "stop before external effects or additional spend"
+  ],
+  "context_references": [],
+  "checkpoint_policy": "Persist at a meaningful milestone or before interruption."
+}

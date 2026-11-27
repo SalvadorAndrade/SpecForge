@@ -1,0 +1,136 @@
+{
+  "schema_version": "1.0.0",
+  "plan_id": "fixture-cicd-zero-budget",
+  "evaluated_on": "2026-11-27",
+  "billing_period": {
+    "start": "2026-11-01",
+    "end": "2026-11-30"
+  },
+  "budget": {
+    "additional_usd": "0",
+    "evidence_state": "verified",
+    "evidence": [
+      "sprint-004-authorized-budget-usd-0"
+    ]
+  },
+  "shared_usage": {
+    "included_compute_usd": null,
+    "other_repositories_usd": null,
+    "project_other_usage_usd": null,
+    "evidence_state": "unknown",
+    "evidence": [],
+    "observed_on": null,
+    "validity": "unknown"
+  },
+  "baseline": {
+    "jobs": [
+      {
+        "id": "unit",
+        "runner_sku": "actions_linux_slim",
+        "minutes_per_run": 3,
+        "duration_state": "synthetic",
+        "runs": {
+          "low": 10,
+          "base": 20,
+          "high": 30
+        },
+        "triggers": [
+          "pull_request"
+        ],
+        "security_gates": [
+          "unit"
+        ],
+        "deployment_scope": "none",
+        "cancels_redundant": true,
+        "evidence": [
+          "synthetic-fixture"
+        ]
+      }
+    ],
+    "storage": {
+      "artifact_gb_month": 0,
+      "cache_gb_month": 0,
+      "custom_image_gb_month": 0,
+      "evidence_state": "synthetic",
+      "evidence": [
+        "synthetic-fixture"
+      ]
+    }
+  },
+  "proposed": {
+    "jobs": [
+      {
+        "id": "unit",
+        "runner_sku": "actions_linux_slim",
+        "minutes_per_run": 4,
+        "duration_state": "synthetic",
+        "runs": {
+          "low": 10,
+          "base": 20,
+          "high": 30
+        },
+        "triggers": [
+          "pull_request"
+        ],
+        "security_gates": [
+          "unit"
+        ],
+        "deployment_scope": "none",
+        "cancels_redundant": true,
+        "evidence": [
+          "synthetic-fixture"
+        ]
+      },
+      {
+        "id": "security",
+        "runner_sku": "actions_linux_slim",
+        "minutes_per_run": 5,
+        "duration_state": "synthetic",
+        "runs": {
+          "low": 0,
+          "base": 2,
+          "high": 5
+        },
+        "triggers": [
+          "pull_request"
+        ],
+        "security_gates": [
+          "unit",
+          "security-scan"
+        ],
+        "deployment_scope": "none",
+        "cancels_redundant": true,
+        "evidence": [
+          "synthetic-fixture"
+        ]
+      }
+    ],
+    "storage": {
+      "artifact_gb_month": 0,
+      "cache_gb_month": 0,
+      "custom_image_gb_month": 0,
+      "evidence_state": "synthetic",
+      "evidence": [
+        "synthetic-fixture"
+      ]
+    }
+  },
+  "context": {
+    "project_id": "synthetic-cicd-fixture",
+    "project_type": "Synthetic validation fixture",
+    "maturity": "mvp",
+    "risk": "moderate",
+    "activity": "implementation",
+    "sensitive_activities": [],
+    "impact_state": "known",
+    "baseline_local_controls": [
+      "unit-test"
+    ],
+    "proposed_local_controls": [
+      "unit-test"
+    ],
+    "baseline_protections": [],
+    "proposed_protections": [],
+    "simulation": true
+  }
+}

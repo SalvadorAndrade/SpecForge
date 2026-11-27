@@ -47,11 +47,13 @@ runtime:
     additional_services: false
 
 sprint:
-  previous: "002"
+  previous: "003"
   previous_state: closed
-  current: "003"
-  state: closed
+  previous_completion: "100_percent_after_CA-003-10_post_merge_continuity"
+  previous_independent_architectural_acceptance: "95_percent_pre_merge_on_audited_scope"
+  current: "004"
+  state: active
   implementation: complete
-  acceptance: accepted_95_percent
-  next: "004"
+  acceptance: pending_independent_review
+  next: "005"
   next_state: not_started

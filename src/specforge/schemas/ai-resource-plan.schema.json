@@ -1,0 +1,512 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://specforge.local/schemas/ai-resource-plan-v1.schema.json",
+  "title": "SpecForge AI Resource Plan 1.0.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "plan_id",
+    "evaluated_on",
+    "task",
+    "model",
+    "consumption",
+    "limits",
+    "preconditions",
+    "escalation",
+    "stop_conditions",
+    "context_references",
+    "checkpoint_policy"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "plan_id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "evaluated_on": {
+      "type": "string",
+      "format": "date"
+    },
+    "task": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "scope",
+        "destination",
+        "risk",
+        "complexity",
+        "acceptance_criteria",
+        "allowed_effect"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "scope": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "destination": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "risk": {
+          "enum": [
+            "low",
+            "moderate",
+            "high",
+            "critical"
+          ]
+        },
+        "complexity": {
+          "enum": [
+            "routine",
+            "moderate",
+            "high",
+            "very_high"
+          ]
+        },
+        "acceptance_criteria": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "allowed_effect": {
+          "enum": [
+            "READ",
+            "LOCAL_WRITE",
+            "EXTERNAL_WRITE",
+            "COSTED"
+          ]
+        }
+      }
+    },
+    "model": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "requested_identifier",
+        "requested_effort",
+        "capability_state",
+        "capability_evidence",
+        "host_verified_effort_levels"
+      ],
+      "properties": {
+        "requested_identifier": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "requested_effort": {
+          "enum": [
+            "low",
+            "medium",
+            "high",
+            "highest",
+            "unknown"
+          ]
+        },
+        "capability_state": {
+          "enum": [
+            "verified",
+            "reported",
+            "unknown"
+          ]
+        },
+        "capability_evidence": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "host_verified_effort_levels": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "low",
+              "medium",
+              "high",
+              "highest"
+            ]
+          }
+        },
+        "capability_observations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/capabilityObservation"
+          }
+        }
+      }
+    },
+    "consumption": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mode",
+        "budget_evidence_state",
+        "included_manual_work_authorized",
+        "quota_state",
+        "quota_evidence",
+        "metered_rate_usd",
+        "credit_units"
+      ],
+      "properties": {
+        "mode": {
+          "enum": [
+            "included",
+            "metered",
+            "credit",
+            "seat",
+            "unknown"
+          ]
+        },
+        "additional_budget_usd": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^(?:0|[1-9][0-9]*)(?:\\.[0-9]{1,4})?$",
+          "default": "0"
+        },
+        "budget_evidence_state": {
+          "enum": [
+            "verified",
+            "reported",
+            "unknown"
+          ]
+        },
+        "included_manual_work_authorized": {
+          "type": "boolean"
+        },
+        "quota_state": {
+          "enum": [
+            "verified",
+            "reported",
+            "unknown",
+            "not_applicable"
+          ]
+        },
+        "quota_evidence": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "metered_rate_usd": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^(?:0|[1-9][0-9]*)(?:\\.[0-9]{1,8})?$"
+        },
+        "credit_units": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "requested_additional_usd": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^(?:0|[1-9][0-9]*)(?:\\.[0-9]{1,4})?$",
+          "default": "0"
+        },
+        "approval_reference": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "project_id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "destination": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "metered_charges": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/meteredCharge"
+          }
+        },
+        "simulation": {
+          "type": "boolean"
+        },
+        "budget_evidence": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "quota_observed_on": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "quota_evidence_reference": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "quota_evidence_sha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "metered_scenario": {
+          "enum": [
+            "low",
+            "base",
+            "high"
+          ],
+          "default": "base"
+        }
+      }
+    },
+    "limits": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "maximum_iterations",
+        "maximum_retries",
+        "maximum_minutes"
+      ],
+      "properties": {
+        "maximum_iterations": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "maximum_retries": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "maximum_minutes": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0
+        }
+      }
+    },
+    "preconditions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "escalation": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "stop_conditions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "context_references": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "checkpoint_policy": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    }
+  },
+  "$defs": {
+    "meteredCharge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "unit",
+        "quantity",
+        "rate",
+        "currency",
+        "observed_on",
+        "source",
+        "evidence_state",
+        "scenario",
+        "validity",
+        "evidence_reference",
+        "evidence_sha256"
+      ],
+      "properties": {
+        "unit": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "quantity": {
+          "type": "string",
+          "pattern": "^(?:0|[1-9][0-9]*)(?:\\.[0-9]{1,8})?$"
+        },
+        "rate": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^(?:0|[1-9][0-9]*)(?:\\.[0-9]{1,12})?$"
+        },
+        "currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        },
+        "observed_on": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "source": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "evidence_state": {
+          "enum": [
+            "verified",
+            "reported",
+            "estimated",
+            "unknown",
+            "synthetic"
+          ]
+        },
+        "scenario": {
+          "type": "string",
+          "minLength": 1
+        },
+        "validity": {
+          "enum": [
+            "revision_pinned",
+            "current_on_evaluation_date",
+            "revalidate_before_use",
+            "unknown"
+          ]
+        },
+        "revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence_reference": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "evidence_sha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    },
+    "capabilityObservation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reference",
+        "source",
+        "observed_on",
+        "state",
+        "validity",
+        "effort_levels",
+        "sha256"
+      ],
+      "properties": {
+        "reference": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "observed_on": {
+          "type": "string",
+          "format": "date"
+        },
+        "state": {
+          "enum": [
+            "verified",
+            "reported",
+            "unknown",
+            "synthetic"
+          ]
+        },
+        "validity": {
+          "enum": [
+            "current_on_evaluation_date",
+            "unknown"
+          ]
+        },
+        "effort_levels": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "low",
+              "medium",
+              "high",
+              "highest"
+            ]
+          }
+        },
+        "sha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    }
+  }
+}

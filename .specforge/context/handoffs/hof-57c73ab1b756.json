@@ -1,0 +1,73 @@
+{
+  "allowed_operations": [],
+  "authorized_scope": [
+    "Review Sprint 004 implementation and evidence in PR #5 independently.",
+    "Persist this checkpoint and a provider-neutral handoff on the authorized feature branch.",
+    "Maintain PR #5 as Draft and update its evidence description.",
+    "Do not merge, close Sprint 004 or begin Sprint 005."
+  ],
+  "blockers": [],
+  "completed": [
+    "Implemented local deterministic stack, deployment, starter, CI/CD cost and AI planning advisors.",
+    "Validated 112 unittest cases, schemas, fixtures, CLI commands, relative links and safety scans.",
+    "Pushed the authorized branch and created Draft PR #5 to main.",
+    "Created the final structured checkpoint through Context Engine."
+  ],
+  "constraints": [
+    "PR #5 remains Draft; no merge or Sprint 004 closure.",
+    "Do not start or plan Sprint 005.",
+    "Global implementation readiness remains blocked.",
+    "No additional spend, dependencies, services, workflows, infrastructure or external execution.",
+    "A recommendation, checkpoint or handoff conveys no approval or permission."
+  ],
+  "created_at": "2026-11-27T18:02:32Z",
+  "evidence": [
+    {
+      "reference": "docs/operations/sprint-004-delivery-evidence.md",
+      "summary": "Sprint 004 delivery report, tests, fixtures, costs and limitations."
+    },
+    {
+      "reference": "https://github.com/SalvadorAndrade/SpecForge/pull/5",
+      "summary": "Open Draft PR #5 for independent review."
+    },
+    {
+      "reference": "docs/planning/sprints/sprint-004.md",
+      "summary": "Canonical Sprint 004 scope and weighted acceptance criteria."
+    }
+  ],
+  "expires_at": null,
+  "git": {
+    "branch": "feature/sprint-004-advisors-cost-governance",
+    "context_commit": "e01545980bd81bcbb2e8e05c3999ed04ec45e51c"
+  },
+  "handoff_id": "hof-57c73ab1b756",
+  "integrity": {
+    "algorithm": "sha256",
+    "digest": "0f5cf3cc67f71045daf67569732a1eaa1cca97f73d84d0d55da64317315bde6d"
+  },
+  "next_action": "Architect: review Draft PR #5 independently and record findings; implementer must verify the persisted checkpoint and handoff first.",
+  "pending": [
+    "Commit and push the generated checkpoint and handoff artifacts.",
+    "Verify restore, context-audit and handoff show after remote persistence.",
+    "Complete independent architectural review of PR #5; do not merge or close Sprint 004.",
+    "Keep Sprint 005 not started and global readiness blocked."
+  ],
+  "project": {
+    "id": "specforge",
+    "repository_identity": "https://github.com/SalvadorAndrade/SpecForge.git"
+  },
+  "recipient": {
+    "logical_id": "independent-review",
+    "role": "architect"
+  },
+  "schema_version": "1.1",
+  "sender": {
+    "logical_id": "sprint-004-delivery-2026-11-27",
+    "role": "implementer"
+  },
+  "source_checkpoint": {
+    "checkpoint_id": "chk-8e650cd06621",
+    "sha256": "d0fabd2877f87bab9c839ab318f8c9be0f8cec77e644bafc29b1a14fe1c1c83d"
+  },
+  "task": "Independently review the completed Sprint 004 implementation and evidence in PR #5."
+}

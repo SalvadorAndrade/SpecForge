@@ -1,0 +1,493 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://specforge.local/schemas/cicd-plan-v1.schema.json",
+  "title": "SpecForge CI/CD Cost Plan 1.0.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "plan_id",
+    "evaluated_on",
+    "billing_period",
+    "budget",
+    "shared_usage",
+    "baseline",
+    "proposed"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "plan_id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "evaluated_on": {
+      "type": "string",
+      "format": "date"
+    },
+    "billing_period": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "start",
+        "end"
+      ],
+      "properties": {
+        "start": {
+          "type": "string",
+          "format": "date"
+        },
+        "end": {
+          "type": "string",
+          "format": "date"
+        }
+      }
+    },
+    "budget": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "evidence_state",
+        "evidence"
+      ],
+      "properties": {
+        "additional_usd": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^(?:0|[1-9][0-9]*)(?:\\.[0-9]{1,4})?$",
+          "default": "0"
+        },
+        "evidence_state": {
+          "enum": [
+            "verified",
+            "reported",
+            "unknown"
+          ]
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "total_authorized_usd": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^(?:0|[1-9][0-9]*)(?:\\.[0-9]{1,4})?$",
+          "default": "0"
+        },
+        "approval_reference": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "destination": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "requested_additional_usd": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^(?:0|[1-9][0-9]*)(?:\\.[0-9]{1,4})?$",
+          "default": "0"
+        }
+      }
+    },
+    "shared_usage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "included_compute_usd",
+        "other_repositories_usd",
+        "project_other_usage_usd",
+        "evidence_state",
+        "evidence"
+      ],
+      "properties": {
+        "included_compute_usd": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^(?:0|[1-9][0-9]*)(?:\\.[0-9]{1,4})?$"
+        },
+        "other_repositories_usd": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^(?:0|[1-9][0-9]*)(?:\\.[0-9]{1,4})?$"
+        },
+        "project_other_usage_usd": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^(?:0|[1-9][0-9]*)(?:\\.[0-9]{1,4})?$"
+        },
+        "evidence_state": {
+          "enum": [
+            "verified",
+            "reported",
+            "estimated",
+            "synthetic",
+            "unknown"
+          ]
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "observed_on": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "validity": {
+          "enum": [
+            "current_on_evaluation_date",
+            "unknown"
+          ]
+        },
+        "account_evidence_reference": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "account_evidence_sha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    },
+    "baseline": {
+      "$ref": "#/$defs/pipeline"
+    },
+    "proposed": {
+      "$ref": "#/$defs/pipeline"
+    },
+    "context": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "project_id",
+        "project_type",
+        "maturity",
+        "risk",
+        "activity",
+        "sensitive_activities",
+        "impact_state",
+        "baseline_local_controls",
+        "proposed_local_controls",
+        "baseline_protections",
+        "proposed_protections",
+        "simulation"
+      ],
+      "properties": {
+        "project_id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "project_type": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "maturity": {
+          "enum": [
+            "prototype",
+            "mvp",
+            "beta",
+            "production",
+            "maintenance"
+          ]
+        },
+        "risk": {
+          "enum": [
+            "low",
+            "moderate",
+            "high",
+            "critical"
+          ]
+        },
+        "activity": {
+          "enum": [
+            "planning",
+            "implementation",
+            "deployment",
+            "publication",
+            "maintenance"
+          ]
+        },
+        "sensitive_activities": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "authentication",
+              "authorization",
+              "payments",
+              "migrations",
+              "sensitive_data",
+              "security"
+            ]
+          }
+        },
+        "impact_state": {
+          "enum": [
+            "known",
+            "unknown"
+          ]
+        },
+        "baseline_local_controls": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "proposed_local_controls": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "baseline_protections": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "proposed_protections": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "deployment_approval_reference": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "simulation": {
+          "type": "boolean"
+        },
+        "discovery_reference": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "manifest_reference": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "projection_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "projection_reference": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "job": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "runner_sku",
+        "minutes_per_run",
+        "duration_state",
+        "runs",
+        "triggers",
+        "security_gates",
+        "deployment_scope",
+        "cancels_redundant",
+        "evidence"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9._-]{0,79}$"
+        },
+        "runner_sku": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "minutes_per_run": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "duration_state": {
+          "enum": [
+            "verified",
+            "reported",
+            "estimated",
+            "synthetic",
+            "unknown"
+          ]
+        },
+        "runs": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "low",
+            "base",
+            "high"
+          ],
+          "properties": {
+            "low": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "base": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "high": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "triggers": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "security_gates": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "deployment_scope": {
+          "enum": [
+            "none",
+            "development",
+            "staging",
+            "production",
+            "multiple",
+            "unknown"
+          ]
+        },
+        "cancels_redundant": {
+          "type": "boolean"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "storage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "artifact_gb_month",
+        "cache_gb_month",
+        "custom_image_gb_month",
+        "evidence_state",
+        "evidence"
+      ],
+      "properties": {
+        "artifact_gb_month": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "cache_gb_month": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "custom_image_gb_month": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "evidence_state": {
+          "enum": [
+            "verified",
+            "reported",
+            "estimated",
+            "synthetic",
+            "unknown"
+          ]
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "pipeline": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "jobs",
+        "storage"
+      ],
+      "properties": {
+        "jobs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/job"
+          }
+        },
+        "storage": {
+          "$ref": "#/$defs/storage"
+        }
+      }
+    }
+  }
+}

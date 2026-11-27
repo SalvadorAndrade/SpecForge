@@ -1,0 +1,67 @@
+{
+  "allowed_operations": [],
+  "authorized_scope": [
+    "Review Sprint 004 implementation and evidence in PR #5 independently.",
+    "Persist the final checkpoint and handoff on the authorized feature branch.",
+    "Maintain PR #5 as Draft and update its evidence description.",
+    "Do not merge, close Sprint 004 or begin Sprint 005."
+  ],
+  "blockers": [],
+  "completed": [
+    "Implemented local deterministic stack, deployment, starter, CI/CD cost and AI planning advisors.",
+    "Ran and passed the 112-test suite; validated schemas, fixtures, catalog, CLI, links, diff and safety scans.",
+    "Published the authorized branch and created Draft PR #5 to main.",
+    "Recorded in the delivery report that fresh-environment installation was not verified because pip/wheel are unavailable and no dependency install was authorized."
+  ],
+  "constraints": [
+    "PR #5 remains Draft; no merge or Sprint 004 closure.",
+    "Do not start or plan Sprint 005.",
+    "Global implementation readiness remains blocked.",
+    "No additional spend, dependencies, services, workflows, infrastructure or external execution.",
+    "This handoff grants no approval or permission."
+  ],
+  "created_at": "2026-11-27T18:10:01Z",
+  "evidence": [
+    {
+      "reference": "docs/operations/sprint-004-delivery-evidence.md",
+      "summary": "Sprint 004 delivery report with implementation evidence, test results, limitations and traceability."
+    },
+    {
+      "reference": "https://github.com/SalvadorAndrade/SpecForge/pull/5",
+      "summary": "Draft PR for independent review; GitHub mergeable status may be recalculated by the platform."
+    }
+  ],
+  "expires_at": null,
+  "git": {
+    "branch": "feature/sprint-004-advisors-cost-governance",
+    "context_commit": "39d4731154a78bb9f1ad77101027cc8f59cbf3a4"
+  },
+  "handoff_id": "hof-c34dcb30b168",
+  "integrity": {
+    "algorithm": "sha256",
+    "digest": "e6e60d753c02acdb4cb0b4ad2f56e6dcc47c79a35083e475692a7d037d8a73e3"
+  },
+  "next_action": "Architect: independently review Draft PR #5; decide whether the packaging limitation affects acceptance and record acceptance or remediation. Do not merge or close Sprint 004.",
+  "pending": [
+    "Independent architectural review and acceptance of PR #5.",
+    "Fresh-environment package installation reproducibility, if required, under separately authorized tool/dependency conditions."
+  ],
+  "project": {
+    "id": "specforge",
+    "repository_identity": "https://github.com/SalvadorAndrade/SpecForge.git"
+  },
+  "recipient": {
+    "logical_id": "independent-review",
+    "role": "architect"
+  },
+  "schema_version": "1.1",
+  "sender": {
+    "logical_id": "sprint-004-delivery",
+    "role": "implementer"
+  },
+  "source_checkpoint": {
+    "checkpoint_id": "chk-5094d42e8b53",
+    "sha256": "fe8ac1398fad124ca69de1ae315cac23ec3dba25f6fa43152f0914a7c8d87598"
+  },
+  "task": "Review Sprint 004 implementation, validation evidence and the packaging limitation in PR #5."
+}

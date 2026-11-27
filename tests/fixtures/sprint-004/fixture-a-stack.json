@@ -1,0 +1,517 @@
+{
+  "schema_version": "1.1.0",
+  "catalog_version": "1.0.0",
+  "evaluation_id": "fixture-a-stack",
+  "domain": "stack",
+  "evaluated_on": "2026-11-27",
+  "project": {
+    "id": "synthetic-saas-web",
+    "type": "Synthetic SaaS web inspired by Numera MX",
+    "maturity": "prototype",
+    "risk": "moderate",
+    "visibility": "private"
+  },
+  "activity": "planning",
+  "applicability": {
+    "status": "applicable",
+    "rationale": "Synthetic Sprint 004 non-production fixture."
+  },
+  "requirements": [
+    {
+      "id": "filters",
+      "statement": "Synthetic fixture requires filters.",
+      "kind": "functional",
+      "mandatory": true
+    },
+    {
+      "id": "synthetic-data-generation",
+      "statement": "Synthetic fixture requires synthetic data generation.",
+      "kind": "functional",
+      "mandatory": true
+    },
+    {
+      "id": "csv-export",
+      "statement": "Synthetic fixture requires csv export.",
+      "kind": "functional",
+      "mandatory": true
+    },
+    {
+      "id": "simulated-payments",
+      "statement": "Synthetic fixture requires simulated payments.",
+      "kind": "functional",
+      "mandatory": true
+    }
+  ],
+  "criteria": [
+    {
+      "id": "fit",
+      "label": "Fit to explicit project requirements",
+      "weight": 60,
+      "rationale": "Synthetic fixture deliberately supplies a project-specific relative assessment."
+    },
+    {
+      "id": "operation",
+      "label": "Operational fit",
+      "weight": 40,
+      "rationale": "Synthetic fixture only; not a benchmark."
+    }
+  ],
+  "candidates": [
+    {
+      "candidate_id": "stack-typescript-node-web",
+      "label": null,
+      "components": {
+        "stack_id": null,
+        "deployment_id": null,
+        "starter_id": null
+      },
+      "evidence": [
+        {
+          "id": "synthetic-a-0-assessment",
+          "claim": "Synthetic fixture assessment for stack-typescript-node-web against synthetic-saas-web.",
+          "value": {
+            "score": 4.7
+          },
+          "state": "synthetic",
+          "source": null,
+          "observed_on": "2026-11-27",
+          "revision": "fixture-v1",
+          "validity": "synthetic_fixture",
+          "limitations": [
+            "Invented test input, not research, benchmark, nor recommendation for a real project."
+          ],
+          "confidence": null,
+          "supports": [
+            "criterion:fit",
+            "criterion:operation",
+            "requirement:csv-export",
+            "requirement:filters",
+            "requirement:simulated-payments",
+            "requirement:synthetic-data-generation"
+          ],
+          "subject_id": "stack-typescript-node-web",
+          "dimension": "general"
+        },
+        {
+          "id": "fixture-stack-typescript-node-web-dimension-license",
+          "claim": "Synthetic test fixture only: license assessment scoped to this stack candidate.",
+          "value": "MIT",
+          "state": "synthetic",
+          "source": null,
+          "observed_on": "2026-11-27",
+          "revision": "fixture-v1",
+          "validity": "synthetic_fixture",
+          "limitations": [
+            "Not research, verification, or evidence for a real project."
+          ],
+          "confidence": null,
+          "dimension": "license",
+          "subject_id": "stack-typescript-node-web",
+          "supports": [
+            "dimension:license"
+          ]
+        },
+        {
+          "id": "fixture-stack-typescript-node-web-dimension-version",
+          "claim": "Synthetic test fixture only: version assessment scoped to this stack candidate.",
+          "value": "1.0.0",
+          "state": "synthetic",
+          "source": null,
+          "observed_on": "2026-11-27",
+          "revision": "fixture-v1",
+          "validity": "synthetic_fixture",
+          "limitations": [
+            "Not research, verification, or evidence for a real project."
+          ],
+          "confidence": null,
+          "dimension": "version",
+          "subject_id": "stack-typescript-node-web",
+          "supports": [
+            "dimension:version"
+          ]
+        },
+        {
+          "id": "fixture-stack-typescript-node-web-dimension-security",
+          "claim": "Synthetic test fixture only: security assessment scoped to this stack candidate.",
+          "value": "no_known_findings",
+          "state": "synthetic",
+          "source": null,
+          "observed_on": "2026-11-27",
+          "revision": "fixture-v1",
+          "validity": "synthetic_fixture",
+          "limitations": [
+            "Not research, verification, or evidence for a real project."
+          ],
+          "confidence": null,
+          "dimension": "security",
+          "subject_id": "stack-typescript-node-web",
+          "supports": [
+            "dimension:security"
+          ]
+        },
+        {
+          "id": "fixture-stack-typescript-node-web-dimension-cost",
+          "claim": "Synthetic test fixture only: cost assessment scoped to this stack candidate.",
+          "value": {
+            "amount": "0",
+            "currency": "USD"
+          },
+          "state": "synthetic",
+          "source": null,
+          "observed_on": "2026-11-27",
+          "revision": "fixture-v1",
+          "validity": "synthetic_fixture",
+          "limitations": [
+            "Not research, verification, or evidence for a real project."
+          ],
+          "confidence": null,
+          "dimension": "cost",
+          "subject_id": "stack-typescript-node-web",
+          "supports": [
+            "dimension:cost"
+          ]
+        },
+        {
+          "id": "fixture-stack-typescript-node-web-dimension-compatibility",
+          "claim": "Synthetic test fixture only: compatibility assessment scoped to this stack candidate.",
+          "value": "compatible",
+          "state": "synthetic",
+          "source": null,
+          "observed_on": "2026-11-27",
+          "revision": "fixture-v1",
+          "validity": "synthetic_fixture",
+          "limitations": [
+            "Not research, verification, or evidence for a real project."
+          ],
+          "confidence": null,
+          "dimension": "compatibility",
+          "subject_id": "stack-typescript-node-web",
+          "supports": [
+            "dimension:compatibility"
+          ]
+        },
+        {
+          "id": "fixture-stack-typescript-node-web-dimension-maintenance",
+          "claim": "Synthetic test fixture only: maintenance assessment scoped to this stack candidate.",
+          "value": "active",
+          "state": "synthetic",
+          "source": null,
+          "observed_on": "2026-11-27",
+          "revision": "fixture-v1",
+          "validity": "synthetic_fixture",
+          "limitations": [
+            "Not research, verification, or evidence for a real project."
+          ],
+          "confidence": null,
+          "dimension": "maintenance",
+          "subject_id": "stack-typescript-node-web",
+          "supports": [
+            "dimension:maintenance"
+          ]
+        },
+        {
+          "id": "fixture-stack-typescript-node-web-dimension-dependencies",
+          "claim": "Synthetic test fixture only: dependencies assessment scoped to this stack candidate.",
+          "value": [],
+          "state": "synthetic",
+          "source": null,
+          "observed_on": "2026-11-27",
+          "revision": "fixture-v1",
+          "validity": "synthetic_fixture",
+          "limitations": [
+            "Not research, verification, or evidence for a real project."
+          ],
+          "confidence": null,
+          "dimension": "dependencies",
+          "subject_id": "stack-typescript-node-web",
+          "supports": [
+            "dimension:dependencies"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "reference_id": "filters",
+          "status": "satisfied",
+          "rationale": "Explicit synthetic fixture assessment; this result does not assert a real candidate capability.",
+          "evidence_ids": [
+            "synthetic-a-0-assessment"
+          ]
+        },
+        {
+          "reference_id": "synthetic-data-generation",
+          "status": "satisfied",
+          "rationale": "Explicit synthetic fixture assessment; this result does not assert a real candidate capability.",
+          "evidence_ids": [
+            "synthetic-a-0-assessment"
+          ]
+        },
+        {
+          "reference_id": "csv-export",
+          "status": "satisfied",
+          "rationale": "Explicit synthetic fixture assessment; this result does not assert a real candidate capability.",
+          "evidence_ids": [
+            "synthetic-a-0-assessment"
+          ]
+        },
+        {
+          "reference_id": "simulated-payments",
+          "status": "satisfied",
+          "rationale": "Explicit synthetic fixture assessment; this result does not assert a real candidate capability.",
+          "evidence_ids": [
+            "synthetic-a-0-assessment"
+          ]
+        }
+      ],
+      "compatibility": [],
+      "scores": [
+        {
+          "criterion_id": "fit",
+          "value": 4.7,
+          "state": "synthetic",
+          "rationale": "Synthetic fixture score; no empirical benchmark.",
+          "evidence_ids": [
+            "synthetic-a-0-assessment"
+          ]
+        },
+        {
+          "criterion_id": "operation",
+          "value": 4.7,
+          "state": "synthetic",
+          "rationale": "Synthetic fixture score; no empirical benchmark.",
+          "evidence_ids": [
+            "synthetic-a-0-assessment"
+          ]
+        }
+      ]
+    },
+    {
+      "candidate_id": "stack-php-laravel-web",
+      "label": null,
+      "components": {
+        "stack_id": null,
+        "deployment_id": null,
+        "starter_id": null
+      },
+      "evidence": [
+        {
+          "id": "synthetic-a-1-assessment",
+          "claim": "Synthetic fixture assessment for stack-php-laravel-web against synthetic-saas-web.",
+          "value": {
+            "score": 3.3
+          },
+          "state": "synthetic",
+          "source": null,
+          "observed_on": "2026-11-27",
+          "revision": "fixture-v1",
+          "validity": "synthetic_fixture",
+          "limitations": [
+            "Invented test input, not research, benchmark, nor recommendation for a real project."
+          ],
+          "confidence": null,
+          "supports": [
+            "criterion:fit",
+            "criterion:operation",
+            "requirement:csv-export",
+            "requirement:filters",
+            "requirement:simulated-payments",
+            "requirement:synthetic-data-generation"
+          ],
+          "subject_id": "stack-php-laravel-web",
+          "dimension": "general"
+        },
+        {
+          "id": "fixture-stack-php-laravel-web-dimension-license",
+          "claim": "Synthetic test fixture only: license assessment scoped to this stack candidate.",
+          "value": "MIT",
+          "state": "synthetic",
+          "source": null,
+          "observed_on": "2026-11-27",
+          "revision": "fixture-v1",
+          "validity": "synthetic_fixture",
+          "limitations": [
+            "Not research, verification, or evidence for a real project."
+          ],
+          "confidence": null,
+          "dimension": "license",
+          "subject_id": "stack-php-laravel-web",
+          "supports": [
+            "dimension:license"
+          ]
+        },
+        {
+          "id": "fixture-stack-php-laravel-web-dimension-version",
+          "claim": "Synthetic test fixture only: version assessment scoped to this stack candidate.",
+          "value": "1.0.0",
+          "state": "synthetic",
+          "source": null,
+          "observed_on": "2026-11-27",
+          "revision": "fixture-v1",
+          "validity": "synthetic_fixture",
+          "limitations": [
+            "Not research, verification, or evidence for a real project."
+          ],
+          "confidence": null,
+          "dimension": "version",
+          "subject_id": "stack-php-laravel-web",
+          "supports": [
+            "dimension:version"
+          ]
+        },
+        {
+          "id": "fixture-stack-php-laravel-web-dimension-security",
+          "claim": "Synthetic test fixture only: security assessment scoped to this stack candidate.",
+          "value": "no_known_findings",
+          "state": "synthetic",
+          "source": null,
+          "observed_on": "2026-11-27",
+          "revision": "fixture-v1",
+          "validity": "synthetic_fixture",
+          "limitations": [
+            "Not research, verification, or evidence for a real project."
+          ],
+          "confidence": null,
+          "dimension": "security",
+          "subject_id": "stack-php-laravel-web",
+          "supports": [
+            "dimension:security"
+          ]
+        },
+        {
+          "id": "fixture-stack-php-laravel-web-dimension-cost",
+          "claim": "Synthetic test fixture only: cost assessment scoped to this stack candidate.",
+          "value": {
+            "amount": "0",
+            "currency": "USD"
+          },
+          "state": "synthetic",
+          "source": null,
+          "observed_on": "2026-11-27",
+          "revision": "fixture-v1",
+          "validity": "synthetic_fixture",
+          "limitations": [
+            "Not research, verification, or evidence for a real project."
+          ],
+          "confidence": null,
+          "dimension": "cost",
+          "subject_id": "stack-php-laravel-web",
+          "supports": [
+            "dimension:cost"
+          ]
+        },
+        {
+          "id": "fixture-stack-php-laravel-web-dimension-compatibility",
+          "claim": "Synthetic test fixture only: compatibility assessment scoped to this stack candidate.",
+          "value": "compatible",
+          "state": "synthetic",
+          "source": null,
+          "observed_on": "2026-11-27",
+          "revision": "fixture-v1",
+          "validity": "synthetic_fixture",
+          "limitations": [
+            "Not research, verification, or evidence for a real project."
+          ],
+          "confidence": null,
+          "dimension": "compatibility",
+          "subject_id": "stack-php-laravel-web",
+          "supports": [
+            "dimension:compatibility"
+          ]
+        },
+        {
+          "id": "fixture-stack-php-laravel-web-dimension-maintenance",
+          "claim": "Synthetic test fixture only: maintenance assessment scoped to this stack candidate.",
+          "value": "active",
+          "state": "synthetic",
+          "source": null,
+          "observed_on": "2026-11-27",
+          "revision": "fixture-v1",
+          "validity": "synthetic_fixture",
+          "limitations": [
+            "Not research, verification, or evidence for a real project."
+          ],
+          "confidence": null,
+          "dimension": "maintenance",
+          "subject_id": "stack-php-laravel-web",
+          "supports": [
+            "dimension:maintenance"
+          ]
+        },
+        {
+          "id": "fixture-stack-php-laravel-web-dimension-dependencies",
+          "claim": "Synthetic test fixture only: dependencies assessment scoped to this stack candidate.",
+          "value": [],
+          "state": "synthetic",
+          "source": null,
+          "observed_on": "2026-11-27",
+          "revision": "fixture-v1",
+          "validity": "synthetic_fixture",
+          "limitations": [
+            "Not research, verification, or evidence for a real project."
+          ],
+          "confidence": null,
+          "dimension": "dependencies",
+          "subject_id": "stack-php-laravel-web",
+          "supports": [
+            "dimension:dependencies"
+          ]
+        }
+      ],
+      "requirements": [
+        {
+          "reference_id": "filters",
+          "status": "satisfied",
+          "rationale": "Explicit synthetic fixture assessment; this result does not assert a real candidate capability.",
+          "evidence_ids": [
+            "synthetic-a-1-assessment"
+          ]
+        },
+        {
+          "reference_id": "synthetic-data-generation",
+          "status": "satisfied",
+          "rationale": "Explicit synthetic fixture assessment; this result does not assert a real candidate capability.",
+          "evidence_ids": [
+            "synthetic-a-1-assessment"
+          ]
+        },
+        {
+          "reference_id": "csv-export",
+          "status": "satisfied",
+          "rationale": "Explicit synthetic fixture assessment; this result does not assert a real candidate capability.",
+          "evidence_ids": [
+            "synthetic-a-1-assessment"
+          ]
+        },
+        {
+          "reference_id": "simulated-payments",
+          "status": "satisfied",
+          "rationale": "Explicit synthetic fixture assessment; this result does not assert a real candidate capability.",
+          "evidence_ids": [
+            "synthetic-a-1-assessment"
+          ]
+        }
+      ],
+      "compatibility": [],
+      "scores": [
+        {
+          "criterion_id": "fit",
+          "value": 3.3,
+          "state": "synthetic",
+          "rationale": "Synthetic fixture score; no empirical benchmark.",
+          "evidence_ids": [
+            "synthetic-a-1-assessment"
+          ]
+        },
+        {
+          "criterion_id": "operation",
+          "value": 3.3,
+          "state": "synthetic",
+          "rationale": "Synthetic fixture score; no empirical benchmark.",
+          "evidence_ids": [
+            "synthetic-a-1-assessment"
+          ]
+        }
+      ]
+    }
+  ]
+}

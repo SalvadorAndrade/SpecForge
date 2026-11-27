@@ -54,6 +54,8 @@ def _approval_checks(root: Path, manifest: dict[str, Any], as_of: str | None) ->
     starter = manifest["starter"]
     if starter["status"] == "approved":
         checks.append((starter["approval_reference"], "manifest.starter.approve", (f"component:{starter['id']}",), None))
+    elif starter["status"] == "none":
+        checks.append((starter["approval_reference"], "manifest.starter.none", ("selection:starter",), None))
     if starter.get("security_review", {}).get("status") == "accepted-risk":
         checks.append((starter["security_review"]["approval_reference"], "manifest.starter.accept-risk", (f"component:{starter['id']}",), None))
     for kind in ("skills", "mcp"):

@@ -31,7 +31,7 @@ The corrected reproduction **passed** without relaxing ancestry validation. The 
 
 ## Effective closure
 
-The authorized merge and post-merge continuity checks are complete. Sprint 003 is closed and CA-003-10 is satisfied. The architect's 95% acceptance verdict is recorded as Product-Owner-reported because GitHub's review API returned no submitted review object.
+The authorized merge and post-merge continuity checks are complete. Sprint 003 is closed and CA-003-10 is satisfied. The architect's 95% weighted acceptance of CA-003-01..09 is the pre-merge acceptance reported by the Product Owner because GitHub's review API returned no submitted review object. After the separate CA-003-10 continuity condition passed, all defined Sprint 003 criteria were complete (100% criterion completion); this does not retroactively change the reported 95% architectural acceptance or claim a separate architectural verdict for CA-003-10.
 
 - PR #4 merged by squash at `287f31a50fa88c4528dbc979af2bfb292fa062e1` on 2026-11-27T16:13:51Z.
 - Local `main` fast-forwarded from `61bf911c79044437d64f04852c0e14c0696c92d4`; local HEAD and fetched `origin/main` both equal the squash merge commit. At this check, `main` was clean.
@@ -47,3 +47,7 @@ The authorized merge and post-merge continuity checks are complete. Sprint 003 i
 - Sprint 004: not started and not planned by this work.
 - Global implementation readiness: remains blocked.
 - DC-001..DC-014 and CACCP-001..CACCP-012: unchanged and in force.
+
+## Clarification recorded during Sprint 004 preparation
+
+The “no Sprint 004 activity is authorized” and “not planned” statements above describe the Product Owner's closure authorization and repository state at the time of Sprint 003 closure. On 2026-11-27, the Product Owner separately authorized Sprint 004 architecture, implementation, commits, publication of `feature/sprint-004-advisors-cost-governance`, and a Draft PR. That later authorization does not change the historical Sprint 003 decision, authorize merge/closure or Sprint 005, or unblock global readiness. AC-004 is accepted only for the Discovery and G0/G1/G2 scope delivered in Sprint 003.

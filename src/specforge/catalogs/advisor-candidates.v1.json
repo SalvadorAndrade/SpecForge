@@ -1,0 +1,2390 @@
+{
+  "schema_version": "1.0.0",
+  "catalog_id": "specforge-advisor-candidates",
+  "candidates": [
+    {
+      "id": "stack-typescript-node-web",
+      "kind": "stack",
+      "label": "TypeScript / Node.js web application",
+      "repository": null,
+      "revision": null,
+      "release_version": null,
+      "attributes": {
+        "category": "web",
+        "license": "UNKNOWN",
+        "version": "UNKNOWN",
+        "security": "UNKNOWN",
+        "cost": "UNKNOWN",
+        "compatibility": "UNKNOWN",
+        "maintenance": "UNKNOWN",
+        "dependencies": "UNKNOWN"
+      },
+      "features": {},
+      "evidence_ids": [
+        "scope-stack-candidates",
+        "stack-typescript-node-web-unverified-metadata"
+      ]
+    },
+    {
+      "id": "stack-python-web",
+      "kind": "stack",
+      "label": "Python web application",
+      "repository": null,
+      "revision": null,
+      "release_version": null,
+      "attributes": {
+        "category": "web",
+        "license": "UNKNOWN",
+        "version": "UNKNOWN",
+        "security": "UNKNOWN",
+        "cost": "UNKNOWN",
+        "compatibility": "UNKNOWN",
+        "maintenance": "UNKNOWN",
+        "dependencies": "UNKNOWN"
+      },
+      "features": {},
+      "evidence_ids": [
+        "scope-stack-candidates",
+        "stack-python-web-unverified-metadata"
+      ]
+    },
+    {
+      "id": "stack-php-laravel-web",
+      "kind": "stack",
+      "label": "PHP / Laravel web application",
+      "repository": null,
+      "revision": null,
+      "release_version": null,
+      "attributes": {
+        "category": "web",
+        "license": "UNKNOWN",
+        "version": "UNKNOWN",
+        "security": "UNKNOWN",
+        "cost": "UNKNOWN",
+        "compatibility": "UNKNOWN",
+        "maintenance": "UNKNOWN",
+        "dependencies": "UNKNOWN"
+      },
+      "features": {},
+      "evidence_ids": [
+        "scope-stack-candidates",
+        "stack-php-laravel-web-unverified-metadata"
+      ]
+    },
+    {
+      "id": "stack-go-api",
+      "kind": "stack",
+      "label": "Go API/service",
+      "repository": null,
+      "revision": null,
+      "release_version": null,
+      "attributes": {
+        "category": "api",
+        "license": "UNKNOWN",
+        "version": "UNKNOWN",
+        "security": "UNKNOWN",
+        "cost": "UNKNOWN",
+        "compatibility": "UNKNOWN",
+        "maintenance": "UNKNOWN",
+        "dependencies": "UNKNOWN"
+      },
+      "features": {},
+      "evidence_ids": [
+        "scope-stack-candidates",
+        "stack-go-api-unverified-metadata"
+      ]
+    },
+    {
+      "id": "stack-dotnet-service",
+      "kind": "stack",
+      "label": ".NET service/application",
+      "repository": null,
+      "revision": null,
+      "release_version": null,
+      "attributes": {
+        "category": "service",
+        "license": "UNKNOWN",
+        "version": "UNKNOWN",
+        "security": "UNKNOWN",
+        "cost": "UNKNOWN",
+        "compatibility": "UNKNOWN",
+        "maintenance": "UNKNOWN",
+        "dependencies": "UNKNOWN"
+      },
+      "features": {},
+      "evidence_ids": [
+        "scope-stack-candidates",
+        "stack-dotnet-service-unverified-metadata"
+      ]
+    },
+    {
+      "id": "stack-static-web",
+      "kind": "stack",
+      "label": "Static architecture",
+      "repository": null,
+      "revision": null,
+      "release_version": null,
+      "attributes": {
+        "category": "static",
+        "license": "UNKNOWN",
+        "version": "UNKNOWN",
+        "security": "UNKNOWN",
+        "cost": "UNKNOWN",
+        "compatibility": "UNKNOWN",
+        "maintenance": "UNKNOWN",
+        "dependencies": "UNKNOWN"
+      },
+      "features": {},
+      "evidence_ids": [
+        "scope-stack-candidates",
+        "stack-static-web-unverified-metadata"
+      ]
+    },
+    {
+      "id": "stack-mobile-client",
+      "kind": "stack",
+      "label": "Mobile application client",
+      "repository": null,
+      "revision": null,
+      "release_version": null,
+      "attributes": {
+        "category": "mobile",
+        "license": "UNKNOWN",
+        "version": "UNKNOWN",
+        "security": "UNKNOWN",
+        "cost": "UNKNOWN",
+        "compatibility": "UNKNOWN",
+        "maintenance": "UNKNOWN",
+        "dependencies": "UNKNOWN"
+      },
+      "features": {},
+      "evidence_ids": [
+        "scope-stack-candidates",
+        "stack-mobile-client-unverified-metadata"
+      ]
+    },
+    {
+      "id": "stack-python-local-automation",
+      "kind": "stack",
+      "label": "Python local/offline automation",
+      "repository": null,
+      "revision": null,
+      "release_version": null,
+      "attributes": {
+        "category": "local-automation",
+        "license": "UNKNOWN",
+        "version": "UNKNOWN",
+        "security": "UNKNOWN",
+        "cost": "UNKNOWN",
+        "compatibility": "UNKNOWN",
+        "maintenance": "UNKNOWN",
+        "dependencies": "UNKNOWN"
+      },
+      "features": {},
+      "evidence_ids": [
+        "scope-stack-candidates",
+        "stack-python-local-automation-unverified-metadata"
+      ]
+    },
+    {
+      "id": "deployment-local",
+      "kind": "deployment",
+      "label": "Local workstation",
+      "repository": null,
+      "revision": null,
+      "release_version": null,
+      "attributes": {
+        "mode": "local",
+        "security": "UNKNOWN",
+        "cost": "UNKNOWN",
+        "compatibility": "UNKNOWN",
+        "maintenance": "UNKNOWN"
+      },
+      "features": {},
+      "evidence_ids": [
+        "scope-deployment-options",
+        "deployment-local-unverified-metadata"
+      ]
+    },
+    {
+      "id": "deployment-on-premise",
+      "kind": "deployment",
+      "label": "On-premise",
+      "repository": null,
+      "revision": null,
+      "release_version": null,
+      "attributes": {
+        "mode": "on_premise",
+        "security": "UNKNOWN",
+        "cost": "UNKNOWN",
+        "compatibility": "UNKNOWN",
+        "maintenance": "UNKNOWN"
+      },
+      "features": {},
+      "evidence_ids": [
+        "scope-deployment-options",
+        "deployment-on-premise-unverified-metadata"
+      ]
+    },
+    {
+      "id": "deployment-vps",
+      "kind": "deployment",
+      "label": "VPS/self-hosted",
+      "repository": null,
+      "revision": null,
+      "release_version": null,
+      "attributes": {
+        "mode": "vps",
+        "security": "UNKNOWN",
+        "cost": "UNKNOWN",
+        "compatibility": "UNKNOWN",
+        "maintenance": "UNKNOWN"
+      },
+      "features": {},
+      "evidence_ids": [
+        "scope-deployment-options",
+        "deployment-vps-unverified-metadata"
+      ]
+    },
+    {
+      "id": "deployment-paas",
+      "kind": "deployment",
+      "label": "PaaS",
+      "repository": null,
+      "revision": null,
+      "release_version": null,
+      "attributes": {
+        "mode": "paas",
+        "security": "UNKNOWN",
+        "cost": "UNKNOWN",
+        "compatibility": "UNKNOWN",
+        "maintenance": "UNKNOWN"
+      },
+      "features": {},
+      "evidence_ids": [
+        "scope-deployment-options",
+        "deployment-paas-unverified-metadata"
+      ]
+    },
+    {
+      "id": "deployment-serverless",
+      "kind": "deployment",
+      "label": "Serverless",
+      "repository": null,
+      "revision": null,
+      "release_version": null,
+      "attributes": {
+        "mode": "serverless",
+        "security": "UNKNOWN",
+        "cost": "UNKNOWN",
+        "compatibility": "UNKNOWN",
+        "maintenance": "UNKNOWN"
+      },
+      "features": {},
+      "evidence_ids": [
+        "scope-deployment-options",
+        "deployment-serverless-unverified-metadata"
+      ]
+    },
+    {
+      "id": "deployment-managed-cloud",
+      "kind": "deployment",
+      "label": "Managed cloud",
+      "repository": null,
+      "revision": null,
+      "release_version": null,
+      "attributes": {
+        "mode": "managed_cloud",
+        "security": "UNKNOWN",
+        "cost": "UNKNOWN",
+        "compatibility": "UNKNOWN",
+        "maintenance": "UNKNOWN"
+      },
+      "features": {},
+      "evidence_ids": [
+        "scope-deployment-options",
+        "deployment-managed-cloud-unverified-metadata"
+      ]
+    },
+    {
+      "id": "deployment-hybrid",
+      "kind": "deployment",
+      "label": "Hybrid",
+      "repository": null,
+      "revision": null,
+      "release_version": null,
+      "attributes": {
+        "mode": "hybrid",
+        "security": "UNKNOWN",
+        "cost": "UNKNOWN",
+        "compatibility": "UNKNOWN",
+        "maintenance": "UNKNOWN"
+      },
+      "features": {},
+      "evidence_ids": [
+        "scope-deployment-options",
+        "deployment-hybrid-unverified-metadata"
+      ]
+    },
+    {
+      "id": "starter-wasp-open-saas",
+      "kind": "starter",
+      "label": "Wasp Open SaaS",
+      "repository": "https://github.com/wasp-lang/open-saas",
+      "revision": "284ee1a963df08855b5da1ca5debe1d11e0d3eb1",
+      "release_version": null,
+      "attributes": {
+        "license": "MIT",
+        "security": "UNKNOWN",
+        "cost": "UNKNOWN",
+        "compatibility": "UNKNOWN",
+        "version": "UNKNOWN",
+        "maintenance": "UNKNOWN",
+        "dependencies": "UNKNOWN"
+      },
+      "features": {
+        "authentication": {
+          "status": "available",
+          "evidence_ids": [
+            "wasp-features"
+          ]
+        },
+        "authorization_rbac": {
+          "status": "unknown",
+          "evidence_ids": [
+            "starter-wasp-open-saas-feature-authorization_rbac-unknown"
+          ]
+        },
+        "multi_tenancy": {
+          "status": "unknown",
+          "evidence_ids": [
+            "starter-wasp-open-saas-feature-multi_tenancy-unknown"
+          ]
+        },
+        "billing": {
+          "status": "partial",
+          "evidence_ids": [
+            "wasp-features"
+          ]
+        },
+        "ui": {
+          "status": "available",
+          "evidence_ids": [
+            "wasp-features"
+          ]
+        },
+        "email": {
+          "status": "available",
+          "evidence_ids": [
+            "wasp-features"
+          ]
+        },
+        "storage": {
+          "status": "available",
+          "evidence_ids": [
+            "wasp-features"
+          ]
+        },
+        "observability": {
+          "status": "unknown",
+          "evidence_ids": [
+            "starter-wasp-open-saas-feature-observability-unknown"
+          ]
+        },
+        "testing": {
+          "status": "unknown",
+          "evidence_ids": [
+            "starter-wasp-open-saas-feature-testing-unknown"
+          ]
+        }
+      },
+      "evidence_ids": [
+        "wasp-source",
+        "wasp-license",
+        "wasp-stack",
+        "wasp-features",
+        "wasp-unverified-dimensions",
+        "starter-wasp-open-saas-feature-unknowns",
+        "starter-wasp-open-saas-feature-authorization_rbac-unknown",
+        "starter-wasp-open-saas-feature-multi_tenancy-unknown",
+        "starter-wasp-open-saas-feature-observability-unknown",
+        "starter-wasp-open-saas-feature-testing-unknown"
+      ]
+    },
+    {
+      "id": "starter-nextjs-saas",
+      "kind": "starter",
+      "label": "Next.js SaaS Starter",
+      "repository": "https://github.com/nextjs/saas-starter",
+      "revision": "6e33e58b1e553a41fe22e6b941a7229a002de361",
+      "release_version": null,
+      "attributes": {
+        "license": "MIT",
+        "security": "UNKNOWN",
+        "cost": "UNKNOWN",
+        "compatibility": "UNKNOWN",
+        "last_observed_repo_activity": "2025-12-11",
+        "version": "UNKNOWN",
+        "maintenance": "UNKNOWN",
+        "dependencies": "UNKNOWN"
+      },
+      "features": {
+        "authentication": {
+          "status": "available",
+          "evidence_ids": [
+            "nextjs-features"
+          ]
+        },
+        "authorization_rbac": {
+          "status": "partial",
+          "evidence_ids": [
+            "nextjs-features"
+          ]
+        },
+        "multi_tenancy": {
+          "status": "unknown",
+          "evidence_ids": [
+            "starter-nextjs-saas-feature-multi_tenancy-unknown"
+          ]
+        },
+        "billing": {
+          "status": "available",
+          "evidence_ids": [
+            "nextjs-features"
+          ]
+        },
+        "ui": {
+          "status": "available",
+          "evidence_ids": [
+            "nextjs-features"
+          ]
+        },
+        "email": {
+          "status": "unknown",
+          "evidence_ids": [
+            "starter-nextjs-saas-feature-email-unknown"
+          ]
+        },
+        "storage": {
+          "status": "unknown",
+          "evidence_ids": [
+            "starter-nextjs-saas-feature-storage-unknown"
+          ]
+        },
+        "observability": {
+          "status": "partial",
+          "evidence_ids": [
+            "nextjs-features"
+          ]
+        },
+        "testing": {
+          "status": "unknown",
+          "evidence_ids": [
+            "starter-nextjs-saas-feature-testing-unknown"
+          ]
+        }
+      },
+      "evidence_ids": [
+        "nextjs-source",
+        "nextjs-license",
+        "nextjs-stack",
+        "nextjs-features",
+        "nextjs-activity",
+        "nextjs-unverified-dimensions",
+        "starter-nextjs-saas-feature-unknowns",
+        "starter-nextjs-saas-feature-multi_tenancy-unknown",
+        "starter-nextjs-saas-feature-email-unknown",
+        "starter-nextjs-saas-feature-storage-unknown",
+        "starter-nextjs-saas-feature-testing-unknown"
+      ]
+    },
+    {
+      "id": "starter-laravel-react",
+      "kind": "starter",
+      "label": "Laravel React Starter Kit",
+      "repository": "https://github.com/laravel/react-starter-kit",
+      "revision": "50a9f6c1011183b6a005eda47625f910ea99fb80",
+      "release_version": null,
+      "attributes": {
+        "license": "UNKNOWN",
+        "security": "UNKNOWN",
+        "cost": "UNKNOWN",
+        "compatibility": "UNKNOWN",
+        "version": "UNKNOWN",
+        "maintenance": "UNKNOWN",
+        "dependencies": "UNKNOWN"
+      },
+      "features": {
+        "authentication": {
+          "status": "partial",
+          "evidence_ids": [
+            "laravel-official-kits"
+          ]
+        },
+        "authorization_rbac": {
+          "status": "unknown",
+          "evidence_ids": [
+            "starter-laravel-react-feature-authorization_rbac-unknown"
+          ]
+        },
+        "multi_tenancy": {
+          "status": "unknown",
+          "evidence_ids": [
+            "starter-laravel-react-feature-multi_tenancy-unknown"
+          ]
+        },
+        "billing": {
+          "status": "unknown",
+          "evidence_ids": [
+            "starter-laravel-react-feature-billing-unknown"
+          ]
+        },
+        "ui": {
+          "status": "available",
+          "evidence_ids": [
+            "laravel-official-kits"
+          ]
+        },
+        "email": {
+          "status": "unknown",
+          "evidence_ids": [
+            "starter-laravel-react-feature-email-unknown"
+          ]
+        },
+        "storage": {
+          "status": "unknown",
+          "evidence_ids": [
+            "starter-laravel-react-feature-storage-unknown"
+          ]
+        },
+        "observability": {
+          "status": "unknown",
+          "evidence_ids": [
+            "starter-laravel-react-feature-observability-unknown"
+          ]
+        },
+        "testing": {
+          "status": "unknown",
+          "evidence_ids": [
+            "starter-laravel-react-feature-testing-unknown"
+          ]
+        }
+      },
+      "evidence_ids": [
+        "laravel-react-source",
+        "laravel-license-unknown-react",
+        "laravel-official-kits",
+        "laravel-react-unverified-dimensions",
+        "starter-laravel-react-feature-unknowns",
+        "starter-laravel-react-feature-authorization_rbac-unknown",
+        "starter-laravel-react-feature-multi_tenancy-unknown",
+        "starter-laravel-react-feature-billing-unknown",
+        "starter-laravel-react-feature-email-unknown",
+        "starter-laravel-react-feature-storage-unknown",
+        "starter-laravel-react-feature-observability-unknown",
+        "starter-laravel-react-feature-testing-unknown"
+      ]
+    },
+    {
+      "id": "starter-laravel-vue",
+      "kind": "starter",
+      "label": "Laravel Vue Starter Kit",
+      "repository": "https://github.com/laravel/vue-starter-kit",
+      "revision": "c292d27f62be5f8c2a8c25cc697fc64a97bccf89",
+      "release_version": null,
+      "attributes": {
+        "license": "UNKNOWN",
+        "security": "UNKNOWN",
+        "cost": "UNKNOWN",
+        "compatibility": "UNKNOWN",
+        "version": "UNKNOWN",
+        "maintenance": "UNKNOWN",
+        "dependencies": "UNKNOWN"
+      },
+      "features": {
+        "authentication": {
+          "status": "partial",
+          "evidence_ids": [
+            "laravel-official-kits"
+          ]
+        },
+        "authorization_rbac": {
+          "status": "unknown",
+          "evidence_ids": [
+            "starter-laravel-vue-feature-authorization_rbac-unknown"
+          ]
+        },
+        "multi_tenancy": {
+          "status": "unknown",
+          "evidence_ids": [
+            "starter-laravel-vue-feature-multi_tenancy-unknown"
+          ]
+        },
+        "billing": {
+          "status": "unknown",
+          "evidence_ids": [
+            "starter-laravel-vue-feature-billing-unknown"
+          ]
+        },
+        "ui": {
+          "status": "available",
+          "evidence_ids": [
+            "laravel-official-kits"
+          ]
+        },
+        "email": {
+          "status": "unknown",
+          "evidence_ids": [
+            "starter-laravel-vue-feature-email-unknown"
+          ]
+        },
+        "storage": {
+          "status": "unknown",
+          "evidence_ids": [
+            "starter-laravel-vue-feature-storage-unknown"
+          ]
+        },
+        "observability": {
+          "status": "unknown",
+          "evidence_ids": [
+            "starter-laravel-vue-feature-observability-unknown"
+          ]
+        },
+        "testing": {
+          "status": "unknown",
+          "evidence_ids": [
+            "starter-laravel-vue-feature-testing-unknown"
+          ]
+        }
+      },
+      "evidence_ids": [
+        "laravel-vue-source",
+        "laravel-license-unknown-vue",
+        "laravel-official-kits",
+        "laravel-vue-unverified-dimensions",
+        "starter-laravel-vue-feature-unknowns",
+        "starter-laravel-vue-feature-authorization_rbac-unknown",
+        "starter-laravel-vue-feature-multi_tenancy-unknown",
+        "starter-laravel-vue-feature-billing-unknown",
+        "starter-laravel-vue-feature-email-unknown",
+        "starter-laravel-vue-feature-storage-unknown",
+        "starter-laravel-vue-feature-observability-unknown",
+        "starter-laravel-vue-feature-testing-unknown"
+      ]
+    },
+    {
+      "id": "starter-laravel-livewire",
+      "kind": "starter",
+      "label": "Laravel Livewire Starter Kit",
+      "repository": "https://github.com/laravel/livewire-starter-kit",
+      "revision": "b5cff47d1430738194bf0ff4de154efae6a02262",
+      "release_version": null,
+      "attributes": {
+        "license": "UNKNOWN",
+        "security": "UNKNOWN",
+        "cost": "UNKNOWN",
+        "compatibility": "UNKNOWN",
+        "version": "UNKNOWN",
+        "maintenance": "UNKNOWN",
+        "dependencies": "UNKNOWN"
+      },
+      "features": {
+        "authentication": {
+          "status": "partial",
+          "evidence_ids": [
+            "laravel-official-kits"
+          ]
+        },
+        "authorization_rbac": {
+          "status": "unknown",
+          "evidence_ids": [
+            "starter-laravel-livewire-feature-authorization_rbac-unknown"
+          ]
+        },
+        "multi_tenancy": {
+          "status": "unknown",
+          "evidence_ids": [
+            "starter-laravel-livewire-feature-multi_tenancy-unknown"
+          ]
+        },
+        "billing": {
+          "status": "unknown",
+          "evidence_ids": [
+            "starter-laravel-livewire-feature-billing-unknown"
+          ]
+        },
+        "ui": {
+          "status": "available",
+          "evidence_ids": [
+            "laravel-official-kits"
+          ]
+        },
+        "email": {
+          "status": "unknown",
+          "evidence_ids": [
+            "starter-laravel-livewire-feature-email-unknown"
+          ]
+        },
+        "storage": {
+          "status": "unknown",
+          "evidence_ids": [
+            "starter-laravel-livewire-feature-storage-unknown"
+          ]
+        },
+        "observability": {
+          "status": "unknown",
+          "evidence_ids": [
+            "starter-laravel-livewire-feature-observability-unknown"
+          ]
+        },
+        "testing": {
+          "status": "unknown",
+          "evidence_ids": [
+            "starter-laravel-livewire-feature-testing-unknown"
+          ]
+        }
+      },
+      "evidence_ids": [
+        "laravel-livewire-source",
+        "laravel-license-unknown-livewire",
+        "laravel-official-kits",
+        "laravel-livewire-unverified-dimensions",
+        "starter-laravel-livewire-feature-unknowns",
+        "starter-laravel-livewire-feature-authorization_rbac-unknown",
+        "starter-laravel-livewire-feature-multi_tenancy-unknown",
+        "starter-laravel-livewire-feature-billing-unknown",
+        "starter-laravel-livewire-feature-email-unknown",
+        "starter-laravel-livewire-feature-storage-unknown",
+        "starter-laravel-livewire-feature-observability-unknown",
+        "starter-laravel-livewire-feature-testing-unknown"
+      ]
+    },
+    {
+      "id": "starter-laravel-svelte",
+      "kind": "starter",
+      "label": "Laravel Svelte Starter Kit",
+      "repository": "https://github.com/laravel/svelte-starter-kit",
+      "revision": "405208efa4db91fc11ad63ac062119df40f6b661",
+      "release_version": null,
+      "attributes": {
+        "license": "UNKNOWN",
+        "security": "UNKNOWN",
+        "cost": "UNKNOWN",
+        "compatibility": "UNKNOWN",
+        "version": "UNKNOWN",
+        "maintenance": "UNKNOWN",
+        "dependencies": "UNKNOWN"
+      },
+      "features": {
+        "authentication": {
+          "status": "partial",
+          "evidence_ids": [
+            "laravel-official-kits"
+          ]
+        },
+        "authorization_rbac": {
+          "status": "unknown",
+          "evidence_ids": [
+            "starter-laravel-svelte-feature-authorization_rbac-unknown"
+          ]
+        },
+        "multi_tenancy": {
+          "status": "unknown",
+          "evidence_ids": [
+            "starter-laravel-svelte-feature-multi_tenancy-unknown"
+          ]
+        },
+        "billing": {
+          "status": "unknown",
+          "evidence_ids": [
+            "starter-laravel-svelte-feature-billing-unknown"
+          ]
+        },
+        "ui": {
+          "status": "available",
+          "evidence_ids": [
+            "laravel-official-kits"
+          ]
+        },
+        "email": {
+          "status": "unknown",
+          "evidence_ids": [
+            "starter-laravel-svelte-feature-email-unknown"
+          ]
+        },
+        "storage": {
+          "status": "unknown",
+          "evidence_ids": [
+            "starter-laravel-svelte-feature-storage-unknown"
+          ]
+        },
+        "observability": {
+          "status": "unknown",
+          "evidence_ids": [
+            "starter-laravel-svelte-feature-observability-unknown"
+          ]
+        },
+        "testing": {
+          "status": "unknown",
+          "evidence_ids": [
+            "starter-laravel-svelte-feature-testing-unknown"
+          ]
+        }
+      },
+      "evidence_ids": [
+        "laravel-svelte-source",
+        "laravel-license-unknown-svelte",
+        "laravel-official-kits",
+        "laravel-svelte-unverified-dimensions",
+        "starter-laravel-svelte-feature-unknowns",
+        "starter-laravel-svelte-feature-authorization_rbac-unknown",
+        "starter-laravel-svelte-feature-multi_tenancy-unknown",
+        "starter-laravel-svelte-feature-billing-unknown",
+        "starter-laravel-svelte-feature-email-unknown",
+        "starter-laravel-svelte-feature-storage-unknown",
+        "starter-laravel-svelte-feature-observability-unknown",
+        "starter-laravel-svelte-feature-testing-unknown"
+      ]
+    },
+    {
+      "id": "starter-fastapi-full-stack",
+      "kind": "starter",
+      "label": "Full Stack FastAPI Template",
+      "repository": "https://github.com/fastapi/full-stack-fastapi-template",
+      "revision": "f8c6c147b12bb1c4d3253cc1b06f8b5ef81b10dd",
+      "release_version": null,
+      "attributes": {
+        "license": "MIT",
+        "security": "UNKNOWN",
+        "cost": "UNKNOWN",
+        "compatibility": "UNKNOWN",
+        "version": "UNKNOWN",
+        "maintenance": "UNKNOWN",
+        "dependencies": "UNKNOWN"
+      },
+      "features": {
+        "authentication": {
+          "status": "available",
+          "evidence_ids": [
+            "fastapi-features"
+          ]
+        },
+        "authorization_rbac": {
+          "status": "unknown",
+          "evidence_ids": [
+            "starter-fastapi-full-stack-feature-authorization_rbac-unknown"
+          ]
+        },
+        "multi_tenancy": {
+          "status": "unknown",
+          "evidence_ids": [
+            "starter-fastapi-full-stack-feature-multi_tenancy-unknown"
+          ]
+        },
+        "billing": {
+          "status": "unknown",
+          "evidence_ids": [
+            "starter-fastapi-full-stack-feature-billing-unknown"
+          ]
+        },
+        "ui": {
+          "status": "available",
+          "evidence_ids": [
+            "fastapi-features"
+          ]
+        },
+        "email": {
+          "status": "partial",
+          "evidence_ids": [
+            "fastapi-features"
+          ]
+        },
+        "storage": {
+          "status": "unknown",
+          "evidence_ids": [
+            "starter-fastapi-full-stack-feature-storage-unknown"
+          ]
+        },
+        "observability": {
+          "status": "unknown",
+          "evidence_ids": [
+            "starter-fastapi-full-stack-feature-observability-unknown"
+          ]
+        },
+        "testing": {
+          "status": "available",
+          "evidence_ids": [
+            "fastapi-features"
+          ]
+        }
+      },
+      "evidence_ids": [
+        "fastapi-source",
+        "fastapi-license",
+        "fastapi-stack",
+        "fastapi-features",
+        "fastapi-unverified-dimensions",
+        "starter-fastapi-full-stack-feature-unknowns",
+        "starter-fastapi-full-stack-feature-authorization_rbac-unknown",
+        "starter-fastapi-full-stack-feature-multi_tenancy-unknown",
+        "starter-fastapi-full-stack-feature-billing-unknown",
+        "starter-fastapi-full-stack-feature-storage-unknown",
+        "starter-fastapi-full-stack-feature-observability-unknown"
+      ]
+    },
+    {
+      "id": "starter-none",
+      "kind": "starter",
+      "label": "Consciously use no external starter",
+      "repository": null,
+      "revision": null,
+      "release_version": null,
+      "attributes": {
+        "license": "not_applicable_for_external_starter",
+        "security": "UNKNOWN",
+        "cost": "UNKNOWN",
+        "compatibility": "UNKNOWN",
+        "version": "not_applicable_for_external_starter",
+        "maintenance": "not_applicable_for_external_starter",
+        "dependencies": "not_applicable_for_external_starter"
+      },
+      "features": {
+        "authentication": {
+          "status": "missing",
+          "evidence_ids": [
+            "no-starter-choice"
+          ]
+        },
+        "authorization_rbac": {
+          "status": "missing",
+          "evidence_ids": [
+            "no-starter-choice"
+          ]
+        },
+        "multi_tenancy": {
+          "status": "missing",
+          "evidence_ids": [
+            "no-starter-choice"
+          ]
+        },
+        "billing": {
+          "status": "missing",
+          "evidence_ids": [
+            "no-starter-choice"
+          ]
+        },
+        "ui": {
+          "status": "missing",
+          "evidence_ids": [
+            "no-starter-choice"
+          ]
+        },
+        "email": {
+          "status": "missing",
+          "evidence_ids": [
+            "no-starter-choice"
+          ]
+        },
+        "storage": {
+          "status": "missing",
+          "evidence_ids": [
+            "no-starter-choice"
+          ]
+        },
+        "observability": {
+          "status": "missing",
+          "evidence_ids": [
+            "no-starter-choice"
+          ]
+        },
+        "testing": {
+          "status": "missing",
+          "evidence_ids": [
+            "no-starter-choice"
+          ]
+        }
+      },
+      "evidence_ids": [
+        "no-starter-choice",
+        "no-starter-unverified-dimensions"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "scope-stack-candidates",
+      "claim": "Candidate category is part of the Product Owner's Sprint 004 evaluation scope; no performance or compatibility is inferred.",
+      "value": "TypeScript/Node.js, Python, PHP, Go, .NET, static, mobile and local application candidates.",
+      "state": "verified",
+      "source": "docs/planning/sprints/sprint-004.md",
+      "revision": "7f30283fb9f90e4baff448d3efacc394556588b4",
+      "validity": "scope_snapshot",
+      "limitations": [
+        "This is a scope/taxonomy record only; project fit and technical superiority require evidence."
+      ],
+      "confidence": 1.0,
+      "observed_on": "2026-11-27"
+    },
+    {
+      "id": "scope-deployment-options",
+      "claim": "Deployment option categories are listed in the canonical project manifest documentation.",
+      "value": "local, on-premise, VPS, PaaS, serverless, managed cloud, hybrid",
+      "state": "verified",
+      "source": "docs/architecture/project-manifest.md",
+      "revision": "7feaf3224172603ab931a03fe0e62187d6e98016",
+      "validity": "policy_snapshot",
+      "limitations": [
+        "Category names only; no provider characteristics, prices, availability or security claims."
+      ],
+      "confidence": 1.0,
+      "observed_on": "2026-11-27"
+    },
+    {
+      "id": "wasp-source",
+      "claim": "Official Open SaaS repository identity and pinned main revision.",
+      "value": "https://github.com/wasp-lang/open-saas",
+      "state": "verified",
+      "source": "https://github.com/wasp-lang/open-saas",
+      "revision": "284ee1a963df08855b5da1ca5debe1d11e0d3eb1",
+      "validity": "snapshot_only",
+      "limitations": [
+        "A repository snapshot is not a release support or compatibility guarantee."
+      ],
+      "confidence": 1.0,
+      "observed_on": "2026-11-27"
+    },
+    {
+      "id": "wasp-license",
+      "claim": "Pinned repository contains an MIT LICENSE.",
+      "value": "MIT",
+      "state": "verified",
+      "source": "https://github.com/wasp-lang/open-saas/blob/284ee1a963df08855b5da1ca5debe1d11e0d3eb1/LICENSE",
+      "revision": "284ee1a963df08855b5da1ca5debe1d11e0d3eb1",
+      "validity": "snapshot_only",
+      "limitations": [
+        "License presence is not legal advice and does not cover dependencies or linked services."
+      ],
+      "confidence": 1.0,
+      "observed_on": "2026-11-27",
+      "dimension": "license",
+      "subject_id": "starter-wasp-open-saas",
+      "supports": [
+        "dimension:license"
+      ]
+    },
+    {
+      "id": "wasp-stack",
+      "claim": "Owner README describes the stack and framework dependencies.",
+      "value": "Wasp, React, Node.js, Prisma",
+      "state": "reported",
+      "source": "https://github.com/wasp-lang/open-saas/blob/284ee1a963df08855b5da1ca5debe1d11e0d3eb1/README.md",
+      "revision": "284ee1a963df08855b5da1ca5debe1d11e0d3eb1",
+      "validity": "snapshot_only",
+      "limitations": [
+        "README claim; dependency tree and execution were not audited."
+      ],
+      "confidence": 0.8,
+      "observed_on": "2026-11-27"
+    },
+    {
+      "id": "wasp-features",
+      "claim": "Owner README advertises authentication, email, jobs, payments, UI and S3 uploads.",
+      "value": "authentication,email,background_jobs,payments,ui,s3_upload",
+      "state": "reported",
+      "source": "https://github.com/wasp-lang/open-saas/blob/284ee1a963df08855b5da1ca5debe1d11e0d3eb1/README.md",
+      "revision": "284ee1a963df08855b5da1ca5debe1d11e0d3eb1",
+      "validity": "snapshot_only",
+      "limitations": [
+        "Feature description is not a test; integrated payment service costs and setup are unknown."
+      ],
+      "confidence": 0.8,
+      "observed_on": "2026-11-27"
+    },
+    {
+      "id": "nextjs-source",
+      "claim": "Official Next.js SaaS Starter repository identity and pinned main revision.",
+      "value": "https://github.com/nextjs/saas-starter",
+      "state": "verified",
+      "source": "https://github.com/nextjs/saas-starter",
+      "revision": "6e33e58b1e553a41fe22e6b941a7229a002de361",
+      "validity": "snapshot_only",
+      "limitations": [
+        "Repository page last reported activity on 2025-12-11; current support cadence is not established."
+      ],
+      "confidence": 1.0,
+      "observed_on": "2026-11-27"
+    },
+    {
+      "id": "nextjs-license",
+      "claim": "Pinned repository contains an MIT LICENSE.",
+      "value": "MIT",
+      "state": "verified",
+      "source": "https://github.com/nextjs/saas-starter/blob/6e33e58b1e553a41fe22e6b941a7229a002de361/LICENSE",
+      "revision": "6e33e58b1e553a41fe22e6b941a7229a002de361",
+      "validity": "snapshot_only",
+      "limitations": [
+        "License presence is not legal advice and does not cover dependencies or linked services."
+      ],
+      "confidence": 1.0,
+      "observed_on": "2026-11-27",
+      "dimension": "license",
+      "subject_id": "starter-nextjs-saas",
+      "supports": [
+        "dimension:license"
+      ]
+    },
+    {
+      "id": "nextjs-stack",
+      "claim": "Owner README identifies the main technology stack.",
+      "value": "Next.js, PostgreSQL, Stripe, shadcn/ui",
+      "state": "reported",
+      "source": "https://github.com/nextjs/saas-starter/blob/6e33e58b1e553a41fe22e6b941a7229a002de361/README.md",
+      "revision": "6e33e58b1e553a41fe22e6b941a7229a002de361",
+      "validity": "snapshot_only",
+      "limitations": [
+        "README claim; current framework compatibility and dependency support were not tested."
+      ],
+      "confidence": 0.8,
+      "observed_on": "2026-11-27"
+    },
+    {
+      "id": "nextjs-features",
+      "claim": "Owner README describes authentication, basic RBAC, team dashboard, subscriptions and activity logging.",
+      "value": "authentication,owner_member_rbac,team_dashboard,stripe_subscription_management,activity_logging",
+      "state": "reported",
+      "source": "https://github.com/nextjs/saas-starter/blob/6e33e58b1e553a41fe22e6b941a7229a002de361/README.md",
+      "revision": "6e33e58b1e553a41fe22e6b941a7229a002de361",
+      "validity": "snapshot_only",
+      "limitations": [
+        "Claims were not behaviorally tested; SaaS teams do not by themselves prove tenant isolation."
+      ],
+      "confidence": 0.8,
+      "observed_on": "2026-11-27"
+    },
+    {
+      "id": "nextjs-activity",
+      "claim": "Official GitHub repository metadata reports last update date.",
+      "value": "2025-12-11",
+      "state": "verified",
+      "source": "https://github.com/nextjs/saas-starter",
+      "revision": "6e33e58b1e553a41fe22e6b941a7229a002de361",
+      "validity": "snapshot_only",
+      "limitations": [
+        "Activity age is not itself a security or maintenance verdict."
+      ],
+      "confidence": 1.0,
+      "observed_on": "2026-11-27"
+    },
+    {
+      "id": "laravel-official-kits",
+      "claim": "Official Laravel page lists four starter variants and optional built-in authentication.",
+      "value": "React, Vue, Livewire and Svelte; optional login, registration, password reset and email verification",
+      "state": "reported",
+      "source": "https://laravel.com/starter-kits",
+      "revision": null,
+      "validity": "snapshot_only",
+      "limitations": [
+        "The overview page does not establish each variant's complete feature set, license, dependencies, security or cost."
+      ],
+      "confidence": 0.8,
+      "observed_on": "2026-11-27"
+    },
+    {
+      "id": "laravel-react-source",
+      "claim": "Pinned official Laravel React starter repository.",
+      "value": "https://github.com/laravel/react-starter-kit",
+      "state": "verified",
+      "source": "https://github.com/laravel/react-starter-kit",
+      "revision": "50a9f6c1011183b6a005eda47625f910ea99fb80",
+      "validity": "snapshot_only",
+      "limitations": [
+        "Source identity does not establish reuse rights or compatibility."
+      ],
+      "confidence": 1.0,
+      "observed_on": "2026-11-27"
+    },
+    {
+      "id": "laravel-vue-source",
+      "claim": "Pinned official Laravel Vue starter repository.",
+      "value": "https://github.com/laravel/vue-starter-kit",
+      "state": "verified",
+      "source": "https://github.com/laravel/vue-starter-kit",
+      "revision": "c292d27f62be5f8c2a8c25cc697fc64a97bccf89",
+      "validity": "snapshot_only",
+      "limitations": [
+        "Source identity does not establish reuse rights or compatibility."
+      ],
+      "confidence": 1.0,
+      "observed_on": "2026-11-27"
+    },
+    {
+      "id": "laravel-livewire-source",
+      "claim": "Pinned official Laravel Livewire starter repository.",
+      "value": "https://github.com/laravel/livewire-starter-kit",
+      "state": "verified",
+      "source": "https://github.com/laravel/livewire-starter-kit",
+      "revision": "b5cff47d1430738194bf0ff4de154efae6a02262",
+      "validity": "snapshot_only",
+      "limitations": [
+        "Source identity does not establish reuse rights or compatibility."
+      ],
+      "confidence": 1.0,
+      "observed_on": "2026-11-27"
+    },
+    {
+      "id": "laravel-svelte-source",
+      "claim": "Pinned official Laravel Svelte starter repository.",
+      "value": "https://github.com/laravel/svelte-starter-kit",
+      "state": "verified",
+      "source": "https://github.com/laravel/svelte-starter-kit",
+      "revision": "405208efa4db91fc11ad63ac062119df40f6b661",
+      "validity": "snapshot_only",
+      "limitations": [
+        "Source identity does not establish reuse rights or compatibility."
+      ],
+      "confidence": 1.0,
+      "observed_on": "2026-11-27"
+    },
+    {
+      "id": "fastapi-source",
+      "claim": "Official FastAPI full-stack template repository identity and pinned master revision.",
+      "value": "https://github.com/fastapi/full-stack-fastapi-template",
+      "state": "verified",
+      "source": "https://github.com/fastapi/full-stack-fastapi-template",
+      "revision": "f8c6c147b12bb1c4d3253cc1b06f8b5ef81b10dd",
+      "validity": "snapshot_only",
+      "limitations": [
+        "Repository identity does not establish deployment safety or project fit."
+      ],
+      "confidence": 1.0,
+      "observed_on": "2026-11-27"
+    },
+    {
+      "id": "fastapi-license",
+      "claim": "Pinned repository contains an MIT LICENSE.",
+      "value": "MIT",
+      "state": "verified",
+      "source": "https://github.com/fastapi/full-stack-fastapi-template/blob/f8c6c147b12bb1c4d3253cc1b06f8b5ef81b10dd/LICENSE",
+      "revision": "f8c6c147b12bb1c4d3253cc1b06f8b5ef81b10dd",
+      "validity": "snapshot_only",
+      "limitations": [
+        "License presence is not legal advice and does not cover dependencies or linked services."
+      ],
+      "confidence": 1.0,
+      "observed_on": "2026-11-27",
+      "dimension": "license",
+      "subject_id": "starter-fastapi-full-stack",
+      "supports": [
+        "dimension:license"
+      ]
+    },
+    {
+      "id": "fastapi-stack",
+      "claim": "Owner README describes backend, data, frontend and deployment technologies.",
+      "value": "FastAPI, SQLModel, PostgreSQL, React, Vite, Docker Compose, FastAPI Cloud",
+      "state": "reported",
+      "source": "https://github.com/fastapi/full-stack-fastapi-template/blob/f8c6c147b12bb1c4d3253cc1b06f8b5ef81b10dd/README.md",
+      "revision": "f8c6c147b12bb1c4d3253cc1b06f8b5ef81b10dd",
+      "validity": "snapshot_only",
+      "limitations": [
+        "README claim; no starter files or dependencies were executed."
+      ],
+      "confidence": 0.8,
+      "observed_on": "2026-11-27"
+    },
+    {
+      "id": "fastapi-features",
+      "claim": "Owner README describes authentication, email recovery, UI, tests and workflows.",
+      "value": "JWT authentication,password recovery,email templates,React UI,Pytest,Playwright,GitHub Actions CI/CD",
+      "state": "reported",
+      "source": "https://github.com/fastapi/full-stack-fastapi-template/blob/f8c6c147b12bb1c4d3253cc1b06f8b5ef81b10dd/README.md",
+      "revision": "f8c6c147b12bb1c4d3253cc1b06f8b5ef81b10dd",
+      "validity": "snapshot_only",
+      "limitations": [
+        "CI workflows in the external repository are not evaluated or executed; no security assurance follows from the README."
+      ],
+      "confidence": 0.8,
+      "observed_on": "2026-11-27"
+    },
+    {
+      "id": "no-starter-choice",
+      "claim": "A conscious no-external-starter choice is a valid alternative; required features remain the project's responsibility.",
+      "value": "No external starter selected",
+      "state": "verified",
+      "source": "docs/planning/sprints/sprint-004.md",
+      "revision": "7f30283fb9f90e4baff448d3efacc394556588b4",
+      "validity": "scope_snapshot",
+      "limitations": [
+        "This does not prove lower development cost, compatibility or security."
+      ],
+      "confidence": 1.0,
+      "observed_on": "2026-11-27"
+    },
+    {
+      "id": "laravel-license-unknown-react",
+      "claim": "License was not established for the pinned official Starter Kit repositories.",
+      "value": "UNKNOWN",
+      "state": "unknown",
+      "source": "https://github.com/laravel/react-starter-kit",
+      "revision": null,
+      "validity": "unknown",
+      "limitations": [
+        "GitHub license metadata returned null and the LICENSE content lookup was unavailable for this repository; do not infer permission to reuse."
+      ],
+      "confidence": null,
+      "observed_on": "2026-11-27"
+    },
+    {
+      "id": "laravel-license-unknown-vue",
+      "claim": "License was not established for the pinned official Starter Kit repositories.",
+      "value": "UNKNOWN",
+      "state": "unknown",
+      "source": "https://github.com/laravel/vue-starter-kit",
+      "revision": null,
+      "validity": "unknown",
+      "limitations": [
+        "GitHub license metadata returned null and the LICENSE content lookup was unavailable for this repository; do not infer permission to reuse."
+      ],
+      "confidence": null,
+      "observed_on": "2026-11-27"
+    },
+    {
+      "id": "laravel-license-unknown-livewire",
+      "claim": "License was not established for the pinned official Starter Kit repositories.",
+      "value": "UNKNOWN",
+      "state": "unknown",
+      "source": "https://github.com/laravel/livewire-starter-kit",
+      "revision": null,
+      "validity": "unknown",
+      "limitations": [
+        "GitHub license metadata returned null and the LICENSE content lookup was unavailable for this repository; do not infer permission to reuse."
+      ],
+      "confidence": null,
+      "observed_on": "2026-11-27"
+    },
+    {
+      "id": "laravel-license-unknown-svelte",
+      "claim": "License was not established for the pinned official Starter Kit repositories.",
+      "value": "UNKNOWN",
+      "state": "unknown",
+      "source": "https://github.com/laravel/svelte-starter-kit",
+      "revision": null,
+      "validity": "unknown",
+      "limitations": [
+        "GitHub license metadata returned null and the LICENSE content lookup was unavailable for this repository; do not infer permission to reuse."
+      ],
+      "confidence": null,
+      "observed_on": "2026-11-27"
+    },
+    {
+      "id": "wasp-unverified-dimensions",
+      "claim": "Release version, dependencies, maintenance confidence, project-specific security, lifecycle cost and compatibility are not independently established in this dated snapshot.",
+      "value": "UNKNOWN",
+      "state": "unknown",
+      "source": "https://github.com/wasp-lang/open-saas/blob/284ee1a963df08855b5da1ca5debe1d11e0d3eb1/README.md",
+      "observed_on": "2026-11-27",
+      "revision": "284ee1a963df08855b5da1ca5debe1d11e0d3eb1",
+      "validity": "unknown",
+      "limitations": [
+        "No code was downloaded, installed, executed or audited.",
+        "Do not interpret unknown as safe, compatible or free."
+      ],
+      "confidence": null
+    },
+    {
+      "id": "nextjs-unverified-dimensions",
+      "claim": "Release version, dependencies, maintenance confidence, project-specific security, lifecycle cost and compatibility are not independently established in this dated snapshot.",
+      "value": "UNKNOWN",
+      "state": "unknown",
+      "source": "https://github.com/nextjs/saas-starter/blob/6e33e58b1e553a41fe22e6b941a7229a002de361/README.md",
+      "observed_on": "2026-11-27",
+      "revision": "6e33e58b1e553a41fe22e6b941a7229a002de361",
+      "validity": "unknown",
+      "limitations": [
+        "No code was downloaded, installed, executed or audited.",
+        "Do not interpret unknown as safe, compatible or free."
+      ],
+      "confidence": null
+    },
+    {
+      "id": "laravel-react-unverified-dimensions",
+      "claim": "Release version, dependencies, maintenance confidence, project-specific security, lifecycle cost and compatibility are not independently established in this dated snapshot.",
+      "value": "UNKNOWN",
+      "state": "unknown",
+      "source": "https://github.com/laravel/react-starter-kit",
+      "observed_on": "2026-11-27",
+      "revision": "50a9f6c1011183b6a005eda47625f910ea99fb80",
+      "validity": "unknown",
+      "limitations": [
+        "No code was downloaded, installed, executed or audited.",
+        "Do not interpret unknown as safe, compatible or free."
+      ],
+      "confidence": null
+    },
+    {
+      "id": "laravel-vue-unverified-dimensions",
+      "claim": "Release version, dependencies, maintenance confidence, project-specific security, lifecycle cost and compatibility are not independently established in this dated snapshot.",
+      "value": "UNKNOWN",
+      "state": "unknown",
+      "source": "https://github.com/laravel/vue-starter-kit",
+      "observed_on": "2026-11-27",
+      "revision": "c292d27f62be5f8c2a8c25cc697fc64a97bccf89",
+      "validity": "unknown",
+      "limitations": [
+        "No code was downloaded, installed, executed or audited.",
+        "Do not interpret unknown as safe, compatible or free."
+      ],
+      "confidence": null
+    },
+    {
+      "id": "laravel-livewire-unverified-dimensions",
+      "claim": "Release version, dependencies, maintenance confidence, project-specific security, lifecycle cost and compatibility are not independently established in this dated snapshot.",
+      "value": "UNKNOWN",
+      "state": "unknown",
+      "source": "https://github.com/laravel/livewire-starter-kit",
+      "observed_on": "2026-11-27",
+      "revision": "b5cff47d1430738194bf0ff4de154efae6a02262",
+      "validity": "unknown",
+      "limitations": [
+        "No code was downloaded, installed, executed or audited.",
+        "Do not interpret unknown as safe, compatible or free."
+      ],
+      "confidence": null
+    },
+    {
+      "id": "laravel-svelte-unverified-dimensions",
+      "claim": "Release version, dependencies, maintenance confidence, project-specific security, lifecycle cost and compatibility are not independently established in this dated snapshot.",
+      "value": "UNKNOWN",
+      "state": "unknown",
+      "source": "https://github.com/laravel/svelte-starter-kit",
+      "observed_on": "2026-11-27",
+      "revision": "405208efa4db91fc11ad63ac062119df40f6b661",
+      "validity": "unknown",
+      "limitations": [
+        "No code was downloaded, installed, executed or audited.",
+        "Do not interpret unknown as safe, compatible or free."
+      ],
+      "confidence": null
+    },
+    {
+      "id": "fastapi-unverified-dimensions",
+      "claim": "Release version, dependencies, maintenance confidence, project-specific security, lifecycle cost and compatibility are not independently established in this dated snapshot.",
+      "value": "UNKNOWN",
+      "state": "unknown",
+      "source": "https://github.com/fastapi/full-stack-fastapi-template/blob/f8c6c147b12bb1c4d3253cc1b06f8b5ef81b10dd/README.md",
+      "observed_on": "2026-11-27",
+      "revision": "f8c6c147b12bb1c4d3253cc1b06f8b5ef81b10dd",
+      "validity": "unknown",
+      "limitations": [
+        "No code was downloaded, installed, executed or audited.",
+        "Do not interpret unknown as safe, compatible or free."
+      ],
+      "confidence": null
+    },
+    {
+      "id": "no-starter-unverified-dimensions",
+      "claim": "Release version, dependencies, maintenance confidence, project-specific security, lifecycle cost and compatibility are not independently established in this dated snapshot.",
+      "value": "UNKNOWN",
+      "state": "unknown",
+      "source": "docs/planning/sprints/sprint-004.md",
+      "observed_on": "2026-11-27",
+      "revision": "7f30283fb9f90e4baff448d3efacc394556588b4",
+      "validity": "unknown",
+      "limitations": [
+        "No code was downloaded, installed, executed or audited.",
+        "Do not interpret unknown as safe, compatible or free."
+      ],
+      "confidence": null
+    },
+    {
+      "id": "starter-wasp-open-saas-feature-unknowns",
+      "claim": "The cited official snapshot does not establish these feature behaviors; each remains unknown, not absent.",
+      "value": "UNKNOWN: authorization_rbac,multi_tenancy,observability,testing",
+      "state": "unknown",
+      "source": "https://github.com/wasp-lang/open-saas",
+      "observed_on": "2026-11-27",
+      "revision": "284ee1a963df08855b5da1ca5debe1d11e0d3eb1",
+      "validity": "unknown",
+      "limitations": [
+        "The repository was not downloaded or tested.",
+        "No undocumented feature is inferred absent or present."
+      ],
+      "confidence": null
+    },
+    {
+      "id": "starter-nextjs-saas-feature-unknowns",
+      "claim": "The cited official snapshot does not establish these feature behaviors; each remains unknown, not absent.",
+      "value": "UNKNOWN: multi_tenancy,email,storage,testing",
+      "state": "unknown",
+      "source": "https://github.com/nextjs/saas-starter",
+      "observed_on": "2026-11-27",
+      "revision": "6e33e58b1e553a41fe22e6b941a7229a002de361",
+      "validity": "unknown",
+      "limitations": [
+        "The repository was not downloaded or tested.",
+        "No undocumented feature is inferred absent or present."
+      ],
+      "confidence": null
+    },
+    {
+      "id": "starter-laravel-react-feature-unknowns",
+      "claim": "The cited official snapshot does not establish these feature behaviors; each remains unknown, not absent.",
+      "value": "UNKNOWN: authorization_rbac,multi_tenancy,billing,email,storage,observability,testing",
+      "state": "unknown",
+      "source": "https://github.com/laravel/react-starter-kit",
+      "observed_on": "2026-11-27",
+      "revision": "50a9f6c1011183b6a005eda47625f910ea99fb80",
+      "validity": "unknown",
+      "limitations": [
+        "The repository was not downloaded or tested.",
+        "No undocumented feature is inferred absent or present."
+      ],
+      "confidence": null
+    },
+    {
+      "id": "starter-laravel-vue-feature-unknowns",
+      "claim": "The cited official snapshot does not establish these feature behaviors; each remains unknown, not absent.",
+      "value": "UNKNOWN: authorization_rbac,multi_tenancy,billing,email,storage,observability,testing",
+      "state": "unknown",
+      "source": "https://github.com/laravel/vue-starter-kit",
+      "observed_on": "2026-11-27",
+      "revision": "c292d27f62be5f8c2a8c25cc697fc64a97bccf89",
+      "validity": "unknown",
+      "limitations": [
+        "The repository was not downloaded or tested.",
+        "No undocumented feature is inferred absent or present."
+      ],
+      "confidence": null
+    },
+    {
+      "id": "starter-laravel-livewire-feature-unknowns",
+      "claim": "The cited official snapshot does not establish these feature behaviors; each remains unknown, not absent.",
+      "value": "UNKNOWN: authorization_rbac,multi_tenancy,billing,email,storage,observability,testing",
+      "state": "unknown",
+      "source": "https://github.com/laravel/livewire-starter-kit",
+      "observed_on": "2026-11-27",
+      "revision": "b5cff47d1430738194bf0ff4de154efae6a02262",
+      "validity": "unknown",
+      "limitations": [
+        "The repository was not downloaded or tested.",
+        "No undocumented feature is inferred absent or present."
+      ],
+      "confidence": null
+    },
+    {
+      "id": "starter-laravel-svelte-feature-unknowns",
+      "claim": "The cited official snapshot does not establish these feature behaviors; each remains unknown, not absent.",
+      "value": "UNKNOWN: authorization_rbac,multi_tenancy,billing,email,storage,observability,testing",
+      "state": "unknown",
+      "source": "https://github.com/laravel/svelte-starter-kit",
+      "observed_on": "2026-11-27",
+      "revision": "405208efa4db91fc11ad63ac062119df40f6b661",
+      "validity": "unknown",
+      "limitations": [
+        "The repository was not downloaded or tested.",
+        "No undocumented feature is inferred absent or present."
+      ],
+      "confidence": null
+    },
+    {
+      "id": "starter-fastapi-full-stack-feature-unknowns",
+      "claim": "The cited official snapshot does not establish these feature behaviors; each remains unknown, not absent.",
+      "value": "UNKNOWN: authorization_rbac,multi_tenancy,billing,storage,observability",
+      "state": "unknown",
+      "source": "https://github.com/fastapi/full-stack-fastapi-template",
+      "observed_on": "2026-11-27",
+      "revision": "f8c6c147b12bb1c4d3253cc1b06f8b5ef81b10dd",
+      "validity": "unknown",
+      "limitations": [
+        "The repository was not downloaded or tested.",
+        "No undocumented feature is inferred absent or present."
+      ],
+      "confidence": null
+    },
+    {
+      "id": "starter-wasp-open-saas-feature-authorization_rbac-unknown",
+      "claim": "The reviewed official source does not establish authorization_rbac for this pinned starter snapshot.",
+      "value": "UNKNOWN",
+      "state": "unknown",
+      "source": "https://github.com/wasp-lang/open-saas",
+      "observed_on": "2026-11-27",
+      "revision": "284ee1a963df08855b5da1ca5debe1d11e0d3eb1",
+      "validity": "unknown",
+      "limitations": [
+        "Feature behavior was not executed or independently verified; unknown does not mean absent."
+      ],
+      "confidence": null
+    },
+    {
+      "id": "starter-wasp-open-saas-feature-multi_tenancy-unknown",
+      "claim": "The reviewed official source does not establish multi_tenancy for this pinned starter snapshot.",
+      "value": "UNKNOWN",
+      "state": "unknown",
+      "source": "https://github.com/wasp-lang/open-saas",
+      "observed_on": "2026-11-27",
+      "revision": "284ee1a963df08855b5da1ca5debe1d11e0d3eb1",
+      "validity": "unknown",
+      "limitations": [
+        "Feature behavior was not executed or independently verified; unknown does not mean absent."
+      ],
+      "confidence": null
+    },
+    {
+      "id": "starter-wasp-open-saas-feature-observability-unknown",
+      "claim": "The reviewed official source does not establish observability for this pinned starter snapshot.",
+      "value": "UNKNOWN",
+      "state": "unknown",
+      "source": "https://github.com/wasp-lang/open-saas",
+      "observed_on": "2026-11-27",
+      "revision": "284ee1a963df08855b5da1ca5debe1d11e0d3eb1",
+      "validity": "unknown",
+      "limitations": [
+        "Feature behavior was not executed or independently verified; unknown does not mean absent."
+      ],
+      "confidence": null
+    },
+    {
+      "id": "starter-wasp-open-saas-feature-testing-unknown",
+      "claim": "The reviewed official source does not establish testing for this pinned starter snapshot.",
+      "value": "UNKNOWN",
+      "state": "unknown",
+      "source": "https://github.com/wasp-lang/open-saas",
+      "observed_on": "2026-11-27",
+      "revision": "284ee1a963df08855b5da1ca5debe1d11e0d3eb1",
+      "validity": "unknown",
+      "limitations": [
+        "Feature behavior was not executed or independently verified; unknown does not mean absent."
+      ],
+      "confidence": null
+    },
+    {
+      "id": "starter-nextjs-saas-feature-multi_tenancy-unknown",
+      "claim": "The reviewed official source does not establish multi_tenancy for this pinned starter snapshot.",
+      "value": "UNKNOWN",
+      "state": "unknown",
+      "source": "https://github.com/nextjs/saas-starter",
+      "observed_on": "2026-11-27",
+      "revision": "6e33e58b1e553a41fe22e6b941a7229a002de361",
+      "validity": "unknown",
+      "limitations": [
+        "Feature behavior was not executed or independently verified; unknown does not mean absent."
+      ],
+      "confidence": null
+    },
+    {
+      "id": "starter-nextjs-saas-feature-email-unknown",
+      "claim": "The reviewed official source does not establish email for this pinned starter snapshot.",
+      "value": "UNKNOWN",
+      "state": "unknown",
+      "source": "https://github.com/nextjs/saas-starter",
+      "observed_on": "2026-11-27",
+      "revision": "6e33e58b1e553a41fe22e6b941a7229a002de361",
+      "validity": "unknown",
+      "limitations": [
+        "Feature behavior was not executed or independently verified; unknown does not mean absent."
+      ],
+      "confidence": null
+    },
+    {
+      "id": "starter-nextjs-saas-feature-storage-unknown",
+      "claim": "The reviewed official source does not establish storage for this pinned starter snapshot.",
+      "value": "UNKNOWN",
+      "state": "unknown",
+      "source": "https://github.com/nextjs/saas-starter",
+      "observed_on": "2026-11-27",
+      "revision": "6e33e58b1e553a41fe22e6b941a7229a002de361",
+      "validity": "unknown",
+      "limitations": [
+        "Feature behavior was not executed or independently verified; unknown does not mean absent."
+      ],
+      "confidence": null
+    },
+    {
+      "id": "starter-nextjs-saas-feature-testing-unknown",
+      "claim": "The reviewed official source does not establish testing for this pinned starter snapshot.",
+      "value": "UNKNOWN",
+      "state": "unknown",
+      "source": "https://github.com/nextjs/saas-starter",
+      "observed_on": "2026-11-27",
+      "revision": "6e33e58b1e553a41fe22e6b941a7229a002de361",
+      "validity": "unknown",
+      "limitations": [
+        "Feature behavior was not executed or independently verified; unknown does not mean absent."
+      ],
+      "confidence": null
+    },
+    {
+      "id": "starter-laravel-react-feature-authorization_rbac-unknown",
+      "claim": "The reviewed official source does not establish authorization_rbac for this pinned starter snapshot.",
+      "value": "UNKNOWN",
+      "state": "unknown",
+      "source": "https://github.com/laravel/react-starter-kit",
+      "observed_on": "2026-11-27",
+      "revision": "50a9f6c1011183b6a005eda47625f910ea99fb80",
+      "validity": "unknown",
+      "limitations": [
+        "Feature behavior was not executed or independently verified; unknown does not mean absent."
+      ],
+      "confidence": null
+    },
+    {
+      "id": "starter-laravel-react-feature-multi_tenancy-unknown",
+      "claim": "The reviewed official source does not establish multi_tenancy for this pinned starter snapshot.",
+      "value": "UNKNOWN",
+      "state": "unknown",
+      "source": "https://github.com/laravel/react-starter-kit",
+      "observed_on": "2026-11-27",
+      "revision": "50a9f6c1011183b6a005eda47625f910ea99fb80",
+      "validity": "unknown",
+      "limitations": [
+        "Feature behavior was not executed or independently verified; unknown does not mean absent."
+      ],
+      "confidence": null
+    },
+    {
+      "id": "starter-laravel-react-feature-billing-unknown",
+      "claim": "The reviewed official source does not establish billing for this pinned starter snapshot.",
+      "value": "UNKNOWN",
+      "state": "unknown",
+      "source": "https://github.com/laravel/react-starter-kit",
+      "observed_on": "2026-11-27",
+      "revision": "50a9f6c1011183b6a005eda47625f910ea99fb80",
+      "validity": "unknown",
+      "limitations": [
+        "Feature behavior was not executed or independently verified; unknown does not mean absent."
+      ],
+      "confidence": null
+    },
+    {
+      "id": "starter-laravel-react-feature-email-unknown",
+      "claim": "The reviewed official source does not establish email for this pinned starter snapshot.",
+      "value": "UNKNOWN",
+      "state": "unknown",
+      "source": "https://github.com/laravel/react-starter-kit",
+      "observed_on": "2026-11-27",
+      "revision": "50a9f6c1011183b6a005eda47625f910ea99fb80",
+      "validity": "unknown",
+      "limitations": [
+        "Feature behavior was not executed or independently verified; unknown does not mean absent."
+      ],
+      "confidence": null
+    },
+    {
+      "id": "starter-laravel-react-feature-storage-unknown",
+      "claim": "The reviewed official source does not establish storage for this pinned starter snapshot.",
+      "value": "UNKNOWN",
+      "state": "unknown",
+      "source": "https://github.com/laravel/react-starter-kit",
+      "observed_on": "2026-11-27",
+      "revision": "50a9f6c1011183b6a005eda47625f910ea99fb80",
+      "validity": "unknown",
+      "limitations": [
+        "Feature behavior was not executed or independently verified; unknown does not mean absent."
+      ],
+      "confidence": null
+    },
+    {
+      "id": "starter-laravel-react-feature-observability-unknown",
+      "claim": "The reviewed official source does not establish observability for this pinned starter snapshot.",
+      "value": "UNKNOWN",
+      "state": "unknown",
+      "source": "https://github.com/laravel/react-starter-kit",
+      "observed_on": "2026-11-27",
+      "revision": "50a9f6c1011183b6a005eda47625f910ea99fb80",
+      "validity": "unknown",
+      "limitations": [
+        "Feature behavior was not executed or independently verified; unknown does not mean absent."
+      ],
+      "confidence": null
+    },
+    {
+      "id": "starter-laravel-react-feature-testing-unknown",
+      "claim": "The reviewed official source does not establish testing for this pinned starter snapshot.",
+      "value": "UNKNOWN",
+      "state": "unknown",
+      "source": "https://github.com/laravel/react-starter-kit",
+      "observed_on": "2026-11-27",
+      "revision": "50a9f6c1011183b6a005eda47625f910ea99fb80",
+      "validity": "unknown",
+      "limitations": [
+        "Feature behavior was not executed or independently verified; unknown does not mean absent."
+      ],
+      "confidence": null
+    },
+    {
+      "id": "starter-laravel-vue-feature-authorization_rbac-unknown",
+      "claim": "The reviewed official source does not establish authorization_rbac for this pinned starter snapshot.",
+      "value": "UNKNOWN",
+      "state": "unknown",
+      "source": "https://github.com/laravel/vue-starter-kit",
+      "observed_on": "2026-11-27",
+      "revision": "c292d27f62be5f8c2a8c25cc697fc64a97bccf89",
+      "validity": "unknown",
+      "limitations": [
+        "Feature behavior was not executed or independently verified; unknown does not mean absent."
+      ],
+      "confidence": null
+    },
+    {
+      "id": "starter-laravel-vue-feature-multi_tenancy-unknown",
+      "claim": "The reviewed official source does not establish multi_tenancy for this pinned starter snapshot.",
+      "value": "UNKNOWN",
+      "state": "unknown",
+      "source": "https://github.com/laravel/vue-starter-kit",
+      "observed_on": "2026-11-27",
+      "revision": "c292d27f62be5f8c2a8c25cc697fc64a97bccf89",
+      "validity": "unknown",
+      "limitations": [
+        "Feature behavior was not executed or independently verified; unknown does not mean absent."
+      ],
+      "confidence": null
+    },
+    {
+      "id": "starter-laravel-vue-feature-billing-unknown",
+      "claim": "The reviewed official source does not establish billing for this pinned starter snapshot.",
+      "value": "UNKNOWN",
+      "state": "unknown",
+      "source": "https://github.com/laravel/vue-starter-kit",
+      "observed_on": "2026-11-27",
+      "revision": "c292d27f62be5f8c2a8c25cc697fc64a97bccf89",
+      "validity": "unknown",
+      "limitations": [
+        "Feature behavior was not executed or independently verified; unknown does not mean absent."
+      ],
+      "confidence": null
+    },
+    {
+      "id": "starter-laravel-vue-feature-email-unknown",
+      "claim": "The reviewed official source does not establish email for this pinned starter snapshot.",
+      "value": "UNKNOWN",
+      "state": "unknown",
+      "source": "https://github.com/laravel/vue-starter-kit",
+      "observed_on": "2026-11-27",
+      "revision": "c292d27f62be5f8c2a8c25cc697fc64a97bccf89",
+      "validity": "unknown",
+      "limitations": [
+        "Feature behavior was not executed or independently verified; unknown does not mean absent."
+      ],
+      "confidence": null
+    },
+    {
+      "id": "starter-laravel-vue-feature-storage-unknown",
+      "claim": "The reviewed official source does not establish storage for this pinned starter snapshot.",
+      "value": "UNKNOWN",
+      "state": "unknown",
+      "source": "https://github.com/laravel/vue-starter-kit",
+      "observed_on": "2026-11-27",
+      "revision": "c292d27f62be5f8c2a8c25cc697fc64a97bccf89",
+      "validity": "unknown",
+      "limitations": [
+        "Feature behavior was not executed or independently verified; unknown does not mean absent."
+      ],
+      "confidence": null
+    },
+    {
+      "id": "starter-laravel-vue-feature-observability-unknown",
+      "claim": "The reviewed official source does not establish observability for this pinned starter snapshot.",
+      "value": "UNKNOWN",
+      "state": "unknown",
+      "source": "https://github.com/laravel/vue-starter-kit",
+      "observed_on": "2026-11-27",
+      "revision": "c292d27f62be5f8c2a8c25cc697fc64a97bccf89",
+      "validity": "unknown",
+      "limitations": [
+        "Feature behavior was not executed or independently verified; unknown does not mean absent."
+      ],
+      "confidence": null
+    },
+    {
+      "id": "starter-laravel-vue-feature-testing-unknown",
+      "claim": "The reviewed official source does not establish testing for this pinned starter snapshot.",
+      "value": "UNKNOWN",
+      "state": "unknown",
+      "source": "https://github.com/laravel/vue-starter-kit",
+      "observed_on": "2026-11-27",
+      "revision": "c292d27f62be5f8c2a8c25cc697fc64a97bccf89",
+      "validity": "unknown",
+      "limitations": [
+        "Feature behavior was not executed or independently verified; unknown does not mean absent."
+      ],
+      "confidence": null
+    },
+    {
+      "id": "starter-laravel-livewire-feature-authorization_rbac-unknown",
+      "claim": "The reviewed official source does not establish authorization_rbac for this pinned starter snapshot.",
+      "value": "UNKNOWN",
+      "state": "unknown",
+      "source": "https://github.com/laravel/livewire-starter-kit",
+      "observed_on": "2026-11-27",
+      "revision": "b5cff47d1430738194bf0ff4de154efae6a02262",
+      "validity": "unknown",
+      "limitations": [
+        "Feature behavior was not executed or independently verified; unknown does not mean absent."
+      ],
+      "confidence": null
+    },
+    {
+      "id": "starter-laravel-livewire-feature-multi_tenancy-unknown",
+      "claim": "The reviewed official source does not establish multi_tenancy for this pinned starter snapshot.",
+      "value": "UNKNOWN",
+      "state": "unknown",
+      "source": "https://github.com/laravel/livewire-starter-kit",
+      "observed_on": "2026-11-27",
+      "revision": "b5cff47d1430738194bf0ff4de154efae6a02262",
+      "validity": "unknown",
+      "limitations": [
+        "Feature behavior was not executed or independently verified; unknown does not mean absent."
+      ],
+      "confidence": null
+    },
+    {
+      "id": "starter-laravel-livewire-feature-billing-unknown",
+      "claim": "The reviewed official source does not establish billing for this pinned starter snapshot.",
+      "value": "UNKNOWN",
+      "state": "unknown",
+      "source": "https://github.com/laravel/livewire-starter-kit",
+      "observed_on": "2026-11-27",
+      "revision": "b5cff47d1430738194bf0ff4de154efae6a02262",
+      "validity": "unknown",
+      "limitations": [
+        "Feature behavior was not executed or independently verified; unknown does not mean absent."
+      ],
+      "confidence": null
+    },
+    {
+      "id": "starter-laravel-livewire-feature-email-unknown",
+      "claim": "The reviewed official source does not establish email for this pinned starter snapshot.",
+      "value": "UNKNOWN",
+      "state": "unknown",
+      "source": "https://github.com/laravel/livewire-starter-kit",
+      "observed_on": "2026-11-27",
+      "revision": "b5cff47d1430738194bf0ff4de154efae6a02262",
+      "validity": "unknown",
+      "limitations": [
+        "Feature behavior was not executed or independently verified; unknown does not mean absent."
+      ],
+      "confidence": null
+    },
+    {
+      "id": "starter-laravel-livewire-feature-storage-unknown",
+      "claim": "The reviewed official source does not establish storage for this pinned starter snapshot.",
+      "value": "UNKNOWN",
+      "state": "unknown",
+      "source": "https://github.com/laravel/livewire-starter-kit",
+      "observed_on": "2026-11-27",
+      "revision": "b5cff47d1430738194bf0ff4de154efae6a02262",
+      "validity": "unknown",
+      "limitations": [
+        "Feature behavior was not executed or independently verified; unknown does not mean absent."
+      ],
+      "confidence": null
+    },
+    {
+      "id": "starter-laravel-livewire-feature-observability-unknown",
+      "claim": "The reviewed official source does not establish observability for this pinned starter snapshot.",
+      "value": "UNKNOWN",
+      "state": "unknown",
+      "source": "https://github.com/laravel/livewire-starter-kit",
+      "observed_on": "2026-11-27",
+      "revision": "b5cff47d1430738194bf0ff4de154efae6a02262",
+      "validity": "unknown",
+      "limitations": [
+        "Feature behavior was not executed or independently verified; unknown does not mean absent."
+      ],
+      "confidence": null
+    },
+    {
+      "id": "starter-laravel-livewire-feature-testing-unknown",
+      "claim": "The reviewed official source does not establish testing for this pinned starter snapshot.",
+      "value": "UNKNOWN",
+      "state": "unknown",
+      "source": "https://github.com/laravel/livewire-starter-kit",
+      "observed_on": "2026-11-27",
+      "revision": "b5cff47d1430738194bf0ff4de154efae6a02262",
+      "validity": "unknown",
+      "limitations": [
+        "Feature behavior was not executed or independently verified; unknown does not mean absent."
+      ],
+      "confidence": null
+    },
+    {
+      "id": "starter-laravel-svelte-feature-authorization_rbac-unknown",
+      "claim": "The reviewed official source does not establish authorization_rbac for this pinned starter snapshot.",
+      "value": "UNKNOWN",
+      "state": "unknown",
+      "source": "https://github.com/laravel/svelte-starter-kit",
+      "observed_on": "2026-11-27",
+      "revision": "405208efa4db91fc11ad63ac062119df40f6b661",
+      "validity": "unknown",
+      "limitations": [
+        "Feature behavior was not executed or independently verified; unknown does not mean absent."
+      ],
+      "confidence": null
+    },
+    {
+      "id": "starter-laravel-svelte-feature-multi_tenancy-unknown",
+      "claim": "The reviewed official source does not establish multi_tenancy for this pinned starter snapshot.",
+      "value": "UNKNOWN",
+      "state": "unknown",
+      "source": "https://github.com/laravel/svelte-starter-kit",
+      "observed_on": "2026-11-27",
+      "revision": "405208efa4db91fc11ad63ac062119df40f6b661",
+      "validity": "unknown",
+      "limitations": [
+        "Feature behavior was not executed or independently verified; unknown does not mean absent."
+      ],
+      "confidence": null
+    },
+    {
+      "id": "starter-laravel-svelte-feature-billing-unknown",
+      "claim": "The reviewed official source does not establish billing for this pinned starter snapshot.",
+      "value": "UNKNOWN",
+      "state": "unknown",
+      "source": "https://github.com/laravel/svelte-starter-kit",
+      "observed_on": "2026-11-27",
+      "revision": "405208efa4db91fc11ad63ac062119df40f6b661",
+      "validity": "unknown",
+      "limitations": [
+        "Feature behavior was not executed or independently verified; unknown does not mean absent."
+      ],
+      "confidence": null
+    },
+    {
+      "id": "starter-laravel-svelte-feature-email-unknown",
+      "claim": "The reviewed official source does not establish email for this pinned starter snapshot.",
+      "value": "UNKNOWN",
+      "state": "unknown",
+      "source": "https://github.com/laravel/svelte-starter-kit",
+      "observed_on": "2026-11-27",
+      "revision": "405208efa4db91fc11ad63ac062119df40f6b661",
+      "validity": "unknown",
+      "limitations": [
+        "Feature behavior was not executed or independently verified; unknown does not mean absent."
+      ],
+      "confidence": null
+    },
+    {
+      "id": "starter-laravel-svelte-feature-storage-unknown",
+      "claim": "The reviewed official source does not establish storage for this pinned starter snapshot.",
+      "value": "UNKNOWN",
+      "state": "unknown",
+      "source": "https://github.com/laravel/svelte-starter-kit",
+      "observed_on": "2026-11-27",
+      "revision": "405208efa4db91fc11ad63ac062119df40f6b661",
+      "validity": "unknown",
+      "limitations": [
+        "Feature behavior was not executed or independently verified; unknown does not mean absent."
+      ],
+      "confidence": null
+    },
+    {
+      "id": "starter-laravel-svelte-feature-observability-unknown",
+      "claim": "The reviewed official source does not establish observability for this pinned starter snapshot.",
+      "value": "UNKNOWN",
+      "state": "unknown",
+      "source": "https://github.com/laravel/svelte-starter-kit",
+      "observed_on": "2026-11-27",
+      "revision": "405208efa4db91fc11ad63ac062119df40f6b661",
+      "validity": "unknown",
+      "limitations": [
+        "Feature behavior was not executed or independently verified; unknown does not mean absent."
+      ],
+      "confidence": null
+    },
+    {
+      "id": "starter-laravel-svelte-feature-testing-unknown",
+      "claim": "The reviewed official source does not establish testing for this pinned starter snapshot.",
+      "value": "UNKNOWN",
+      "state": "unknown",
+      "source": "https://github.com/laravel/svelte-starter-kit",
+      "observed_on": "2026-11-27",
+      "revision": "405208efa4db91fc11ad63ac062119df40f6b661",
+      "validity": "unknown",
+      "limitations": [
+        "Feature behavior was not executed or independently verified; unknown does not mean absent."
+      ],
+      "confidence": null
+    },
+    {
+      "id": "starter-fastapi-full-stack-feature-authorization_rbac-unknown",
+      "claim": "The reviewed official source does not establish authorization_rbac for this pinned starter snapshot.",
+      "value": "UNKNOWN",
+      "state": "unknown",
+      "source": "https://github.com/fastapi/full-stack-fastapi-template",
+      "observed_on": "2026-11-27",
+      "revision": "f8c6c147b12bb1c4d3253cc1b06f8b5ef81b10dd",
+      "validity": "unknown",
+      "limitations": [
+        "Feature behavior was not executed or independently verified; unknown does not mean absent."
+      ],
+      "confidence": null
+    },
+    {
+      "id": "starter-fastapi-full-stack-feature-multi_tenancy-unknown",
+      "claim": "The reviewed official source does not establish multi_tenancy for this pinned starter snapshot.",
+      "value": "UNKNOWN",
+      "state": "unknown",
+      "source": "https://github.com/fastapi/full-stack-fastapi-template",
+      "observed_on": "2026-11-27",
+      "revision": "f8c6c147b12bb1c4d3253cc1b06f8b5ef81b10dd",
+      "validity": "unknown",
+      "limitations": [
+        "Feature behavior was not executed or independently verified; unknown does not mean absent."
+      ],
+      "confidence": null
+    },
+    {
+      "id": "starter-fastapi-full-stack-feature-billing-unknown",
+      "claim": "The reviewed official source does not establish billing for this pinned starter snapshot.",
+      "value": "UNKNOWN",
+      "state": "unknown",
+      "source": "https://github.com/fastapi/full-stack-fastapi-template",
+      "observed_on": "2026-11-27",
+      "revision": "f8c6c147b12bb1c4d3253cc1b06f8b5ef81b10dd",
+      "validity": "unknown",
+      "limitations": [
+        "Feature behavior was not executed or independently verified; unknown does not mean absent."
+      ],
+      "confidence": null
+    },
+    {
+      "id": "starter-fastapi-full-stack-feature-storage-unknown",
+      "claim": "The reviewed official source does not establish storage for this pinned starter snapshot.",
+      "value": "UNKNOWN",
+      "state": "unknown",
+      "source": "https://github.com/fastapi/full-stack-fastapi-template",
+      "observed_on": "2026-11-27",
+      "revision": "f8c6c147b12bb1c4d3253cc1b06f8b5ef81b10dd",
+      "validity": "unknown",
+      "limitations": [
+        "Feature behavior was not executed or independently verified; unknown does not mean absent."
+      ],
+      "confidence": null
+    },
+    {
+      "id": "starter-fastapi-full-stack-feature-observability-unknown",
+      "claim": "The reviewed official source does not establish observability for this pinned starter snapshot.",
+      "value": "UNKNOWN",
+      "state": "unknown",
+      "source": "https://github.com/fastapi/full-stack-fastapi-template",
+      "observed_on": "2026-11-27",
+      "revision": "f8c6c147b12bb1c4d3253cc1b06f8b5ef81b10dd",
+      "validity": "unknown",
+      "limitations": [
+        "Feature behavior was not executed or independently verified; unknown does not mean absent."
+      ],
+      "confidence": null
+    },
+    {
+      "id": "stack-typescript-node-web-unverified-metadata",
+      "claim": "The stack archetype has no fixed release version, license, security, cost, compatibility, maintenance or dependencies in this catalog.",
+      "value": "UNKNOWN",
+      "state": "unknown",
+      "source": null,
+      "observed_on": null,
+      "revision": null,
+      "validity": "unknown",
+      "limitations": [
+        "This is an evaluation category, not a pinned release or tested implementation."
+      ],
+      "confidence": null
+    },
+    {
+      "id": "stack-python-web-unverified-metadata",
+      "claim": "The stack archetype has no fixed release version, license, security, cost, compatibility, maintenance or dependencies in this catalog.",
+      "value": "UNKNOWN",
+      "state": "unknown",
+      "source": null,
+      "observed_on": null,
+      "revision": null,
+      "validity": "unknown",
+      "limitations": [
+        "This is an evaluation category, not a pinned release or tested implementation."
+      ],
+      "confidence": null
+    },
+    {
+      "id": "stack-php-laravel-web-unverified-metadata",
+      "claim": "The stack archetype has no fixed release version, license, security, cost, compatibility, maintenance or dependencies in this catalog.",
+      "value": "UNKNOWN",
+      "state": "unknown",
+      "source": null,
+      "observed_on": null,
+      "revision": null,
+      "validity": "unknown",
+      "limitations": [
+        "This is an evaluation category, not a pinned release or tested implementation."
+      ],
+      "confidence": null
+    },
+    {
+      "id": "stack-go-api-unverified-metadata",
+      "claim": "The stack archetype has no fixed release version, license, security, cost, compatibility, maintenance or dependencies in this catalog.",
+      "value": "UNKNOWN",
+      "state": "unknown",
+      "source": null,
+      "observed_on": null,
+      "revision": null,
+      "validity": "unknown",
+      "limitations": [
+        "This is an evaluation category, not a pinned release or tested implementation."
+      ],
+      "confidence": null
+    },
+    {
+      "id": "stack-dotnet-service-unverified-metadata",
+      "claim": "The stack archetype has no fixed release version, license, security, cost, compatibility, maintenance or dependencies in this catalog.",
+      "value": "UNKNOWN",
+      "state": "unknown",
+      "source": null,
+      "observed_on": null,
+      "revision": null,
+      "validity": "unknown",
+      "limitations": [
+        "This is an evaluation category, not a pinned release or tested implementation."
+      ],
+      "confidence": null
+    },
+    {
+      "id": "stack-static-web-unverified-metadata",
+      "claim": "The stack archetype has no fixed release version, license, security, cost, compatibility, maintenance or dependencies in this catalog.",
+      "value": "UNKNOWN",
+      "state": "unknown",
+      "source": null,
+      "observed_on": null,
+      "revision": null,
+      "validity": "unknown",
+      "limitations": [
+        "This is an evaluation category, not a pinned release or tested implementation."
+      ],
+      "confidence": null
+    },
+    {
+      "id": "stack-mobile-client-unverified-metadata",
+      "claim": "The stack archetype has no fixed release version, license, security, cost, compatibility, maintenance or dependencies in this catalog.",
+      "value": "UNKNOWN",
+      "state": "unknown",
+      "source": null,
+      "observed_on": null,
+      "revision": null,
+      "validity": "unknown",
+      "limitations": [
+        "This is an evaluation category, not a pinned release or tested implementation."
+      ],
+      "confidence": null
+    },
+    {
+      "id": "stack-python-local-automation-unverified-metadata",
+      "claim": "The stack archetype has no fixed release version, license, security, cost, compatibility, maintenance or dependencies in this catalog.",
+      "value": "UNKNOWN",
+      "state": "unknown",
+      "source": null,
+      "observed_on": null,
+      "revision": null,
+      "validity": "unknown",
+      "limitations": [
+        "This is an evaluation category, not a pinned release or tested implementation."
+      ],
+      "confidence": null
+    },
+    {
+      "id": "deployment-local-unverified-metadata",
+      "claim": "The deployment mode archetype has no project-specific security, cost, compatibility, maintenance or availability verification in this catalog.",
+      "value": "UNKNOWN",
+      "state": "unknown",
+      "source": null,
+      "observed_on": null,
+      "revision": null,
+      "validity": "unknown",
+      "limitations": [
+        "This is an evaluation category, not a pinned release or tested implementation."
+      ],
+      "confidence": null
+    },
+    {
+      "id": "deployment-on-premise-unverified-metadata",
+      "claim": "The deployment mode archetype has no project-specific security, cost, compatibility, maintenance or availability verification in this catalog.",
+      "value": "UNKNOWN",
+      "state": "unknown",
+      "source": null,
+      "observed_on": null,
+      "revision": null,
+      "validity": "unknown",
+      "limitations": [
+        "This is an evaluation category, not a pinned release or tested implementation."
+      ],
+      "confidence": null
+    },
+    {
+      "id": "deployment-vps-unverified-metadata",
+      "claim": "The deployment mode archetype has no project-specific security, cost, compatibility, maintenance or availability verification in this catalog.",
+      "value": "UNKNOWN",
+      "state": "unknown",
+      "source": null,
+      "observed_on": null,
+      "revision": null,
+      "validity": "unknown",
+      "limitations": [
+        "This is an evaluation category, not a pinned release or tested implementation."
+      ],
+      "confidence": null
+    },
+    {
+      "id": "deployment-paas-unverified-metadata",
+      "claim": "The deployment mode archetype has no project-specific security, cost, compatibility, maintenance or availability verification in this catalog.",
+      "value": "UNKNOWN",
+      "state": "unknown",
+      "source": null,
+      "observed_on": null,
+      "revision": null,
+      "validity": "unknown",
+      "limitations": [
+        "This is an evaluation category, not a pinned release or tested implementation."
+      ],
+      "confidence": null
+    },
+    {
+      "id": "deployment-serverless-unverified-metadata",
+      "claim": "The deployment mode archetype has no project-specific security, cost, compatibility, maintenance or availability verification in this catalog.",
+      "value": "UNKNOWN",
+      "state": "unknown",
+      "source": null,
+      "observed_on": null,
+      "revision": null,
+      "validity": "unknown",
+      "limitations": [
+        "This is an evaluation category, not a pinned release or tested implementation."
+      ],
+      "confidence": null
+    },
+    {
+      "id": "deployment-managed-cloud-unverified-metadata",
+      "claim": "The deployment mode archetype has no project-specific security, cost, compatibility, maintenance or availability verification in this catalog.",
+      "value": "UNKNOWN",
+      "state": "unknown",
+      "source": null,
+      "observed_on": null,
+      "revision": null,
+      "validity": "unknown",
+      "limitations": [
+        "This is an evaluation category, not a pinned release or tested implementation."
+      ],
+      "confidence": null
+    },
+    {
+      "id": "deployment-hybrid-unverified-metadata",
+      "claim": "The deployment mode archetype has no project-specific security, cost, compatibility, maintenance or availability verification in this catalog.",
+      "value": "UNKNOWN",
+      "state": "unknown",
+      "source": null,
+      "observed_on": null,
+      "revision": null,
+      "validity": "unknown",
+      "limitations": [
+        "This is an evaluation category, not a pinned release or tested implementation."
+      ],
+      "confidence": null
+    }
+  ],
+  "observed_on": "2026-11-27"
+}

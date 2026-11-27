@@ -1,0 +1,305 @@
+{
+  "schema_version": "1.0.0",
+  "catalog_id": "github-actions-cost-reference",
+  "observed_on": "2026-11-27",
+  "minute_rounding": "ceil_each_job_to_next_whole_minute",
+  "runner_rates": [
+    {
+      "sku": "actions_linux_slim",
+      "label": "Linux 1-core x64",
+      "usd_per_minute": "0.002",
+      "evidence_id": "github-actions-runner-rates"
+    },
+    {
+      "sku": "actions_linux",
+      "label": "Linux 2-core x64",
+      "usd_per_minute": "0.006",
+      "evidence_id": "github-actions-runner-rates"
+    },
+    {
+      "sku": "actions_linux_arm",
+      "label": "Linux 2-core arm64",
+      "usd_per_minute": "0.005",
+      "evidence_id": "github-actions-runner-rates"
+    },
+    {
+      "sku": "actions_windows",
+      "label": "Windows 2-core x64",
+      "usd_per_minute": "0.010",
+      "evidence_id": "github-actions-runner-rates"
+    },
+    {
+      "sku": "actions_windows_arm",
+      "label": "Windows 2-core arm64",
+      "usd_per_minute": "0.010",
+      "evidence_id": "github-actions-runner-rates"
+    },
+    {
+      "sku": "actions_macos",
+      "label": "macOS 3/4-core",
+      "usd_per_minute": "0.062",
+      "evidence_id": "github-actions-runner-rates"
+    },
+    {
+      "sku": "linux_4_core",
+      "label": "Linux x64 larger 4-core",
+      "usd_per_minute": "0.012",
+      "evidence_id": "github-actions-runner-rates"
+    },
+    {
+      "sku": "linux_8_core",
+      "label": "Linux x64 larger 8-core",
+      "usd_per_minute": "0.022",
+      "evidence_id": "github-actions-runner-rates"
+    },
+    {
+      "sku": "linux_16_core",
+      "label": "Linux x64 larger 16-core",
+      "usd_per_minute": "0.042",
+      "evidence_id": "github-actions-runner-rates"
+    },
+    {
+      "sku": "linux_32_core",
+      "label": "Linux x64 larger 32-core",
+      "usd_per_minute": "0.082",
+      "evidence_id": "github-actions-runner-rates"
+    },
+    {
+      "sku": "linux_64_core",
+      "label": "Linux x64 larger 64-core",
+      "usd_per_minute": "0.162",
+      "evidence_id": "github-actions-runner-rates"
+    },
+    {
+      "sku": "linux_96_core",
+      "label": "Linux x64 larger 96-core",
+      "usd_per_minute": "0.252",
+      "evidence_id": "github-actions-runner-rates"
+    },
+    {
+      "sku": "windows_4_core",
+      "label": "Windows x64 larger 4-core",
+      "usd_per_minute": "0.022",
+      "evidence_id": "github-actions-runner-rates"
+    },
+    {
+      "sku": "windows_8_core",
+      "label": "Windows x64 larger 8-core",
+      "usd_per_minute": "0.042",
+      "evidence_id": "github-actions-runner-rates"
+    },
+    {
+      "sku": "windows_16_core",
+      "label": "Windows x64 larger 16-core",
+      "usd_per_minute": "0.082",
+      "evidence_id": "github-actions-runner-rates"
+    },
+    {
+      "sku": "windows_32_core",
+      "label": "Windows x64 larger 32-core",
+      "usd_per_minute": "0.162",
+      "evidence_id": "github-actions-runner-rates"
+    },
+    {
+      "sku": "windows_64_core",
+      "label": "Windows x64 larger 64-core",
+      "usd_per_minute": "0.322",
+      "evidence_id": "github-actions-runner-rates"
+    },
+    {
+      "sku": "windows_96_core",
+      "label": "Windows x64 larger 96-core",
+      "usd_per_minute": "0.552",
+      "evidence_id": "github-actions-runner-rates"
+    },
+    {
+      "sku": "macos_l",
+      "label": "macOS 12-core larger",
+      "usd_per_minute": "0.077",
+      "evidence_id": "github-actions-runner-rates"
+    },
+    {
+      "sku": "linux_2_core_arm",
+      "label": "Linux arm64 larger 2-core",
+      "usd_per_minute": "0.005",
+      "evidence_id": "github-actions-runner-rates"
+    },
+    {
+      "sku": "linux_4_core_arm",
+      "label": "Linux arm64 larger 4-core",
+      "usd_per_minute": "0.008",
+      "evidence_id": "github-actions-runner-rates"
+    },
+    {
+      "sku": "linux_8_core_arm",
+      "label": "Linux arm64 larger 8-core",
+      "usd_per_minute": "0.014",
+      "evidence_id": "github-actions-runner-rates"
+    },
+    {
+      "sku": "linux_16_core_arm",
+      "label": "Linux arm64 larger 16-core",
+      "usd_per_minute": "0.026",
+      "evidence_id": "github-actions-runner-rates"
+    },
+    {
+      "sku": "linux_32_core_arm",
+      "label": "Linux arm64 larger 32-core",
+      "usd_per_minute": "0.050",
+      "evidence_id": "github-actions-runner-rates"
+    },
+    {
+      "sku": "linux_64_core_arm",
+      "label": "Linux arm64 larger 64-core",
+      "usd_per_minute": "0.098",
+      "evidence_id": "github-actions-runner-rates"
+    },
+    {
+      "sku": "windows_2_core_arm",
+      "label": "Windows arm64 larger 2-core",
+      "usd_per_minute": "0.008",
+      "evidence_id": "github-actions-runner-rates"
+    },
+    {
+      "sku": "windows_4_core_arm",
+      "label": "Windows arm64 larger 4-core",
+      "usd_per_minute": "0.014",
+      "evidence_id": "github-actions-runner-rates"
+    },
+    {
+      "sku": "windows_8_core_arm",
+      "label": "Windows arm64 larger 8-core",
+      "usd_per_minute": "0.026",
+      "evidence_id": "github-actions-runner-rates"
+    },
+    {
+      "sku": "windows_16_core_arm",
+      "label": "Windows arm64 larger 16-core",
+      "usd_per_minute": "0.050",
+      "evidence_id": "github-actions-runner-rates"
+    },
+    {
+      "sku": "windows_32_core_arm",
+      "label": "Windows arm64 larger 32-core",
+      "usd_per_minute": "0.098",
+      "evidence_id": "github-actions-runner-rates"
+    },
+    {
+      "sku": "windows_64_core_arm",
+      "label": "Windows arm64 larger 64-core",
+      "usd_per_minute": "0.194",
+      "evidence_id": "github-actions-runner-rates"
+    },
+    {
+      "sku": "macos_xl",
+      "label": "macOS 5-core M2 Pro larger",
+      "usd_per_minute": "0.102",
+      "evidence_id": "github-actions-runner-rates"
+    },
+    {
+      "sku": "linux_4_core_gpu",
+      "label": "Linux 4-core GPU larger",
+      "usd_per_minute": "0.052",
+      "evidence_id": "github-actions-runner-rates"
+    },
+    {
+      "sku": "windows_4_core_gpu",
+      "label": "Windows 4-core GPU larger",
+      "usd_per_minute": "0.102",
+      "evidence_id": "github-actions-runner-rates"
+    }
+  ],
+  "storage_rates": [
+    {
+      "id": "artifact-package-storage",
+      "label": "Shared GitHub Packages and Actions artifact storage",
+      "usd_per_gb_month": "0.25",
+      "evidence_id": "github-actions-storage-rates"
+    },
+    {
+      "id": "actions-cache-storage",
+      "label": "GitHub Actions cache storage",
+      "usd_per_gb_month": "0.07",
+      "evidence_id": "github-actions-storage-rates"
+    },
+    {
+      "id": "custom-image-storage",
+      "label": "GitHub Actions custom runner image storage",
+      "usd_per_gb_month": "0.07",
+      "evidence_id": "github-actions-storage-rates"
+    }
+  ],
+  "plan_allowances": [
+    {
+      "plan_id": "github-free",
+      "included_compute_usd": "12",
+      "artifact_and_package_storage_gb": 0.5,
+      "cache_storage_gb": 10,
+      "evidence_id": "github-actions-plan-inclusions"
+    },
+    {
+      "plan_id": "github-pro",
+      "included_compute_usd": "18",
+      "artifact_and_package_storage_gb": 1,
+      "cache_storage_gb": 10,
+      "evidence_id": "github-actions-plan-inclusions"
+    },
+    {
+      "plan_id": "github-free-org",
+      "included_compute_usd": "12",
+      "artifact_and_package_storage_gb": 0.5,
+      "cache_storage_gb": 10,
+      "evidence_id": "github-actions-plan-inclusions"
+    },
+    {
+      "plan_id": "github-team",
+      "included_compute_usd": "18",
+      "artifact_and_package_storage_gb": 2,
+      "cache_storage_gb": 10,
+      "evidence_id": "github-actions-plan-inclusions"
+    },
+    {
+      "plan_id": "github-enterprise-cloud",
+      "included_compute_usd": "300",
+      "artifact_and_package_storage_gb": 50,
+      "cache_storage_gb": 10,
+      "evidence_id": "github-actions-plan-inclusions"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "github-actions-runner-rates",
+      "claim": "GitHub publishes separate USD/minute rates per hosted runner SKU and rounds each job duration up to a whole minute.",
+      "source": "https://docs.github.com/en/billing/reference/actions-runner-pricing",
+      "observed_on": "2026-11-27",
+      "validity": "revalidate_before_use",
+      "limitations": [
+        "Published rates are a dated snapshot and can change.",
+        "Account plan, quota, payment settings and effective budget controls were not inspected.",
+        "The rates do not authorize a workflow or any spend."
+      ]
+    },
+    {
+      "id": "github-actions-storage-rates",
+      "claim": "GitHub publishes distinct per-GB-month rates for shared artifact/package, cache and custom image storage.",
+      "source": "https://docs.github.com/en/billing/concepts/product-billing/github-actions",
+      "observed_on": "2026-11-27",
+      "validity": "revalidate_before_use",
+      "limitations": [
+        "Storage allowances and actual usage depend on account plan and current settings, not inspected here.",
+        "The model expects average GB-month values; it does not infer them from workflow count."
+      ]
+    },
+    {
+      "id": "github-actions-plan-inclusions",
+      "claim": "GitHub documentation lists plan-level included compute budget and storage allowances; eligible private runner usage shares included compute with other listed products.",
+      "source": "https://docs.github.com/en/billing/concepts/product-billing/github-actions",
+      "observed_on": "2026-11-27",
+      "validity": "revalidate_before_use",
+      "limitations": [
+        "Published plan data does not establish this repository owner account plan or remaining balance.",
+        "Other repository and eligible product usage remains unknown until evidenced."
+      ]
+    }
+  ]
+}

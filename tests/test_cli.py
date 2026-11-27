@@ -69,6 +69,35 @@ class CliTests(unittest.TestCase):
         self.assertEqual("BLOCKED", json.loads(restore.stdout)["status"])
         self.assertEqual("BLOCKED", json.loads(audit.stdout)["status"])
 
+    def test_sprint004_advisor_commands_preserve_structured_contracts(self):
+        fixtures = Path(__file__).parent / "fixtures" / "sprint-004"
+        stack = self.run_cli("advise", "stack", "--input", str(fixtures / "fixture-a-stack.json"), "--json")
+        cicd = self.run_cli("cicd", "estimate", "--input", str(fixtures / "cicd-shared-quota.json"), "--json")
+        ai = self.run_cli("ai", "plan", "--input", str(fixtures / "ai-bounded-plan.json"), "--json")
+        self.assertEqual(0, stack.returncode, stack.stderr)
+        self.assertEqual("RECOMMENDED", json.loads(stack.stdout)["status"])
+        self.assertEqual(3, cicd.returncode, cicd.stderr)
+        self.assertEqual("NEEDS_REVIEW", json.loads(cicd.stdout)["status"])
+        self.assertEqual(3, ai.returncode, ai.stderr)
+        self.assertEqual("NEEDS_REVIEW", json.loads(ai.stdout)["status"])
+
+    def test_all_sprint004_command_families_are_invocable(self):
+        fixtures = Path(__file__).parent / "fixtures" / "sprint-004"
+        results = [
+            self.run_cli("advise", "stack", "--input", str(fixtures / "fixture-a-stack.json"), "--json"),
+            self.run_cli("advise", "deployment", "--input", str(fixtures / "deployment-not-applicable.json"), "--json"),
+            self.run_cli("cicd", "estimate", "--input", str(fixtures / "cicd-shared-quota.json"), "--json"),
+            self.run_cli("cicd", "audit", "--input", str(fixtures / "cicd-shared-quota.json"), "--json"),
+            self.run_cli("ai", "plan", "--input", str(fixtures / "ai-bounded-plan.json"), "--json"),
+        ]
+        self.assertEqual([0, 0, 3, 3, 3], [result.returncode for result in results], [result.stderr for result in results])
+        for result in results:
+            self.assertIn("status", json.loads(result.stdout))
+        for command in ("stack", "deployment", "starter", "architecture"):
+            help_result = self.run_cli("advise", command, "--help")
+            self.assertEqual(0, help_result.returncode, help_result.stderr)
+            self.assertIn("--input", help_result.stdout)
+
 
 if __name__ == "__main__":
     unittest.main()
