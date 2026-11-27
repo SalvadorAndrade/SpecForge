@@ -1,0 +1,69 @@
+{
+  "allowed_operations": [],
+  "authorized_scope": [
+    "Conservar DC-001..DC-021 y CACCP-001..CACCP-012",
+    "Esperar autorización separada antes de cualquier trabajo de Sprint 005"
+  ],
+  "blockers": [],
+  "completed": [
+    "PR #5 squash-merged como 47de961f034197e91595b2b67491979d80b3185a",
+    "Sprint 004 cerrado con aceptación final 100% después de CA-004-10",
+    "Continuidad post-merge y documentación canónica consolidadas"
+  ],
+  "constraints": [
+    "Readiness global implementation: blocked",
+    "Presupuesto adicional USD 0",
+    "Conservar DC-001..DC-021 y CACCP-001..CACCP-012",
+    "Sprint 005 no autorizado por este cierre",
+    "El handoff no concede permisos; allowed_operations permanece vacío"
+  ],
+  "created_at": "2026-11-27T21:15:29Z",
+  "evidence": [
+    {
+      "reference": "docs/operations/sprint-004-delivery-evidence.md",
+      "summary": "Aceptación arquitectónica pre-merge 95% y límites de revisión estática"
+    },
+    {
+      "reference": "docs/operations/sprint-004-delivery-evidence.md",
+      "summary": "159 pruebas fueron ejecutadas por el implementador antes del merge; no por el arquitecto"
+    },
+    {
+      "reference": "docs/operations/sprint-004-delivery-evidence.md",
+      "summary": "Prueba sintética squash y verificación post-merge en main"
+    }
+  ],
+  "expires_at": null,
+  "git": {
+    "branch": "main",
+    "context_commit": "332c43de2b2e72c4809327c0c84429824248a750"
+  },
+  "handoff_id": "hof-d8f4e9fc3118",
+  "integrity": {
+    "algorithm": "sha256",
+    "digest": "3d64b10071bc4866fa299c6755796c3c1bc5d64e485e08118d3be05c3e30bc7e"
+  },
+  "next_action": "Esperar autorización separada del Product Owner; no planificar ni iniciar Sprint 005.",
+  "pending": [
+    "No planificar ni iniciar Sprint 005 hasta nueva autorización explícita del Product Owner",
+    "Instalación completa en entorno nuevo sigue pendiente para Sprint 007",
+    "AC-002 y AC-003 conservan sus validaciones independientes pendientes"
+  ],
+  "project": {
+    "id": "specforge",
+    "repository_identity": "https://github.com/SalvadorAndrade/SpecForge.git"
+  },
+  "recipient": {
+    "logical_id": "specforge-product-owner",
+    "role": "product_owner"
+  },
+  "schema_version": "1.1",
+  "sender": {
+    "logical_id": "codex-sprint-004-closure-2026-11-27",
+    "role": "implementer"
+  },
+  "source_checkpoint": {
+    "checkpoint_id": "chk-82b3ecc75f1b",
+    "sha256": "c3178d0c8a2f08de275ce56fd146d2ba98f21326bf1afafa99277af3139cef31"
+  },
+  "task": "Recuperar el cierre de Sprint 004 en main y esperar autorización separada antes de cualquier sprint posterior."
+}

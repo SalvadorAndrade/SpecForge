@@ -1,0 +1,240 @@
+{
+  "acceptance_refs": [
+    "AC-001",
+    "AC-002",
+    "AC-003",
+    "AC-004",
+    "AC-007",
+    "AC-008"
+  ],
+  "authorized_scope": [
+    "Cerrar Sprint 004 tras validaciones pre y post merge exitosas",
+    "Registrar la autorización explícita del Product Owner y el dictamen arquitectónico comunicado",
+    "Conservar DC-001..DC-021 y CACCP-001..CACCP-012",
+    "Mantener readiness global bloqueada y presupuesto adicional USD 0",
+    "Esperar autorización separada antes de cualquier trabajo de Sprint 005"
+  ],
+  "blockers": [],
+  "changes": [
+    {
+      "path": "README.md",
+      "summary": "Sprint 004 cerrado al 100% después de continuidad; readiness global bloqueada y Sprint 005 requiere autorización separada"
+    },
+    {
+      "path": "framework.yaml",
+      "summary": "Sprint 004 CLOSED con 95% pre-merge y 100% tras CA-004-10; siguiente sprint not_started"
+    },
+    {
+      "path": "docs/planning/roadmap.md",
+      "summary": "Sprint 004 cerrado y Sprint 005 no iniciado"
+    },
+    {
+      "path": "docs/planning/sprints/sprint-004.md",
+      "summary": "Autorización, merge, criterios y pendientes de cierre"
+    },
+    {
+      "path": "docs/architecture/module-contracts.md",
+      "summary": "Contratos Sprint 004 aceptados tras cierre"
+    },
+    {
+      "path": "docs/specifications/traceability.md",
+      "summary": "Estado de aceptación global con límites preservados"
+    },
+    {
+      "path": "docs/operations/sprint-004-delivery-evidence.md",
+      "summary": "Matriz de hallazgos/criterios, prueba sintética y validaciones de cierre"
+    }
+  ],
+  "checkpoint_id": "chk-82b3ecc75f1b",
+  "constraints": [
+    "DC-001..DC-021 y CACCP-001..CACCP-012 permanecen vigentes",
+    "framework.yaml readiness implementation permanece blocked",
+    "Presupuesto adicional USD 0",
+    "No planificar ni iniciar Sprint 005 sin autorización separada",
+    "No instalar dependencias, crear infraestructura, workflows, servicios ni MCP",
+    "Checkpoint y handoff no otorgan permisos"
+  ],
+  "created_at": "2026-11-27T21:14:40Z",
+  "decision_refs": [
+    "DC-001",
+    "DC-002",
+    "DC-003",
+    "DC-004",
+    "DC-005",
+    "DC-006",
+    "DC-007",
+    "DC-008",
+    "DC-009",
+    "DC-010",
+    "DC-011",
+    "DC-012",
+    "DC-013",
+    "DC-014",
+    "DC-015",
+    "DC-016",
+    "DC-017",
+    "DC-018",
+    "DC-019",
+    "DC-020",
+    "DC-021"
+  ],
+  "evidence": [
+    {
+      "kind": "review",
+      "path": "docs/operations/sprint-004-delivery-evidence.md",
+      "result": "passed",
+      "summary": "El PO reportó aceptación arquitectónica independiente de H004-01..07 y CA-004-01..09 al 95% previo al merge. La revisión fue estática y no ejecutó las 159 pruebas ni recalculó hashes R1."
+    },
+    {
+      "kind": "test",
+      "path": "docs/operations/sprint-004-delivery-evidence.md",
+      "result": "passed",
+      "summary": "El implementador ejecutó antes del merge 159 pruebas: 159 aprobadas, 0 fallidas, 0 omitidas; compileall, esquemas, fixtures, CLI y controles documentales pasaron."
+    },
+    {
+      "kind": "command",
+      "path": "docs/operations/sprint-004-delivery-evidence.md",
+      "result": "passed",
+      "summary": "La prueba sintética con commit exclusivo de feature previo al checkpoint pasó: squash elimina ascendencia, checkpoint anterior STALE/COMMIT_NOT_ANCESTOR, artefactos históricos intactos y recuperación nueva READY/READY/VALID sin permisos implícitos."
+    },
+    {
+      "kind": "command",
+      "path": "docs/operations/sprint-004-delivery-evidence.md",
+      "result": "passed",
+      "summary": "PR #5 fue squash-merged con autorización explícita del PO como 47de961f034197e91595b2b67491979d80b3185a; el contexto feature previo se clasificó STALE por pérdida de ascendencia esperada."
+    },
+    {
+      "kind": "command",
+      "path": "docs/operations/sprint-004-delivery-evidence.md",
+      "result": "passed",
+      "summary": "Desde main, una pareja provisional publicada verificó restore READY, context-audit READY y handoff VALID sin permisos implícitos antes de cerrar documentación."
+    },
+    {
+      "kind": "command",
+      "path": "docs/operations/sprint-004-delivery-evidence.md",
+      "result": "passed",
+      "summary": "Tras commit documental 332c43de2b2e72c4809327c0c84429824248a750, diff-check pasó, 205 enlaces relativos en 81 documentos no tuvieron roturas y el escaneo de 7 rutas no detectó secretos ni rutas personales."
+    }
+  ],
+  "git": {
+    "branch": "main",
+    "context_commit": "332c43de2b2e72c4809327c0c84429824248a750",
+    "detached": false,
+    "unpersisted_paths": [],
+    "working_tree": "clean"
+  },
+  "next_action": "Esperar autorización separada del Product Owner; no planificar ni iniciar Sprint 005.",
+  "non_persisted_information": [],
+  "objective": "Persistir el cierre autorizado de Sprint 004 después del squash merge y de la recuperación de continuidad verificada en main.",
+  "pending": [
+    {
+      "owner": "Product Owner",
+      "phase": "Autorización futura",
+      "summary": "Autorizar separadamente antes de planificar o iniciar Sprint 005."
+    },
+    {
+      "owner": "Implementer",
+      "phase": "Sprint 007",
+      "summary": "Verificar instalación completa del wheel en entorno nuevo."
+    },
+    {
+      "owner": "Project",
+      "phase": "AC-002",
+      "summary": "Validar recuperación entre conversaciones distintas de ChatGPT con acceso autorizado a GitHub."
+    },
+    {
+      "owner": "Project",
+      "phase": "Sprint 006",
+      "summary": "Validar paridad empírica Codex/Claude."
+    },
+    {
+      "owner": "Project",
+      "phase": "AC-007",
+      "summary": "Entitlement, facturación y enforcement externo no fueron demostrados."
+    }
+  ],
+  "persistence": {
+    "revision": 1,
+    "state": "local"
+  },
+  "project": {
+    "id": "specforge",
+    "repository_identity": "https://github.com/SalvadorAndrade/SpecForge.git"
+  },
+  "references": [
+    {
+      "path": "AGENTS.md",
+      "purpose": "Instrucciones de trabajo y recuperación CACCP",
+      "sha256": "3e5980ae896a2b201db968f8ebfbef8a3ae1a7ccb6596b20d4ac273670280ad9"
+    },
+    {
+      "path": "README.md",
+      "purpose": "Estado publicado del proyecto y límites del cierre",
+      "sha256": "b0631982245007899c3e3feb8c5090eaa37124dff6b96422bda71e012cb962c9"
+    },
+    {
+      "path": "framework.yaml",
+      "purpose": "Readiness global, Sprint 004 cerrado y Sprint 005 no iniciado",
+      "sha256": "2411e4435878dd55a0a79867bfad22c5a911eeec528844f16bcdb3042f69edfa"
+    },
+    {
+      "path": "core/constitution.md",
+      "purpose": "Políticas constitucionales vigentes",
+      "sha256": "bd86aae790883b9ae271f9a0057b9511f35a33f0043132524780c21d8cdfb825"
+    },
+    {
+      "path": "context/protocols/continuity.md",
+      "purpose": "Reglas CACCP-001..CACCP-012",
+      "sha256": "93949bcdd8f4a723181c55f9701fdf9f09c4828858f663a5320f43310ddd4601"
+    },
+    {
+      "path": "docs/architecture/adr/0001-approved-baseline.md",
+      "purpose": "Decisiones aprobadas DC-001..DC-021",
+      "sha256": "c63b2ff109e4e64d51f94c177a83aad17a2c70ed3984672e5e90000673dbd2aa"
+    },
+    {
+      "path": "docs/architecture/advisors-and-cost-governance.md",
+      "purpose": "Contratos y alcance implementado de los asesores",
+      "sha256": "57a3a28ab6df448841bf5ac8ae727aa026a6f8554dcca1ff1e37a92b80644c2d"
+    },
+    {
+      "path": "docs/architecture/module-contracts.md",
+      "purpose": "Estado de aceptación de módulos y límites de continuidad",
+      "sha256": "22e1482816c6e44e921e2d09e8741714230ae833f0bc143394c0c33b6c306b78"
+    },
+    {
+      "path": "docs/planning/roadmap.md",
+      "purpose": "Estado del roadmap y ausencia de autorización de Sprint 005",
+      "sha256": "3fd9509f24943dbfa0609843c9ecf082c8a090d8c676d53af97faffbef04ba72"
+    },
+    {
+      "path": "docs/planning/sprints/sprint-004.md",
+      "purpose": "Pesos originales, criterios y cierre de Sprint 004",
+      "sha256": "427e31e2a2ae7fd326e528e10e560ce3901c7b57b20215e8409dc366179ca7e5"
+    },
+    {
+      "path": "docs/specifications/traceability.md",
+      "purpose": "Estado de criterios de aceptación globales",
+      "sha256": "dde4c259abd26b0413066a96f0f05f08c3d9b4acee0ce738126ab7b07ed4c32b"
+    },
+    {
+      "path": "docs/operations/sprint-004-delivery-evidence.md",
+      "purpose": "Dictamen, pruebas, prueba sintética y continuidad posterior al merge",
+      "sha256": "622cadab08bcee6f37c87630b2d16138de692e7312933c18cccd6c01ce387551"
+    },
+    {
+      "path": "docs/operations/context-engine.md",
+      "purpose": "Procedimientos reproducibles del Context Engine",
+      "sha256": "abeaf37cfe3b9af542e76767803a7a8464ed05e90f2910084fb7155907b371d2"
+    }
+  ],
+  "schema_version": "1.0",
+  "session": {
+    "actor_role": "implementer",
+    "session_id": "codex-sprint-004-final-closure-2026-11-27"
+  },
+  "sprint": {
+    "id": "S004",
+    "task_id": "S004-10"
+  }
+}
