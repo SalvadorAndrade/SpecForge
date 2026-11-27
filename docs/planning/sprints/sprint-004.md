@@ -61,6 +61,10 @@ Maintain existing commands. Provide `specforge advise {stack,deployment,starter,
 
 Fixtures must be explicitly synthetic and separate from investigated catalogs. No winner is predetermined.
 
+## Initial candidate taxonomy
+
+These are bounded comparison candidates, not approved defaults or exhaustive ecosystems: TypeScript/Node.js, Python, PHP, Go, .NET, static architectures, mobile clients and local automation; deployment modes local, on-premise, VPS, PaaS, serverless, managed cloud and hybrid; external starters Wasp Open SaaS, Next.js SaaS Starter, Laravel React/Vue/Livewire/Svelte Starter Kits, and Full Stack FastAPI Template. Minimal/no external starter and from-scratch are explicit alternatives. Each candidate may be omitted when it does not apply; unknown fit, version, license, cost or safety is not inferred. The starter candidates' dated, pinned source evidence is in [advisor and cost governance](../../architecture/advisors-and-cost-governance.md).
+
 ## Risks and controls
 
 | Risk | Control / stop condition |
