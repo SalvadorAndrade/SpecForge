@@ -4,68 +4,61 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 
 ## Identity and Git
 
-- Checkpoint: `chk-f08ae3725ac1` (schema 1.0).
-- Created (UTC): `2026-11-27T05:28:15Z`.
+- Checkpoint: `chk-784856bbacb4` (schema 1.0).
+- Created (UTC): `2026-11-27T16:10:49Z`.
 - Project: `specforge`; repository: `https://github.com/SalvadorAndrade/SpecForge.git`.
-- Branch: `feature/sprint-003-discovery-readiness`; context commit: `76c7bef550a24bf73c274ee13036643d47389f37`.
+- Branch: `feature/sprint-003-discovery-readiness`; context commit: `fef5ecbdd2bd6c9c4ce10a829402be83f775edad`.
 - Working tree at capture: `clean`.
 - Commit containing this checkpoint is derived from Git after the artifact is committed; it is not embedded here.
 - Persistence: `local`; local revision `1`.
 
 ## Session and goal
 
-- Session: `sprint-003-r1-final-review`; role: `implementer`.
-- Sprint/task: `S003` / `unspecified`.
-- Objective: Persist H003-01-R1 and H003-04-R1 corrections, current review provenance, and validation evidence for independent final review of PR #4.
+- Session: `sprint-003-final-closure-2026-11-27`; role: `implementer`.
+- Sprint/task: `S003` / `S003-10`.
+- Objective: Persist reported independent acceptance and corrected synthetic continuity evidence before the authorized PR #4 squash merge.
 
 ## Authorized scope and references
 
-- Remediate H003-01..H003-07 and establish CACCP-001..CACCP-012 on the existing Sprint 003 branch.
-- Commit and publish only feature/sprint-003-discovery-readiness, update existing PR #4, and keep that PR Draft.
-- Generate and publish the final Context Engine checkpoint and agent-neutral handoff on the same branch.
-- Prepare the remediation for independent architecture review; the architect may inspect PR #4 and record findings for the Product Owner, without merge, Sprint 003 closure, or Sprint 004 work.
+- Record architect-reported acceptance H003-01..H003-07 and CA-003-01..CA-003-09 on audited HEAD 301ab72ebfc8fff1c24ef3991d6047f59cffe4f5.
+- Publish documentation and Context Engine artifacts only on feature/sprint-003-discovery-readiness and update existing PR #4.
+- Mark PR #4 Ready for Review and squash merge it to main only after final pre-merge validation passes.
+- Fast-forward synchronize main, update canonical closure records, generate post-merge checkpoint and handoff with Context Engine, verify them, and publish closure evidence.
+- Do not start or plan Sprint 004.
 - Decisions: DC-001, DC-002, DC-003, DC-004, DC-005, DC-006, DC-007, DC-008, DC-009, DC-010, DC-011, DC-012, DC-013, DC-014.
-- Acceptance: AC-002, AC-003, AC-004, AC-008.
+- Acceptance: AC-004, AC-008.
 
 ## Evidence
 
-- [passed/test] Full unittest suite: 83 passed, 0 failed, 0 skipped using Python 3.12.13 and existing jsonschema 4.26.0. (`tests/test_discovery_readiness.py`)
-- [passed/test] Negative regressions prove implementation fields and acceptance criterion IDs cannot be removed by reference-backed not_applicable decisions; profile-added exceptions require independent review. (`tests/test_discovery_readiness.py`)
-- [passed/test] Evidence mutation regression preserves the declared-input fingerprint, changes the observed SHA-256 and effective evaluation ID, and prevents READY; context and acceptance evidence digests/statuses are also asserted. (`tests/test_discovery_readiness.py`)
-- [passed/command] compileall, relative Markdown link validation for three changed documents, and git diff --check passed. (`src/specforge/readiness.py`)
-- [passed/command] Changed-line scan found no credential patterns or personal absolute paths; no dependencies, workflows, or infrastructure were added. (`docs/planning/sprints/sprint-003.md`)
-- [informational/review] Product Owner reports H003-02, H003-03, H003-05, H003-06 and H003-07 accepted in second review. The plan records this attribution; no matching GitHub review object was present at initial verification. H003-01-R1 and H003-04-R1 await final independent review.
-- [passed/artifact] PR #4 is OPEN Draft toward main at head 76c7bef550a24bf73c274ee13036643d47389f37 on the authorized feature branch.
+- [passed/test] Executed local unittest suite: 83 passed, 0 failed, 0 skipped. (`tests/test_discovery_readiness.py`)
+- [passed/test] Corrected isolated synthetic squash continuity passed: feature-only context commit became non-ancestor, the old checkpoint returned STALE/COMMIT_NOT_ANCESTOR, historical hashes were unchanged, and fresh synthetic-main restore/audit/handoff returned READY/READY/VALID. (`docs/operations/sprint-003-delivery-evidence.md`)
+- [informational/review] Architectural acceptance of H003-01..H003-07 and CA-003-01..CA-003-09 at 95% on audited HEAD was reported by the Product Owner; GitHub review API had no submitted review object. (`docs/planning/sprints/sprint-003.md`)
+- [passed/artifact] PR #4 was verified open, Draft, mergeable and at the exact audited feature HEAD before the acceptance-record documentation commit. (`docs/operations/sprint-003-delivery-evidence.md`)
 
 ## Changes and unpersisted information
 
-- `src/specforge/discovery.py` — Classify non-waivable and conditional not-applicable field exceptions without silent readiness bypass.
-- `src/specforge/readiness.py` — Expose activity field classes and bind effective evaluation identity to observed evidence, validation status and context refs.
-- `src/specforge/cli.py` — Pass activity minimum classifications through the discover CLI and map NEEDS_REVIEW to its stable review exit.
-- `tests/test_discovery_readiness.py` — Add field-waiver, conditional-review, CLI, evidence-mutation and context/acceptance observation regressions.
-- `docs/architecture/discovery-readiness.md` — Document non-waivable fields and declared versus observed evaluation identity.
-- `docs/operations/discovery-readiness.md` — Document exception handling and effective evaluation identity behavior.
-- `docs/planning/sprints/sprint-003.md` — Record PO-reported second-review acceptances, R1 evidence, 83-test result and pending independent review.
+- `docs/planning/sprints/sprint-003.md` — Record reported independent acceptance and keep CA-003-10 conditional on post-merge continuity.
+- `docs/operations/sprint-003-delivery-evidence.md` — Record corrected synthetic squash procedure, 83-test result and pre-merge acceptance provenance.
 
 ## Blockers and pending work
 
 - No active implementation blockers recorded.
-- Perform final independent review of H003-01-R1 and H003-04-R1 and the updated Sprint 003 evidence on PR #4. (owner: architect; phase: independent-review)
-- Distinct-conversation ChatGPT recovery with authorized GitHub access remains unverified. (owner: architect/product_owner; phase: AC-002/AC-008 independent validation)
-- Empirical Codex/Claude parity remains unverified until Sprint 006. (owner: implementer/reviewer; phase: Sprint 006)
-- Sprint 004 remains not started and requires separate authorization after Sprint 003 acceptance and closure. (owner: product_owner; phase: future planning)
+- Publish the acceptance-record commit and final feature checkpoint/handoff; update PR #4 evidence. (owner: implementer; phase: pre-merge)
+- Mark PR #4 Ready and perform the Product Owner-authorized squash merge only after all pre-merge checks pass. (owner: implementer; phase: authorized-closure)
+- Fast-forward main, record actual merge state, update canonical docs, generate main checkpoint/handoff, then verify restore/audit/handoff and clean synchronization. (owner: implementer; phase: post-merge)
+- Cross-conversation ChatGPT recovery remains independently unverified; Codex/Claude empirical parity remains for Sprint 006. (owner: architect/product_owner; phase: later-independent-validation)
 
 ## Constraints
 
-- Keep PR #4 Draft; do not merge or close Sprint 003.
-- Do not start Sprint 004.
-- Do not modify DC-001..DC-014.
-- No new dependencies, spend, services, infrastructure, workflows, MCP, or public distribution.
-- A checkpoint and evaluation identity grant no permissions; effective platform permissions remain unverified.
+- No Sprint 004 work or planning.
+- Keep global implementation readiness blocked.
+- Do not modify DC-001..DC-014 or CACCP-001..CACCP-012.
+- No functional code, dependencies, infrastructure, workflows, MCP, paid services or additional spend.
+- Merge only after all required pre-merge checks pass; no automatic rollback if post-merge validation fails.
 
 ## Next action
 
-Wait for the architect to independently review the updated Draft PR #4; respond only to any new findings within separately authorized scope.
+Commit and publish the final feature checkpoint/handoff, refresh PR #4, verify all live pre-merge conditions, then follow the authorized closure sequence.
 
 ## Integrity and recovery
 
