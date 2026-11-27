@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0.0",
+  "schema_version": "1.1.0",
   "catalog_version": "1.0.0",
   "evaluation_id": "fixture-c-stack",
   "domain": "stack",
@@ -74,7 +74,14 @@
           "limitations": [
             "Invented test input, not research, benchmark, nor recommendation for a real project."
           ],
-          "confidence": null
+          "confidence": null,
+          "supports": [
+            "criterion:fit",
+            "criterion:operation",
+            "requirement:file-processing",
+            "requirement:no-required-cloud-service",
+            "requirement:offline-operation"
+          ]
         },
         {
           "id": "fixture-stack-python-local-automation-dimension-license",
@@ -90,7 +97,10 @@
           ],
           "confidence": null,
           "dimension": "license",
-          "subject_id": "stack-python-local-automation"
+          "subject_id": "stack-python-local-automation",
+          "supports": [
+            "dimension:license"
+          ]
         },
         {
           "id": "fixture-stack-python-local-automation-dimension-version",
@@ -106,7 +116,10 @@
           ],
           "confidence": null,
           "dimension": "version",
-          "subject_id": "stack-python-local-automation"
+          "subject_id": "stack-python-local-automation",
+          "supports": [
+            "dimension:version"
+          ]
         },
         {
           "id": "fixture-stack-python-local-automation-dimension-security",
@@ -122,7 +135,10 @@
           ],
           "confidence": null,
           "dimension": "security",
-          "subject_id": "stack-python-local-automation"
+          "subject_id": "stack-python-local-automation",
+          "supports": [
+            "dimension:security"
+          ]
         },
         {
           "id": "fixture-stack-python-local-automation-dimension-cost",
@@ -138,7 +154,10 @@
           ],
           "confidence": null,
           "dimension": "cost",
-          "subject_id": "stack-python-local-automation"
+          "subject_id": "stack-python-local-automation",
+          "supports": [
+            "dimension:cost"
+          ]
         },
         {
           "id": "fixture-stack-python-local-automation-dimension-compatibility",
@@ -154,7 +173,10 @@
           ],
           "confidence": null,
           "dimension": "compatibility",
-          "subject_id": "stack-python-local-automation"
+          "subject_id": "stack-python-local-automation",
+          "supports": [
+            "dimension:compatibility"
+          ]
         },
         {
           "id": "fixture-stack-python-local-automation-dimension-maintenance",
@@ -170,7 +192,10 @@
           ],
           "confidence": null,
           "dimension": "maintenance",
-          "subject_id": "stack-python-local-automation"
+          "subject_id": "stack-python-local-automation",
+          "supports": [
+            "dimension:maintenance"
+          ]
         },
         {
           "id": "fixture-stack-python-local-automation-dimension-dependencies",
@@ -186,7 +211,10 @@
           ],
           "confidence": null,
           "dimension": "dependencies",
-          "subject_id": "stack-python-local-automation"
+          "subject_id": "stack-python-local-automation",
+          "supports": [
+            "dimension:dependencies"
+          ]
         }
       ],
       "requirements": [
@@ -260,7 +288,14 @@
           "limitations": [
             "Invented test input, not research, benchmark, nor recommendation for a real project."
           ],
-          "confidence": null
+          "confidence": null,
+          "supports": [
+            "criterion:fit",
+            "criterion:operation",
+            "requirement:file-processing",
+            "requirement:no-required-cloud-service",
+            "requirement:offline-operation"
+          ]
         },
         {
           "id": "fixture-stack-python-web-dimension-license",
@@ -276,7 +311,10 @@
           ],
           "confidence": null,
           "dimension": "license",
-          "subject_id": "stack-python-web"
+          "subject_id": "stack-python-web",
+          "supports": [
+            "dimension:license"
+          ]
         },
         {
           "id": "fixture-stack-python-web-dimension-version",
@@ -292,7 +330,10 @@
           ],
           "confidence": null,
           "dimension": "version",
-          "subject_id": "stack-python-web"
+          "subject_id": "stack-python-web",
+          "supports": [
+            "dimension:version"
+          ]
         },
         {
           "id": "fixture-stack-python-web-dimension-security",
@@ -308,7 +349,10 @@
           ],
           "confidence": null,
           "dimension": "security",
-          "subject_id": "stack-python-web"
+          "subject_id": "stack-python-web",
+          "supports": [
+            "dimension:security"
+          ]
         },
         {
           "id": "fixture-stack-python-web-dimension-cost",
@@ -324,7 +368,10 @@
           ],
           "confidence": null,
           "dimension": "cost",
-          "subject_id": "stack-python-web"
+          "subject_id": "stack-python-web",
+          "supports": [
+            "dimension:cost"
+          ]
         },
         {
           "id": "fixture-stack-python-web-dimension-compatibility",
@@ -340,7 +387,10 @@
           ],
           "confidence": null,
           "dimension": "compatibility",
-          "subject_id": "stack-python-web"
+          "subject_id": "stack-python-web",
+          "supports": [
+            "dimension:compatibility"
+          ]
         },
         {
           "id": "fixture-stack-python-web-dimension-maintenance",
@@ -356,7 +406,10 @@
           ],
           "confidence": null,
           "dimension": "maintenance",
-          "subject_id": "stack-python-web"
+          "subject_id": "stack-python-web",
+          "supports": [
+            "dimension:maintenance"
+          ]
         },
         {
           "id": "fixture-stack-python-web-dimension-dependencies",
@@ -372,7 +425,10 @@
           ],
           "confidence": null,
           "dimension": "dependencies",
-          "subject_id": "stack-python-web"
+          "subject_id": "stack-python-web",
+          "supports": [
+            "dimension:dependencies"
+          ]
         }
       ],
       "requirements": [

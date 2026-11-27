@@ -1,6 +1,5 @@
-name: Open SaaS
-source: https://github.com/wasp-lang/open-saas
-status: candidate
-version: null
-license: pending-verification
-review: [stack, auth, billing, tenancy, deployment, security, maintenance, license, cost]
+# Compatibility pointer only. Candidate facts are canonical in the versioned JSON catalog.
+record_type: canonical_catalog_reference
+candidate_id: starter-wasp-open-saas
+canonical_source: ../../src/specforge/catalogs/advisor-candidates.v1.json
+data_status: migrated_to_canonical_json

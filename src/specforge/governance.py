@@ -3,14 +3,28 @@ from __future__ import annotations
 
 from decimal import Decimal, ROUND_CEILING, ROUND_HALF_UP, InvalidOperation
 from importlib.resources import files
+import hashlib
 import json
+from pathlib import Path
 from typing import Any
 
+from specforge.approvals import validate_approval
 from specforge.contracts import packaged_schema, validate
+from specforge.context.common import ContextError, safe_repo_path
 
 ZERO = Decimal("0")
 MONEY_QUANTUM = Decimal("0.00000001")
 SCENARIOS = ("low", "base", "high")
+
+
+def _default_zero_budget(data: Any, container_key: str, amount_key: str) -> tuple[Any, bool]:
+    if not isinstance(data, dict) or not isinstance(data.get(container_key), dict) or amount_key in data[container_key]:
+        return data, False
+    result = dict(data)
+    container = dict(data[container_key])
+    container[amount_key] = "0"
+    result[container_key] = container
+    return result, True
 
 
 def _load_rates() -> dict[str, Any]:
@@ -33,6 +47,10 @@ def _validate_rates(rates: Any) -> list[str]:
         if item["evidence_id"] not in declared:
             errors.append(f"rate catalog item references absent evidence {item['evidence_id']}")
     return errors
+
+
+def _catalog_digest(rates: dict[str, Any]) -> str:
+    return hashlib.sha256(json.dumps(rates, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")).hexdigest()
 
 
 def _money(value: Decimal) -> str:
@@ -99,6 +117,8 @@ def _validate_cicd(data: Any) -> list[str]:
             errors.append("billing period end precedes start")
         if data["budget"]["additional_usd"] is None and data["budget"]["evidence_state"] != "unknown":
             errors.append("known budget requires a numeric additional_usd value")
+        if data["budget"]["evidence_state"] in {"verified", "reported"} and not data["budget"]["evidence"]:
+            errors.append("a declared budget state cannot be supported by an empty evidence list")
         for pipe_name in ("baseline", "proposed"):
             pipe = data[pipe_name]
             ids = [item["id"] for item in pipe["jobs"]]
@@ -110,6 +130,10 @@ def _validate_cicd(data: Any) -> list[str]:
                     errors.append(f"{pipe_name}/{job['id']} runs must satisfy low <= base <= high")
                 if job["minutes_per_run"] is None and job["duration_state"] != "unknown":
                     errors.append(f"{pipe_name}/{job['id']} missing duration must be marked unknown")
+                if job["duration_state"] not in {"synthetic", "unknown"} and not job["evidence"]:
+                    errors.append(f"{pipe_name}/{job['id']} known duration requires evidence")
+        if data["shared_usage"]["evidence_state"] in {"verified", "reported", "estimated", "synthetic"} and not data["shared_usage"]["evidence"]:
+            errors.append("a known shared-account usage state cannot have an empty evidence list")
         if any(Decimal(str(data["shared_usage"][key])) < ZERO for key in ("included_compute_usd", "other_repositories_usd", "project_other_usage_usd") if data["shared_usage"][key] is not None):
             errors.append("shared usage amounts cannot be negative")
         if Decimal(data["budget"]["additional_usd"] or "0") < ZERO:
@@ -119,59 +143,223 @@ def _validate_cicd(data: Any) -> list[str]:
     return errors
 
 
-def _incremental(scenario: dict[str, Any], shared: dict[str, Any]) -> tuple[str | None, str]:
-    if scenario["gross_total_usd"] is None:
-        return None, "unknown"
+def _account_overage(scenario: dict[str, Any], shared: dict[str, Any]) -> tuple[str | None, str, dict[str, Any]]:
+    if scenario["compute_gross_usd"] is None:
+        return None, "unknown_pipeline_compute", {}
     vals = [shared["included_compute_usd"], shared["other_repositories_usd"], shared["project_other_usage_usd"]]
-    if shared["evidence_state"] not in {"verified", "reported", "estimated", "synthetic"} or any(value is None for value in vals):
-        return None, "unknown"
-    used = Decimal(shared["other_repositories_usd"]) + Decimal(shared["project_other_usage_usd"]) + Decimal(scenario["compute_gross_usd"])
-    overflow = max(ZERO, used - Decimal(shared["included_compute_usd"]))
-    # The current input contract does not include project/other-repository storage
-    # consumption or a verified plan allowance, so positive storage is not classified
-    # as billable or included.
-    if scenario["storage_positive_usage"]:
-        return None, "unknown_storage_allowance"
+    if shared["evidence_state"] not in {"verified", "reported", "estimated", "synthetic"} or not shared["evidence"] or any(value is None for value in vals):
+        return None, "unknown_shared_entitlement_or_usage", {}
+    unrelated = Decimal(shared["other_repositories_usd"])
+    project_other = Decimal(shared["project_other_usage_usd"])
+    pipeline = Decimal(scenario["compute_gross_usd"])
+    allowance = Decimal(shared["included_compute_usd"])
+    account_usage = unrelated + project_other + pipeline
+    overflow = max(ZERO, account_usage - allowance)
+    detail = {"pipeline_compute_gross_usd": _money(pipeline), "other_repositories_consumption_usd": _money(unrelated), "project_other_consumption_usd": _money(project_other), "shared_compute_allowance_usd": _money(allowance), "account_compute_usage_usd": _money(account_usage), "account_compute_overage_usd": _money(overflow)}
     state = "synthetic_scenario" if shared["evidence_state"] == "synthetic" else "estimated_from_supplied_shared_usage"
-    return _money(overflow), state
+    return _money(overflow), state, detail
 
 
-def estimate_cicd(data: Any) -> dict[str, Any]:
-    """Estimate local scenarios only. This function never invokes CI or a remote service."""
+def _account_usage_validation(shared: dict[str, Any], evaluated_on: str, root: Path | None, simulation: bool) -> tuple[dict[str, Any], dict[str, Any]]:
+    result = dict(shared)
+    state = shared["evidence_state"]
+    valid = state == "unknown"
+    details: dict[str, Any] = {"declared_state": state, "effective_state": "unknown", "account_inspected": False}
+    if state == "synthetic":
+        valid = simulation and shared.get("observed_on") == evaluated_on and shared.get("validity") == "current_on_evaluation_date"
+        details["effective_state"] = "synthetic_scenario" if valid else "unknown"
+    elif state == "verified":
+        reference = shared.get("account_evidence_reference")
+        digest = shared.get("account_evidence_sha256")
+        valid = bool(root and reference and digest and shared.get("observed_on") == evaluated_on and shared.get("validity") == "current_on_evaluation_date")
+        if valid:
+            try:
+                path = safe_repo_path(root, reference, must_exist=True)
+                valid = hashlib.sha256(path.read_bytes()).hexdigest() == digest
+            except (ContextError, OSError):
+                valid = False
+        details.update({"effective_state": "integrity_checked_declaration" if valid else "unknown", "reference": reference, "sha256": digest, "observed_on": shared.get("observed_on"), "authenticity": "not_independently_authenticated", "account_inspected": False})
+    elif state in {"reported", "estimated"}:
+        valid = bool(shared.get("observed_on") == evaluated_on and shared.get("validity") == "current_on_evaluation_date")
+        details["effective_state"] = "declared_estimate" if valid else "unknown"
+    if not valid:
+        result["evidence_state"] = "unknown"
+        details["reason"] = "account quota and usage need current, scoped evidence; public pricing does not establish account entitlements"
+    return result, details
+
+
+def estimate_cicd(data: Any, *, root: Path | None = None) -> dict[str, Any]:
+    """Estimate local scenarios. No remote CI or account service is invoked."""
+    data, budget_defaulted = _default_zero_budget(data, "budget", "additional_usd")
     errors = _validate_cicd(data)
     if errors:
-        return {"status": "INVALID", "errors": errors, "remote_execution_authorized": False}
+        return {"status": "INVALID", "errors": errors, "remote_execution_authorized": False, "authorization_granted": False, "execution_authorized": False}
     try:
         rates = _load_rates()
         rate_errors = _validate_rates(rates)
         if rate_errors:
             return {"status": "BLOCKED", "errors": ["canonical rate catalog invalid", *rate_errors], "remote_execution_authorized": False}
-        outputs = {}
+        catalog_digest = _catalog_digest(rates)
+        rate_errors = ["rate catalog observation is later than evaluated_on"] if rates["observed_on"] > data["evaluated_on"] else []
+        rate_fresh = rates["observed_on"] == data["evaluated_on"] and all(
+            item["observed_on"] == data["evaluated_on"]
+            for item in rates["evidence"] if item["validity"] == "revalidate_before_use"
+        )
+        rates_for_calculation = rates if rate_fresh else {"runner_rates": [], "storage_rates": []}
+        simulation = bool(data.get("context", {}).get("simulation", False))
+        shared_for_calculation, shared_validation = _account_usage_validation(data["shared_usage"], data["evaluated_on"], root, simulation)
+        outputs: dict[str, Any] = {}
         for plan_name in ("baseline", "proposed"):
-            pipeline = _pipeline_cost(data[plan_name], rates)
+            outputs[plan_name] = _pipeline_cost(data[plan_name], rates_for_calculation)
             for scenario in SCENARIOS:
-                incremental, state = _incremental(pipeline[scenario], data["shared_usage"])
-                pipeline[scenario]["incremental_additional_usd"] = incremental
-                pipeline[scenario]["incremental_state"] = state
-                pipeline[scenario]["additional_budget_usd"] = data["budget"]["additional_usd"]
-                budget_known = data["budget"]["evidence_state"] != "unknown" and data["budget"]["additional_usd"] is not None
-                pipeline[scenario]["budget_exceeded"] = incremental is not None and budget_known and Decimal(incremental) > Decimal(data["budget"]["additional_usd"])
-            outputs[plan_name] = pipeline
-        proposed = outputs["proposed"]
-        if any(item["budget_exceeded"] for item in proposed.values()):
+                account_overage, state, detail = _account_overage(outputs[plan_name][scenario], shared_for_calculation)
+                outputs[plan_name][scenario]["account_cost"] = detail
+                outputs[plan_name][scenario]["account_compute_overage_usd"] = account_overage
+                outputs[plan_name][scenario]["account_compute_overage_state"] = state
+                outputs[plan_name][scenario]["account_total_overage_usd"] = None if outputs[plan_name][scenario]["storage_positive_usage"] else account_overage
+                outputs[plan_name][scenario]["account_total_overage_state"] = "unknown_storage_entitlement_or_usage" if outputs[plan_name][scenario]["storage_positive_usage"] else state
+        budget = data["budget"]
+        budget_amount = Decimal(budget["additional_usd"] or "0")
+        requested_amount = Decimal(budget.get("requested_additional_usd") if budget.get("requested_additional_usd") is not None else (budget["additional_usd"] or "0"))
+        total_budget_amount = Decimal(budget.get("total_authorized_usd") or "0")
+        approval_amount = max(budget_amount, requested_amount, total_budget_amount)
+        approval_report = {"status": "NOT_REQUIRED_FOR_ZERO_BUDGET", "authenticity": "not_verified", "effective_permission": "not_verified"}
+        if approval_amount > ZERO and not simulation:
+            reference = budget.get("approval_reference")
+            context = data.get("context") or {}
+            if reference and root and context.get("project_id"):
+                approval_report = validate_approval(
+                    root, reference, expected_action="budget", project_id=context["project_id"],
+                    required_role="product_owner", required_scope=(f"plan:{data['plan_id']}",),
+                    expected_destination=budget.get("destination", "CI/CD"), expected_budget_usd=float(approval_amount),
+                    as_of=f"{data['evaluated_on']}T23:59:59Z",
+                )
+            else:
+                approval_report = {"status": "BLOCKED", "reason": "positive budget requires a scoped approval reference and project context", "authenticity": "not_verified", "effective_permission": "not_verified"}
+        scenario_rows: dict[str, Any] = {}
+        for scenario in SCENARIOS:
+            baseline = outputs["baseline"][scenario]
+            proposed = outputs["proposed"][scenario]
+            compute_delta = _delta(proposed["account_compute_overage_usd"], baseline["account_compute_overage_usd"])
+            total_delta = None if baseline["storage_positive_usage"] or proposed["storage_positive_usage"] else compute_delta
+            budget_exceeded = requested_amount > budget_amount or (total_delta is not None and budget["additional_usd"] is not None and budget["evidence_state"] != "unknown" and Decimal(total_delta) > budget_amount)
+            if approval_amount > ZERO and not simulation and approval_report.get("status") != "DECLARATION_VALID":
+                budget_exceeded = True
+            proposed["incremental_additional_usd"] = total_delta
+            proposed["incremental_state"] = "unknown_storage_or_baseline" if total_delta is None else ("synthetic_scenario" if shared_for_calculation["evidence_state"] == "synthetic" else "estimated_baseline_comparison")
+            proposed["budget_exceeded"] = budget_exceeded
+            proposed["additional_budget_usd"] = budget.get("additional_usd")
+            scenario_rows[scenario] = {
+                "baseline_account_overage_usd": baseline["account_total_overage_usd"],
+                "proposed_account_overage_usd": proposed["account_total_overage_usd"],
+                "incremental_compute_overage_usd": compute_delta,
+                "incremental_additional_usd": total_delta,
+                "incremental_state": "unknown_storage_or_baseline" if total_delta is None else ("synthetic_scenario" if shared_for_calculation["evidence_state"] == "synthetic" else "estimated_baseline_comparison"),
+                "incremental_budget_usd": budget.get("additional_usd"),
+                "total_authorized_budget_usd": budget.get("total_authorized_usd"),
+                "budget_exceeded": budget_exceeded,
+                "account_already_over_total_budget": proposed["account_total_overage_usd"] is not None and budget.get("total_authorized_usd") is not None and Decimal(proposed["account_total_overage_usd"]) > Decimal(budget["total_authorized_usd"]),
+            }
+        if any(row["budget_exceeded"] for row in scenario_rows.values()) or any(row["account_already_over_total_budget"] for row in scenario_rows.values()):
             status = "BLOCKED"
-        elif data["shared_usage"]["evidence_state"] in {"unknown", "synthetic"} or data["budget"]["evidence_state"] == "unknown" or any(item["incremental_additional_usd"] is None for item in proposed.values()) or data["budget"]["additional_usd"] is None:
+        elif rate_errors or not rate_fresh or shared_for_calculation["evidence_state"] in {"unknown", "synthetic"} or (budget["evidence_state"] == "unknown" and (approval_amount > ZERO or not budget_defaulted)) or any(row["incremental_additional_usd"] is None for row in scenario_rows.values()):
             status = "NEEDS_REVIEW"
         else:
             status = "ESTIMATED"
-        return {"status": status, "plan_id": data["plan_id"], "evaluated_on": data["evaluated_on"], "billing_period": data["billing_period"], "rate_catalog": {"id": rates["catalog_id"], "version": rates["schema_version"], "observed_on": rates["observed_on"], "minute_rounding": rates["minute_rounding"], "evidence": rates["evidence"]}, "shared_usage": data["shared_usage"], "budget": data["budget"], "scenarios": outputs, "remote_execution_authorized": False, "notes": ["Shared usage is supplied input, not account-inspected entitlement.", "Positive storage cost is shown as gross catalog-valued use; payable incremental storage remains unknown without plan allowance and shared-storage usage evidence.", "Rate snapshots must be revalidated before an operational decision."]}
+        return {
+            "status": status, "plan_id": data["plan_id"], "evaluated_on": data["evaluated_on"], "billing_period": data["billing_period"],
+            "rate_catalog": {"id": rates["catalog_id"], "version": rates["schema_version"], "sha256": catalog_digest, "observed_on": rates["observed_on"], "fresh_for_evaluated_on": rate_fresh, "minute_rounding": rates["minute_rounding"], "evidence": rates["evidence"]},
+            "shared_usage": {**data["shared_usage"], "evidence_validation": shared_validation}, "budget": {**budget, "budget_defaulted_to_zero": budget_defaulted, "requested_additional_usd": str(requested_amount), "declared_authorized_additional_usd": str(budget_amount), "approval": approval_report}, "context": data.get("context"), "scenarios": outputs, "comparison": scenario_rows,
+            "remote_execution_authorized": False, "authorization_granted": False, "execution_authorized": False, "errors": rate_errors,
+            "notes": [
+                "Gross pipeline cost, other repository consumption, project consumption and the shared compute allowance are separate values.",
+                "Incremental billing is the proposed account overage minus baseline account overage under identical supplied shared usage; existing consumption is not attributed to the change.",
+                "An account can already exceed its allowance when the proposed change has zero or negative incremental cost.",
+                "Storage account charges remain UNKNOWN when entitlement or shared storage usage is not verified.",
+                "A dated rate snapshot is usable as current only on its observation date; public prices do not establish a specific account entitlement."
+            ]
+        }
     except (OSError, UnicodeDecodeError, json.JSONDecodeError, KeyError, TypeError, ValueError, InvalidOperation) as exc:
-        return {"status": "BLOCKED", "errors": ["local estimate could not be completed", type(exc).__name__], "remote_execution_authorized": False}
+        return {"status": "BLOCKED", "errors": ["local estimate could not be completed", type(exc).__name__], "remote_execution_authorized": False, "authorization_granted": False, "execution_authorized": False}
+
+def _normalized_controls(values: list[str]) -> set[str]:
+    aliases = {"unit": "unit-test", "unit-tests": "unit-test", "integration": "integration-test", "integration-tests": "integration-test", "security": "security-scan"}
+    return {aliases.get(value.strip().lower(), value.strip().lower()) for value in values}
 
 
-def audit_cicd(data: Any) -> dict[str, Any]:
-    estimate = estimate_cicd(data)
-    if estimate["status"] == "INVALID" or estimate["status"] == "BLOCKED":
+def _ci_requirements(data: dict[str, Any], root: Path | None) -> tuple[list[dict[str, Any]], bool]:
+    context = data.get("context")
+    if not context:
+        return ([{"requirement": "project-risk-context", "reason": "project maturity/risk/sensitive activity and control projection are absent", "evidence": [], "applicability": "unknown", "state": "NEEDS_REVIEW", "recovery": "supply the bounded Discovery/Manifest projection and controls"}], False)
+    projection_missing = not context.get("simulation") and not (context.get("discovery_reference") or context.get("manifest_reference"))
+    projection_missing |= not context.get("simulation") and not (context.get("projection_reference") and context.get("projection_sha256"))
+    projection_valid = bool(context.get("simulation"))
+    if not projection_missing and not context.get("simulation") and root:
+        try:
+            projection_path = safe_repo_path(root, context["projection_reference"], must_exist=True)
+            projection_valid = hashlib.sha256(projection_path.read_bytes()).hexdigest() == context["projection_sha256"]
+        except (ContextError, OSError):
+            projection_valid = False
+    sensitive = set(context["sensitive_activities"])
+    minimum: set[str] = set()
+    if context["activity"] == "implementation":
+        minimum.add("unit-test")
+    if context["maturity"] in {"production", "maintenance"} and context["activity"] in {"deployment", "publication"}:
+        minimum.add("security-scan")
+    if context["risk"] in {"high", "critical"} or sensitive.intersection({"authentication", "authorization", "payments", "migrations", "sensitive_data", "security"}):
+        minimum.add("security-scan")
+    if sensitive.intersection({"payments", "migrations", "sensitive_data"}):
+        minimum.add("integration-test")
+    baseline_local = _normalized_controls(context["baseline_local_controls"])
+    proposed_local = _normalized_controls(context["proposed_local_controls"])
+    baseline_remote = _normalized_controls([gate for job in data["baseline"]["jobs"] for gate in job["security_gates"]])
+    proposed_remote = _normalized_controls([gate for job in data["proposed"]["jobs"] for gate in job["security_gates"]])
+    baseline = baseline_local | baseline_remote
+    proposed = proposed_local | proposed_remote
+    rows: list[dict[str, Any]] = []
+    blocked = False
+    if projection_missing or not projection_valid:
+        rows.append({"requirement": "project-context-projection", "reason": "Discovery/Manifest context must be linked by a confined repository-relative reference and matching digest", "evidence": {"discovery_reference": context.get("discovery_reference"), "manifest_reference": context.get("manifest_reference"), "projection_reference": context.get("projection_reference"), "projection_sha256": context.get("projection_sha256")}, "applicability": "required", "state": "NEEDS_REVIEW", "recovery": "provide a digest-bound, confined context projection and re-evaluate"})
+    for control in sorted(minimum):
+        base_has, proposed_has = control in baseline, control in proposed
+        state = "SATISFIED" if proposed_has else "BLOCKED"
+        recovery = "add a local control or a CI gate with equivalent evidence" if not proposed_has else "record the baseline gap and verify the new control is active" if not base_has else None
+        rows.append({"requirement": control, "reason": "deterministic minimum from declared activity/maturity/risk/sensitive activities", "evidence": {"baseline_controls": sorted(baseline), "proposed_controls": sorted(proposed)}, "applicability": "required", "baseline_state": "PRESENT" if base_has else "MISSING", "baseline_satisfied_by": (["local"] if control in baseline_local else []) + (["remote"] if control in baseline_remote else []), "satisfied_by": (["local"] if control in proposed_local else []) + (["remote"] if control in proposed_remote else []), "state": state, "recovery": recovery})
+        blocked |= not proposed_has
+    for control in sorted(baseline - proposed):
+        rows.append({"requirement": f"preserve:{control}", "reason": "a baseline quality/security control was removed", "evidence": {"baseline": sorted(baseline), "proposed": sorted(proposed)}, "applicability": "required", "baseline_state": "PRESENT", "state": "BLOCKED", "recovery": "restore the control or provide a reviewed equivalent"})
+        blocked = True
+    for protection in sorted(set(context["baseline_protections"]) - set(context["proposed_protections"])):
+        rows.append({"requirement": f"protection:{protection}", "reason": "a declared baseline protection was reduced", "evidence": {"baseline": context["baseline_protections"], "proposed": context["proposed_protections"]}, "applicability": "required", "baseline_state": "PRESENT", "state": "BLOCKED", "recovery": "restore protection or provide explicit scoped review"})
+        blocked = True
+    if context["impact_state"] == "unknown":
+        rows.append({"requirement": "change-impact", "reason": "impact was not established", "evidence": [], "applicability": "conditional", "state": "NEEDS_REVIEW", "recovery": "inspect affected behavior and identify applicable gates"})
+    scopes = {"none": 0, "development": 1, "staging": 2, "production": 3, "multiple": 4}
+    base_scope = max((job["deployment_scope"] for job in data["baseline"]["jobs"]), key=lambda value: scopes.get(value, 5), default="none")
+    proposed_scope = max((job["deployment_scope"] for job in data["proposed"]["jobs"]), key=lambda value: scopes.get(value, 5), default="none")
+    if base_scope == "unknown" or proposed_scope == "unknown":
+        rows.append({"requirement": "deployment-scope", "reason": "deployment impact is unknown", "evidence": {"baseline": base_scope, "proposed": proposed_scope}, "applicability": "conditional", "state": "NEEDS_REVIEW", "recovery": "identify exact deployment environments"})
+    elif scopes.get(proposed_scope, 5) > scopes.get(base_scope, 0):
+        reference = context.get("deployment_approval_reference")
+        approval = None
+        if reference and root:
+            approval = validate_approval(root, reference, expected_action="deployment", project_id=context["project_id"], required_role="product_owner", required_scope=(f"deployment:{proposed_scope}",), expected_destination=proposed_scope, as_of=f"{data['evaluated_on']}T23:59:59Z")
+        valid = bool(approval and approval["status"] == "DECLARATION_VALID")
+        rows.append({"requirement": "deployment-scope-expansion", "reason": "proposed deployment expands the baseline scope", "evidence": approval or {"baseline": base_scope, "proposed": proposed_scope, "approval_reference": reference}, "applicability": "required", "state": "DECLARATION_VALID_REVIEW_REQUIRED" if valid else "BLOCKED", "recovery": "record scoped Product Owner approval and verify effective platform permissions independently"})
+        blocked |= not valid
+    # Repeated jobs with identical execution characteristics are flagged for review.
+    fingerprints: dict[tuple[Any, ...], str] = {}
+    for job in data["proposed"]["jobs"]:
+        key = (job["runner_sku"], job["minutes_per_run"], tuple(sorted(job["runs"].items())), tuple(sorted(job["triggers"])))
+        if key in fingerprints and job["cancels_redundant"] is False:
+            rows.append({"requirement": "duplicate-execution", "reason": "proposed jobs have identical runner, frequency and duration without cancellation", "evidence": {"jobs": [fingerprints[key], job["id"]]}, "applicability": "conditional", "state": "NEEDS_REVIEW", "recovery": "consolidate the plan or enable redundant-run cancellation where valid"})
+        fingerprints[key] = job["id"]
+    return rows, blocked
+
+
+def audit_cicd(data: Any, *, root: Path | None = None) -> dict[str, Any]:
+    estimate = estimate_cicd(data, root=root)
+    if estimate["status"] == "INVALID" or (estimate["status"] == "BLOCKED" and "scenarios" not in estimate):
         return estimate
     def jobs(pipeline: dict[str, Any]) -> dict[str, dict[str, Any]]:
         return {job["id"]: job for job in pipeline["jobs"]}
@@ -188,16 +376,17 @@ def audit_cicd(data: Any) -> dict[str, Any]:
         fields = {key: {"baseline": old[key], "proposed": new[key]} for key in ("runner_sku", "minutes_per_run", "runs", "triggers", "security_gates", "deployment_scope", "cancels_redundant") if old[key] != new[key]}
         if fields:
             changes.append({"job_id": jid, "change": "modified", "fields": fields, "security_gate_change": "removed" if set(old["security_gates"]) - set(new["security_gates"]) else "added" if set(new["security_gates"]) - set(old["security_gates"]) else "none"})
-    baseline_storage = data["baseline"]["storage"]
-    proposed_storage = data["proposed"]["storage"]
-    if baseline_storage != proposed_storage:
-        changes.append({"job_id": None, "change": "pipeline_storage_modified", "fields": {key: {"baseline": baseline_storage[key], "proposed": proposed_storage[key]} for key in baseline_storage if baseline_storage[key] != proposed_storage[key]}})
-    if any(item.get("security_gate_change") == "removed" for item in changes):
+    if data["baseline"]["storage"] != data["proposed"]["storage"]:
+        changes.append({"job_id": None, "change": "pipeline_storage_modified", "fields": {key: {"baseline": data["baseline"]["storage"][key], "proposed": data["proposed"]["storage"][key]} for key in data["baseline"]["storage"] if data["baseline"]["storage"][key] != data["proposed"]["storage"][key]}})
+    policy_rows, policy_blocked = _ci_requirements(data, root)
+    statuses = {estimate["status"], *(row["state"] for row in policy_rows)}
+    if policy_blocked or "BLOCKED" in statuses or any(item.get("security_gate_change") == "removed" for item in changes):
         status = "BLOCKED"
+    elif "NEEDS_REVIEW" in statuses or estimate["status"] == "NEEDS_REVIEW":
+        status = "NEEDS_REVIEW"
     else:
         status = estimate["status"]
-    return {**estimate, "status": status, "changes": changes, "cost_delta_by_scenario_usd": {s: _delta(estimate["scenarios"]["proposed"][s]["incremental_additional_usd"], estimate["scenarios"]["baseline"][s]["incremental_additional_usd"]) for s in SCENARIOS}, "remote_execution_authorized": False}
-
+    return {**estimate, "status": status, "changes": changes, "policy_requirements": policy_rows, "cost_delta_by_scenario_usd": {s: estimate["comparison"][s]["incremental_additional_usd"] for s in SCENARIOS}, "remote_execution_authorized": False, "authorization_granted": False, "execution_authorized": False}
 
 def _delta(proposed: str | None, baseline: str | None) -> str | None:
     if proposed is None or baseline is None:
@@ -205,7 +394,80 @@ def _delta(proposed: str | None, baseline: str | None) -> str | None:
     return _money(Decimal(proposed) - Decimal(baseline))
 
 
-def plan_ai(data: Any) -> dict[str, Any]:
+def _ai_metered_estimate(consumption: dict[str, Any], evaluated_on: str, root: Path | None, simulation: bool) -> dict[str, Any]:
+    rows = []
+    totals: dict[str, dict[str, Decimal]] = {scenario: {} for scenario in SCENARIOS}
+    unknown: dict[str, list[str]] = {scenario: [] for scenario in SCENARIOS}
+    for index, charge in enumerate(consumption.get("metered_charges", [])):
+        quantity = Decimal(charge["quantity"])
+        rate = Decimal(charge["rate"]) if charge["rate"] is not None else None
+        scenario = charge["scenario"]
+        date_ok = bool(charge["observed_on"]) and charge["observed_on"] <= evaluated_on
+        valid_today = charge["validity"] in {"current_on_evaluation_date", "revalidate_before_use"} and charge["observed_on"] == evaluated_on
+        integrity_ok = False
+        if charge["evidence_state"] == "synthetic":
+            integrity_ok = simulation
+        elif charge["evidence_state"] == "verified" and root and charge.get("evidence_reference") and charge.get("evidence_sha256"):
+            try:
+                evidence_path = safe_repo_path(root, charge["evidence_reference"], must_exist=True)
+                integrity_ok = hashlib.sha256(evidence_path.read_bytes()).hexdigest() == charge["evidence_sha256"]
+            except (ContextError, OSError):
+                integrity_ok = False
+        known = integrity_ok and charge["evidence_state"] in {"verified", "synthetic"} and rate is not None and bool(charge["source"]) and date_ok and valid_today
+        cost = quantity * rate if known and rate is not None else None
+        if cost is None:
+            unknown[scenario].append(f"charge[{index}]")
+        else:
+            totals[scenario][charge["currency"]] = totals[scenario].get(charge["currency"], ZERO) + cost
+        rows.append({**charge, "cost_estimate": _money(cost) if cost is not None else None, "current_for_evaluated_on": valid_today, "evidence_integrity_verified": integrity_ok and charge["evidence_state"] == "verified", "state": "synthetic_estimate" if cost is not None and charge["evidence_state"] == "synthetic" else "verified_estimate" if cost is not None else "unknown"})
+    selected = consumption.get("metered_scenario", "base")
+    scenario_totals = {scenario: ({currency: _money(value) for currency, value in sorted(amounts.items())} if amounts and not unknown[scenario] else None) for scenario, amounts in totals.items()}
+    selected_total = scenario_totals[selected]
+    return {"charges": rows, "scenario_totals_by_currency": scenario_totals, "selected_scenario": selected, "total_by_currency": selected_total, "state": "estimated" if selected_total is not None else "unknown", "unknown_charges": unknown[selected], "formula": "Decimal(quantity × rate), grouped by declared scenario and currency; no cross-currency conversion"}
+
+def _verified_host_levels(model: dict[str, Any], evaluated_on: str, root: Path | None, simulation: bool) -> tuple[list[str], list[dict[str, Any]]]:
+    levels: set[str] = set()
+    checks = []
+    for item in model.get("capability_observations", []):
+        valid = item["observed_on"] == evaluated_on and item["validity"] == "current_on_evaluation_date" and bool(item["source"])
+        evidence_state = item["state"]
+        if evidence_state == "synthetic":
+            valid = valid and simulation
+        elif evidence_state == "verified":
+            valid = valid and root is not None and bool(item["sha256"])
+            if valid:
+                try:
+                    path = safe_repo_path(root, item["reference"], must_exist=True)
+                    valid = hashlib.sha256(path.read_bytes()).hexdigest() == item["sha256"]
+                except (ContextError, OSError):
+                    valid = False
+        else:
+            valid = False
+        if valid:
+            levels.update(item["effort_levels"])
+        result_state = "synthetic_fixture_simulation" if valid and evidence_state == "synthetic" else "verified_for_local_integrity" if valid else "unverified_or_stale"
+        checks.append({"reference": item["reference"], "state": result_state, "authenticity": "not_independently_authenticated"})
+    return sorted(set(model["host_verified_effort_levels"]) & levels), checks
+
+
+def _quota_evidence_valid(consumption: dict[str, Any], evaluated_on: str, root: Path | None) -> tuple[bool, dict[str, Any]]:
+    if consumption["quota_state"] == "unknown":
+        return False, {"declared_state": "unknown", "effective_state": "unknown", "reason": "host did not expose a quota observation"}
+    observed = consumption.get("quota_observed_on")
+    reference = consumption.get("quota_evidence_reference")
+    digest = consumption.get("quota_evidence_sha256")
+    valid = consumption["quota_state"] == "verified" and observed == evaluated_on and bool(reference and digest and root)
+    if valid:
+        try:
+            path = safe_repo_path(root, reference, must_exist=True)
+            valid = hashlib.sha256(path.read_bytes()).hexdigest() == digest
+        except (ContextError, OSError):
+            valid = False
+    return valid, {"declared_state": consumption["quota_state"], "effective_state": "verified_for_local_integrity" if valid else "unknown", "observed_on": observed, "reference": reference, "authenticity": "not_independently_authenticated"}
+
+
+def plan_ai(data: Any, *, root: Path | None = None) -> dict[str, Any]:
+    data, budget_defaulted = _default_zero_budget(data, "consumption", "additional_budget_usd")
     errors = validate(packaged_schema("ai-resource-plan.schema.json"), data)
     if errors:
         return {"status": "INVALID", "errors": errors, "execution_authorized": False}
@@ -216,40 +478,77 @@ def plan_ai(data: Any) -> dict[str, Any]:
             return {"status": "INVALID", "errors": ["retry allowance must be less than the total iteration limit"], "execution_authorized": False}
         if limits["maximum_retries"] > 2:
             return {"status": "INVALID", "errors": ["retry allowance cannot exceed the authorized maximum of two"], "execution_authorized": False}
+        if consumption["budget_evidence_state"] in {"verified", "reported"} and not consumption["budget_evidence"]:
+            return {"status": "INVALID", "errors": ["a declared budget state cannot be supported by an empty evidence list"], "execution_authorized": False}
+        if consumption["quota_state"] in {"verified", "reported"} and not consumption["quota_evidence"]:
+            return {"status": "INVALID", "errors": ["a declared quota state cannot be supported by an empty evidence list"], "execution_authorized": False}
+        if consumption["metered_rate_usd"] is not None and not consumption.get("metered_charges"):
+            return {"status": "INVALID", "errors": ["a flat metered rate is ambiguous without unit, quantity, scenario, date and evidence"], "execution_authorized": False}
         risk = data["task"]["risk"]
         complexity = data["task"]["complexity"]
         minimum = "high" if risk in {"high", "critical"} or complexity in {"high", "very_high"} else "medium" if risk == "moderate" or complexity == "moderate" else "low"
-        available = data["model"]["host_verified_effort_levels"]
-        requested = data["model"]["requested_effort"]
-        if requested == "unknown":
-            effort_state, recommended = "unknown", minimum
+        model = data["model"]
+        requested = model["requested_effort"]
+        if model["capability_state"] == "verified" and not model["capability_evidence"]:
+            return {"status": "INVALID", "errors": ["verified host capability requires at least one declared evidence reference"], "execution_authorized": False}
+        simulation = bool(consumption.get("simulation", False))
+        available, capability_checks = _verified_host_levels(model, data["evaluated_on"], root, simulation)
+        quota_verified, quota_report = _quota_evidence_valid(consumption, data["evaluated_on"], root)
+        if model["capability_state"] != "verified" or not model["capability_evidence"]:
+            available = []
+        rank = {"low": 0, "medium": 1, "high": 2, "highest": 3}
+        effort_supported = requested != "unknown" and requested in available
+        effort_sufficient = effort_supported and rank[requested] >= rank[minimum]
+        effort_state = "synthetic" if effort_supported and simulation and any(item["state"] == "synthetic_fixture_simulation" for item in capability_checks) else "verified" if effort_supported else "unverified"
+        recommended = requested if effort_sufficient else None
+        metered = _ai_metered_estimate(consumption, data["evaluated_on"], root, simulation)
+        approval = {"status": "NOT_REQUIRED_FOR_ZERO_BUDGET", "authenticity": "not_verified", "effective_permission": "not_verified"}
+        authorized_amount = Decimal(consumption["additional_budget_usd"] or "0")
+        if authorized_amount > ZERO and not simulation:
+            reference = consumption.get("approval_reference")
+            project_id = consumption.get("project_id")
+            if reference and project_id and root:
+                approval = validate_approval(root, reference, expected_action="ai-consumption", project_id=project_id, required_role="product_owner", required_scope=(f"plan:{data['plan_id']}",), expected_destination=consumption.get("destination", data["task"]["destination"]), expected_budget_usd=float(authorized_amount), as_of=f"{data['evaluated_on']}T23:59:59Z")
+            else:
+                approval = {"status": "BLOCKED", "reason": "positive project budget requires a scoped Product Owner approval reference", "authenticity": "not_verified", "effective_permission": "not_verified"}
+        requested_amount = Decimal(consumption.get("requested_additional_usd") or "0")
+        if requested_amount > authorized_amount:
+            budget_state, budget_reason = "BLOCKED", "requested amount exceeds the declared authorized budget"
+        elif authorized_amount > ZERO and not simulation and approval.get("status") != "DECLARATION_VALID":
+            budget_state, budget_reason = "BLOCKED", "positive project budget lacks valid scoped approval evidence"
+        elif consumption["mode"] == "metered" and (metered["state"] == "unknown" or "USD" not in (metered["total_by_currency"] or {})):
+            budget_state, budget_reason = "NEEDS_REVIEW", "metered cost or USD conversion is unknown; no amount is authorized"
+        elif consumption["mode"] == "metered" and Decimal(metered["total_by_currency"]["USD"]) > authorized_amount:
+            budget_state, budget_reason = "BLOCKED", "estimated metered cost exceeds the scoped authorized budget"
         else:
-            effort_state = "verified" if requested in available and data["model"]["capability_state"] == "verified" else "unverified"
-            rank = {"low": 0, "medium": 1, "high": 2, "highest": 3}
-            recommended = requested if rank[requested] >= rank[minimum] else minimum
-        budget = consumption["additional_budget_usd"]
-        positive_spend = budget is not None and Decimal(budget) > ZERO
-        if positive_spend:
-            status = "BLOCKED"
-            reason = "positive additional spend is not authorized by the Sprint 004 USD 0 budget"
-        elif consumption["mode"] == "metered":
-            status, reason = "BLOCKED", "metered execution is outside the zero additional-spend authorization"
-        elif budget is None or consumption["budget_evidence_state"] == "unknown":
-            status, reason = "NEEDS_REVIEW", "additional budget is unknown; no spend is authorized"
-        elif consumption["mode"] in {"credit", "seat"}:
-            status, reason = "NEEDS_REVIEW", "credit/seat capacity requires verified, task-applicable evidence; no remaining balance is inferred"
-        elif consumption["mode"] == "unknown":
-            status, reason = "NEEDS_REVIEW", "consumption mode and applicable entitlement are unknown; no additional spend is authorized"
+            budget_state, budget_reason = "OK", None
+        if budget_state == "BLOCKED":
+            status, reason = "BLOCKED", budget_reason
+        elif budget_state == "NEEDS_REVIEW":
+            status, reason = "NEEDS_REVIEW", budget_reason
+        elif consumption["mode"] in {"credit", "seat", "unknown"}:
+            status, reason = "NEEDS_REVIEW", "consumption capacity is unknown or not verified for this task; no remaining balance is inferred"
+        elif consumption["quota_state"] != "unknown" and not quota_verified:
+            status, reason = "NEEDS_REVIEW", "quota declaration lacks a current digest-bound account observation; no balance is inferred"
         elif consumption["mode"] == "included" and not consumption["included_manual_work_authorized"]:
             status, reason = "BLOCKED", "included manual work is not explicitly authorized in this plan"
-        elif requested != "unknown" and {"low": 0, "medium": 1, "high": 2, "highest": 3}[requested] < {"low": 0, "medium": 1, "high": 2, "highest": 3}[minimum]:
-            status, reason = "NEEDS_REVIEW", "requested effort is below the level recommended for the declared risk and complexity; the host is never changed automatically"
-        elif effort_state != "verified":
-            status, reason = "NEEDS_REVIEW", "host capability or requested effort is not verified"
-        elif consumption["quota_state"] == "unknown" and not (consumption["mode"] == "included" and consumption["included_manual_work_authorized"]):
+        elif requested == "unknown" or not effort_sufficient:
+            status, reason = "NEEDS_REVIEW", "host-available effort is not verified at the task's minimum risk level; no alternative model or effort is selected"
+        elif consumption["mode"] == "included" and consumption["quota_state"] == "unknown" and not consumption["included_manual_work_authorized"]:
             status, reason = "NEEDS_REVIEW", "quota is unknown; planning does not infer remaining balance"
+        elif consumption["mode"] == "metered":
+            status, reason = "PLANNED", "local cost estimate is reproducible; planning does not execute calls or authorize execution"
         else:
-            status, reason = "PLANNED", "bounded provider-neutral plan; no agent runtime or quota enforcement is performed"
-        return {"status": status, "plan_id": data["plan_id"], "task": data["task"], "model": {"requested_identifier": data["model"]["requested_identifier"], "requested_effort": requested, "minimum_effort_for_declared_risk": minimum, "recommended_effort_if_host_supports_it": recommended, "capability_state": data["model"]["capability_state"], "capability_evidence": data["model"]["capability_evidence"], "host_verified_effort_levels": available, "effort_state": effort_state}, "consumption": consumption, "limits": limits, "iteration_semantics": "maximum_iterations includes retries; retries count against the total limit", "reason": reason, "preconditions": data["preconditions"], "escalation": data["escalation"], "stop_conditions": data["stop_conditions"], "context_references": data["context_references"], "checkpoint_policy": data["checkpoint_policy"], "approval_granted": False, "execution_authorized": False, "external_effect_performed": False}
+            status, reason = "PLANNED", "bounded provider-neutral plan; no runtime or quota enforcement is performed"
+        return {
+            "status": status, "plan_id": data["plan_id"], "evaluated_on": data["evaluated_on"], "task": data["task"],
+            "model": {"requested_identifier": model["requested_identifier"], "requested_effort": requested, "required_effort": minimum, "minimum_effort_for_declared_risk": minimum, "available_effort_levels": available, "recommended_effort": recommended, "recommended_effort_if_host_supports_it": recommended, "host_verified_effort_levels": available, "capability_state": model["capability_state"], "effective_capability_state": "synthetic_simulation" if available and simulation and any(item["state"] == "synthetic_fixture_simulation" for item in capability_checks) else "verified_for_local_integrity" if available else "unknown", "capability_evidence": model["capability_evidence"], "capability_observations": model.get("capability_observations", []), "capability_checks": capability_checks, "effort_state": effort_state},
+            "consumption": consumption, "quota_assessment": quota_report, "metered_estimate": metered, "limits": limits,
+            "iteration_semantics": "maximum_iterations includes retries; retries count against the total limit; maximum_retries is capped at two",
+            "reason": reason, "budget_result": {"state": budget_state, "budget_defaulted_to_zero": budget_defaulted, "requested_additional_usd": str(requested_amount), "declared_authorized_additional_usd": str(authorized_amount), "approval": approval, "authorization_granted": False},
+            "preconditions": [{"declaration": value, "verification_state": "not_verified_by_planner"} for value in data["preconditions"]],
+            "escalation": data["escalation"], "stop_conditions": data["stop_conditions"], "context_references": data["context_references"], "checkpoint_policy": data["checkpoint_policy"],
+            "approval_granted": False, "execution_authorized": False, "external_effect_performed": False, "simulation": simulation, "warnings": ["Synthetic input and capability evidence are not evidence for real host availability."] if simulation else ["Evidence bytes may be digest-checked locally; source authenticity and live host/account capabilities are not independently authenticated."]
+        }
     except (KeyError, TypeError, ValueError, InvalidOperation) as exc:
         return {"status": "INVALID", "errors": ["AI plan contains malformed semantic values", type(exc).__name__], "execution_authorized": False}

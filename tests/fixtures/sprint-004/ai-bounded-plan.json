@@ -30,7 +30,10 @@
     "quota_state": "unknown",
     "quota_evidence": [],
     "metered_rate_usd": null,
-    "credit_units": null
+    "credit_units": null,
+    "budget_evidence": [
+      "sprint-004-zero-additional-budget-scope"
+    ]
   },
   "limits": {
     "maximum_iterations": 4,

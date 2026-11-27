@@ -943,7 +943,10 @@
         "license": "not_applicable_for_external_starter",
         "security": "UNKNOWN",
         "cost": "UNKNOWN",
-        "compatibility": "UNKNOWN"
+        "compatibility": "UNKNOWN",
+        "version": "not_applicable_for_external_starter",
+        "maintenance": "not_applicable_for_external_starter",
+        "dependencies": "not_applicable_for_external_starter"
       },
       "features": {
         "authentication": {

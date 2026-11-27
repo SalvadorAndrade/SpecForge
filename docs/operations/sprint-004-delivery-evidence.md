@@ -36,8 +36,8 @@ La suma de pesos es 100%. El estado siguiente informa implementación y evidenci
 | S004-06 — CI/CD Governance | 10% | Escenarios bajo/base/alto, cuotas compartidas desconocidas, precios por runner, costo incremental y auditoría de cambios | Completa; revisión independiente pendiente |
 | S004-07 — AI Resource Governance | 10% | Plan acotado neutral al proveedor, presupuesto, incertidumbre, límites, escalamiento y parada | Completa; revisión independiente pendiente |
 | S004-08 — Integración Manifest/Readiness | 5% | Integración aditiva para decisión consciente “sin starter”; aprobación, readiness y ejecución continúan separadas | Completa; revisión independiente pendiente |
-| S004-09 — Pruebas y regresiones | 5% | Suite completa existente y nuevas regresiones locales | Completa; resultado reproducido abajo |
-| S004-10 — Docs, CLI y continuidad | 5% | CLI compatible, documentación, fixtures y entrega; checkpoint/handoff final quedan identificados en el Draft PR | Evidencia local completa; verificación final de continuidad tras publicación |
+| S004-09 — Pruebas y regresiones | 5% | Conserva las 112 pruebas anteriores y añade 32 regresiones H004 | Completa localmente; 144 aprobadas |
+| S004-10 — Docs, CLI y continuidad | 5% | CLI, documentación, fixtures y wheel verificado; checkpoint/handoff final se generarán después de publicar | Implementada; recuperación final posterior a publicación pendiente |
 
 ## Matriz de aceptación CA-004
 
@@ -53,8 +53,20 @@ Los estados describen evidencia preparada para el revisor. El implementador no a
 | CA-004-06 | Cálculo Decimal reproducible por runner, escenarios, cuota compartida, almacenamiento separado, unknowns y rechazo contra USD 0 | Evidencia preparada; arquitecto pendiente |
 | CA-004-07 | Plan de IA neutral; UNKNOWN no se interpreta como cuota disponible y no autoriza gasto/ejecución | Evidencia preparada; arquitecto pendiente |
 | CA-004-08 | Contratos Manifest/Readiness extendidos mínimamente; no se muta manifiesto ni se evaden controles mínimos | Evidencia preparada; arquitecto pendiente |
-| CA-004-09 | `unittest discover -s tests`: 112 aprobadas, 0 fallidas; incluye la línea previa de 83 pruebas | Ejecutado; pendiente revisión arquitectónica |
-| CA-004-10 | CLI, documentación, enlaces y pruebas; checkpoint/handoff y recuperación posteriores a publicación | Continuidad verificada en el cuerpo del PR; una instalación limpia en otro entorno no se revalidó |
+| CA-004-09 | `.venv/bin/python -m unittest discover -s tests -q`: 144 aprobadas, 0 fallidas, 0 omitidas; conserva las 112 anteriores | Ejecutado; pendiente revisión arquitectónica |
+| CA-004-10 | Comandos CLI, documentación, enlaces, wheel y ejecución `--version` desde fuera del checkout; checkpoint/handoff y recuperación posteriores a publicación | Evidencia local reproducida; verificación final CACCP pendiente tras publicar |
+
+## Matriz de remediación H004
+
+| Hallazgo | Remediación y evidencia | Estado del implementador |
+|---|---|---|
+| H004-01 — Semántica de evidencia | `advisors.py` valida dominio, sujeto, dimensión, ámbito `supports`, vigencia, estado y consistencia de evidencia; unknown, negativa, insuficiente, futura, obsoleta o sintética para proyecto real no confirma; candidatos excluidos no compiten. Regresiones adversariales en `tests/test_sprint004_advisors.py`. | Corregido y probado; aceptación independiente pendiente |
+| H004-02 — Costos CI/CD | `governance.py` separa costo bruto, consumo ajeno, cuota compartida, overage total baseline/proposed y delta incremental con Decimal/tarifas SKU; audit conserva matriz aun bloqueado y admite baseline vacío; almacenamiento/account usage no observado queda unknown. Regresiones para excesos previos, deltas positivos/negativos/cero, runners, almacenamiento y baseline vacío. | Corregido y probado; aceptación independiente pendiente |
+| H004-03 — Política CI/CD por riesgo | Contexto de tipo/madurez/riesgo/actividad, controles locales y remotos, deployment/protecciones, proyección Discovery/Manifest digest-bound, controles mínimos proporcionales y recuperación por gaps/weakening/duplication/unknown impact. Pruebas incluyen MVP sensible y baseline inseguro; no se crean workflows. | Corregido y probado; aceptación independiente pendiente |
+| H004-04 — Presupuestos/aprobaciones | Presupuesto adicional predeterminado USD 0; importes solicitados y declarados separados; importes positivos reales requieren la evidencia compartida de aprobación con proyecto, alcance, monto, vigencia y destino. Simulaciones positivas están marcadas; reportes no conceden autorización ni ejecución. | Corregido y probado; autenticidad y permisos efectivos permanecen no verificados |
+| H004-05 — Gobernanza de IA | Estimación Decimal por unidad/escenario/moneda con fuente, fecha, tarifa y digest; capacidad y cuota requieren observación vigente con integridad local; esfuerzo requerido separado de disponibilidad; unknown/insuficiente escala a revisión; límites/reintentos explícitos. | Corregido y probado; no hay llamadas, runtime ni monitor de cuota |
+| H004-06 — Vigencia/procedencia | `evaluated_on` gobierna evidencia de catálogos, tarifas, cuota y capacidades; observaciones futuras o no actuales no respaldan recomendación/costo vigente. Los reportes de costo contienen identidad, versión, fecha y digest del catálogo. Pins inmutables se distinguen de hechos comerciales mutables. | Corregido y probado con fechas fijas; autenticidad de fuentes no se certifica |
+| H004-07 — Empaquetado | Wheel construido con setuptools ya disponible (`84.2.1`) desde copia temporal fuera del checkout; 35 recursos cotejados byte a byte; incluye módulos, esquemas, catálogos, Project Manifest Schema canónico y entry point. `python -m specforge --version` ejecutado desde directorio ajeno al checkout, usando el wheel por `PYTHONPATH`. | Construcción/ejecución aislada aprobadas; instalación limpia en entorno nuevo no ejecutada |
 
 ## Arquitectura implementada
 
@@ -69,7 +81,7 @@ Las recomendaciones devuelven propuesta, no aprobación ni readiness. Los candid
 
 ## Catálogos, procedencia y ejemplos
 
-El catálogo técnico versionado contiene 23 candidatos y 96 registros de evidencia; los desconocidos se representan explícitamente. Las fuentes externas de starters fueron páginas/repositorios oficiales con revisión fechada y pins de commit cuando estaban disponibles. No se clonó, descargó, instaló ni ejecutó código de terceros. Licencias, seguridad, compatibilidad y costos sin evidencia suficiente permanecen `UNKNOWN` y no pasan a selección confirmada. Los detalles, fuentes, limitaciones y fórmulas se documentan en [asesores y gobernanza de costos](../architecture/advisors-and-cost-governance.md).
+El catálogo técnico versionado contiene 23 candidatos y 96 registros de evidencia; SHA-256 actual `cdf09addf09a7c8976906c0053e94b8b277d91ef7bb5c52d3691ad6eb84a2840`. El catálogo de tarifas CI/CD tiene SHA-256 `4e60ca3b5413c4889caa4bf10e7022adc61786cbcda509f6aa426f1ad8fc9217`. Los desconocidos se representan explícitamente. Las fuentes externas de starters fueron páginas/repositorios oficiales con revisión fechada y pins de commit cuando estaban disponibles. No se clonó, descargó, instaló ni ejecutó código de terceros. Licencias, seguridad, compatibilidad y costos sin evidencia suficiente permanecen `UNKNOWN` y no pasan a selección confirmada. Los detalles, fuentes, limitaciones y fórmulas se documentan en [asesores y gobernanza de costos](../architecture/advisors-and-cost-governance.md).
 
 Resultados reproducidos en los fixtures sintéticos, no aplicables a Numera MX ni a un proyecto real:
 
@@ -90,21 +102,22 @@ Los puntajes y evidencias de A/B/C son datos de fixture, no benchmarks ni invest
 
 ## Validación ejecutada
 
-Entorno local ya existente: Python `3.12.13`, `jsonschema==4.26.0`; no se instaló ni añadió ninguna dependencia. El entry point existente `specforge` y `python -m specforge` funcionan en este entorno. No se ejecutó una reinstalación limpia: el entorno no tiene `pip` ni el paquete `wheel`, y no se autorizó instalar herramientas o dependencias para fabricar esa evidencia. `pyproject.toml` declara el src layout, entry point y los catálogos como package data; la reproducibilidad de instalación en un entorno nuevo queda pendiente de validación.
+Entorno local ya existente: Python `3.12.13`, `jsonschema==4.26.0`, `setuptools==84.2.1`; no se instaló ni añadió ninguna dependencia. El wheel se construyó con el backend ya declarado, desde una copia temporal fuera del checkout. Se cotejaron 35 módulos/recursos contra sus bytes canónicos, se confirmó el Project Manifest Schema y el entry point `specforge = specforge.cli:main`; desde un directorio ajeno al checkout, Python importó el wheel por `PYTHONPATH` y ejecutó `python -m specforge --version` (`specforge 0.0.1.dev0`). Esto no equivale a una instalación limpia en un entorno nuevo, que permanece pendiente.
 
 | Validación | Comando/alcance | Resultado |
 |---|---|---|
-| Suite completa | `.venv/bin/python -m unittest discover -s tests` | 112 tests; 112 aprobados, 0 fallidos, 0 omitidos |
+| Suite completa | `.venv/bin/python -m unittest discover -s tests -q` | 144 pruebas; 144 aprobadas, 0 fallidas, 0 omitidas |
 | Sintaxis/bytecode | `.venv/bin/python -m compileall -q src tests` | Aprobado |
-| Esquemas | `Draft202012Validator.check_schema` sobre el schema de Manifest y todos los esquemas empaquetados | 13 válidos |
-| Fixtures positivos | `FormatChecker` para contratos y datos de ejemplo aplicables | 28 válidos; negativos/semánticos cubiertos por pruebas |
-| Catálogo | Validación semántica del catálogo versionado | 23 candidatos, 96 evidencias; SHA-256 `d9bdd9d77534e449ee2c20b63bcfcc6d574b945a470b300c51f28dbda00b28b6` |
-| CLI | Siete ejecuciones de `advise stack/deployment/starter/architecture`, `cicd estimate/audit` y `ai plan` con JSON | Todas ejecutables; estados observados `RECOMMENDED`, `NOT_APPLICABLE` o `NEEDS_REVIEW` según datos |
-| Compatibilidad anterior | Suite CLI y Discovery/Readiness incluidas en suite completa | Sin regresiones observadas |
-| `git diff --cached --check` | Validación de todos los cambios staged, incluidos archivos nuevos | Aprobado; sin whitespace errors |
-| Enlaces Markdown relativos | Escaneo de referencias locales de los Markdown cambiados/nuevos | 74 comprobados; todos resuelven |
-| Secretos/rutas personales | Escaneo por token, clave privada, asignación de credenciales, rutas locales y nombres sensibles | Sin coincidencias en 42 archivos cambiados |
-| Workflows, infraestructura y dependencias | Inspección de archivos staged y `pyproject.toml` | No se agregaron workflows/infraestructura ni dependencias; Python/jsonschema existentes |
+| Esquemas | `Draft202012Validator.check_schema` sobre Project Manifest y todos los esquemas de `src/specforge/schemas/` | 13 válidos |
+| Fixtures positivos | `FormatChecker` directo sobre cuatro escenarios de asesores, CI/CD, AI, checkpoint y handoff | 8 válidos; regresiones negativas/semánticas en suite completa |
+| Catálogos | Validación semántica de candidato; hashes SHA-256 listados arriba | 23 candidatos y 96 evidencias; catálogo de tarifas versionado y fechado |
+| CLI | `advise stack/deployment/starter/architecture`, `cicd estimate/audit`, `ai plan`, en JSON | 7 ejecutados; salidas esperadas (`RECOMMENDED`, `NOT_APPLICABLE` o `NEEDS_REVIEW`); pruebas de error y compatibilidad en unittest |
+| Empaquetado | Wheel setuptools, contenido y comparación byte a byte; ejecución fuera del checkout | Aprobado; 35 recursos; no se afirmó instalación limpia |
+| Compatibilidad anterior | CLI, Context Engine, Manifest, Discovery y Readiness dentro de suite completa | Sin regresiones observadas |
+| Enlaces Markdown relativos | Escaneo de 79 documentos Markdown del repositorio | 205 referencias relativas; 0 rotas |
+| Secretos/rutas personales | Escaneo por claves privadas, tokens GitHub, credenciales de servicios, rutas de usuario y checkout | 17 archivos cambiados; 0 coincidencias |
+| `git diff --check` | Árbol completo | Aprobado después de quitar una línea final en blanco |
+| Workflows, infraestructura y dependencias | Inspección de diff y `pyproject.toml` | Sin nuevos workflows, infraestructura ni dependencias |
 
 El cuerpo del Draft PR conserva el reporte final de continuidad y publicación: URL/estado, SHA final, identificadores de checkpoint/handoff, restore `READY`, context-audit `READY`, handoff `VALID`, hash del puntero y límites de verificación remota. Esta evidencia no constituye aceptación arquitectónica; CA-004-10 queda sujeto a revisión independiente.
 

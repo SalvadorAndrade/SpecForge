@@ -18,7 +18,9 @@
     "other_repositories_usd": null,
     "project_other_usage_usd": null,
     "evidence_state": "unknown",
-    "evidence": []
+    "evidence": [],
+    "observed_on": null,
+    "validity": "unknown"
   },
   "baseline": {
     "jobs": [
@@ -112,5 +114,23 @@
         "synthetic-fixture"
       ]
     }
+  },
+  "context": {
+    "project_id": "synthetic-cicd-fixture",
+    "project_type": "Synthetic validation fixture",
+    "maturity": "mvp",
+    "risk": "moderate",
+    "activity": "implementation",
+    "sensitive_activities": [],
+    "impact_state": "known",
+    "baseline_local_controls": [
+      "unit-test"
+    ],
+    "proposed_local_controls": [
+      "unit-test"
+    ],
+    "baseline_protections": [],
+    "proposed_protections": [],
+    "simulation": true
   }
 }

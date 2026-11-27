@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0.0",
+  "schema_version": "1.1.0",
   "catalog_version": "1.0.0",
   "evaluation_id": "fixture-a-stack",
   "domain": "stack",
@@ -80,7 +80,15 @@
           "limitations": [
             "Invented test input, not research, benchmark, nor recommendation for a real project."
           ],
-          "confidence": null
+          "confidence": null,
+          "supports": [
+            "criterion:fit",
+            "criterion:operation",
+            "requirement:csv-export",
+            "requirement:filters",
+            "requirement:simulated-payments",
+            "requirement:synthetic-data-generation"
+          ]
         },
         {
           "id": "fixture-stack-typescript-node-web-dimension-license",
@@ -96,7 +104,10 @@
           ],
           "confidence": null,
           "dimension": "license",
-          "subject_id": "stack-typescript-node-web"
+          "subject_id": "stack-typescript-node-web",
+          "supports": [
+            "dimension:license"
+          ]
         },
         {
           "id": "fixture-stack-typescript-node-web-dimension-version",
@@ -112,7 +123,10 @@
           ],
           "confidence": null,
           "dimension": "version",
-          "subject_id": "stack-typescript-node-web"
+          "subject_id": "stack-typescript-node-web",
+          "supports": [
+            "dimension:version"
+          ]
         },
         {
           "id": "fixture-stack-typescript-node-web-dimension-security",
@@ -128,7 +142,10 @@
           ],
           "confidence": null,
           "dimension": "security",
-          "subject_id": "stack-typescript-node-web"
+          "subject_id": "stack-typescript-node-web",
+          "supports": [
+            "dimension:security"
+          ]
         },
         {
           "id": "fixture-stack-typescript-node-web-dimension-cost",
@@ -144,7 +161,10 @@
           ],
           "confidence": null,
           "dimension": "cost",
-          "subject_id": "stack-typescript-node-web"
+          "subject_id": "stack-typescript-node-web",
+          "supports": [
+            "dimension:cost"
+          ]
         },
         {
           "id": "fixture-stack-typescript-node-web-dimension-compatibility",
@@ -160,7 +180,10 @@
           ],
           "confidence": null,
           "dimension": "compatibility",
-          "subject_id": "stack-typescript-node-web"
+          "subject_id": "stack-typescript-node-web",
+          "supports": [
+            "dimension:compatibility"
+          ]
         },
         {
           "id": "fixture-stack-typescript-node-web-dimension-maintenance",
@@ -176,7 +199,10 @@
           ],
           "confidence": null,
           "dimension": "maintenance",
-          "subject_id": "stack-typescript-node-web"
+          "subject_id": "stack-typescript-node-web",
+          "supports": [
+            "dimension:maintenance"
+          ]
         },
         {
           "id": "fixture-stack-typescript-node-web-dimension-dependencies",
@@ -192,7 +218,10 @@
           ],
           "confidence": null,
           "dimension": "dependencies",
-          "subject_id": "stack-typescript-node-web"
+          "subject_id": "stack-typescript-node-web",
+          "supports": [
+            "dimension:dependencies"
+          ]
         }
       ],
       "requirements": [
@@ -274,7 +303,15 @@
           "limitations": [
             "Invented test input, not research, benchmark, nor recommendation for a real project."
           ],
-          "confidence": null
+          "confidence": null,
+          "supports": [
+            "criterion:fit",
+            "criterion:operation",
+            "requirement:csv-export",
+            "requirement:filters",
+            "requirement:simulated-payments",
+            "requirement:synthetic-data-generation"
+          ]
         },
         {
           "id": "fixture-stack-php-laravel-web-dimension-license",
@@ -290,7 +327,10 @@
           ],
           "confidence": null,
           "dimension": "license",
-          "subject_id": "stack-php-laravel-web"
+          "subject_id": "stack-php-laravel-web",
+          "supports": [
+            "dimension:license"
+          ]
         },
         {
           "id": "fixture-stack-php-laravel-web-dimension-version",
@@ -306,7 +346,10 @@
           ],
           "confidence": null,
           "dimension": "version",
-          "subject_id": "stack-php-laravel-web"
+          "subject_id": "stack-php-laravel-web",
+          "supports": [
+            "dimension:version"
+          ]
         },
         {
           "id": "fixture-stack-php-laravel-web-dimension-security",
@@ -322,7 +365,10 @@
           ],
           "confidence": null,
           "dimension": "security",
-          "subject_id": "stack-php-laravel-web"
+          "subject_id": "stack-php-laravel-web",
+          "supports": [
+            "dimension:security"
+          ]
         },
         {
           "id": "fixture-stack-php-laravel-web-dimension-cost",
@@ -338,7 +384,10 @@
           ],
           "confidence": null,
           "dimension": "cost",
-          "subject_id": "stack-php-laravel-web"
+          "subject_id": "stack-php-laravel-web",
+          "supports": [
+            "dimension:cost"
+          ]
         },
         {
           "id": "fixture-stack-php-laravel-web-dimension-compatibility",
@@ -354,7 +403,10 @@
           ],
           "confidence": null,
           "dimension": "compatibility",
-          "subject_id": "stack-php-laravel-web"
+          "subject_id": "stack-php-laravel-web",
+          "supports": [
+            "dimension:compatibility"
+          ]
         },
         {
           "id": "fixture-stack-php-laravel-web-dimension-maintenance",
@@ -370,7 +422,10 @@
           ],
           "confidence": null,
           "dimension": "maintenance",
-          "subject_id": "stack-php-laravel-web"
+          "subject_id": "stack-php-laravel-web",
+          "supports": [
+            "dimension:maintenance"
+          ]
         },
         {
           "id": "fixture-stack-php-laravel-web-dimension-dependencies",
@@ -386,7 +441,10 @@
           ],
           "confidence": null,
           "dimension": "dependencies",
-          "subject_id": "stack-php-laravel-web"
+          "subject_id": "stack-php-laravel-web",
+          "supports": [
+            "dimension:dependencies"
+          ]
         }
       ],
       "requirements": [

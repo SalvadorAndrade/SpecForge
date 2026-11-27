@@ -241,12 +241,12 @@ def main(argv: list[str] | None = None) -> int:
             return EXIT_OK if status in {"RECOMMENDED", "NOT_APPLICABLE"} else EXIT_NEEDS_REVIEW if status == "NEEDS_REVIEW" else EXIT_BLOCKED if status == "BLOCKED" else EXIT_OPERATION_FAILED
         if args.command == "cicd":
             payload = _read_json_value(args.input)
-            report = estimate_cicd(payload) if args.cicd_command == "estimate" else audit_cicd(payload)
+            report = estimate_cicd(payload, root=root) if args.cicd_command == "estimate" else audit_cicd(payload, root=root)
             _emit(report, json_mode)
             status = report.get("status")
             return EXIT_OK if status == "ESTIMATED" else EXIT_NEEDS_REVIEW if status == "NEEDS_REVIEW" else EXIT_BLOCKED if status == "BLOCKED" else EXIT_OPERATION_FAILED
         if args.command == "ai" and args.ai_command == "plan":
-            report = plan_ai(_read_json_value(args.input))
+            report = plan_ai(_read_json_value(args.input), root=root)
             _emit(report, json_mode)
             status = report.get("status")
             return EXIT_OK if status == "PLANNED" else EXIT_NEEDS_REVIEW if status == "NEEDS_REVIEW" else EXIT_BLOCKED if status == "BLOCKED" else EXIT_OPERATION_FAILED
