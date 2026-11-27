@@ -1,0 +1,72 @@
+{
+  "allowed_operations": [],
+  "authorized_scope": [
+    "Verificar recuperación de contexto en main después del squash de PR #5",
+    "Conservar intactos checkpoints y handoffs históricos",
+    "Después de que restore/audit/handoff pasen, actualizar canónicos con cierre Sprint 004 y aceptación 100%",
+    "Generar y verificar artefactos definitivos tras consolidar los canónicos",
+    "Mantener Sprint 005 no planificado y no iniciado"
+  ],
+  "blockers": [],
+  "completed": [
+    "PR #5 fue squash-merged por autorización explícita del PO en 47de961f034197e91595b2b67491979d80b3185a",
+    "main local y origin/main están sincronizados en 47de961f034197e91595b2b67491979d80b3185a; working tree limpio",
+    "El contexto premerge chk-ec5ebfd9fb8b devuelve STALE/COMMIT_NOT_ANCESTOR en main, efecto esperado de squash; el digest del artefacto sigue verificándose",
+    "Prueba sintética previa reprodujo la pérdida de ascendencia, preservación de bytes históricos y recuperación nueva READY/READY/VALID"
+  ],
+  "constraints": [
+    "Conservar DC-001..DC-021 y CACCP-001..CACCP-012",
+    "Mantener readiness global implementation: blocked y presupuesto adicional USD 0",
+    "No cambiar funcionalidad ni modificar históricos",
+    "No instalar dependencias ni crear infraestructura, workflows, servicios o MCP",
+    "No planificar ni iniciar Sprint 005",
+    "No declarar cierre ni 100% si falla continuidad final"
+  ],
+  "created_at": "2026-11-27T21:04:58Z",
+  "evidence": [
+    {
+      "reference": "docs/operations/sprint-004-delivery-evidence.md",
+      "summary": "Dictamen premerge, 159 pruebas implementador, evidencia sintética y alcance autorizado"
+    },
+    {
+      "reference": "docs/operations/sprint-004-delivery-evidence.md",
+      "summary": "Merge commit y estado previo de continuidad"
+    }
+  ],
+  "expires_at": null,
+  "git": {
+    "branch": "main",
+    "context_commit": "47de961f034197e91595b2b67491979d80b3185a"
+  },
+  "handoff_id": "hof-c1833d24985b",
+  "integrity": {
+    "algorithm": "sha256",
+    "digest": "7e980e1b161fa5031696b4de934c6d1ddd742764d8e7d42e64595472af451ea9"
+  },
+  "next_action": "Commit y publicar los artefactos de recuperación en main, comprobar restore/audit/handoff, y solo entonces cerrar los documentos canónicos antes de generar el checkpoint/handoff definitivos.",
+  "pending": [
+    "Persistir y verificar este checkpoint/handoff de recuperación en main",
+    "Actualizar documentos canónicos con CA-004-10, aceptación 100% y Sprint 004 CLOSED solo después de que la recuperación desde main pase",
+    "Generar nuevos artefactos definitivos después de consolidar documentos y verificar todos los hashes",
+    "Publicar la evidencia final de cierre en el PR #5 ya integrado, manteniendo Sprint 005 no iniciado",
+    "Mantener la instalación completa en entorno nuevo diferida a Sprint 007"
+  ],
+  "project": {
+    "id": "specforge",
+    "repository_identity": "https://github.com/SalvadorAndrade/SpecForge.git"
+  },
+  "recipient": {
+    "logical_id": "sprint-004-closure-recording",
+    "role": "implementer"
+  },
+  "schema_version": "1.1",
+  "sender": {
+    "logical_id": "codex-sprint-004-postmerge-recovery-2026-11-27",
+    "role": "implementer"
+  },
+  "source_checkpoint": {
+    "checkpoint_id": "chk-eb25d25bead2",
+    "sha256": "2af042d77146adfe5bc14318c9238d54bb82c5c034e40649b48b2843feb13784"
+  },
+  "task": "Verify actual post-merge recovery from main, then record Sprint 004 closure if all conditions pass."
+}

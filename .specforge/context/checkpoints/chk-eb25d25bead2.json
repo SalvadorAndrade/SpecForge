@@ -1,0 +1,201 @@
+{
+  "acceptance_refs": [
+    "AC-004"
+  ],
+  "authorized_scope": [
+    "Verificar recuperación de contexto en main después del squash de PR #5",
+    "Conservar intactos checkpoints y handoffs históricos",
+    "Después de que restore/audit/handoff pasen, actualizar canónicos con cierre Sprint 004 y aceptación 100%",
+    "Generar y verificar artefactos definitivos tras consolidar los canónicos",
+    "Mantener Sprint 005 no planificado y no iniciado"
+  ],
+  "blockers": [],
+  "changes": [
+    {
+      "path": "docs/architecture/advisors-and-cost-governance.md",
+      "summary": "Semántica de atributos, proyección CI/CD, almacenamiento y presupuesto AI documentados"
+    },
+    {
+      "path": "docs/operations/sprint-004-delivery-evidence.md",
+      "summary": "Matriz CA/H actualizada con 159 pruebas y límites de aceptación"
+    },
+    {
+      "path": "src/specforge/advisors.py",
+      "summary": "Correspondencia, suficiencia, vigencia y contradicción de evidencia crítica"
+    },
+    {
+      "path": "src/specforge/catalogs/advisor-candidates.v1.json",
+      "summary": "Evidencia canónica de licencia enlazada a dimensión, sujeto y alcance"
+    },
+    {
+      "path": "src/specforge/governance.py",
+      "summary": "Propagación storage, proyección semántica y presupuesto AI por escenario/moneda"
+    },
+    {
+      "path": "src/specforge/schemas/advisor-candidate-catalog.schema.json",
+      "summary": "Vínculos de dimensión/sujeto/alcance permitidos en evidencia canónica"
+    },
+    {
+      "path": "src/specforge/schemas/advisor-evaluation.schema.json",
+      "summary": "Dimensión general declarativa para evidencia no crítica"
+    },
+    {
+      "path": "tests/fixtures/sprint-004/fixture-a-stack.json",
+      "summary": "Valores de evidencia sintética tipados y con dimensión general explícita"
+    },
+    {
+      "path": "tests/fixtures/sprint-004/fixture-b-stack.json",
+      "summary": "Valores de evidencia sintética tipados y con dimensión general explícita"
+    },
+    {
+      "path": "tests/fixtures/sprint-004/fixture-c-stack.json",
+      "summary": "Valores de evidencia sintética tipados y con dimensión general explícita"
+    },
+    {
+      "path": "tests/test_sprint004_advisors.py",
+      "summary": "15 regresiones R1 para los cuatro hallazgos"
+    },
+    {
+      "path": "docs/operations/sprint-004-delivery-evidence.md",
+      "summary": "Dictamen pre-merge 95%, autorización condicionada, límites de revisión estática y resultado de continuidad sintética registrados"
+    }
+  ],
+  "checkpoint_id": "chk-eb25d25bead2",
+  "constraints": [
+    "Conservar DC-001..DC-021 y CACCP-001..CACCP-012",
+    "Mantener readiness global implementation: blocked",
+    "Presupuesto adicional USD 0; no añadir dependencias, servicios, infraestructura, workflows o MCP",
+    "No modificar funcionalidad ni artefactos históricos",
+    "No planificar ni iniciar Sprint 005"
+  ],
+  "created_at": "2026-11-27T21:04:39Z",
+  "decision_refs": [
+    "DC-001",
+    "DC-002",
+    "DC-003",
+    "DC-004",
+    "DC-005",
+    "DC-006",
+    "DC-007",
+    "DC-008",
+    "DC-009",
+    "DC-010",
+    "DC-011",
+    "DC-012",
+    "DC-013",
+    "DC-014",
+    "DC-015",
+    "DC-016",
+    "DC-017",
+    "DC-018",
+    "DC-019",
+    "DC-020",
+    "DC-021"
+  ],
+  "evidence": [
+    {
+      "kind": "review",
+      "path": "docs/operations/sprint-004-delivery-evidence.md",
+      "result": "informational",
+      "summary": "PO reporta dictamen arquitectónico estático: H004-01..07 y CA-004-01..09 aceptados, 95% premerge; CA-004-10 condicionado."
+    },
+    {
+      "kind": "test",
+      "path": "docs/operations/sprint-004-delivery-evidence.md",
+      "result": "passed",
+      "summary": "Premerge ejecutado por implementador: unittest 159/159; compileall, 13 esquemas, 10 fixtures positivos, CLI y síntesis de squash aprobados."
+    },
+    {
+      "kind": "command",
+      "path": "docs/operations/sprint-004-delivery-evidence.md",
+      "result": "passed",
+      "summary": "En main, el checkpoint premerge cae en STALE/COMMIT_NOT_ANCESTOR tras squash; el digest del artefacto permanece válido."
+    }
+  ],
+  "git": {
+    "branch": "main",
+    "context_commit": "47de961f034197e91595b2b67491979d80b3185a",
+    "detached": false,
+    "unpersisted_paths": [],
+    "working_tree": "clean"
+  },
+  "next_action": "Persistir el checkpoint/handoff de recuperación en main y verificar restore/audit/handoff antes de registrar CA-004-10 y el cierre documental.",
+  "non_persisted_information": [],
+  "objective": "Verificar continuidad recuperable desde main tras el squash autorizado, antes de registrar cierre formal y aceptación final.",
+  "pending": [
+    {
+      "owner": "Implementer",
+      "phase": "Cierre Sprint 004",
+      "summary": "Generar/persistir checkpoint y handoff de recuperación en main; verificar restore READY, audit READY, handoff VALID y hashes."
+    },
+    {
+      "owner": "Implementer",
+      "phase": "Cierre Sprint 004",
+      "summary": "Tras pasar la recuperación de main, actualizar README/framework/roadmap/plan/module-contracts/traceability/evidence con cierre y 100% final."
+    },
+    {
+      "owner": "Implementer",
+      "phase": "Cierre Sprint 004",
+      "summary": "Tras consolidar canónicos, generar los artefactos definitivos y publicar reporte final de continuidad en PR #5."
+    },
+    {
+      "owner": "Implementer",
+      "phase": "Sprint 007",
+      "summary": "Instalación limpia del wheel en un entorno nuevo continúa diferida."
+    }
+  ],
+  "persistence": {
+    "revision": 1,
+    "state": "local"
+  },
+  "project": {
+    "id": "specforge",
+    "repository_identity": "https://github.com/SalvadorAndrade/SpecForge.git"
+  },
+  "references": [
+    {
+      "path": "AGENTS.md",
+      "purpose": "Instrucciones de trabajo y recuperación CACCP",
+      "sha256": "3e5980ae896a2b201db968f8ebfbef8a3ae1a7ccb6596b20d4ac273670280ad9"
+    },
+    {
+      "path": "framework.yaml",
+      "purpose": "Readiness global y estado de sprints",
+      "sha256": "e8c99e66c58b9a35ca1370e289a124592caf4a3107670eedf5f32d57e9629f30"
+    },
+    {
+      "path": "docs/architecture/adr/0001-approved-baseline.md",
+      "purpose": "Decisiones aprobadas DC-001..DC-021",
+      "sha256": "c63b2ff109e4e64d51f94c177a83aad17a2c70ed3984672e5e90000673dbd2aa"
+    },
+    {
+      "path": "docs/planning/sprints/sprint-004.md",
+      "purpose": "Criterios y pesos originales del sprint",
+      "sha256": "93300467e4a5d35fc047ea2f056c55f7869c096e819bcc82bf7c81a48e0382e1"
+    },
+    {
+      "path": "docs/architecture/advisors-and-cost-governance.md",
+      "purpose": "Contratos y semántica remediada",
+      "sha256": "57a3a28ab6df448841bf5ac8ae727aa026a6f8554dcca1ff1e37a92b80644c2d"
+    },
+    {
+      "path": "docs/operations/sprint-004-delivery-evidence.md",
+      "purpose": "Hallazgos, regresiones y validaciones ejecutadas",
+      "sha256": "35b3b2d596106a0bcc6726a1995970e52d7d67f1fd5273246c452036cd93e176"
+    },
+    {
+      "path": "tests/test_sprint004_advisors.py",
+      "purpose": "Regresiones específicas de Sprint 004 y R1",
+      "sha256": "3fc57ad1f6f44fe03420cf53b2ccfa9e481010da172d227c535cfe20893c0fbb"
+    }
+  ],
+  "schema_version": "1.0",
+  "session": {
+    "actor_role": "implementer",
+    "session_id": "codex-sprint-004-postmerge-recovery-check-2026-11-27"
+  },
+  "sprint": {
+    "id": "S004",
+    "task_id": null
+  }
+}
