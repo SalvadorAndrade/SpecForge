@@ -4,19 +4,19 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 
 ## Identity and Git
 
-- Checkpoint: `chk-01783342d0f7` (schema 1.0).
-- Created (UTC): `2026-11-27T18:06:54Z`.
+- Checkpoint: `chk-5094d42e8b53` (schema 1.0).
+- Created (UTC): `2026-11-27T18:09:47Z`.
 - Project: `specforge`; repository: `https://github.com/SalvadorAndrade/SpecForge.git`.
-- Branch: `feature/sprint-004-advisors-cost-governance`; context commit: `f1b68ca1bf0b4bfdb8e2a95574048c73276a5bb3`.
+- Branch: `feature/sprint-004-advisors-cost-governance`; context commit: `39d4731154a78bb9f1ad77101027cc8f59cbf3a4`.
 - Working tree at capture: `clean`.
 - Commit containing this checkpoint is derived from Git after the artifact is committed; it is not embedded here.
 - Persistence: `local`; local revision `1`.
 
 ## Session and goal
 
-- Session: `sprint-004-review-delivery-2026-11-27`; role: `implementer`.
+- Session: `sprint-004-final-review-2026-11-27`; role: `implementer`.
 - Sprint/task: `S004` / `S004-10`.
-- Objective: Preserve the final published Sprint 004 implementation and its validation evidence for independent architectural review.
+- Objective: Preserve the final published Sprint 004 implementation, test evidence and known packaging limitation for independent review.
 
 ## Authorized scope and references
 
@@ -31,8 +31,8 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 
 - [passed/test] Full unittest suite passed: 112 tests, 0 failures, 0 skips. (`docs/operations/sprint-004-delivery-evidence.md`)
 - [passed/command] compileall, 13 Draft 2020-12 schemas, 28 valid fixtures and canonical catalog validation passed. (`docs/operations/sprint-004-delivery-evidence.md`)
-- [passed/command] Seven CLI operations, 74 relative Markdown links, diff check, secret/personal path scan and no-new-dependency/workflow check passed. (`docs/operations/sprint-004-delivery-evidence.md`)
-- [passed/command] GitHub PR #5 is OPEN/DRAFT to main; remote branch matched local HEAD f1b68ca1bf0b4bfdb8e2a95574048c73276a5bb3. Platform mergeable field is UNKNOWN and no merge is authorized. (`docs/operations/sprint-004-delivery-evidence.md`)
+- [passed/command] Seven CLI operations, links, diff check, secret/personal path and workflow/dependency scans passed. Clean-environment installation was not run because pip/wheel are unavailable and no installation was authorized. (`docs/operations/sprint-004-delivery-evidence.md`)
+- [passed/command] PR #5 is OPEN/DRAFT; live remote branch matched local HEAD 39d4731154a78bb9f1ad77101027cc8f59cbf3a4. GitHub mergeable field was UNKNOWN at this observation. (`docs/operations/sprint-004-delivery-evidence.md`)
 
 ## Changes and unpersisted information
 
@@ -40,15 +40,15 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 - `src/specforge/governance.py` — Added CI/CD estimate/audit and bounded AI planning.
 - `src/specforge/cli.py` — Added advisor and governance CLI commands while retaining existing commands.
 - `src/specforge/catalogs/advisor-candidates.v1.json` — Added canonical candidate catalog with dated provenance and explicit unknowns.
-- `docs/operations/sprint-004-delivery-evidence.md` — Recorded the implementation, test results, limits and architectural acceptance boundary.
+- `docs/operations/sprint-004-delivery-evidence.md` — Recorded implementation evidence, limitations, risks and review boundary.
 
 ## Blockers and pending work
 
 - No active implementation blockers recorded.
 - Independent architectural review and acceptance of PR #5. (owner: architect; phase: Sprint 004 independent review)
-- Cross-conversation ChatGPT recovery remains unverified. (owner: architect; phase: continuity validation)
-- Empirical Codex/Claude parity remains unverified. (owner: architect; phase: Sprint 006)
-- Real GitHub Actions entitlement, shared usage and external enforcement remain unverified. (owner: Product Owner; phase: before any remote CI execution)
+- Fresh-environment package installation reproducibility remains unverified; no tools/dependencies were installed. (owner: architect; phase: Sprint 004 review / separately authorized packaging verification)
+- Cross-conversation ChatGPT recovery and empirical Codex/Claude parity remain unverified. (owner: architect; phase: continuity validation / Sprint 006)
+- Real GitHub Actions entitlement, shared usage and external enforcement remain unknown. (owner: Product Owner; phase: before any remote CI execution)
 
 ## Constraints
 
