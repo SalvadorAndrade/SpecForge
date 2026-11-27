@@ -4,65 +4,76 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 
 ## Identity and Git
 
-- Checkpoint: `chk-5094d42e8b53` (schema 1.0).
-- Created (UTC): `2026-11-27T18:09:47Z`.
+- Checkpoint: `chk-0e7bdd7fdc2e` (schema 1.0).
+- Created (UTC): `2026-11-27T19:33:45Z`.
 - Project: `specforge`; repository: `https://github.com/SalvadorAndrade/SpecForge.git`.
-- Branch: `feature/sprint-004-advisors-cost-governance`; context commit: `39d4731154a78bb9f1ad77101027cc8f59cbf3a4`.
+- Branch: `feature/sprint-004-advisors-cost-governance`; context commit: `45ce627b216d5e2728f30e0006dada3faa56ada6`.
 - Working tree at capture: `clean`.
 - Commit containing this checkpoint is derived from Git after the artifact is committed; it is not embedded here.
 - Persistence: `local`; local revision `1`.
 
 ## Session and goal
 
-- Session: `sprint-004-final-review-2026-11-27`; role: `implementer`.
-- Sprint/task: `S004` / `S004-10`.
-- Objective: Preserve the final published Sprint 004 implementation, test evidence and known packaging limitation for independent review.
+- Session: `codex-sprint-004-remediation-2026-11-27`; role: `implementer`.
+- Sprint/task: `S004` / `unspecified`.
+- Objective: Resolver H004-01..H004-07 y entregar evidencia revisable de Sprint 004 en el PR #5 sin cerrar el sprint.
 
 ## Authorized scope and references
 
-- Review Sprint 004 implementation and evidence in PR #5 independently.
-- Persist the final checkpoint and handoff on the authorized feature branch.
-- Maintain PR #5 as Draft and update its evidence description.
-- Do not merge, close Sprint 004 or begin Sprint 005.
+- Corregir H004-01..H004-07
+- Actualizar contratos, pruebas y evidencia de Sprint 004
+- Publicar únicamente feature/sprint-004-advisors-cost-governance
+- Mantener el PR #5 en Draft para revisión independiente
 - Decisions: DC-001, DC-002, DC-003, DC-004, DC-005, DC-006, DC-007, DC-008, DC-009, DC-010, DC-011, DC-012, DC-013, DC-014, DC-015, DC-016, DC-017, DC-018, DC-019, DC-020, DC-021.
-- Acceptance: AC-001, AC-002, AC-003, AC-004, AC-007, AC-008.
+- Acceptance: AC-004.
 
 ## Evidence
 
-- [passed/test] Full unittest suite passed: 112 tests, 0 failures, 0 skips. (`docs/operations/sprint-004-delivery-evidence.md`)
-- [passed/command] compileall, 13 Draft 2020-12 schemas, 28 valid fixtures and canonical catalog validation passed. (`docs/operations/sprint-004-delivery-evidence.md`)
-- [passed/command] Seven CLI operations, links, diff check, secret/personal path and workflow/dependency scans passed. Clean-environment installation was not run because pip/wheel are unavailable and no installation was authorized. (`docs/operations/sprint-004-delivery-evidence.md`)
-- [passed/command] PR #5 is OPEN/DRAFT; live remote branch matched local HEAD 39d4731154a78bb9f1ad77101027cc8f59cbf3a4. GitHub mergeable field was UNKNOWN at this observation. (`docs/operations/sprint-004-delivery-evidence.md`)
+- [passed/test] Unittest completo: 144 aprobadas, 0 fallidas, 0 omitidas; conserva las 112 previas (`docs/operations/sprint-004-delivery-evidence.md`)
+- [passed/command] compileall, 13 esquemas Draft 2020-12 y 8 fixtures positivos validados (`docs/operations/sprint-004-delivery-evidence.md`)
+- [passed/test] Siete comandos CLI de Sprint 004 ejecutados con salidas JSON esperadas (`docs/operations/sprint-004-delivery-evidence.md`)
+- [passed/test] Wheel construido con setuptools existente; 35 recursos idénticos y CLI ejecutado fuera del checkout (`docs/operations/sprint-004-delivery-evidence.md`)
+- [passed/command] 205 enlaces relativos en 79 documentos Markdown resuelven; escaneo de cambios sin secretos ni rutas personales; git diff --check aprobado (`docs/operations/sprint-004-delivery-evidence.md`)
+- [pending/review] PR #5 abierto y Draft sobre la rama autorizada; aceptación arquitectónica independiente pendiente
 
 ## Changes and unpersisted information
 
-- `src/specforge/advisors.py` — Added deterministic local multi-criteria advisor evaluation.
-- `src/specforge/governance.py` — Added CI/CD estimate/audit and bounded AI planning.
-- `src/specforge/cli.py` — Added advisor and governance CLI commands while retaining existing commands.
-- `src/specforge/catalogs/advisor-candidates.v1.json` — Added canonical candidate catalog with dated provenance and explicit unknowns.
-- `docs/operations/sprint-004-delivery-evidence.md` — Recorded implementation evidence, limitations, risks and review boundary.
+- `docs/architecture/advisors-and-cost-governance.md` — Cambio incluido en el commit de remediación H004-01..H004-07
+- `docs/operations/sprint-004-delivery-evidence.md` — Cambio incluido en el commit de remediación H004-01..H004-07
+- `src/specforge/advisors.py` — Cambio incluido en el commit de remediación H004-01..H004-07
+- `src/specforge/catalogs/advisor-candidates.v1.json` — Cambio incluido en el commit de remediación H004-01..H004-07
+- `src/specforge/cli.py` — Cambio incluido en el commit de remediación H004-01..H004-07
+- `src/specforge/governance.py` — Cambio incluido en el commit de remediación H004-01..H004-07
+- `src/specforge/schemas/advisor-evaluation.schema.json` — Cambio incluido en el commit de remediación H004-01..H004-07
+- `src/specforge/schemas/ai-resource-plan.schema.json` — Cambio incluido en el commit de remediación H004-01..H004-07
+- `src/specforge/schemas/cicd-plan.schema.json` — Cambio incluido en el commit de remediación H004-01..H004-07
+- `starters/catalog/open-saas.yaml` — Cambio incluido en el commit de remediación H004-01..H004-07
+- `tests/fixtures/sprint-004/ai-bounded-plan.json` — Cambio incluido en el commit de remediación H004-01..H004-07
+- `tests/fixtures/sprint-004/cicd-shared-quota.json` — Cambio incluido en el commit de remediación H004-01..H004-07
+- `tests/fixtures/sprint-004/deployment-not-applicable.json` — Cambio incluido en el commit de remediación H004-01..H004-07
+- `tests/fixtures/sprint-004/fixture-a-stack.json` — Cambio incluido en el commit de remediación H004-01..H004-07
+- `tests/fixtures/sprint-004/fixture-b-stack.json` — Cambio incluido en el commit de remediación H004-01..H004-07
+- `tests/fixtures/sprint-004/fixture-c-stack.json` — Cambio incluido en el commit de remediación H004-01..H004-07
+- `tests/test_sprint004_advisors.py` — Cambio incluido en el commit de remediación H004-01..H004-07
 
 ## Blockers and pending work
 
-- No active implementation blockers recorded.
-- Independent architectural review and acceptance of PR #5. (owner: architect; phase: Sprint 004 independent review)
-- Fresh-environment package installation reproducibility remains unverified; no tools/dependencies were installed. (owner: architect; phase: Sprint 004 review / separately authorized packaging verification)
-- Cross-conversation ChatGPT recovery and empirical Codex/Claude parity remain unverified. (owner: architect; phase: continuity validation / Sprint 006)
-- Real GitHub Actions entitlement, shared usage and external enforcement remain unknown. (owner: Product Owner; phase: before any remote CI execution)
+- SPRINT-004-INDEPENDENT-ACCEPTANCE — Aceptación arquitectónica independiente de H004-01..H004-07 y CA-004-01..CA-004-10 pendiente. (owner: Architect / Independent Reviewer; recovery: Recuperar el contexto CACCP desde la rama y revisar el PR #5 en Draft.)
+- Revisión arquitectónica independiente de remediaciones y criterios CA-004 (owner: Architect / Independent Reviewer; phase: Aceptación de Sprint 004)
+- Instalación limpia en un entorno nuevo no ejecutada; wheel e importación fuera del checkout sí verificados (owner: Implementer; phase: Validación de empaquetado cuando exista entorno autorizado sin instalar dependencias adicionales)
 
 ## Constraints
 
-- Keep PR #5 in Draft; do not merge or close Sprint 004.
-- Do not start or plan Sprint 005.
-- Keep framework.yaml global implementation readiness blocked.
-- Use only feature/sprint-004-advisors-cost-governance in SalvadorAndrade/SpecForge.
-- Additional spend USD 0; no new dependency, service, infrastructure, workflow, MCP or provider API.
-- No external starter code download, installation or execution; no public package or license publication.
-- Recommendations, checkpoints and handoffs are not approvals, permissions or execution authorization.
+- No merge ni cierre de Sprint 004
+- No iniciar Sprint 005
+- Mantener framework.yaml implementation: blocked
+- Presupuesto adicional USD 0
+- No nuevos workflows, infraestructura, servicios ni dependencias
+- No modificar decisiones DC-001..DC-021
 
 ## Next action
 
-Architect: independently review the implementation and evidence in Draft PR #5; report acceptance or remediation findings without merging or closing Sprint 004.
+El arquitecto debe recuperar el checkpoint desde la rama autorizada, verificar el HEAD del PR #5 y revisar independientemente H004-01..H004-07 y CA-004-01..CA-004-10.
 
 ## Integrity and recovery
 

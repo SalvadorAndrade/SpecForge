@@ -1,0 +1,246 @@
+{
+  "acceptance_refs": [
+    "AC-004"
+  ],
+  "authorized_scope": [
+    "Corregir H004-01..H004-07",
+    "Actualizar contratos, pruebas y evidencia de Sprint 004",
+    "Publicar únicamente feature/sprint-004-advisors-cost-governance",
+    "Mantener el PR #5 en Draft para revisión independiente"
+  ],
+  "blockers": [
+    {
+      "id": "SPRINT-004-INDEPENDENT-ACCEPTANCE",
+      "owner": "Architect / Independent Reviewer",
+      "recovery": "Recuperar el contexto CACCP desde la rama y revisar el PR #5 en Draft.",
+      "summary": "Aceptación arquitectónica independiente de H004-01..H004-07 y CA-004-01..CA-004-10 pendiente."
+    }
+  ],
+  "changes": [
+    {
+      "path": "docs/architecture/advisors-and-cost-governance.md",
+      "summary": "Cambio incluido en el commit de remediación H004-01..H004-07"
+    },
+    {
+      "path": "docs/operations/sprint-004-delivery-evidence.md",
+      "summary": "Cambio incluido en el commit de remediación H004-01..H004-07"
+    },
+    {
+      "path": "src/specforge/advisors.py",
+      "summary": "Cambio incluido en el commit de remediación H004-01..H004-07"
+    },
+    {
+      "path": "src/specforge/catalogs/advisor-candidates.v1.json",
+      "summary": "Cambio incluido en el commit de remediación H004-01..H004-07"
+    },
+    {
+      "path": "src/specforge/cli.py",
+      "summary": "Cambio incluido en el commit de remediación H004-01..H004-07"
+    },
+    {
+      "path": "src/specforge/governance.py",
+      "summary": "Cambio incluido en el commit de remediación H004-01..H004-07"
+    },
+    {
+      "path": "src/specforge/schemas/advisor-evaluation.schema.json",
+      "summary": "Cambio incluido en el commit de remediación H004-01..H004-07"
+    },
+    {
+      "path": "src/specforge/schemas/ai-resource-plan.schema.json",
+      "summary": "Cambio incluido en el commit de remediación H004-01..H004-07"
+    },
+    {
+      "path": "src/specforge/schemas/cicd-plan.schema.json",
+      "summary": "Cambio incluido en el commit de remediación H004-01..H004-07"
+    },
+    {
+      "path": "starters/catalog/open-saas.yaml",
+      "summary": "Cambio incluido en el commit de remediación H004-01..H004-07"
+    },
+    {
+      "path": "tests/fixtures/sprint-004/ai-bounded-plan.json",
+      "summary": "Cambio incluido en el commit de remediación H004-01..H004-07"
+    },
+    {
+      "path": "tests/fixtures/sprint-004/cicd-shared-quota.json",
+      "summary": "Cambio incluido en el commit de remediación H004-01..H004-07"
+    },
+    {
+      "path": "tests/fixtures/sprint-004/deployment-not-applicable.json",
+      "summary": "Cambio incluido en el commit de remediación H004-01..H004-07"
+    },
+    {
+      "path": "tests/fixtures/sprint-004/fixture-a-stack.json",
+      "summary": "Cambio incluido en el commit de remediación H004-01..H004-07"
+    },
+    {
+      "path": "tests/fixtures/sprint-004/fixture-b-stack.json",
+      "summary": "Cambio incluido en el commit de remediación H004-01..H004-07"
+    },
+    {
+      "path": "tests/fixtures/sprint-004/fixture-c-stack.json",
+      "summary": "Cambio incluido en el commit de remediación H004-01..H004-07"
+    },
+    {
+      "path": "tests/test_sprint004_advisors.py",
+      "summary": "Cambio incluido en el commit de remediación H004-01..H004-07"
+    }
+  ],
+  "checkpoint_id": "chk-0e7bdd7fdc2e",
+  "constraints": [
+    "No merge ni cierre de Sprint 004",
+    "No iniciar Sprint 005",
+    "Mantener framework.yaml implementation: blocked",
+    "Presupuesto adicional USD 0",
+    "No nuevos workflows, infraestructura, servicios ni dependencias",
+    "No modificar decisiones DC-001..DC-021"
+  ],
+  "created_at": "2026-11-27T19:33:45Z",
+  "decision_refs": [
+    "DC-001",
+    "DC-002",
+    "DC-003",
+    "DC-004",
+    "DC-005",
+    "DC-006",
+    "DC-007",
+    "DC-008",
+    "DC-009",
+    "DC-010",
+    "DC-011",
+    "DC-012",
+    "DC-013",
+    "DC-014",
+    "DC-015",
+    "DC-016",
+    "DC-017",
+    "DC-018",
+    "DC-019",
+    "DC-020",
+    "DC-021"
+  ],
+  "evidence": [
+    {
+      "kind": "test",
+      "path": "docs/operations/sprint-004-delivery-evidence.md",
+      "result": "passed",
+      "summary": "Unittest completo: 144 aprobadas, 0 fallidas, 0 omitidas; conserva las 112 previas"
+    },
+    {
+      "kind": "command",
+      "path": "docs/operations/sprint-004-delivery-evidence.md",
+      "result": "passed",
+      "summary": "compileall, 13 esquemas Draft 2020-12 y 8 fixtures positivos validados"
+    },
+    {
+      "kind": "test",
+      "path": "docs/operations/sprint-004-delivery-evidence.md",
+      "result": "passed",
+      "summary": "Siete comandos CLI de Sprint 004 ejecutados con salidas JSON esperadas"
+    },
+    {
+      "kind": "test",
+      "path": "docs/operations/sprint-004-delivery-evidence.md",
+      "result": "passed",
+      "summary": "Wheel construido con setuptools existente; 35 recursos idénticos y CLI ejecutado fuera del checkout"
+    },
+    {
+      "kind": "command",
+      "path": "docs/operations/sprint-004-delivery-evidence.md",
+      "result": "passed",
+      "summary": "205 enlaces relativos en 79 documentos Markdown resuelven; escaneo de cambios sin secretos ni rutas personales; git diff --check aprobado"
+    },
+    {
+      "kind": "review",
+      "path": null,
+      "result": "pending",
+      "summary": "PR #5 abierto y Draft sobre la rama autorizada; aceptación arquitectónica independiente pendiente"
+    }
+  ],
+  "git": {
+    "branch": "feature/sprint-004-advisors-cost-governance",
+    "context_commit": "45ce627b216d5e2728f30e0006dada3faa56ada6",
+    "detached": false,
+    "unpersisted_paths": [],
+    "working_tree": "clean"
+  },
+  "next_action": "El arquitecto debe recuperar el checkpoint desde la rama autorizada, verificar el HEAD del PR #5 y revisar independientemente H004-01..H004-07 y CA-004-01..CA-004-10.",
+  "non_persisted_information": [],
+  "objective": "Resolver H004-01..H004-07 y entregar evidencia revisable de Sprint 004 en el PR #5 sin cerrar el sprint.",
+  "pending": [
+    {
+      "owner": "Architect / Independent Reviewer",
+      "phase": "Aceptación de Sprint 004",
+      "summary": "Revisión arquitectónica independiente de remediaciones y criterios CA-004"
+    },
+    {
+      "owner": "Implementer",
+      "phase": "Validación de empaquetado cuando exista entorno autorizado sin instalar dependencias adicionales",
+      "summary": "Instalación limpia en un entorno nuevo no ejecutada; wheel e importación fuera del checkout sí verificados"
+    }
+  ],
+  "persistence": {
+    "revision": 1,
+    "state": "local"
+  },
+  "project": {
+    "id": "specforge",
+    "repository_identity": "https://github.com/SalvadorAndrade/SpecForge.git"
+  },
+  "references": [
+    {
+      "path": "AGENTS.md",
+      "purpose": "Instrucciones de trabajo y recuperación CACCP",
+      "sha256": "3e5980ae896a2b201db968f8ebfbef8a3ae1a7ccb6596b20d4ac273670280ad9"
+    },
+    {
+      "path": "README.md",
+      "purpose": "Descripción y uso documentado del proyecto",
+      "sha256": "74ed57f427386454097f8618e2f6fb83bf41f800daf723a283935882e65feb08"
+    },
+    {
+      "path": "framework.yaml",
+      "purpose": "Estado global de readiness y roadmap",
+      "sha256": "e8c99e66c58b9a35ca1370e289a124592caf4a3107670eedf5f32d57e9629f30"
+    },
+    {
+      "path": "docs/architecture/adr/0001-approved-baseline.md",
+      "purpose": "Decisiones DC-001..DC-021",
+      "sha256": "c63b2ff109e4e64d51f94c177a83aad17a2c70ed3984672e5e90000673dbd2aa"
+    },
+    {
+      "path": "docs/planning/roadmap.md",
+      "purpose": "Estado de Sprint 004 y Sprint 005",
+      "sha256": "7c8f3c3f754ce96944d67c09946abfcc679f26f1a754be0ee8cc18b480c64265"
+    },
+    {
+      "path": "docs/planning/sprints/sprint-004.md",
+      "purpose": "Alcance, pesos y criterios originales del Sprint 004",
+      "sha256": "93300467e4a5d35fc047ea2f056c55f7869c096e819bcc82bf7c81a48e0382e1"
+    },
+    {
+      "path": "docs/operations/readiness-sprint-004.md",
+      "purpose": "Readiness manual específica del Sprint 004",
+      "sha256": "1a3a20103944d00734dbeed142e19fee02ee6af6b78fa84b800a9c8d467fc32e"
+    },
+    {
+      "path": "docs/architecture/advisors-and-cost-governance.md",
+      "purpose": "Contratos y políticas remediados H004",
+      "sha256": "5f3a988b326f774664e07399297e34a89d844149184e9de4213934e75b556740"
+    },
+    {
+      "path": "docs/operations/sprint-004-delivery-evidence.md",
+      "purpose": "Informe persistido de remediación y validaciones",
+      "sha256": "596fda8c4e234b64da55c7e4a09f5baa3191e830b312e5cb0393e70e09afe7d5"
+    }
+  ],
+  "schema_version": "1.0",
+  "session": {
+    "actor_role": "implementer",
+    "session_id": "codex-sprint-004-remediation-2026-11-27"
+  },
+  "sprint": {
+    "id": "S004",
+    "task_id": null
+  }
+}
