@@ -1,0 +1,71 @@
+{
+  "allowed_operations": [],
+  "authorized_scope": [
+    "Prepare the remediation for independent architecture review; the architect may inspect PR #4 and record findings for the Product Owner, without merge, Sprint 003 closure, or Sprint 004 work."
+  ],
+  "blockers": [],
+  "completed": [
+    "H003-01..H003-07 remediation and CA-003-01..CA-003-10 evidence are committed on feature/sprint-003-discovery-readiness.",
+    "Canonical CACCP-001..CACCP-012 and Codex, Claude Code and GitHub-only ChatGPT recovery procedures are documented.",
+    "PR #4 is open as Draft toward main; no merge or Sprint 003 closure was performed."
+  ],
+  "constraints": [
+    "No merge and no Sprint 003 closure.",
+    "No Sprint 004 implementation or planning before separate Product Owner authorization.",
+    "No new dependencies, services, workflows, infrastructure, MCP, public distribution or spend.",
+    "This handoff conveys no permissions; allowed_operations is empty."
+  ],
+  "created_at": "2026-11-27T04:08:10Z",
+  "evidence": [
+    {
+      "reference": "docs/planning/sprints/sprint-003.md",
+      "summary": "Sprint scope, unchanged weights, H003 remediation and CA-003 evidence matrix."
+    },
+    {
+      "reference": "context/protocols/continuity.md",
+      "summary": "Canonical continuity policy and recovery procedures."
+    },
+    {
+      "reference": "https://github.com/SalvadorAndrade/SpecForge/pull/4",
+      "summary": "Existing Draft pull request for independent review."
+    },
+    {
+      "reference": "tests/test_discovery_readiness.py",
+      "summary": "Full suite result: 80 passed, 0 failed, 0 skipped."
+    }
+  ],
+  "expires_at": null,
+  "git": {
+    "branch": "feature/sprint-003-discovery-readiness",
+    "context_commit": "8f611237076a0de29e203b353df941f9bae4e169"
+  },
+  "handoff_id": "hof-f83fb23d2dbe",
+  "integrity": {
+    "algorithm": "sha256",
+    "digest": "6191a5d22d7ede32a8a67a6e323310d297d3f35a1dd66ca85dde49541bf96d37"
+  },
+  "next_action": "Review PR #4 independently and return findings to the Product Owner; do not merge or close the sprint.",
+  "pending": [
+    "Second independent architecture review and any follow-up only within separately authorized scope.",
+    "Distinct-conversation ChatGPT recovery is not demonstrated; Codex/Claude empirical parity remains pending Sprint 006.",
+    "Sprint 004 must not begin before S003 review, acceptance and separate Product Owner authorization."
+  ],
+  "project": {
+    "id": "specforge",
+    "repository_identity": "https://github.com/SalvadorAndrade/SpecForge.git"
+  },
+  "recipient": {
+    "logical_id": "independent-reviewer",
+    "role": "architect"
+  },
+  "schema_version": "1.1",
+  "sender": {
+    "logical_id": "implementer-session",
+    "role": "implementer"
+  },
+  "source_checkpoint": {
+    "checkpoint_id": "chk-408a4a203159",
+    "sha256": "78fde716703aaabc3d92fb505c92ad9d560d89af496b853f18ed3221296cad23"
+  },
+  "task": "Independently review Sprint 003 H003-01..H003-07 remediation and CACCP evidence on PR #4."
+}
