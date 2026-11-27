@@ -2,7 +2,7 @@
 
 ## Estado y alcance
 
-La rama autorizada es `feature/sprint-004-advisors-cost-governance`, basada en `main` `7feaf3224172603ab931a03fe0e62187d6e98016`. El Product Owner autorizó el diseño, DC-015..DC-021, implementación local, commits, publicación de esta rama y un Draft PR. El [PR #5 está abierto como Draft](https://github.com/SalvadorAndrade/SpecForge/pull/5), con base `main`; su HEAD final se actualizará después de persistir el Context Engine. No se autorizó merge, cierre del sprint ni Sprint 005. El Sprint 004 sigue **activo**, con implementación local completa y aceptación arquitectónica independiente pendiente. `framework.yaml` conserva la readiness global `implementation: blocked`; Sprint 005 continúa `not_started`.
+La rama autorizada es `feature/sprint-004-advisors-cost-governance`, basada en `main` `7feaf3224172603ab931a03fe0e62187d6e98016`. El Product Owner autorizó el diseño, DC-015..DC-021, implementación local, commits, publicación de esta rama y un Draft PR. El [PR #5 está abierto como Draft](https://github.com/SalvadorAndrade/SpecForge/pull/5), con base `main`; el SHA final y los identificadores vigentes de Context Engine se conservan en su cuerpo. No se autorizó merge, cierre del sprint ni Sprint 005. El Sprint 004 sigue **activo**, con implementación local completa y aceptación arquitectónica independiente pendiente. `framework.yaml` conserva la readiness global `implementation: blocked`; Sprint 005 continúa `not_started`.
 
 La evaluación es local, determinista y de solo lectura. No toma decisiones finales, no cambia el manifiesto, no concede aprobaciones/permisos, no ejecuta infraestructura ni servicios. El presupuesto adicional autorizado y utilizado es **USD 0**.
 
@@ -106,7 +106,7 @@ Entorno local ya existente: Python `3.12.13`, `jsonschema==4.26.0`; no se instal
 | Secretos/rutas personales | Escaneo por token, clave privada, asignación de credenciales, rutas locales y nombres sensibles | Sin coincidencias en 42 archivos cambiados |
 | Workflows, infraestructura y dependencias | Inspección de archivos staged y `pyproject.toml` | No se agregaron workflows/infraestructura ni dependencias; Python/jsonschema existentes |
 
-El reporte final de continuidad y publicación, incluyendo URL/estado del Draft PR, SHA final, identificadores de checkpoint/handoff y resultados `restore`, `context-audit` y `handoff show`, se conservará en el cuerpo del Draft PR tras la verificación posterior a push. No se afirmará CA-004-10 satisfecho antes de esa comprobación.
+El cuerpo del Draft PR conserva el reporte final de continuidad y publicación: URL/estado, SHA final, identificadores de checkpoint/handoff, restore `READY`, context-audit `READY`, handoff `VALID`, hash del puntero y límites de verificación remota. Esta evidencia no constituye aceptación arquitectónica; CA-004-10 queda sujeto a revisión independiente.
 
 ## Trazabilidad global y pendientes
 
