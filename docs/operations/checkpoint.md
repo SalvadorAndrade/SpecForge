@@ -1,61 +1,67 @@
-# Checkpoint — S003 context persisted
+# Checkpoint — S004 context persisted
 
 This file is generated from the structured checkpoint; JSON is authoritative.
 
 ## Identity and Git
 
-- Checkpoint: `chk-dd244b10f8c7` (schema 1.0).
-- Created (UTC): `2026-11-27T16:29:59Z`.
+- Checkpoint: `chk-f00e3cf727df` (schema 1.0).
+- Created (UTC): `2026-11-27T16:47:29Z`.
 - Project: `specforge`; repository: `https://github.com/SalvadorAndrade/SpecForge.git`.
-- Branch: `main`; context commit: `2fc5922fc286077eda7dcfba7041a2d72f8fe0a4`.
+- Branch: `feature/sprint-004-advisors-cost-governance`; context commit: `415e54eb55e61075b754c9a46ee439c64309c97b`.
 - Working tree at capture: `clean`.
 - Commit containing this checkpoint is derived from Git after the artifact is committed; it is not embedded here.
 - Persistence: `local`; local revision `1`.
 
 ## Session and goal
 
-- Session: `sprint-003-final-closure-2026-11-27`; role: `implementer`.
-- Sprint/task: `S003` / `S003-10`.
-- Objective: Persist the completed Sprint 003 closure state on main after the authorized PR #4 squash merge and verified continuity procedure.
+- Session: `sprint-004-planning-2026-11-27`; role: `implementer`.
+- Sprint/task: `S004` / `S004-01`.
+- Objective: Implement local, deterministic, explainable stack, deployment, starter, CI/CD cost and AI resource advisors within the PO-authorized Sprint 004 scope.
 
 ## Authorized scope and references
 
-- Record final Sprint 003 closure evidence and publish it on main and PR #4.
-- Preserve global implementation readiness as blocked and leave Sprint 004 unstarted and unplanned.
-- Decisions: DC-001, DC-002, DC-003, DC-004, DC-005, DC-006, DC-007, DC-008, DC-009, DC-010, DC-011, DC-012, DC-013, DC-014.
-- Acceptance: AC-004, AC-008.
+- Implement and test Sprint 004 S004-01..S004-10 on feature/sprint-004-advisors-cost-governance.
+- Commit locally, publish only the authorized branch, and create a Draft PR to main.
+- Decisions: DC-001, DC-002, DC-003, DC-004, DC-005, DC-006, DC-007, DC-008, DC-009, DC-010, DC-011, DC-012, DC-013, DC-014, DC-015, DC-016, DC-017, DC-018, DC-019, DC-020, DC-021.
+- Acceptance: AC-001, AC-004, AC-007, AC-008.
 
 ## Evidence
 
-- [passed/artifact] PR #4 was authorized, marked Ready and squash-merged at 287f31a50fa88c4528dbc979af2bfb292fa062e1. (`docs/operations/sprint-003-delivery-evidence.md`)
-- [passed/test] All 83 local unittest regressions passed before merge; no dependency was installed and additional spend was USD 0. (`tests/test_discovery_readiness.py`)
-- [passed/test] Corrected synthetic squash fixture verified pre-squash READY/READY/VALID, direct Git non-ancestry, STALE/COMMIT_NOT_ANCESTOR after squash, unchanged historical artifacts and fresh main READY/READY/VALID. (`docs/operations/sprint-003-delivery-evidence.md`)
-- [passed/command] Post-merge feature checkpoint chk-784856bbacb4 returned STALE/COMMIT_NOT_ANCESTOR on main, as expected; its original commit object and the historical artifacts remain preserved. (`docs/operations/sprint-003-delivery-evidence.md`)
-- [informational/review] The Product Owner reported architectural acceptance of H003-01..H003-07 and CA-003-01..CA-003-09 at 95% on audited HEAD 301ab72ebfc8fff1c24ef3991d6047f59cffe4f5. (`docs/planning/sprints/sprint-003.md`)
+- [passed/command] Repository origin, owner account, clean synchronized main and checkpoint references verified during CACCP recovery. (`docs/operations/readiness-sprint-004.md`)
+- [passed/artifact] Sprint plan, task weights and scoped readiness recorded before implementation in commit 415e54eb55e61075b754c9a46ee439c64309c97b. (`docs/planning/sprints/sprint-004.md`)
+- [passed/artifact] Manual readiness passed for scoped Sprint 004 implementation while global implementation readiness remains blocked. (`docs/operations/readiness-sprint-004.md`)
 
 ## Changes and unpersisted information
 
-- `README.md` — Record Sprint 003 closed after PR #4 merge and post-merge continuity.
-- `framework.yaml` — Record Sprint 003 closed and accepted at 95%, while global implementation readiness remains blocked.
-- `docs/planning/roadmap.md` — Record Sprint 003 closure and keep Sprint 004 not started.
-- `docs/planning/sprints/sprint-003.md` — Record H003/CA acceptance provenance, CA-003-10 satisfaction and closed state.
+- `docs/planning/sprints/sprint-004.md` — Record the weighted task plan, scope and acceptance criteria.
+- `docs/operations/readiness-sprint-004.md` — Record scoped manual readiness and evidence.
+- `docs/architecture/adr/0001-approved-baseline.md` — Record PO-approved DC-015..DC-021 without changing DC-001..DC-014.
+- `framework.yaml` — Keep global readiness blocked and mark Sprint 004 active but implementation not started.
+- `docs/planning/roadmap.md` — Reflect authorized Sprint 004 and preserve Sprint 005 as not started.
+- `docs/architecture/module-contracts.md` — Correct Sprint 003 Discovery/Readiness lifecycle status.
+- `docs/specifications/traceability.md` — Record AC-004 acceptance limited to Sprint 003 delivered scope.
+- `docs/operations/sprint-003-delivery-evidence.md` — Clarify 95% pre-merge architectural acceptance versus final criteria completion.
+- Not persisted: This new checkpoint and pointer are local until committed and published on the authorized branch; remote recovery is not yet available.
 
 ## Blockers and pending work
 
 - No active implementation blockers recorded.
-- Cross-conversation ChatGPT recovery remains independently unverified; no claim of Codex/Claude parity before Sprint 006. (owner: architect/product_owner; phase: independent-continuity-validation)
-- Any Sprint 004 planning or authorization requires a separate future Product Owner decision; no Sprint 004 work is started by this closure. (owner: product_owner; phase: future-authorization)
+- Implement and validate contracts, catalogs and shared evaluation engine, then complete remaining weighted tasks. (owner: implementer; phase: Sprint 004)
+- Verify official candidate evidence; unknown facts remain UNKNOWN; do not execute or install third-party code. (owner: implementer; phase: Sprint 004)
+- Independent architectural review and acceptance remain pending; do not merge or close this sprint. (owner: architect; phase: Sprint 004 review)
+- Cross-conversation ChatGPT recovery remains unverified; Codex/Claude empirical parity remains pending. (owner: architect; phase: continuity validation / Sprint 006)
 
 ## Constraints
 
-- Keep global implementation readiness blocked.
-- Do not start or plan Sprint 004 in this closure.
-- DC-001..DC-014 and CACCP-001..CACCP-012 remain unchanged.
-- No functional code change, dependency, infrastructure, workflow, MCP or additional spend.
+- Keep framework.yaml readiness.implementation blocked.
+- Do not modify main, merge, close Sprint 004 or begin Sprint 005.
+- Do not add dependencies, services, infrastructure, workflows, MCP, external APIs, or costs.
+- Keep advisor evaluation local and read-only; do not install/download/run third-party code.
+- Do not alter historical checkpoints or handoffs; use Context Engine for new context artifacts.
 
 ## Next action
 
-Stop after publishing and verifying the closed Sprint 003 context; await any separate Product Owner instruction.
+Begin S004-01: inspect and define canonical versioned contracts and catalogs, preserving explicit UNKNOWN values and provenance.
 
 ## Integrity and recovery
 

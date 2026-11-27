@@ -1,0 +1,197 @@
+{
+  "acceptance_refs": [
+    "AC-001",
+    "AC-004",
+    "AC-007",
+    "AC-008"
+  ],
+  "authorized_scope": [
+    "Implement and test Sprint 004 S004-01..S004-10 on feature/sprint-004-advisors-cost-governance.",
+    "Commit locally, publish only the authorized branch, and create a Draft PR to main."
+  ],
+  "blockers": [],
+  "changes": [
+    {
+      "path": "docs/planning/sprints/sprint-004.md",
+      "summary": "Record the weighted task plan, scope and acceptance criteria."
+    },
+    {
+      "path": "docs/operations/readiness-sprint-004.md",
+      "summary": "Record scoped manual readiness and evidence."
+    },
+    {
+      "path": "docs/architecture/adr/0001-approved-baseline.md",
+      "summary": "Record PO-approved DC-015..DC-021 without changing DC-001..DC-014."
+    },
+    {
+      "path": "framework.yaml",
+      "summary": "Keep global readiness blocked and mark Sprint 004 active but implementation not started."
+    },
+    {
+      "path": "docs/planning/roadmap.md",
+      "summary": "Reflect authorized Sprint 004 and preserve Sprint 005 as not started."
+    },
+    {
+      "path": "docs/architecture/module-contracts.md",
+      "summary": "Correct Sprint 003 Discovery/Readiness lifecycle status."
+    },
+    {
+      "path": "docs/specifications/traceability.md",
+      "summary": "Record AC-004 acceptance limited to Sprint 003 delivered scope."
+    },
+    {
+      "path": "docs/operations/sprint-003-delivery-evidence.md",
+      "summary": "Clarify 95% pre-merge architectural acceptance versus final criteria completion."
+    }
+  ],
+  "checkpoint_id": "chk-f00e3cf727df",
+  "constraints": [
+    "Keep framework.yaml readiness.implementation blocked.",
+    "Do not modify main, merge, close Sprint 004 or begin Sprint 005.",
+    "Do not add dependencies, services, infrastructure, workflows, MCP, external APIs, or costs.",
+    "Keep advisor evaluation local and read-only; do not install/download/run third-party code.",
+    "Do not alter historical checkpoints or handoffs; use Context Engine for new context artifacts."
+  ],
+  "created_at": "2026-11-27T16:47:29Z",
+  "decision_refs": [
+    "DC-001",
+    "DC-002",
+    "DC-003",
+    "DC-004",
+    "DC-005",
+    "DC-006",
+    "DC-007",
+    "DC-008",
+    "DC-009",
+    "DC-010",
+    "DC-011",
+    "DC-012",
+    "DC-013",
+    "DC-014",
+    "DC-015",
+    "DC-016",
+    "DC-017",
+    "DC-018",
+    "DC-019",
+    "DC-020",
+    "DC-021"
+  ],
+  "evidence": [
+    {
+      "kind": "command",
+      "path": "docs/operations/readiness-sprint-004.md",
+      "result": "passed",
+      "summary": "Repository origin, owner account, clean synchronized main and checkpoint references verified during CACCP recovery."
+    },
+    {
+      "kind": "artifact",
+      "path": "docs/planning/sprints/sprint-004.md",
+      "result": "passed",
+      "summary": "Sprint plan, task weights and scoped readiness recorded before implementation in commit 415e54eb55e61075b754c9a46ee439c64309c97b."
+    },
+    {
+      "kind": "artifact",
+      "path": "docs/operations/readiness-sprint-004.md",
+      "result": "passed",
+      "summary": "Manual readiness passed for scoped Sprint 004 implementation while global implementation readiness remains blocked."
+    }
+  ],
+  "git": {
+    "branch": "feature/sprint-004-advisors-cost-governance",
+    "context_commit": "415e54eb55e61075b754c9a46ee439c64309c97b",
+    "detached": false,
+    "unpersisted_paths": [],
+    "working_tree": "clean"
+  },
+  "next_action": "Begin S004-01: inspect and define canonical versioned contracts and catalogs, preserving explicit UNKNOWN values and provenance.",
+  "non_persisted_information": [
+    "This new checkpoint and pointer are local until committed and published on the authorized branch; remote recovery is not yet available."
+  ],
+  "objective": "Implement local, deterministic, explainable stack, deployment, starter, CI/CD cost and AI resource advisors within the PO-authorized Sprint 004 scope.",
+  "pending": [
+    {
+      "owner": "implementer",
+      "phase": "Sprint 004",
+      "summary": "Implement and validate contracts, catalogs and shared evaluation engine, then complete remaining weighted tasks."
+    },
+    {
+      "owner": "implementer",
+      "phase": "Sprint 004",
+      "summary": "Verify official candidate evidence; unknown facts remain UNKNOWN; do not execute or install third-party code."
+    },
+    {
+      "owner": "architect",
+      "phase": "Sprint 004 review",
+      "summary": "Independent architectural review and acceptance remain pending; do not merge or close this sprint."
+    },
+    {
+      "owner": "architect",
+      "phase": "continuity validation / Sprint 006",
+      "summary": "Cross-conversation ChatGPT recovery remains unverified; Codex/Claude empirical parity remains pending."
+    }
+  ],
+  "persistence": {
+    "revision": 1,
+    "state": "local"
+  },
+  "project": {
+    "id": "specforge",
+    "repository_identity": "https://github.com/SalvadorAndrade/SpecForge.git"
+  },
+  "references": [
+    {
+      "path": "docs/planning/sprints/sprint-004.md",
+      "purpose": "Sprint 004 plan and weights",
+      "sha256": "8efb75560862317d00d6e0aea3e7563f129bb4ec162fbb51bd91888e217d7d6d"
+    },
+    {
+      "path": "docs/operations/readiness-sprint-004.md",
+      "purpose": "Scoped manual readiness",
+      "sha256": "b85e83b2a25864e9d3066a45adba9fcda06ab3879e5721a53c7019ced882bc4c"
+    },
+    {
+      "path": "docs/architecture/adr/0001-approved-baseline.md",
+      "purpose": "Approved decisions DC-001..DC-021",
+      "sha256": "c63b2ff109e4e64d51f94c177a83aad17a2c70ed3984672e5e90000673dbd2aa"
+    },
+    {
+      "path": "framework.yaml",
+      "purpose": "Sprint and global readiness state",
+      "sha256": "2f037cb5a3391052bd3ea1e64b676d244c79e491919c1423d28f7746cb5a4518"
+    },
+    {
+      "path": "docs/planning/roadmap.md",
+      "purpose": "Roadmap state",
+      "sha256": "640b809ba5caadf2cabd5a6f38f63d5948929a2b181cf091582a3e6e32ac6f23"
+    },
+    {
+      "path": "docs/architecture/module-contracts.md",
+      "purpose": "Module contract status",
+      "sha256": "2db8ae6d2887cbe425c65fee87f945ce9ca689d0ef76e5f6556e01fc8970b464"
+    },
+    {
+      "path": "docs/specifications/traceability.md",
+      "purpose": "Acceptance traceability",
+      "sha256": "2db305b153bb53e60773bd14e074193983e6e7658e2335264ee82438d2da906e"
+    },
+    {
+      "path": "docs/operations/sprint-003-delivery-evidence.md",
+      "purpose": "Sprint 003 closure clarification",
+      "sha256": "31f95737c51a661d2236f6111846ebeea8143a5517fd0846e32296b9e4e9ab5c"
+    },
+    {
+      "path": "context/protocols/continuity.md",
+      "purpose": "Canonical CACCP-001..012",
+      "sha256": "93949bcdd8f4a723181c55f9701fdf9f09c4828858f663a5320f43310ddd4601"
+    }
+  ],
+  "schema_version": "1.0",
+  "session": {
+    "actor_role": "implementer",
+    "session_id": "sprint-004-planning-2026-11-27"
+  },
+  "sprint": {
+    "id": "S004",
+    "task_id": "S004-01"
+  }
+}
