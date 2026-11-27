@@ -4,64 +4,65 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 
 ## Identity and Git
 
-- Checkpoint: `chk-795c873533ed` (schema 1.0).
-- Created (UTC): `2026-11-27T16:48:27Z`.
+- Checkpoint: `chk-8e650cd06621` (schema 1.0).
+- Created (UTC): `2026-11-27T18:01:58Z`.
 - Project: `specforge`; repository: `https://github.com/SalvadorAndrade/SpecForge.git`.
-- Branch: `feature/sprint-004-advisors-cost-governance`; context commit: `ac52cce789306eeccc5c0d869a112fb9b50b4796`.
+- Branch: `feature/sprint-004-advisors-cost-governance`; context commit: `e01545980bd81bcbb2e8e05c3999ed04ec45e51c`.
 - Working tree at capture: `clean`.
 - Commit containing this checkpoint is derived from Git after the artifact is committed; it is not embedded here.
 - Persistence: `local`; local revision `1`.
 
 ## Session and goal
 
-- Session: `sprint-004-planning-2026-11-27`; role: `implementer`.
-- Sprint/task: `S004` / `S004-01`.
-- Objective: Implement local, deterministic, explainable stack, deployment, starter, CI/CD cost and AI resource advisors within the PO-authorized Sprint 004 scope.
+- Session: `sprint-004-delivery-2026-11-27`; role: `implementer`.
+- Sprint/task: `S004` / `S004-10`.
+- Objective: Deliver and preserve verified Sprint 004 advisor, starter, CI/CD and AI planning implementation for independent architectural review.
 
 ## Authorized scope and references
 
-- Implement and test Sprint 004 S004-01..S004-10 on feature/sprint-004-advisors-cost-governance.
-- Commit locally, publish only the authorized branch, and create a Draft PR to main.
+- Review Sprint 004 implementation and evidence in PR #5 independently.
+- Persist this checkpoint and a provider-neutral handoff on the authorized feature branch.
+- Maintain PR #5 as Draft and update its evidence description.
+- Do not merge, close Sprint 004 or begin Sprint 005.
 - Decisions: DC-001, DC-002, DC-003, DC-004, DC-005, DC-006, DC-007, DC-008, DC-009, DC-010, DC-011, DC-012, DC-013, DC-014, DC-015, DC-016, DC-017, DC-018, DC-019, DC-020, DC-021.
-- Acceptance: AC-001, AC-004, AC-007, AC-008.
+- Acceptance: AC-001, AC-002, AC-003, AC-004, AC-007, AC-008.
 
 ## Evidence
 
-- [passed/command] Repository identity, SalvadorAndrade account, clean synchronized main and current checkpoint references verified during CACCP recovery. (`docs/operations/readiness-sprint-004.md`)
-- [passed/artifact] Sprint plan and weighted tasks recorded before implementation in planning commit 415e54eb55e61075b754c9a46ee439c64309c97b. (`docs/planning/sprints/sprint-004.md`)
-- [passed/artifact] Scoped Sprint 004 manual readiness passed; global implementation readiness remains blocked. (`docs/operations/readiness-sprint-004.md`)
-- [informational/command] An earlier transition checkpoint reported NEEDS_REVIEW because its seed declared transient unpersisted information; this checkpoint supersedes it without editing its historical artifact. (`docs/operations/checkpoint.md`)
+- [passed/test] Full unittest suite passed: 112 tests, 0 failures, 0 skips. (`docs/operations/sprint-004-delivery-evidence.md`)
+- [passed/command] compileall, Draft 2020-12 schemas, valid fixtures and canonical catalog validation passed. (`docs/operations/sprint-004-delivery-evidence.md`)
+- [passed/command] CLI commands, relative links, diff check, secret/personal path scan and dependency/workflow boundary checked. (`docs/operations/sprint-004-delivery-evidence.md`)
+- [passed/artifact] GitHub PR #5 is open as Draft, base main, on the authorized private repository branch. (`docs/operations/sprint-004-delivery-evidence.md`)
 
 ## Changes and unpersisted information
 
-- `docs/planning/sprints/sprint-004.md` — Record weighted plan and acceptance criteria.
-- `docs/operations/readiness-sprint-004.md` — Record manual scoped readiness.
-- `docs/architecture/adr/0001-approved-baseline.md` — Record PO-approved DC-015..DC-021.
-- `framework.yaml` — Keep global readiness blocked; S004 active, implementation not started.
-- `docs/planning/roadmap.md` — Record active authorized S004 and S005 not started.
-- `docs/architecture/module-contracts.md` — Correct Sprint 003 lifecycle status.
-- `docs/specifications/traceability.md` — Record AC-004 acceptance boundary.
-- `docs/operations/sprint-003-delivery-evidence.md` — Clarify S003 acceptance/completion.
+- `src/specforge/advisors.py` — Added deterministic local multi-criteria advisor evaluation.
+- `src/specforge/governance.py` — Added CI/CD estimate/audit and bounded AI planning.
+- `src/specforge/cli.py` — Added advisor and governance CLI commands while retaining existing commands.
+- `src/specforge/catalogs/advisor-candidates.v1.json` — Added canonical candidate catalog with dated provenance and explicit unknowns.
+- `docs/operations/sprint-004-delivery-evidence.md` — Recorded S004 implementation evidence, acceptance boundaries, risks and pending review.
 
 ## Blockers and pending work
 
 - No active implementation blockers recorded.
-- Implement and validate S004-01..10; implementation has not yet begun. (owner: implementer; phase: Sprint 004)
-- Verify official catalog evidence; unknown values remain UNKNOWN; do not execute/install third-party code. (owner: implementer; phase: Sprint 004)
-- Independent architectural review; no merge or sprint closure. (owner: architect; phase: Sprint 004 review)
-- Cross-conversation ChatGPT recovery and empirical Codex/Claude parity remain unverified. (owner: architect; phase: continuity validation / Sprint 006)
+- Independent architectural review and acceptance of the Sprint 004 PR evidence. (owner: architect; phase: Sprint 004 independent review)
+- Cross-conversation ChatGPT context recovery remains unverified. (owner: architect; phase: continuity validation)
+- Empirical Codex/Claude parity remains unverified. (owner: architect; phase: Sprint 006)
+- Real GitHub Actions entitlement, shared usage and external enforcement were not inspected or demonstrated. (owner: Product Owner; phase: before any remote CI execution)
 
 ## Constraints
 
-- Keep framework.yaml readiness.implementation blocked.
-- Do not modify main, merge, close S004 or begin S005.
-- No additional dependencies, services, infrastructure, workflows, MCP, APIs or spend.
-- Evaluation local and read-only; do not download, install or execute third-party code.
-- Historical checkpoints/handoffs are immutable; persist context through Context Engine.
+- Keep PR #5 in Draft; do not merge or close Sprint 004.
+- Do not start or plan Sprint 005.
+- Keep framework.yaml global implementation readiness blocked.
+- Use only feature/sprint-004-advisors-cost-governance in SalvadorAndrade/SpecForge.
+- Additional spend USD 0; no new dependency, service, infrastructure, workflow, MCP or provider API.
+- No starter code download, installation or execution; no public package or license publication.
+- Recommendations are not approvals, readiness results, permissions or execution authorization.
 
 ## Next action
 
-Begin S004-01: define the canonical versioned advisor contracts and catalogs with explicit provenance and UNKNOWN values.
+Architect: independently review the implementation and evidence in Draft PR #5; report acceptance or remediation findings without merging or closing Sprint 004.
 
 ## Integrity and recovery
 
