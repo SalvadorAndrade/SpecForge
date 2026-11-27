@@ -2,7 +2,7 @@
 
 AI-native, spec-driven software engineering framework for reusable project initialization with Claude Code and Codex.
 
-**Status:** private, pre-alpha. Sprint 002 is closed after the authorized squash merge of PR #3 and successful post-merge context recovery on `main`. Sprint 003 Discovery and G0/G1/G2 Readiness work is active under the Product Owner's separate authorization; global implementation readiness remains blocked. Sprint 003 is not closed, and Sprint 004 has not started.
+**Status:** private, pre-alpha. Sprint 002 is closed after the authorized squash merge of PR #3 and successful post-merge context recovery on `main`. Sprint 003 Discovery and G0/G1/G2 Readiness is active; H003-01..H003-07 remediation is submitted in Draft PR #4, with independent acceptance pending. Global implementation readiness remains blocked. Sprint 003 is not closed, and Sprint 004 has not started.
 
 ## Purpose and audience
 For solo developers, founders, architects and small teams who want repeatable, cost-aware development without rebuilding authentication, deployment, documentation or agent workflows for every product. Supports SaaS, internal systems, websites, APIs, mobile apps and libraries; no mandatory language or cloud provider.

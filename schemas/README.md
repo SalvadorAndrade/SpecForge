@@ -1,3 +1,5 @@
-# Schema proposals
+# Schema contracts
 
 Project Manifest v1.0.0: [JSON Schema 2020-12](project-manifest.schema.json) is the sole tracked canonical schema. The SpecForge checkout CLI loads it from the repository root. Setuptools copies that same source file into the wheel at `share/specforge/schemas/` for local installations used from another project; no second maintained schema exists. Human-readable contract: [here](../docs/architecture/project-manifest.md); synthetic fixtures: `../examples/manifests/`. Sprint 003 adds structural and semantic validation using `jsonschema` 4.26.0; URI syntax is asserted by a registered standard-library checker. Discovery, approval and readiness-profile schemas are packaged under `src/specforge/schemas/`. Unknown properties and unknown schema formats fail closed. A structurally valid manifest does not establish readiness or authorization.
+
+The [acceptance catalog](../src/specforge/schemas/acceptance-catalog.schema.json) is a minimal project-owned reference contract for G2. It resolves exact criterion IDs, project identity, applicability and digest-bound evidence; it does not evaluate criterion satisfaction or replace Spec Engine (Sprint 005).

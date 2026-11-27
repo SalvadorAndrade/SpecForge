@@ -3,28 +3,90 @@
 from __future__ import annotations
 
 from datetime import datetime, timezone
+import hashlib
 from pathlib import Path
 import sys
 from typing import Any
 
+from specforge.acceptance import validate_acceptance_catalog
 from specforge.approvals import validate_approval
 from specforge.contracts import packaged_schema, validate
 from specforge.context.audit import restore_context
-from specforge.context.common import ContextError, safe_repo_path, valid_date_time
+from specforge.context.common import ContextError, canonical_json, safe_repo_path, valid_date_time
 from specforge.discovery import analyze_discovery
+from specforge.git.inspector import GitInspectionError, GitInspector, GitSnapshot
 from specforge.manifest import validate_manifest
 from specforge.references import validate_references
 
 
 IMPLEMENTED_GATES = {"G0", "G1", "G2"}
+POLICY_ID = "specforge-core-readiness-minimums"
+POLICY_VERSION = "1.0.0"
 _DIMENSIONS = {
     "project_type": "type",
     "maturity": "maturity",
     "risk_classification": "risk_classification",
 }
 
+_ACTIVITY_MINIMUMS: dict[str, dict[str, Any]] = {
+    "discovery": {
+        "required_discovery_fields": ["project.id", "project.name", "project.type", "project.risk_classification", "project.problem", "success_criteria"],
+        "require_context": False, "require_evidence": False, "require_stack": False,
+        "require_deployment": False, "require_starter": False, "require_authorization": False,
+        "require_acceptance": False,
+    },
+    "local_read": {
+        "required_discovery_fields": ["project.id", "project.type", "project.risk_classification"],
+        "require_context": False, "require_evidence": False, "require_stack": False,
+        "require_deployment": False, "require_starter": False, "require_authorization": False,
+        "require_acceptance": False,
+    },
+    "implementation": {
+        "required_discovery_fields": ["project.id", "project.objective", "project.type", "project.risk_classification", "scope.mvp", "scope.exclusions", "success_criteria"],
+        "require_context": True, "require_evidence": True, "require_stack": True,
+        "require_deployment": False, "require_starter": False, "require_authorization": True,
+        "require_acceptance": True,
+    },
+    "initialize": {
+        "required_discovery_fields": ["project.id", "project.name", "project.objective", "project.type", "project.risk_classification", "scope.mvp", "scope.exclusions", "success_criteria"],
+        "require_context": True, "require_evidence": True, "require_stack": True,
+        "require_deployment": False, "require_starter": True, "require_authorization": True,
+        "require_acceptance": True,
+    },
+    "deploy": {
+        "required_discovery_fields": ["project.id", "project.type", "project.risk_classification", "project.visibility", "success_criteria"],
+        "require_context": True, "require_evidence": True, "require_stack": False,
+        "require_deployment": True, "require_starter": False, "require_authorization": True,
+        "require_acceptance": True,
+    },
+    "publish": {
+        "required_discovery_fields": ["project.id", "project.type", "project.risk_classification", "project.visibility", "success_criteria"],
+        "require_context": True, "require_evidence": True, "require_stack": False,
+        "require_deployment": False, "require_starter": False, "require_authorization": True,
+        "require_acceptance": True,
+    },
+    "merge": {
+        "required_discovery_fields": ["project.id", "project.type", "project.risk_classification", "success_criteria"],
+        "require_context": True, "require_evidence": True, "require_stack": False,
+        "require_deployment": False, "require_starter": False, "require_authorization": True,
+        "require_acceptance": True,
+    },
+}
+_EXTERNAL_ACTIVITIES = {"deploy", "publish", "merge"}
+_IMPLEMENTATION_ACTIVITIES = {"implementation", "initialize"}
+_SENSITIVE_ACTIVITIES = _EXTERNAL_ACTIVITIES | _IMPLEMENTATION_ACTIVITIES
 
-def _check(identifier: str, gate: str, status: str, reason: str, *, applicable: bool = True, evidence: list[str] | None = None, owner: str = "implementer") -> dict[str, Any]:
+
+def _check(
+    identifier: str,
+    gate: str,
+    status: str,
+    reason: str,
+    *,
+    applicable: bool = True,
+    evidence: list[str] | None = None,
+    owner: str = "implementer",
+) -> dict[str, Any]:
     return {
         "id": identifier,
         "gate": gate,
@@ -60,6 +122,72 @@ def _validate_profile(profile: Any) -> list[str]:
     return validate(packaged_schema("readiness-profile.schema.json"), profile)
 
 
+def _effective_controls(profile: dict[str, Any]) -> dict[str, Any]:
+    activity = profile["activity"]
+    minimum = _ACTIVITY_MINIMUMS[activity]
+    risk_floor = profile["risk_classification"] in {"high", "critical"} and activity != "discovery"
+    required_fields = list(dict.fromkeys([*minimum["required_discovery_fields"], *profile["required_discovery_fields"]]))
+    require_context = bool(minimum["require_context"] or profile["require_context"] or risk_floor)
+    require_evidence = bool(minimum["require_evidence"] or profile["require_evidence"] or risk_floor)
+    require_stack = bool(minimum["require_stack"] or (profile["require_stack"] and activity not in {"discovery", "local_read"}))
+    deployment_applicable = activity == "deploy"
+    starter_applicable = activity == "initialize"
+    require_deployment = deployment_applicable
+    require_starter = starter_applicable
+    required_acceptance = bool(minimum["require_acceptance"] or risk_floor or profile.get("required_acceptance_refs"))
+    minimum_report = {
+        "required_discovery_fields": minimum["required_discovery_fields"],
+        "require_context": bool(minimum["require_context"] or risk_floor),
+        "require_evidence": bool(minimum["require_evidence"] or risk_floor),
+        "require_stack": bool(minimum["require_stack"]),
+        "require_deployment": bool(minimum["require_deployment"]),
+        "require_starter": bool(minimum["require_starter"]),
+        "require_authorization": bool(minimum["require_authorization"]),
+        "require_acceptance": bool(minimum["require_acceptance"] or risk_floor),
+    }
+    profile_additions = {
+        "required_discovery_fields": profile["required_discovery_fields"],
+        "require_context": bool(profile["require_context"] and not minimum_report["require_context"]),
+        "require_evidence": bool(profile["require_evidence"] and not minimum_report["require_evidence"]),
+        "require_stack": bool(profile["require_stack"] and not minimum_report["require_stack"] and activity not in {"discovery", "local_read"}),
+        "required_acceptance_refs": profile.get("required_acceptance_refs", []),
+    }
+    conditional = {
+        "deployment": {"applies_when": ["deploy"], "required": require_deployment},
+        "starter": {"applies_when": ["initialize"], "required": require_starter},
+        "scope_authorization": {"applies_when": sorted(_SENSITIVE_ACTIVITIES), "required": activity in _SENSITIVE_ACTIVITIES},
+        "effective_platform_permission_review": {"applies_when": sorted(_EXTERNAL_ACTIVITIES), "required": activity in _EXTERNAL_ACTIVITIES},
+        "high_critical_risk": {"applies_when": ["high", "critical"], "context_and_evidence_required": risk_floor},
+    }
+    not_applicable = []
+    if not deployment_applicable:
+        not_applicable.append("deployment")
+    if not starter_applicable:
+        not_applicable.append("starter")
+    if activity in {"discovery", "local_read"}:
+        not_applicable.append("approved_stack")
+    return {
+        "activity": activity,
+        "risk_classification": profile["risk_classification"],
+        "required_discovery_fields": required_fields,
+        "require_context": require_context,
+        "require_evidence": require_evidence,
+        "require_stack": require_stack,
+        "require_deployment": require_deployment,
+        "require_starter": require_starter,
+        "require_authorization": bool(minimum["require_authorization"]),
+        "require_acceptance": required_acceptance,
+        "required_acceptance_refs": profile.get("required_acceptance_refs", []),
+        "minimum_python": max((3, 12), tuple(int(part) for part in profile["minimum_python"].split("."))),
+        "policy_categories": {
+            "minimum_mandatory": minimum_report,
+            "profile_additions": profile_additions,
+            "conditional": conditional,
+            "not_applicable": sorted(set(not_applicable)),
+        },
+    }
+
+
 def _profile_selector_checks(profile: dict[str, Any], project: dict[str, Any] | None, gate: str) -> list[dict[str, Any]]:
     if project is None:
         return [_check(f"{gate}-PROJECT-DIMENSIONS", gate, "FAIL", "project type, maturity and risk are unavailable")]
@@ -72,14 +200,15 @@ def _profile_selector_checks(profile: dict[str, Any], project: dict[str, Any] | 
     return result
 
 
-def _discovery_gate(root: Path, discovery: Any, profile: dict[str, Any], as_of: str | None = None) -> dict[str, Any]:
-    report = analyze_discovery(discovery, profile.get("required_discovery_fields") or None)
+def _discovery_gate(root: Path, discovery: Any, profile: dict[str, Any], controls: dict[str, Any], as_of: str) -> dict[str, Any]:
+    report = analyze_discovery(discovery, controls["required_discovery_fields"])
     checks = []
     if report["status"] == "INVALID":
-        checks.append(_check("G0-DISCOVERY-SCHEMA", "G0", "FAIL", "Discovery brief does not satisfy its schema", evidence=report["errors"]))
+        checks.append(_check("G0-DISCOVERY-SCHEMA", "G0", "FAIL", "Discovery brief does not satisfy Draft 2020-12 schema", evidence=report["errors"]))
         return _result("G0", checks, details={"discovery": report})
     checks.append(_check("G0-DISCOVERY-SCHEMA", "G0", "PASS", "Discovery brief satisfies Draft 2020-12 schema", evidence=["discovery-brief.schema.json"]))
-    checks.extend(_profile_selector_checks(profile, discovery.get("project"), "G0"))
+    project = discovery.get("project") if isinstance(discovery, dict) else None
+    checks.extend(_profile_selector_checks(profile, project, "G0"))
     for field in report["missing"]:
         checks.append(_check("G0-REQUIRED-" + field.upper().replace(".", "-"), "G0", "FAIL", f"required discovery field {field} is missing or empty", evidence=[field]))
     for item in report["questions"]:
@@ -89,7 +218,10 @@ def _discovery_gate(root: Path, discovery: Any, profile: dict[str, Any], as_of: 
             checks.append(_check("G0-OPTIONAL-" + item["field"].upper().replace(".", "-"), "G0", "NOT_APPLICABLE", item["question"], applicable=False, evidence=[item["field"]]))
     for decision in discovery.get("decision_register", []):
         evidence_reference = decision.get("evidence_reference")
-        if decision["status"] in {"approved", "not_applicable"} and evidence_reference:
+        if decision["status"] in {"approved", "not_applicable"}:
+            if not evidence_reference:
+                checks.append(_check("G0-DECISION-EVIDENCE-" + decision["id"].upper(), "G0", "FAIL", "approved or not-applicable decisions require a resolvable evidence reference", evidence=[decision["id"]]))
+                continue
             try:
                 safe_repo_path(root, evidence_reference, must_exist=True)
                 state, reason = "PASS", "decision evidence reference resolves inside the authorized repository"
@@ -110,11 +242,20 @@ def _discovery_gate(root: Path, discovery: Any, profile: dict[str, Any], as_of: 
     for conflict in report["contradictions"]:
         checks.append(_check("G0-CONTRADICTION-" + conflict["id"].upper(), "G0", "FAIL", conflict["description"], evidence=[conflict["id"]]))
     if not report["missing"] and not report["contradictions"]:
-        checks.append(_check("G0-REQUIRED-INPUTS", "G0", "PASS", "all profile-required discovery fields are represented", evidence=[profile["profile_id"]]))
+        checks.append(_check("G0-REQUIRED-INPUTS", "G0", "PASS", "activity minimums and profile-required Discovery fields are represented", evidence=[profile["profile_id"]]))
     return _result("G0", checks, details={"discovery": report, "profile_id": profile["profile_id"]})
 
 
-def _manifest_gate(root: Path, manifest: Any, discovery: Any, profile: dict[str, Any], as_of: str | None = None) -> dict[str, Any]:
+def _manifest_gate(
+    root: Path,
+    manifest: Any,
+    discovery: Any,
+    profile: dict[str, Any],
+    controls: dict[str, Any],
+    as_of: str,
+    inspector: GitInspector,
+    snapshot: GitSnapshot,
+) -> dict[str, Any]:
     checks: list[dict[str, Any]] = []
     if manifest is None:
         return _result("G1", [_check("G1-MANIFEST", "G1", "FAIL", "a project manifest is required")])
@@ -122,14 +263,14 @@ def _manifest_gate(root: Path, manifest: Any, discovery: Any, profile: dict[str,
     if report["status"] != "VALID":
         checks.append(_check("G1-MANIFEST-VALID", "G1", "FAIL", "manifest structural or semantic validation failed", evidence=report.get("errors", []) + report.get("semantic_errors", [])))
         return _result("G1", checks, details={"manifest": report})
-    checks.append(_check("G1-MANIFEST-VALID", "G1", "PASS", "canonical manifest schema and semantic references are valid", evidence=[report["schema"]]))
+    checks.append(_check("G1-MANIFEST-VALID", "G1", "PASS", "trusted SpecForge Project Manifest schema and semantic references are valid", evidence=[report["schema"], report.get("schema_sha256", "")]))
     project = manifest["project"]
     checks.extend(_profile_selector_checks(profile, project, "G1"))
     if project["state"] in {"blocked", "archived"}:
         checks.append(_check("G1-PROJECT-STATE", "G1", "FAIL", f"project state {project['state']} does not permit readiness for this work", evidence=["manifest.project.state"]))
     else:
         checks.append(_check("G1-PROJECT-STATE", "G1", "PASS", f"project state {project['state']} can be evaluated against activity-specific gates", evidence=["manifest.project.state"]))
-    if discovery is None or not isinstance(discovery, dict):
+    if not isinstance(discovery, dict):
         checks.append(_check("G1-DISCOVERY-CONSISTENCY", "G1", "FAIL", "Discovery brief is required to compare project identity and risk"))
     else:
         discovered = discovery.get("project", {})
@@ -149,28 +290,30 @@ def _manifest_gate(root: Path, manifest: Any, discovery: Any, profile: dict[str,
                 expected = states[by_subject[subject]]
                 state = "PASS" if observed == expected else "FAIL"
                 checks.append(_check("G1-DECISION-" + section.upper(), "G1", state, f"Discovery records {by_subject[subject]} for {subject}; manifest records {observed}", evidence=[subject, "manifest"]))
-    readiness_profile = manifest.get("readiness_profile")
-    profile_state = "PASS" if readiness_profile == profile["profile_id"] else "FAIL"
-    checks.append(_check("G1-PROFILE-REFERENCE", "G1", profile_state, f"manifest readiness_profile is {readiness_profile!r}; evaluated profile is {profile['profile_id']!r}", evidence=["manifest.readiness_profile", "readiness profile"]))
+
+    profile_state = "PASS" if manifest.get("readiness_profile") == profile["profile_id"] else "FAIL"
+    checks.append(_check("G1-PROFILE-REFERENCE", "G1", profile_state, f"manifest readiness_profile is {manifest.get('readiness_profile')!r}; evaluated profile is {profile['profile_id']!r}", evidence=["manifest.readiness_profile", "readiness profile"]))
 
     stack = manifest["stack"]
-    if profile["require_stack"]:
-        checks.append(_check("G1-STACK", "G1", "PASS" if stack["status"] == "approved" else "FAIL", f"stack selection status is {stack['status']}; approved is required", evidence=["manifest.stack"]))
+    if controls["require_stack"]:
+        checks.append(_check("G1-STACK", "G1", "PASS" if stack["status"] == "approved" else "FAIL", f"stack selection status is {stack['status']}; this activity/risk requires an approved technical decision", evidence=["manifest.stack"]))
     else:
-        checks.append(_check("G1-STACK", "G1", "NOT_APPLICABLE", "the requested activity profile does not require an approved stack", applicable=False, evidence=["readiness profile"]))
-    deployment_required = profile["require_deployment"] or profile["activity"] in {"deploy", "publish"}
+        checks.append(_check("G1-STACK", "G1", "NOT_APPLICABLE", "an approved stack is not a minimum for this activity and was not added by its profile", applicable=False, evidence=["readiness policy"]))
+
     deployment = manifest["deployment"]
-    if deployment_required:
-        valid_deployment = deployment["status"] == "approved" and bool(deployment.get("target"))
-        checks.append(_check("G1-DEPLOYMENT", "G1", "PASS" if valid_deployment else "FAIL", "deployment decision and target are approved" if valid_deployment else "this activity requires an approved deployment target", evidence=["manifest.deployment"]))
+    if controls["require_deployment"]:
+        destination = profile.get("operation_destination")
+        valid_deployment = deployment["status"] == "approved" and bool(deployment.get("target")) and (not destination or deployment.get("target") == destination)
+        reason = "deployment decision, target and operation destination are approved" if valid_deployment else "deploy activity requires an approved target matching its declared destination"
+        checks.append(_check("G1-DEPLOYMENT", "G1", "PASS" if valid_deployment else "FAIL", reason, evidence=["manifest.deployment", "readiness profile"]))
     else:
-        checks.append(_check("G1-DEPLOYMENT", "G1", "NOT_APPLICABLE", "deployment is not needed for this profile/activity", applicable=False, evidence=["readiness profile"]))
-    starter_required = profile["require_starter"] or profile["activity"] == "initialize"
+        checks.append(_check("G1-DEPLOYMENT", "G1", "NOT_APPLICABLE", "deployment does not apply to this activity", applicable=False, evidence=["readiness policy"]))
+
     starter = manifest["starter"]
-    if starter_required:
-        checks.append(_check("G1-STARTER", "G1", "PASS" if starter["status"] == "approved" else "FAIL", "starter is approved" if starter["status"] == "approved" else "this activity requires an approved starter", evidence=["manifest.starter"]))
+    if controls["require_starter"]:
+        checks.append(_check("G1-STARTER", "G1", "PASS" if starter["status"] == "approved" else "FAIL", "approved starter is required for initialization" if starter["status"] != "approved" else "starter is approved", evidence=["manifest.starter"]))
     else:
-        checks.append(_check("G1-STARTER", "G1", "NOT_APPLICABLE", "no starter is required for this activity", applicable=False, evidence=["readiness profile"]))
+        checks.append(_check("G1-STARTER", "G1", "NOT_APPLICABLE", "starter does not apply to this activity", applicable=False, evidence=["readiness policy"]))
 
     approved_evidence = report["approval_evidence"]
     if approved_evidence:
@@ -180,68 +323,200 @@ def _manifest_gate(root: Path, manifest: Any, discovery: Any, profile: dict[str,
     return _result("G1", checks, details={"manifest": report, "project_id": project["id"], "profile_id": profile["profile_id"]})
 
 
-def _readiness_gate(root: Path, manifest: Any, discovery: Any, profile: dict[str, Any], gate: str, evidence: list[dict[str, Any]] | None, as_of: str | None) -> dict[str, Any]:
-    g0 = _discovery_gate(root, discovery, profile, as_of)
-    g1 = _manifest_gate(root, manifest, discovery, profile, as_of)
+def _acceptance_check(
+    root: Path,
+    profile: dict[str, Any],
+    controls: dict[str, Any],
+    acceptance_catalog: Any,
+    snapshot: GitSnapshot,
+    inspector: GitInspector,
+    project_id: str | None,
+) -> tuple[dict[str, Any], dict[str, Any] | None]:
+    required_ids = controls["required_acceptance_refs"]
+    if not controls["require_acceptance"] and not required_ids:
+        return _check("G2-ACCEPTANCE-CRITERIA", "G2", "NOT_APPLICABLE", "no acceptance reference applies to this activity/risk", applicable=False, evidence=["readiness policy"]), None
+    if not required_ids:
+        return _check("G2-ACCEPTANCE-CRITERIA", "G2", "FAIL", "minimum readiness requires at least one explicit acceptance criterion ID", evidence=["readiness profile"]), None
+    if acceptance_catalog is None:
+        return _check("G2-ACCEPTANCE-CRITERIA", "G2", "FAIL", "required criterion IDs need a project-owned, identity-bound acceptance catalog", evidence=required_ids), None
+    if not project_id:
+        return _check("G2-ACCEPTANCE-CRITERIA", "G2", "FAIL", "the evaluated project identity is unavailable"), None
+    report = validate_acceptance_catalog(
+        root,
+        acceptance_catalog,
+        required_ids,
+        project_id=project_id,
+        repository_identity=snapshot.repository_identity,
+        inspector=inspector,
+        snapshot=snapshot,
+    )
+    status = {"READY": "PASS", "NEEDS_REVIEW": "NEEDS_REVIEW", "BLOCKED": "FAIL"}.get(report["status"], "FAIL")
+    reason = "exact criterion IDs, project identity and digest-bound evidence resolve; applicability and criterion satisfaction are not independently assessed" if status == "PASS" else "acceptance catalog identity, applicability or evidence requires review"
+    check = _check("G2-ACCEPTANCE-CRITERIA", "G2", status, reason, evidence=required_ids, owner="implementer/architect")
+    return check, report
+
+
+def _readiness_gate(
+    root: Path,
+    manifest: Any,
+    discovery: Any,
+    profile: dict[str, Any],
+    controls: dict[str, Any],
+    gate: str,
+    evidence: Any,
+    acceptance_catalog: Any,
+    as_of: str,
+    inspector: GitInspector,
+    snapshot: GitSnapshot,
+) -> dict[str, Any]:
+    g0 = _discovery_gate(root, discovery, profile, controls, as_of)
+    g1 = _manifest_gate(root, manifest, discovery, profile, controls, as_of, inspector, snapshot)
     checks = [
         _check("G2-PREREQUISITE-G0", "G2", "PASS" if g0["status"] == "READY" else "FAIL", f"G0 result is {g0['status']}", evidence=["G0"]),
         _check("G2-PREREQUISITE-G1", "G2", "PASS" if g1["status"] == "READY" else ("NEEDS_REVIEW" if g1["status"] == "NEEDS_REVIEW" else "FAIL"), f"G1 result is {g1['status']}", evidence=["G1"]),
     ]
-    minimum = tuple(int(part) for part in profile["minimum_python"].split("."))
+    minimum = controls["minimum_python"]
     runtime = sys.version_info[:2]
-    checks.append(_check("G2-RUNTIME", "G2", "PASS" if runtime >= minimum else "FAIL", f"Python runtime is {runtime[0]}.{runtime[1]}; profile requires {profile['minimum_python']}+", evidence=["Python runtime"]))
-    required_acceptance = profile.get("required_acceptance_refs", [])
-    if required_acceptance:
-        try:
-            plan_text = (root / "docs/planning/sprints/sprint-003.md").read_text(encoding="utf-8")
-            acceptance_text = (root / "docs/specifications/acceptance.md").read_text(encoding="utf-8")
-            absent = [reference for reference in required_acceptance if reference not in plan_text and reference not in acceptance_text]
-            state = "FAIL" if absent else "PASS"
-            reason = "missing acceptance references: " + ", ".join(absent) if absent else "required acceptance references exist in canonical planning/specification documents"
-        except OSError:
-            state, reason = "FAIL", "canonical acceptance references could not be read"
-        checks.append(_check("G2-ACCEPTANCE-CRITERIA", "G2", state, reason, evidence=required_acceptance))
-    else:
-        checks.append(_check("G2-ACCEPTANCE-CRITERIA", "G2", "NOT_APPLICABLE", "profile does not require linked acceptance IDs", applicable=False, evidence=["readiness profile"]))
-    if profile["activity"] in {"deploy", "publish", "merge"}:
-        checks.append(_check("G2-EFFECTIVE-PERMISSION", "G2", "NEEDS_REVIEW", f"effective platform permissions for {profile['activity']} are not inspected by this local engine", evidence=["platform ACL required"], owner="product_owner/platform"))
-    elif profile["activity"] == "implementation" or profile["activity"] == "initialize":
+    minimum_text = f"{minimum[0]}.{minimum[1]}"
+    checks.append(_check("G2-RUNTIME", "G2", "PASS" if runtime >= minimum else "FAIL", f"Python runtime is {runtime[0]}.{runtime[1]}; effective policy requires {minimum_text}+", evidence=["Python runtime", "readiness policy"]))
+
+    project_id = manifest.get("project", {}).get("id") if isinstance(manifest, dict) else None
+    if project_id is None and isinstance(discovery, dict):
+        project_id = discovery.get("project", {}).get("id")
+    acceptance_check, acceptance_report = _acceptance_check(root, profile, controls, acceptance_catalog, snapshot, inspector, project_id)
+    checks.append(acceptance_check)
+
+    activity = controls["activity"]
+    if activity in _EXTERNAL_ACTIVITIES:
+        checks.append(_check("G2-EFFECTIVE-PERMISSION", "G2", "NEEDS_REVIEW", f"effective platform permissions for {activity} are not inspected by this local engine", evidence=["platform ACL required"], owner="product_owner/platform"))
         reference = profile.get("authorization_reference")
         if not reference:
-            checks.append(_check("G2-SCOPE-AUTHORIZATION", "G2", "FAIL", "this activity requires a separately recorded scope authorization reference"))
+            checks.append(_check("G2-OPERATION-AUTHORIZATION", "G2", "FAIL", f"{activity} requires a separately recorded authorization declaration", owner="product_owner"))
         else:
-            authorization = validate_approval(root, reference, expected_action="scope.local_implementation", project_id=manifest.get("project", {}).get("id", "unknown") if isinstance(manifest, dict) else "unknown", required_role="product_owner", required_scope=(f"activity:{profile['activity']}",), expected_destination="repository-root", as_of=as_of)
-            if authorization["status"] == "DECLARATION_VALID":
-                auth_status, reason = "NEEDS_REVIEW", "scope and validity declaration match, but actor authenticity and effective OS/platform permission remain unverified"
-            else:
-                auth_status, reason = "FAIL", authorization.get("reason") or "scope authorization declaration is invalid"
-            checks.append(_check("G2-SCOPE-AUTHORIZATION", "G2", auth_status, reason, evidence=[reference], owner="architect/product_owner"))
+            authorization = validate_approval(
+                root,
+                reference,
+                expected_action=f"operation.{activity}",
+                project_id=project_id or "unknown",
+                required_role="product_owner",
+                required_scope=(f"activity:{activity}",),
+                expected_destination=profile.get("operation_destination"),
+                as_of=as_of,
+            )
+            state = "NEEDS_REVIEW" if authorization["status"] == "DECLARATION_VALID" else "FAIL"
+            reason = "scope/expiry declaration is valid; authenticity and effective platform permission remain unverified" if state == "NEEDS_REVIEW" else authorization.get("reason", "operation authorization declaration is invalid")
+            checks.append(_check("G2-OPERATION-AUTHORIZATION", "G2", state, reason, evidence=[reference], owner="product_owner/architect"))
+    elif activity in _IMPLEMENTATION_ACTIVITIES:
+        reference = profile.get("authorization_reference")
+        if not reference:
+            checks.append(_check("G2-SCOPE-AUTHORIZATION", "G2", "FAIL", "implementation/initialization requires a scope authorization reference", owner="product_owner"))
+        else:
+            action = "scope.local_implementation" if activity == "implementation" else "scope.local_initialization"
+            authorization = validate_approval(root, reference, expected_action=action, project_id=project_id or "unknown", required_role="product_owner", required_scope=(f"activity:{activity}",), expected_destination="repository-root", as_of=as_of)
+            state = "NEEDS_REVIEW" if authorization["status"] == "DECLARATION_VALID" else "FAIL"
+            reason = "scope and validity declaration match, but actor authenticity and effective OS/platform permission remain unverified" if state == "NEEDS_REVIEW" else authorization.get("reason", "scope authorization declaration is invalid")
+            checks.append(_check("G2-SCOPE-AUTHORIZATION", "G2", state, reason, evidence=[reference], owner="architect/product_owner"))
+        has_scope = isinstance(discovery, dict) and bool(discovery.get("scope", {}).get("mvp")) and "scope.exclusions" in controls["required_discovery_fields"]
+        checks.append(_check("G2-AUTHORIZED-SCOPE", "G2", "PASS" if has_scope else "FAIL", "implementation scope and exclusions are explicitly recorded" if has_scope else "implementation requires explicit MVP scope and exclusions", evidence=["discovery.scope.mvp", "discovery.scope.exclusions"]))
+        stack_approved = isinstance(manifest, dict) and manifest.get("stack", {}).get("status") == "approved"
+        checks.append(_check("G2-TECHNICAL-DECISIONS", "G2", "PASS" if stack_approved else "FAIL", "an approved stack decision is recorded" if stack_approved else "implementation/initialization requires the applicable technical stack decision", evidence=["manifest.stack"]))
     else:
-        checks.append(_check("G2-ACTIVITY-AUTHORIZATION", "G2", "NOT_APPLICABLE", "local read-only activity does not perform a sensitive or external operation", applicable=False, evidence=["read-only activity profile"]))
+        checks.append(_check("G2-ACTIVITY-AUTHORIZATION", "G2", "NOT_APPLICABLE", "this local read-only activity performs no sensitive or external operation", applicable=False, evidence=["readiness policy"]))
 
-    if profile["require_context"]:
+    if controls["require_context"]:
         try:
             context = restore_context(root)
             context_status = context.get("status")
-        except Exception as exc:
+        except (ContextError, GitInspectionError, OSError, ValueError, TypeError) as exc:
             context = {"status": "BLOCKED", "error": exc.__class__.__name__}
             context_status = "BLOCKED"
         map_status = {"READY": "PASS", "NEEDS_REVIEW": "NEEDS_REVIEW", "STALE": "FAIL", "BLOCKED": "FAIL"}
         checks.append(_check("G2-CURRENT-CONTEXT", "G2", map_status.get(context_status, "NEEDS_REVIEW"), f"Context Engine restore reports {context_status}", evidence=[".specforge/context/current.json", ".specforge/context/checkpoints/"]))
     else:
-        checks.append(_check("G2-CURRENT-CONTEXT", "G2", "NOT_APPLICABLE", "profile does not require persisted context for this activity", applicable=False, evidence=["readiness profile"]))
+        checks.append(_check("G2-CURRENT-CONTEXT", "G2", "NOT_APPLICABLE", "profile and activity minimums do not require persisted context", applicable=False, evidence=["readiness policy"]))
 
-    if profile["require_evidence"]:
-        if not evidence:
-            checks.append(_check("G2-REFERENCED-EVIDENCE", "G2", "FAIL", "profile requires at least one digest-bound evidence reference"))
+    if controls["require_evidence"]:
+        if not isinstance(evidence, list) or not evidence:
+            checks.append(_check("G2-REFERENCED-EVIDENCE", "G2", "FAIL", "activity/risk minimum requires digest-bound evidence references"))
         else:
-            evidence_report = validate_references(root, evidence)
+            evidence_report = validate_references(root, evidence, inspector=inspector, snapshot=snapshot)
             evidence_status = {"READY": "PASS", "NEEDS_REVIEW": "NEEDS_REVIEW", "STALE": "FAIL", "BLOCKED": "FAIL"}.get(evidence_report["status"], "NEEDS_REVIEW")
-            checks.append(_check("G2-REFERENCED-EVIDENCE", "G2", evidence_status, f"reference audit reports {evidence_report['status']}", evidence=[item.get("path", "") for item in evidence]))
+            refs = [item.get("path", "") for item in evidence if isinstance(item, dict)]
+            checks.append(_check("G2-REFERENCED-EVIDENCE", "G2", evidence_status, f"reference audit reports {evidence_report['status']}", evidence=refs))
+    elif isinstance(evidence, list) and evidence:
+        evidence_report = validate_references(root, evidence, inspector=inspector, snapshot=snapshot)
+        evidence_status = {"READY": "PASS", "NEEDS_REVIEW": "NEEDS_REVIEW", "STALE": "FAIL", "BLOCKED": "FAIL"}.get(evidence_report["status"], "NEEDS_REVIEW")
+        checks.append(_check("G2-OPTIONAL-EVIDENCE", "G2", evidence_status, f"additional profile evidence audit reports {evidence_report['status']}", evidence=[item.get("path", "") for item in evidence if isinstance(item, dict)]))
     else:
-        checks.append(_check("G2-REFERENCED-EVIDENCE", "G2", "NOT_APPLICABLE", "profile does not require external evidence references", applicable=False, evidence=["readiness profile"]))
+        checks.append(_check("G2-REFERENCED-EVIDENCE", "G2", "NOT_APPLICABLE", "profile and activity minimums do not require additional evidence references", applicable=False, evidence=["readiness policy"]))
 
-    return _result("G2", checks, details={"prerequisites": {"G0": g0["status"], "G1": g1["status"]}, "profile_id": profile["profile_id"], "activity": profile["activity"]})
+    return _result("G2", checks, details={"prerequisites": {"G0": g0["status"], "G1": g1["status"]}, "profile_id": profile["profile_id"], "activity": activity, "acceptance_catalog": acceptance_report})
+
+
+def _input_digest(value: Any) -> str | None:
+    if value is None:
+        return None
+    return hashlib.sha256(canonical_json(value)).hexdigest()
+
+
+def _evaluation_identity(
+    snapshot: GitSnapshot,
+    gate: str,
+    profile: Any,
+    discovery: Any,
+    manifest: Any,
+    evidence: Any,
+    acceptance_catalog: Any,
+    acceptance_catalog_path: str | None,
+    evaluated_at: str,
+    controls: dict[str, Any] | None,
+) -> dict[str, Any]:
+    project_id = None
+    if isinstance(manifest, dict):
+        project_id = manifest.get("project", {}).get("id") if isinstance(manifest.get("project"), dict) else None
+    if project_id is None and isinstance(discovery, dict):
+        project_id = discovery.get("project", {}).get("id") if isinstance(discovery.get("project"), dict) else None
+    input_digests = {
+        "discovery_brief_sha256": _input_digest(discovery),
+        "project_manifest_sha256": _input_digest(manifest),
+        "readiness_profile_sha256": _input_digest(profile),
+        "acceptance_catalog_sha256": _input_digest(acceptance_catalog),
+        "evidence_sha256": _input_digest(evidence),
+    }
+    refs = []
+    if isinstance(evidence, list):
+        refs.extend({"path": item.get("path"), "sha256": item.get("sha256"), "source_commit": item.get("source_commit")} for item in evidence if isinstance(item, dict))
+    if isinstance(acceptance_catalog, dict):
+        for criterion in acceptance_catalog.get("criteria", []):
+            if isinstance(criterion, dict):
+                refs.extend({"criterion_id": criterion.get("id"), "path": item.get("path"), "sha256": item.get("sha256"), "source_commit": item.get("source_commit")} for item in criterion.get("evidence", []) if isinstance(item, dict))
+    identity_content = {
+        "gate": gate,
+        "project_id": project_id,
+        "repository_identity": snapshot.repository_identity,
+        "policy": {"id": POLICY_ID, "version": POLICY_VERSION},
+        "inputs": input_digests,
+        "evidence_references": refs,
+        "input_paths": {"acceptance_catalog": acceptance_catalog_path},
+    }
+    fingerprint = hashlib.sha256(canonical_json(identity_content)).hexdigest()
+    evaluation_id = hashlib.sha256(canonical_json({"input_fingerprint": fingerprint, "context_commit": snapshot.commit, "evaluated_at": evaluated_at})).hexdigest()
+    return {
+        "evaluation_id": evaluation_id,
+        "input_fingerprint": fingerprint,
+        "gate": gate,
+        "project_id": project_id,
+        "repository_identity": snapshot.repository_identity,
+        "branch": snapshot.branch,
+        "context_commit": snapshot.commit,
+        "input_digests": input_digests,
+        "policy": {"id": POLICY_ID, "version": POLICY_VERSION, "controls": controls["policy_categories"] if controls else None},
+        "evidence_references": refs,
+        "input_paths": {"acceptance_catalog": acceptance_catalog_path},
+        "evaluated_at": evaluated_at,
+        "validity": "point_in_time_only; re-evaluate after any relevant input, evidence, policy, or context change",
+        "authorization_granted": False,
+    }
 
 
 def evaluate_readiness(
@@ -251,30 +526,54 @@ def evaluate_readiness(
     profile: Any,
     discovery: Any = None,
     manifest: Any = None,
-    evidence: list[dict[str, Any]] | None = None,
+    evidence: Any = None,
+    acceptance_catalog: Any = None,
+    acceptance_catalog_path: str | None = None,
     as_of: str | None = None,
 ) -> dict[str, Any]:
-    gate = gate.upper()
+    gate = gate.upper() if isinstance(gate, str) else "INVALID"
     if gate not in {"G0", "G1", "G2", "G3", "G4", "G5"}:
-        return {"gate": gate, "status": "BLOCKED", "error": "unknown gate; supported values are G0..G5", "authorization_granted": False}
+        return {"gate": gate, "status": "BLOCKED", "error": "unknown gate; supported values are G0..G5", "authorization_granted": False, "effective_permissions": "not_checked"}
     profile_errors = _validate_profile(profile)
     if profile_errors:
-        return {"gate": gate, "status": "BLOCKED", "errors": profile_errors, "authorization_granted": False}
+        return {"gate": gate, "status": "BLOCKED", "errors": profile_errors, "authorization_granted": False, "effective_permissions": "not_checked", "policy": {"id": POLICY_ID, "version": POLICY_VERSION}}
     observed_at = as_of or datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
     if not valid_date_time(observed_at):
-        return {"gate": gate, "status": "BLOCKED", "errors": ["as_of must be a timezone-qualified RFC 3339 timestamp"], "authorization_granted": False}
-    if gate not in IMPLEMENTED_GATES:
-        check = _check(f"{gate}-NOT-IMPLEMENTED", gate, "NOT_IMPLEMENTED", f"{gate} is outside Sprint 003 and is not implemented", owner="roadmap")
-        return _result(gate, [check], details={"implemented": False})
-    root = root.resolve(strict=True)
-    if gate == "G0":
-        result = _discovery_gate(root, discovery, profile, observed_at)
-    elif gate == "G1":
-        result = _manifest_gate(root, manifest, discovery, profile, observed_at)
-    else:
-        result = _readiness_gate(root, manifest, discovery, profile, gate, evidence, observed_at)
-    result["evaluated_inputs"] = {"discovery_present": discovery is not None, "manifest_present": manifest is not None, "profile_id": profile["profile_id"]}
-    result["authorization_granted"] = False
-    result["effective_permissions"] = "not_checked"
-    result["as_of"] = observed_at
-    return result
+        return {"gate": gate, "status": "BLOCKED", "errors": ["as_of must be a timezone-qualified RFC 3339 timestamp"], "authorization_granted": False, "effective_permissions": "not_checked", "policy": {"id": POLICY_ID, "version": POLICY_VERSION}}
+    if evidence is not None and not isinstance(evidence, list):
+        return {"gate": gate, "status": "BLOCKED", "errors": ["evidence must be a JSON array"], "authorization_granted": False, "effective_permissions": "not_checked", "policy": {"id": POLICY_ID, "version": POLICY_VERSION}, "evaluated_at": observed_at}
+    if acceptance_catalog is not None and not isinstance(acceptance_catalog, dict):
+        return {"gate": gate, "status": "BLOCKED", "errors": ["acceptance catalog must be a JSON object"], "authorization_granted": False, "effective_permissions": "not_checked", "policy": {"id": POLICY_ID, "version": POLICY_VERSION}, "evaluated_at": observed_at}
+    try:
+        root = root.resolve(strict=True)
+        inspector = GitInspector(root)
+        snapshot = inspector.inspect()
+        controls = _effective_controls(profile)
+        if gate not in IMPLEMENTED_GATES:
+            check = _check(f"{gate}-NOT-IMPLEMENTED", gate, "NOT_IMPLEMENTED", f"{gate} is outside Sprint 003 and is not implemented", owner="roadmap")
+            result = _result(gate, [check], details={"implemented": False})
+        elif gate == "G0":
+            result = _discovery_gate(root, discovery, profile, controls, observed_at)
+        elif gate == "G1":
+            result = _manifest_gate(root, manifest, discovery, profile, controls, observed_at, inspector, snapshot)
+        else:
+            result = _readiness_gate(root, manifest, discovery, profile, controls, gate, evidence, acceptance_catalog, observed_at, inspector, snapshot)
+        identity = _evaluation_identity(snapshot, gate, profile, discovery, manifest, evidence, acceptance_catalog, acceptance_catalog_path, observed_at, controls)
+        result["evaluation_identity"] = identity
+        result["evaluated_at"] = observed_at
+        result["input_fingerprint"] = identity["input_fingerprint"]
+        result["effective_controls"] = {key: controls[key] for key in ("activity", "risk_classification", "required_discovery_fields", "require_context", "require_evidence", "require_stack", "require_deployment", "require_starter", "require_authorization", "require_acceptance", "required_acceptance_refs", "minimum_python")}
+        result["policy"] = identity["policy"]
+        result["authorization_granted"] = False
+        result["effective_permissions"] = "not_checked"
+        return result
+    except (ContextError, GitInspectionError, OSError, ValueError, TypeError, KeyError, AttributeError) as exc:
+        return {
+            "gate": gate,
+            "status": "BLOCKED",
+            "error": exc.__class__.__name__ if isinstance(exc, OSError) else str(exc),
+            "evaluated_at": observed_at,
+            "policy": {"id": POLICY_ID, "version": POLICY_VERSION},
+            "authorization_granted": False,
+            "effective_permissions": "not_checked",
+        }

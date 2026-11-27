@@ -11,7 +11,7 @@ from typing import Any
 from specforge import __version__
 from specforge.contracts import packaged_schema, read_json, validate
 from specforge.context.audit import audit_context, restore_context
-from specforge.context.common import ContextError
+from specforge.context.common import ContextError, safe_repo_path
 from specforge.context.handoff import create_handoff
 from specforge.context.store import ContextStore, UnverifiedLegacyHandoffError, prepare_checkpoint
 from specforge.discovery import analyze_discovery
@@ -82,6 +82,7 @@ def build_parser() -> argparse.ArgumentParser:
     readiness_evaluate.add_argument("--discovery", help="Discovery brief JSON file")
     readiness_evaluate.add_argument("--manifest", help="Project Manifest JSON file")
     readiness_evaluate.add_argument("--evidence", help="JSON array of digest-bound evidence references")
+    readiness_evaluate.add_argument("--acceptance-catalog", help="project-relative JSON acceptance catalog with exact criterion IDs and evidence references")
     readiness_evaluate.add_argument("--as-of", help="RFC 3339 timestamp for approval expiry checks")
     _add_json(readiness_evaluate)
     return parser
@@ -198,9 +199,13 @@ def main(argv: list[str] | None = None) -> int:
             discovery = _read_json_input(args.discovery) if args.discovery else None
             manifest = _read_json_input(args.manifest) if args.manifest else None
             evidence = _read_json_value(args.evidence) if args.evidence else None
+            acceptance_catalog = None
+            if args.acceptance_catalog:
+                acceptance_path = safe_repo_path(root, args.acceptance_catalog, must_exist=True)
+                acceptance_catalog = read_json(acceptance_path)
             if evidence is not None and not isinstance(evidence, list):
                 raise ContextError("evidence input must be a JSON array")
-            report = evaluate_readiness(root, args.gate, profile=profile, discovery=discovery, manifest=manifest, evidence=evidence, as_of=args.as_of)
+            report = evaluate_readiness(root, args.gate, profile=profile, discovery=discovery, manifest=manifest, evidence=evidence, acceptance_catalog=acceptance_catalog, acceptance_catalog_path=args.acceptance_catalog, as_of=args.as_of)
             _emit(report, json_mode)
             return _status_exit(report)
         if args.command == "handoff" and args.handoff_command == "create":

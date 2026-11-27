@@ -13,6 +13,7 @@ from unittest.mock import patch
 from specforge.approvals import validate_approval
 from specforge.contracts import check_schema, packaged_schema, read_json, validate
 from specforge.discovery import analyze_discovery
+from specforge.git.inspector import GitInspector
 from specforge.manifest import _load_manifest_schema, validate_manifest
 from specforge.readiness import evaluate_readiness
 from specforge.references import validate_references
@@ -31,7 +32,7 @@ class DiscoveryReadinessTests(unittest.TestCase):
         return subprocess.run([sys.executable, "-m", "specforge", *args], cwd=ROOT, text=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=20, check=False)
 
     def test_all_new_and_canonical_schemas_pass_meta_schema(self):
-        for name in ("discovery-brief.schema.json", "approval-evidence.schema.json", "readiness-profile.schema.json", "context-checkpoint.schema.json", "context-handoff-v1.1.schema.json"):
+        for name in ("discovery-brief.schema.json", "approval-evidence.schema.json", "readiness-profile.schema.json", "acceptance-catalog.schema.json", "context-checkpoint.schema.json", "context-handoff-v1.1.schema.json"):
             with self.subTest(name=name):
                 check_schema(packaged_schema(name))
         check_schema(read_json(ROOT / "schemas/project-manifest.schema.json"))
@@ -44,10 +45,23 @@ class DiscoveryReadinessTests(unittest.TestCase):
             installed = base / "share/specforge/schemas/project-manifest.schema.json"
             installed.parent.mkdir(parents=True)
             shutil.copy2(ROOT / "schemas/project-manifest.schema.json", installed)
-            with patch("specforge.manifest.get_path", return_value=str(base)):
+            fake_module = base / "lib/python/site-packages/specforge/manifest.py"
+            with patch("specforge.manifest.__file__", str(fake_module)), patch("specforge.manifest.get_path", return_value=str(base)):
                 schema, source = _load_manifest_schema(target_project)
         self.assertEqual("installed-package", source)
         self.assertEqual("1.0.0", schema["$id"].split(":")[-1])
+
+    def test_evaluated_project_cannot_override_canonical_manifest_schema(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            target = init_repo(Path(temporary) / "other-project")
+            (target / "schemas").mkdir()
+            (target / "schemas/project-manifest.schema.json").write_text('{"type":"object"}', encoding="utf-8")
+            invalid = fixture("examples/manifests/project.valid.json")
+            invalid["project"].pop("name")
+            report = validate_manifest(target, invalid)
+        self.assertEqual("INVALID", report["status"])
+        self.assertEqual("canonical-source-tree", report["schema_source"])
+        self.assertTrue(report["schema_sha256"])
 
     def test_discovery_complete_and_incomplete_briefs_are_distinguished(self):
         complete = analyze_discovery(fixture("examples/discovery/brief.sufficient.json"))
@@ -145,6 +159,32 @@ class DiscoveryReadinessTests(unittest.TestCase):
         deployment = next(item for item in g1["checks"] if item["id"] == "G1-DEPLOYMENT")
         self.assertEqual("NOT_APPLICABLE", deployment["status"])
 
+    def test_profile_cannot_disable_activity_minimums_or_force_nonapplicable_deployment(self):
+        profile = fixture("examples/readiness/profile.automation-implementation.json")
+        profile["require_context"] = False
+        profile["require_evidence"] = False
+        profile["require_stack"] = False
+        profile["required_acceptance_refs"] = ["CA-003-01"]
+        manifest = fixture("examples/manifests/project.valid.json")
+        discovery = fixture("examples/discovery/brief.sufficient.json")
+        report = evaluate_readiness(ROOT, "G2", profile=profile, discovery=discovery, manifest=manifest)
+        self.assertTrue(report["effective_controls"]["require_context"])
+        self.assertTrue(report["effective_controls"]["require_evidence"])
+        self.assertTrue(report["effective_controls"]["require_stack"])
+        checks = {item["id"]: item for item in report["checks"]}
+        self.assertEqual("FAIL", checks["G2-REFERENCED-EVIDENCE"]["status"])
+        self.assertEqual("FAIL", checks["G2-TECHNICAL-DECISIONS"]["status"])
+
+        local_profile = fixture("examples/readiness/profile.automation-local-read.json")
+        local_profile["require_deployment"] = True
+        local_profile["require_starter"] = True
+        local_manifest = fixture("examples/manifests/project.valid.json")
+        local_manifest["readiness_profile"] = local_profile["profile_id"]
+        local = evaluate_readiness(ROOT, "G1", profile=local_profile, discovery=discovery, manifest=local_manifest)
+        local_checks = {item["id"]: item for item in local["checks"]}
+        self.assertEqual("NOT_APPLICABLE", local_checks["G1-DEPLOYMENT"]["status"])
+        self.assertEqual("NOT_APPLICABLE", local_checks["G1-STARTER"]["status"])
+
     def test_readiness_rejects_conflicting_manifest_decision(self):
         profile = fixture("examples/readiness/profile.automation-local-read.json")
         discovery = fixture("examples/discovery/brief.sufficient.json")
@@ -216,10 +256,117 @@ class DiscoveryReadinessTests(unittest.TestCase):
             self.assertEqual("PASS", context_check["status"])
             self.assertEqual("READY", result["status"])
 
+    def test_acceptance_catalog_resolves_exact_ids_in_an_independent_project(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = init_repo(Path(temporary) / "independent")
+            for relative in ("docs/product/vision.md", "docs/architecture/overview.md", "docs/architecture/project-manifest.md", "docs/specifications/acceptance.md"):
+                target = root / relative
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_text("Independent synthetic project documentation.\n", encoding="utf-8")
+            evidence_path = root / "evidence/implementation.md"
+            evidence_path.parent.mkdir(parents=True)
+            evidence_path.write_text("Synthetic implementation evidence.\n", encoding="utf-8")
+            commit_all(root, "test: prepare independent readiness repository")
+            identity = GitInspector(root).inspect().repository_identity
+            profile = fixture("examples/readiness/profile.automation-implementation.json")
+            profile["profile_id"] = "independent-profile"
+            profile["required_acceptance_refs"] = ["REQ-INDEPENDENT-01"]
+            discovery = fixture("examples/discovery/brief.sufficient.json")
+            discovery["project"]["id"] = "independent-project"
+            manifest = fixture("examples/manifests/project.valid.json")
+            manifest["project"]["id"] = "independent-project"
+            manifest["project"]["slug"] = "independent-project"
+            manifest["readiness_profile"] = profile["profile_id"]
+            digest = hashlib.sha256(evidence_path.read_bytes()).hexdigest()
+            catalog = {
+                "schema_version": "1.0.0",
+                "project": {"id": "independent-project", "repository_identity": identity},
+                "criteria": [{
+                    "id": "REQ-INDEPENDENT-01",
+                    "applicability": "applicable",
+                    "statement": "The project records a local acceptance requirement.",
+                    "evidence": [{"path": "evidence/implementation.md", "sha256": digest}],
+                }],
+            }
+            catalog_path = root / "specs/acceptance.json"
+            catalog_path.parent.mkdir(parents=True)
+            catalog_path.write_text(json.dumps(catalog), encoding="utf-8")
+            commit_all(root, "test: record project-owned acceptance catalog")
+            result = evaluate_readiness(
+                root,
+                "G2",
+                profile=profile,
+                discovery=discovery,
+                manifest=manifest,
+                evidence=[{"path": "evidence/implementation.md", "purpose": "synthetic", "sha256": digest}],
+                acceptance_catalog=catalog,
+                acceptance_catalog_path="specs/acceptance.json",
+                as_of="2026-11-26T00:00:00Z",
+            )
+            acceptance_check = next(item for item in result["checks"] if item["id"] == "G2-ACCEPTANCE-CRITERIA")
+            self.assertEqual("PASS", acceptance_check["status"])
+            self.assertEqual("independent-project", result["evaluation_identity"]["project_id"])
+            self.assertEqual(identity, result["evaluation_identity"]["repository_identity"])
+            self.assertFalse((root / "docs/planning/sprints/sprint-003.md").exists())
+
+            catalog["criteria"][0]["applicability"] = "not_applicable"
+            catalog["criteria"][0]["rationale"] = "This criterion does not apply to the independent synthetic project."
+            not_applicable = evaluate_readiness(
+                root,
+                "G2",
+                profile=profile,
+                discovery=discovery,
+                manifest=manifest,
+                evidence=[{"path": "evidence/implementation.md", "purpose": "synthetic", "sha256": digest}],
+                acceptance_catalog=catalog,
+                acceptance_catalog_path="specs/acceptance.json",
+                as_of="2026-11-26T00:00:00Z",
+            )
+            not_applicable_check = next(item for item in not_applicable["checks"] if item["id"] == "G2-ACCEPTANCE-CRITERIA")
+            self.assertEqual("NEEDS_REVIEW", not_applicable_check["status"])
+            self.assertEqual("NEEDS_REVIEW", not_applicable["acceptance_catalog"]["criteria"][0]["status"])
+
+    def test_readiness_evaluation_identity_changes_when_relevant_inputs_change(self):
+        profile = fixture("examples/readiness/profile.automation-local-read.json")
+        discovery = fixture("examples/discovery/brief.sufficient.json")
+        first = evaluate_readiness(ROOT, "G0", profile=profile, discovery=discovery, as_of="2026-11-26T00:00:00Z")
+        updated = json.loads(json.dumps(discovery))
+        updated["assumptions"].append("A relevant assumption was revised.")
+        second = evaluate_readiness(ROOT, "G0", profile=profile, discovery=updated, as_of="2026-11-26T00:00:00Z")
+        repeated = evaluate_readiness(ROOT, "G0", profile=profile, discovery=discovery, as_of="2026-11-26T00:00:00Z")
+        self.assertNotEqual(first["input_fingerprint"], second["input_fingerprint"])
+        self.assertNotEqual(first["evaluation_identity"]["input_digests"]["discovery_brief_sha256"], second["evaluation_identity"]["input_digests"]["discovery_brief_sha256"])
+        self.assertEqual(first["evaluation_identity"]["input_fingerprint"], repeated["evaluation_identity"]["input_fingerprint"])
+        self.assertEqual("specforge-core-readiness-minimums", first["evaluation_identity"]["policy"]["id"])
+        self.assertEqual("2026-11-26T00:00:00Z", first["evaluation_identity"]["evaluated_at"])
+
+    def test_malformed_readiness_inputs_return_structured_blockers(self):
+        malformed_profile = evaluate_readiness(ROOT, "G0", profile=["not", "an", "object"], discovery=[])
+        self.assertEqual("BLOCKED", malformed_profile["status"])
+        self.assertIsInstance(malformed_profile.get("errors"), list)
+        profile = fixture("examples/readiness/profile.automation-local-read.json")
+        malformed_discovery = evaluate_readiness(ROOT, "G0", profile=profile, discovery={"unexpected": True})
+        self.assertEqual("BLOCKED", malformed_discovery["status"])
+        self.assertIsInstance(malformed_discovery.get("checks"), list)
+        malformed_manifest = evaluate_readiness(
+            ROOT,
+            "G1",
+            profile=profile,
+            discovery=fixture("examples/discovery/brief.sufficient.json"),
+            manifest=["not", "an", "object"],
+        )
+        self.assertEqual("BLOCKED", malformed_manifest["status"])
+        self.assertIsInstance(malformed_manifest.get("checks"), list)
+        malformed_evidence = evaluate_readiness(ROOT, "G2", profile=fixture("examples/readiness/profile.automation-local-read.json"), evidence={"path": "bad"})
+        self.assertEqual("BLOCKED", malformed_evidence["status"])
+        self.assertIn("JSON array", malformed_evidence["errors"][0])
+
     def test_unimplemented_gates_are_never_ready(self):
-        result = evaluate_readiness(ROOT, "G3", profile=fixture("examples/readiness/profile.automation-local-read.json"))
-        self.assertEqual("BLOCKED", result["status"])
-        self.assertFalse(result["implemented"])
+        for gate in ("G3", "G4", "G5"):
+            with self.subTest(gate=gate):
+                result = evaluate_readiness(ROOT, gate, profile=fixture("examples/readiness/profile.automation-local-read.json"))
+                self.assertEqual("BLOCKED", result["status"])
+                self.assertFalse(result["implemented"])
 
     def test_cli_discovery_manifest_and_readiness_commands(self):
         incomplete = self.run_cli("discover", "--input", "examples/discovery/brief.incomplete.json", "--json")
@@ -234,6 +381,49 @@ class DiscoveryReadinessTests(unittest.TestCase):
         self.assertEqual("READY", json.loads(gate.stdout)["status"])
         self.assertEqual(5, unimplemented.returncode)
         self.assertEqual("BLOCKED", json.loads(unimplemented.stdout)["status"])
+
+    def test_cli_resolves_confined_acceptance_catalog_in_an_independent_project(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = init_repo(Path(temporary) / "independent")
+            for relative in ("docs/product/vision.md", "docs/architecture/overview.md", "docs/architecture/project-manifest.md", "docs/specifications/acceptance.md"):
+                target = root / relative
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_text("Independent project documentation.\n", encoding="utf-8")
+            evidence = root / "evidence/readiness.md"
+            evidence.parent.mkdir(parents=True)
+            evidence.write_text("Synthetic acceptance evidence.\n", encoding="utf-8")
+            profile = fixture("examples/readiness/profile.automation-local-read.json")
+            profile["profile_id"] = "independent-cli-profile"
+            profile["required_acceptance_refs"] = ["REQ-CLI-01"]
+            discovery = fixture("examples/discovery/brief.sufficient.json")
+            manifest = fixture("examples/manifests/project.valid.json")
+            manifest["readiness_profile"] = profile["profile_id"]
+            digest = hashlib.sha256(evidence.read_bytes()).hexdigest()
+            catalog = {
+                "schema_version": "1.0.0",
+                "project": {"id": discovery["project"]["id"], "repository_identity": GitInspector(root).inspect().repository_identity},
+                "criteria": [{"id": "REQ-CLI-01", "applicability": "applicable", "statement": "The evidence is linked by the exact criterion ID.", "evidence": [{"path": "evidence/readiness.md", "sha256": digest}]}],
+            }
+            inputs = {
+                "profile.json": profile,
+                "discovery.json": discovery,
+                "manifest.json": manifest,
+                "acceptance.json": catalog,
+            }
+            for name, value in inputs.items():
+                (root / name).write_text(json.dumps(value), encoding="utf-8")
+            commit_all(root, "test: prepare independent acceptance CLI repository")
+            args = [
+                sys.executable, "-m", "specforge", "readiness", "evaluate", "--gate", "G2",
+                "--profile", "profile.json", "--discovery", "discovery.json", "--manifest", "manifest.json",
+                "--acceptance-catalog", "acceptance.json", "--json",
+            ]
+            result = subprocess.run(args, cwd=root, text=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=20, check=False)
+            escaped = subprocess.run([*args[:args.index("--acceptance-catalog")], "--acceptance-catalog", "../outside.json", "--json"], cwd=root, text=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=20, check=False)
+        self.assertEqual(0, result.returncode, result.stdout + result.stderr)
+        report = json.loads(result.stdout)
+        self.assertEqual("PASS", next(item for item in report["checks"] if item["id"] == "G2-ACCEPTANCE-CRITERIA")["status"])
+        self.assertEqual("BLOCKED", json.loads(escaped.stdout)["status"])
 
     def test_reference_hash_and_symlink_escape(self):
         with tempfile.TemporaryDirectory() as temporary:
@@ -261,6 +451,24 @@ class DiscoveryReadinessTests(unittest.TestCase):
                 self.skipTest("symlink creation is unavailable on this platform")
             escaped = validate_references(root, [{"path": "escape.txt", "purpose": "escape", "sha256": hashlib.sha256(b"outside\n").hexdigest()}])
             self.assertEqual("BLOCKED", escaped["status"])
+
+    def test_historical_blob_digest_is_verified_separately_from_current_file(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = init_repo(Path(temporary) / "repo")
+            evidence = root / "evidence.txt"
+            evidence.write_bytes(b"bytes at historical source commit\n")
+            source_commit = commit_all(root, "test: write source evidence")
+            historical_digest = hashlib.sha256(evidence.read_bytes()).hexdigest()
+            evidence.write_bytes(b"different current bytes\n")
+            dirty = validate_references(root, [{"path": "evidence.txt", "purpose": "dirty historical reference", "sha256": historical_digest, "source_commit": source_commit}])
+            self.assertEqual("NEEDS_REVIEW", dirty["status"])
+            self.assertEqual(historical_digest, dirty["references"][0]["source_sha256"])
+            commit_all(root, "test: update evidence bytes")
+            declared_digest = hashlib.sha256(evidence.read_bytes()).hexdigest()
+            report = validate_references(root, [{"path": "evidence.txt", "purpose": "regression", "sha256": declared_digest, "source_commit": source_commit}])
+        self.assertEqual("STALE", report["status"])
+        self.assertEqual("STALE", report["references"][0]["status"])
+        self.assertNotEqual(declared_digest, report["references"][0]["source_sha256"])
 
 
 if __name__ == "__main__":

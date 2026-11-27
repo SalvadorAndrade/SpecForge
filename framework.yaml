@@ -15,6 +15,7 @@ cicd:
   automatic_workflows: false
 readiness:
   implementation: blocked
+# Sprint lifecycle is separate from any project's evaluated readiness gate.
 license: deferred
 license_review_after: core_validation_through_numera_mx
 public_distribution_authorized: false
@@ -46,6 +47,11 @@ runtime:
     additional_services: false
 
 sprint:
-  current: "002"
-  state: closed
+  previous: "002"
+  previous_state: closed
+  current: "003"
+  state: active
   implementation: complete
+  acceptance: pending_independent_review
+  next: "004"
+  next_state: not_started

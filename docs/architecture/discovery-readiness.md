@@ -10,7 +10,27 @@ Required fields depend on the selected profile. Missing required values generate
 
 ## Profile and gate model
 
-`readiness-profile.schema.json` version 1.0.0 selects project type, maturity, risk classification, requested activity, and minimum Python runtime. It defines required Discovery paths and whether stack, deployment, starter, context, and hashed evidence apply. This intentionally small contract avoids a generic policy language.
+`readiness-profile.schema.json` version 1.0.0 selects project type, maturity, risk classification, requested activity, and minimum Python runtime. It defines additional Discovery paths and controls. The profile can add requirements but cannot remove activity/risk minimums. Policy identity is `specforge-core-readiness-minimums@1.0.0`; its small explicit activity map avoids a generic policy language.
+
+### Minimum and conditional controls
+
+| Activity | Mandatory minimum | Conditional controls and non-applicable items |
+|---|---|---|
+| `discovery` | Project ID, name/type/risk, problem and success criteria | Stack, deployment, starter, context, authorization and acceptance evidence do not apply unless a profile adds an applicable control |
+| `local_read` | Project ID, type and risk | A profile may require additional context/evidence; deployment and starter do not apply; approved stack is not a minimum |
+| `implementation` | Project identity/objective/type/risk, MVP scope, exclusions, success criteria, Python 3.12+, context, digest-bound evidence, approved stack decision, scope authorization declaration and at least one exact acceptance criterion reference | Deployment and starter do not apply |
+| `initialize` | Project identity/name/objective/type/risk, MVP scope, exclusions, success criteria, Python 3.12+, context, evidence, approved stack, approved starter, scope authorization declaration and acceptance reference | Deployment does not apply unless a later authorized operation requests it |
+| `deploy` | Project ID/type/risk/visibility, context, digest-bound evidence, approved deployment target, exact acceptance reference, authorization declaration and separate platform-permission review | Starter does not apply; effective platform permissions remain unverified and prevent `READY` |
+| `publish` | Project ID/type/risk/visibility, context, evidence, acceptance reference, authorization declaration and platform-permission review | Deployment target and starter are not required solely because of publication |
+| `merge` | Project ID/type/risk, context, evidence, acceptance reference, authorization declaration and platform-permission review | Deployment target and starter are not required solely because of merge |
+
+High/critical risk adds context, evidence and acceptance references for activities other than discovery. The profile cannot turn off a mandatory control. Requirements are categorized in each report as minimum-mandatory, profile additions, conditional, or not applicable. Deployment is required only for `deploy`; a local read remains eligible for `READY` without deployment when its applicable inputs pass. The global `framework.yaml` readiness state remains separate from any per-project gate result.
+
+### Acceptance references and evaluation identity
+
+G2 resolves exact criterion IDs through a project-owned `acceptance-catalog.schema.json` input. Catalog identity must match the evaluated project and repository; each record declares applicability and has digest-bound evidence references. For non-applicable criteria, a rationale and evidence are required. The evaluator does not search arbitrary prose for ID strings and reports criterion satisfaction as `not_assessed`; resolution proves identity/evidence linkage only. Because applicability is project-declared and not independently decided, a required criterion marked not applicable produces `NEEDS_REVIEW`.
+
+Every valid evaluation report includes repository and project identity, branch and context commit, canonical JSON SHA-256 digests for Discovery, Manifest, profile, acceptance catalog and evidence, the policy ID/version, evidence references, evaluation time, input fingerprint and evaluation ID. Its validity is point-in-time only; re-evaluation after a relevant input, evidence, policy or context change creates a new evaluation identity. Reports are returned only; no readiness result is persisted or reused automatically, and a fingerprint is not an authorization token.
 
 | Gate | Evaluated input | Key behavior |
 |---|---|---|
@@ -25,6 +45,8 @@ Each check reports stable ID, gate, applicability, severity, status, evidence, r
 
 `approval-evidence.schema.json` records a declared actor/role, action, scope, destination, optional budget, validity, expiry and revocation. Sprint 003 verifies record shape, local source reference, action, role, project/subject scope, budget and time status. Every report says `authenticity: not_verified`, `effective_permission: not_verified`, and `permission_granted: false`. An implementation or initialization activity with only an unsigned declaration returns `NEEDS_REVIEW`. External deploy, publish or merge requests also require platform permission review. No record bypasses OS ACLs, repository rules or a separate Product Owner authorization.
 
-URI fields are validated by an explicitly registered standard-library syntax checker; no network lookup occurs. Relative references use the Context Engine's repository confinement checks. Hashed evidence is `READY` only when the file is present, unchanged, committed, and its digest matches; missing digests or dirty referenced paths require review.
+URI fields are validated by an explicitly registered standard-library syntax checker; no network lookup occurs. Relative references use the Context Engine's repository confinement checks. Hashed evidence is `READY` only when current bytes and, when declared, the source-commit blob bytes match the digest, the source commit exists and is an ancestor of the context commit, and the reference is unchanged/committed. Missing digests or dirty referenced paths require review.
+
+The Project Manifest schema is loaded from SpecForge's canonical source tree or its reproducibly packaged wheel data, never from `schemas/project-manifest.schema.json` inside the project being evaluated. Project-specific schemas cannot replace or weaken the base contract. The one tracked source remains `schemas/project-manifest.schema.json`.
 
 Sprint 003 does not change global `framework.yaml` readiness, implement G3–G5, persist derived readiness into the manifest, or authorize later sprints.

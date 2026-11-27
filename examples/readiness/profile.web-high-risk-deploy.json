@@ -12,5 +12,7 @@
   "require_starter": false,
   "require_context": true,
   "require_evidence": true,
+  "authorization_reference": "examples/readiness/approval.synthetic-deploy.json",
+  "operation_destination": "https://deployment.example.invalid/sample-automation",
   "required_acceptance_refs": ["AC-007"]
 }

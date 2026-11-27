@@ -1,6 +1,6 @@
 # Roadmap oficial
 
-Secuencia aprobada por [DC-010](../architecture/adr/0001-approved-baseline.md), con las decisiones posteriores [DC-011..DC-014](../architecture/adr/0001-approved-baseline.md). Sprint 000 y Sprint 001 están cerrados; PR #2 está integrado. Sprint 002 quedó cerrado tras el squash merge autorizado del PR #3 (`5d2100105e3fff935790dcfd3863bad411372e87`) y la verificación de continuidad en `main`. La revisión arquitectónica aceptó H-01..H-06 y CA-002-01..CA-002-09 con 95% ponderado; CA-002-10 cumplió su condición de continuidad posterior al merge. El Product Owner autorizó Sprint 003 y su plan/readiness manual están registrados en [Sprint 003](sprints/sprint-003.md) y su [evaluación específica](../operations/readiness-sprint-003.md); el trabajo ocurre en la rama de ese sprint. La readiness global de implementación permanece bloqueada. Evidencia de cierre de Sprint 002 en el [addendum de entrega](../operations/sprint-002-delivery-evidence.md), el [checkpoint generado](../operations/checkpoint.md) y el [plan de Sprint 002](sprints/sprint-002.md).
+Secuencia aprobada por [DC-010](../architecture/adr/0001-approved-baseline.md), con las decisiones posteriores [DC-011..DC-014](../architecture/adr/0001-approved-baseline.md). Sprint 000 y Sprint 001 están cerrados; PR #2 está integrado. Sprint 002 quedó cerrado tras el squash merge autorizado del PR #3 (`5d2100105e3fff935790dcfd3863bad411372e87`) y la verificación de continuidad en `main`. El Product Owner autorizó Sprint 003; su plan y readiness manual están en [Sprint 003](sprints/sprint-003.md) y su [evaluación específica](../operations/readiness-sprint-003.md). Su implementación y la remediación H003-01..H003-07 están presentadas como evidencia en el PR #4 Draft; la aceptación arquitectónica independiente sigue pendiente. Sprint 003 continúa activo. Sprint 004 no ha iniciado. La readiness global de implementación permanece bloqueada. Evidencia de cierre de Sprint 002 en el [addendum de entrega](../operations/sprint-002-delivery-evidence.md), el [checkpoint generado](../operations/checkpoint.md) y el [plan de Sprint 002](sprints/sprint-002.md).
 
 ## SpecForge Core
 
@@ -9,8 +9,8 @@ Secuencia aprobada por [DC-010](../architecture/adr/0001-approved-baseline.md), 
 | 000 | Research & Benchmarking — cerrado; PR #1 integrado |
 | 001 | [Constitución y arquitectura — cerrado; PR #2 integrado](sprints/sprint-001.md) |
 | 002 | Contexto y continuidad — cerrado tras squash merge autorizado y validación de continuidad |
-| 003 | [Discovery y Readiness Gate — activo bajo autorización del Product Owner](sprints/sprint-003.md) |
-| 004 | Stack, deployment, CI/CD y costos de IA |
+| 003 | [Discovery y Readiness Gate — activo; implementación en remediación y aceptación independiente pendiente](sprints/sprint-003.md) |
+| 004 | Stack, deployment, CI/CD y costos de IA — no iniciado |
 | 005 | Specs, sprints y progreso |
 | 006 | Adaptadores y skills |
 | 007 | Bootstrap de proyectos independientes |

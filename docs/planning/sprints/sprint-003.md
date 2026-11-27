@@ -45,6 +45,39 @@ Status: `ACTIVE` under the Product Owner's explicit Sprint 003 authorization in 
 
 Global AC-001..AC-011 remain in force. Sprint 003 implementation of AC-004 requires independent review before acceptance. Implementation progress, test evidence, and independent acceptance are reported separately.
 
+## Architecture remediation H003-01..H003-07
+
+This remediation continues the existing Sprint 003 scope on PR #4. It does not create new weighted sprint tasks or change the original S003/CA-003 weights. Sprint 003 remains active; independent acceptance and closure remain pending.
+
+| Finding | Remediation evidence required | Current implementation record |
+|---|---|---|
+| H003-01 | `src/specforge/readiness.py` activity/risk minimums and policy categories; negative profile and non-applicable-control regression in `tests/test_discovery_readiness.py` | Implemented; independent review pending |
+| H003-02 | Exact acceptance-catalog contract and confined CLI input in `src/specforge/acceptance.py`, `src/specforge/schemas/acceptance-catalog.schema.json`, and independent-project API/CLI regressions | Implemented; independent review pending |
+| H003-03 | Historical commit existence, ancestry and blob digest in `src/specforge/references.py` / `src/specforge/git/inspector.py`; historical mismatch and dirty-worktree regressions | Implemented; independent review pending |
+| H003-04 | Point-in-time evaluation identity, canonical input digests, policy/version, context commit and evidence references; relevant-input re-evaluation regression | Implemented; independent review pending |
+| H003-05 | Canonical manifest schema read from SpecForge source/package and evaluated-project override rejection plus installed-package fallback regressions | Implemented; independent review pending |
+| H003-06 | Canonical [CACCP](../../../context/protocols/continuity.md), agent adapters and recovery procedures; provider claims bounded to reported/verified evidence | Documented; independent review pending |
+| H003-07 | `framework.yaml` and roadmap show S002 closed, S003 active with acceptance pending, S004 not started, global readiness blocked | Implemented; independent review pending |
+
+CACCP-001..CACCP-012 are policy rules, not new functional subsystems. CACCP records the Product Owner's favorable report of new-session Codex recovery as **reported** evidence. It does not claim independent cross-conversation ChatGPT recovery or Codex/Claude parity before Sprint 006.
+
+## CA-003-01..CA-003-10 implementation evidence
+
+The entries below track evidence prepared by the implementer; they do not record independent acceptance. The original S003 task weights above remain unchanged.
+
+| Criterion | Evidence prepared | State |
+|---|---|---|
+| CA-003-01 | Versioned Discovery schema and valid/incomplete/invalid fixtures; schema and discovery tests | Evidence prepared; independent acceptance pending |
+| CA-003-02 | Progressive Discovery evaluation, deterministic missing-field questions and contradiction tests | Evidence prepared; independent acceptance pending |
+| CA-003-03 | Canonical manifest schema validation, URI-format check and altered-project-schema rejection tests | Evidence prepared; independent acceptance pending |
+| CA-003-04 | Confined reference validation, historical blob SHA-256, ancestry/object checks and stale/dirty regressions | Evidence prepared; independent acceptance pending |
+| CA-003-05 | Activity/risk minimum policy, stable gate checks, non-applicable cases and G3–G5 blocked results | Evidence prepared; independent acceptance pending |
+| CA-003-06 | Approval scope, role, destination, validity, expiry/revocation tests; authenticity and permission remain unverified | Evidence prepared; independent acceptance pending |
+| CA-003-07 | Context Engine restore integration and stale/relevant-reference regressions without a second persistence source | Evidence prepared; independent acceptance pending |
+| CA-003-08 | Structured readiness CLI, project-confined acceptance catalog option and existing command compatibility tests | Evidence prepared; independent acceptance pending |
+| CA-003-09 | Full local unittest suite and adversarial regressions on synthetic repositories | Evidence prepared; independent acceptance pending |
+| CA-003-10 | CACCP, operations/architecture docs, branch checkpoint and handoff; final recovery commands recorded after persistence | Evidence prepared; independent acceptance pending |
+
 ## Risks and controls
 
 - The current `FormatChecker` inventory has no built-in `uri` checker. First evaluate a strict standard-library checker registered explicitly as `uri`; do not install a new permanent dependency without Product Owner approval. If it cannot meet the contract, block that subtask and report evidence.
@@ -58,7 +91,7 @@ Global AC-001..AC-011 remain in force. Sprint 003 implementation of AC-004 requi
 | Dimension | Initial state | Rule |
 |---|---|---|
 | Implementation | 100% implementation evidence recorded for S003-01..S003-10 on the feature branch | Weighted task evidence only; this is implementation progress, not sprint closure |
-| Validation | Python 3.12.13; `jsonschema==4.26.0`; 73 tests passed, 0 failed, 0 skipped; `compileall`, Draft 2020-12 meta-schema checks, CLI cases, synthetic Context Engine integration, and wheel inclusion/hash of the canonical manifest schema passed | Only commands actually run are listed; no dependency installed |
+| Validation | Prior checkpoint: 73 tests reported passed. Current remediation: `.venv/bin/python -m unittest discover -s tests -v` ran 80 tests, 0 failed, 0 skipped on Python 3.12.13 with existing `jsonschema==4.26.0`; `compileall`, schema/fixture tests, CLI regressions, 14 changed-document relative-link checks, `git diff --check`, and changed-file secret/personal-path scan passed | The prior 73-test result remains reported evidence; the 80-test result and listed checks were executed for this remediation; no dependency installed |
 | Independent acceptance | 0% at publication preparation | Implementer cannot self-accept AC-004 or other independent review criteria; acceptance is awaiting the architect |
 | Blockers | No implementation blocker identified | The built-in URI checker lacked a `uri` format; the project registered and tested a strict standard-library checker without adding dependencies. Approval authenticity/effective platform permission remain explicitly unverified by design. |
 

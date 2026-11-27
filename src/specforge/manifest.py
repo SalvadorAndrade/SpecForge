@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from datetime import datetime, timezone
+import hashlib
 from pathlib import Path
 import subprocess
 from sysconfig import get_path
@@ -10,7 +11,7 @@ from typing import Any
 
 from specforge.approvals import validate_approval
 from specforge.contracts import packaged_schema, read_json, validate
-from specforge.context.common import ContextError, safe_repo_path, valid_date_time
+from specforge.context.common import ContextError, canonical_json, safe_repo_path, valid_date_time
 from specforge.git.inspector import GitInspector
 
 
@@ -19,10 +20,13 @@ INSTALLED_SCHEMA_PATH = "share/specforge/schemas/project-manifest.schema.json"
 
 
 def _load_manifest_schema(root: Path) -> tuple[dict[str, Any], str]:
-    repository_schema = root / CANONICAL_SCHEMA_PATH
+    # Trust the schema shipped with this SpecForge distribution, never a
+    # same-named file in the project currently being evaluated.
+    source_root = Path(__file__).resolve().parents[2]
+    repository_schema = source_root / CANONICAL_SCHEMA_PATH
     if repository_schema.exists() or repository_schema.is_symlink():
-        safe_path = safe_repo_path(root, CANONICAL_SCHEMA_PATH, must_exist=True)
-        return read_json(safe_path), "repository"
+        safe_path = safe_repo_path(source_root, CANONICAL_SCHEMA_PATH, must_exist=True)
+        return read_json(safe_path), "canonical-source-tree"
     installed_schema = Path(get_path("data")) / INSTALLED_SCHEMA_PATH
     if installed_schema.is_symlink() or not installed_schema.is_file():
         raise ContextError("canonical Project Manifest schema is unavailable from the repository and installed package")
@@ -76,8 +80,9 @@ def validate_manifest(root: Path, manifest: Any, *, as_of: str | None = None) ->
     except (ContextError, OSError) as exc:
         return {"status": "BLOCKED", "errors": [str(exc)], "schema": CANONICAL_SCHEMA_PATH}
     structural = validate(schema, manifest)
+    schema_sha256 = hashlib.sha256(canonical_json(schema)).hexdigest()
     if structural:
-        return {"status": "INVALID", "errors": structural, "semantic_errors": [], "schema": CANONICAL_SCHEMA_PATH, "schema_is_canonical": True}
+        return {"status": "INVALID", "errors": structural, "semantic_errors": [], "schema": CANONICAL_SCHEMA_PATH, "schema_is_canonical": True, "schema_sha256": schema_sha256, "schema_source": schema_source}
     assert isinstance(manifest, dict)
     semantic: list[str] = []
     for collection in ("skills", "mcp"):
@@ -134,6 +139,7 @@ def validate_manifest(root: Path, manifest: Any, *, as_of: str | None = None) ->
         "semantic_errors": semantic,
         "schema": CANONICAL_SCHEMA_PATH,
         "schema_is_canonical": True,
+        "schema_sha256": schema_sha256,
         "schema_source": schema_source,
         "project_id": manifest["project"]["id"],
         "project_state": manifest["project"]["state"],
