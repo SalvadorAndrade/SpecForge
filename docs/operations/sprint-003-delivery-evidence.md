@@ -29,16 +29,19 @@ The disposable repository used the existing Context Engine CLI through separate 
 
 The corrected reproduction **passed** without relaxing ancestry validation. The temporary repository was removed after the checks. The initial invalid fixture attempt, which lacked a feature-only commit and used a nonconforming acceptance reference, was discarded before it affected the authorized checkout; it did not expose a Context Engine defect.
 
-## Effective closure
+## Post-merge closure in progress
 
-This section is completed only after the authorized merge and post-merge verification. Until then, Sprint 003 remains active and CA-003-10 remains conditional.
+The authorized merge completed; the final checkpoint, handoff and post-merge readiness checks remain outstanding. Sprint 003 remains active and CA-003-10 remains conditional until those checks pass.
 
-- Squash merge SHA: pending.
-- Synchronized `main` / `origin/main`: pending.
-- Post-merge checkpoint and pointer digest: pending.
+- PR #4 merged by squash at `287f31a50fa88c4528dbc979af2bfb292fa062e1` on 2026-11-27T16:13:51Z.
+- Local `main` fast-forwarded from `61bf911c79044437d64f04852c0e14c0696c92d4`; local HEAD and fetched `origin/main` both equal the squash merge commit. At this check, `main` was clean.
+- On post-merge `main`, checkpoint `chk-784856bbacb4` (context commit `fef5ecbdd2bd6c9c4ce10a829402be83f775edad`) returned `STALE`; restore and historical audit both included `COMMIT_NOT_ANCESTOR`. `git merge-base --is-ancestor` returned false; the original context commit object remains present. No ancestry rule was changed.
+- Comparing the merge result to pre-merge `main` `61bf911c79044437d64f04852c0e14c0696c92d4` showed context checkpoint/handoff history added, only the current pointer modified, and no existing checkpoint or handoff artifact modified.
+- The full local 83-test suite passed before merge; the corrected synthetic continuity scenario passed as recorded above.
+- Post-merge final checkpoint and pointer digest: pending.
 - Post-merge handoff: pending.
-- Post-merge restore, context-audit and handoff validation: pending.
-- CA-003-10 and Sprint 003 closure: pending.
+- Final restore, context-audit, handoff, hashes and clean remote synchronization: pending.
+- CA-003-10 and Sprint 003 closure: pending until all post-merge checks pass.
 - Sprint 004: not started and not planned by this work.
 - Global implementation readiness: remains blocked.
 - DC-001..DC-014 and CACCP-001..CACCP-012: unchanged and in force.
