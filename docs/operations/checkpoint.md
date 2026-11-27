@@ -4,10 +4,10 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 
 ## Identity and Git
 
-- Checkpoint: `chk-f00e3cf727df` (schema 1.0).
-- Created (UTC): `2026-11-27T16:47:29Z`.
+- Checkpoint: `chk-795c873533ed` (schema 1.0).
+- Created (UTC): `2026-11-27T16:48:27Z`.
 - Project: `specforge`; repository: `https://github.com/SalvadorAndrade/SpecForge.git`.
-- Branch: `feature/sprint-004-advisors-cost-governance`; context commit: `415e54eb55e61075b754c9a46ee439c64309c97b`.
+- Branch: `feature/sprint-004-advisors-cost-governance`; context commit: `ac52cce789306eeccc5c0d869a112fb9b50b4796`.
 - Working tree at capture: `clean`.
 - Commit containing this checkpoint is derived from Git after the artifact is committed; it is not embedded here.
 - Persistence: `local`; local revision `1`.
@@ -27,41 +27,41 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 
 ## Evidence
 
-- [passed/command] Repository origin, owner account, clean synchronized main and checkpoint references verified during CACCP recovery. (`docs/operations/readiness-sprint-004.md`)
-- [passed/artifact] Sprint plan, task weights and scoped readiness recorded before implementation in commit 415e54eb55e61075b754c9a46ee439c64309c97b. (`docs/planning/sprints/sprint-004.md`)
-- [passed/artifact] Manual readiness passed for scoped Sprint 004 implementation while global implementation readiness remains blocked. (`docs/operations/readiness-sprint-004.md`)
+- [passed/command] Repository identity, SalvadorAndrade account, clean synchronized main and current checkpoint references verified during CACCP recovery. (`docs/operations/readiness-sprint-004.md`)
+- [passed/artifact] Sprint plan and weighted tasks recorded before implementation in planning commit 415e54eb55e61075b754c9a46ee439c64309c97b. (`docs/planning/sprints/sprint-004.md`)
+- [passed/artifact] Scoped Sprint 004 manual readiness passed; global implementation readiness remains blocked. (`docs/operations/readiness-sprint-004.md`)
+- [informational/command] An earlier transition checkpoint reported NEEDS_REVIEW because its seed declared transient unpersisted information; this checkpoint supersedes it without editing its historical artifact. (`docs/operations/checkpoint.md`)
 
 ## Changes and unpersisted information
 
-- `docs/planning/sprints/sprint-004.md` — Record the weighted task plan, scope and acceptance criteria.
-- `docs/operations/readiness-sprint-004.md` — Record scoped manual readiness and evidence.
-- `docs/architecture/adr/0001-approved-baseline.md` — Record PO-approved DC-015..DC-021 without changing DC-001..DC-014.
-- `framework.yaml` — Keep global readiness blocked and mark Sprint 004 active but implementation not started.
-- `docs/planning/roadmap.md` — Reflect authorized Sprint 004 and preserve Sprint 005 as not started.
-- `docs/architecture/module-contracts.md` — Correct Sprint 003 Discovery/Readiness lifecycle status.
-- `docs/specifications/traceability.md` — Record AC-004 acceptance limited to Sprint 003 delivered scope.
-- `docs/operations/sprint-003-delivery-evidence.md` — Clarify 95% pre-merge architectural acceptance versus final criteria completion.
-- Not persisted: This new checkpoint and pointer are local until committed and published on the authorized branch; remote recovery is not yet available.
+- `docs/planning/sprints/sprint-004.md` — Record weighted plan and acceptance criteria.
+- `docs/operations/readiness-sprint-004.md` — Record manual scoped readiness.
+- `docs/architecture/adr/0001-approved-baseline.md` — Record PO-approved DC-015..DC-021.
+- `framework.yaml` — Keep global readiness blocked; S004 active, implementation not started.
+- `docs/planning/roadmap.md` — Record active authorized S004 and S005 not started.
+- `docs/architecture/module-contracts.md` — Correct Sprint 003 lifecycle status.
+- `docs/specifications/traceability.md` — Record AC-004 acceptance boundary.
+- `docs/operations/sprint-003-delivery-evidence.md` — Clarify S003 acceptance/completion.
 
 ## Blockers and pending work
 
 - No active implementation blockers recorded.
-- Implement and validate contracts, catalogs and shared evaluation engine, then complete remaining weighted tasks. (owner: implementer; phase: Sprint 004)
-- Verify official candidate evidence; unknown facts remain UNKNOWN; do not execute or install third-party code. (owner: implementer; phase: Sprint 004)
-- Independent architectural review and acceptance remain pending; do not merge or close this sprint. (owner: architect; phase: Sprint 004 review)
-- Cross-conversation ChatGPT recovery remains unverified; Codex/Claude empirical parity remains pending. (owner: architect; phase: continuity validation / Sprint 006)
+- Implement and validate S004-01..10; implementation has not yet begun. (owner: implementer; phase: Sprint 004)
+- Verify official catalog evidence; unknown values remain UNKNOWN; do not execute/install third-party code. (owner: implementer; phase: Sprint 004)
+- Independent architectural review; no merge or sprint closure. (owner: architect; phase: Sprint 004 review)
+- Cross-conversation ChatGPT recovery and empirical Codex/Claude parity remain unverified. (owner: architect; phase: continuity validation / Sprint 006)
 
 ## Constraints
 
 - Keep framework.yaml readiness.implementation blocked.
-- Do not modify main, merge, close Sprint 004 or begin Sprint 005.
-- Do not add dependencies, services, infrastructure, workflows, MCP, external APIs, or costs.
-- Keep advisor evaluation local and read-only; do not install/download/run third-party code.
-- Do not alter historical checkpoints or handoffs; use Context Engine for new context artifacts.
+- Do not modify main, merge, close S004 or begin S005.
+- No additional dependencies, services, infrastructure, workflows, MCP, APIs or spend.
+- Evaluation local and read-only; do not download, install or execute third-party code.
+- Historical checkpoints/handoffs are immutable; persist context through Context Engine.
 
 ## Next action
 
-Begin S004-01: inspect and define canonical versioned contracts and catalogs, preserving explicit UNKNOWN values and provenance.
+Begin S004-01: define the canonical versioned advisor contracts and catalogs with explicit provenance and UNKNOWN values.
 
 ## Integrity and recovery
 
