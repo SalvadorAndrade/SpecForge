@@ -29,9 +29,9 @@ The disposable repository used the existing Context Engine CLI through separate 
 
 The corrected reproduction **passed** without relaxing ancestry validation. The temporary repository was removed after the checks. The initial invalid fixture attempt, which lacked a feature-only commit and used a nonconforming acceptance reference, was discarded before it affected the authorized checkout; it did not expose a Context Engine defect.
 
-## Post-merge closure in progress
+## Effective closure
 
-The authorized merge completed; the final checkpoint, handoff and post-merge readiness checks remain outstanding. Sprint 003 remains active and CA-003-10 remains conditional until those checks pass.
+The authorized merge and post-merge continuity checks are complete. Sprint 003 is closed and CA-003-10 is satisfied. The architect's 95% acceptance verdict is recorded as Product-Owner-reported because GitHub's review API returned no submitted review object.
 
 - PR #4 merged by squash at `287f31a50fa88c4528dbc979af2bfb292fa062e1` on 2026-11-27T16:13:51Z.
 - Local `main` fast-forwarded from `61bf911c79044437d64f04852c0e14c0696c92d4`; local HEAD and fetched `origin/main` both equal the squash merge commit. At this check, `main` was clean.
@@ -39,10 +39,11 @@ The authorized merge completed; the final checkpoint, handoff and post-merge rea
 - Comparing the merge result to pre-merge `main` `61bf911c79044437d64f04852c0e14c0696c92d4` showed context checkpoint/handoff history added, only the current pointer modified, and no existing checkpoint or handoff artifact modified.
 - The full local 83-test suite passed before merge; the corrected synthetic continuity scenario passed as recorded above.
 - A transition checkpoint `chk-8c04ae0e0829` (SHA-256 `fd6e25f786fe266cb78962e30822f49c8da84d6dad4a8c23ff3e1527fce223fc`, context commit `efa4754e40107f48bb68ef5e4546e7a8ea22af4a`, containing commit `45a33b922304ef314ea10c810d36c008b7fbfba7`) was created from clean `main` while closure remained pending. After committing it, restore and context-audit returned `READY`, pointer digest verified, zero issues, and a clean tree. This transition artifact is preserved as history; final closure artifacts will supersede it.
-- Post-merge final checkpoint and pointer digest: pending.
-- Post-merge handoff: pending.
-- Final restore, context-audit, handoff, hashes and clean remote synchronization: pending.
-- CA-003-10 and Sprint 003 closure: pending until all post-merge checks pass.
+- Final checkpoint: `chk-dd244b10f8c7`, SHA-256 `e5cdef43f609c0c319d2256db0a84224e3aed42d1c6c92de408ff5f702a39067`; context commit `2fc5922fc286077eda7dcfba7041a2d72f8fe0a4`; containing commit derived by Git: `a2aaaa35162888c8095c93129853bf3a5f2b603b`.
+- Final handoff: `hof-974a86189187`, source checkpoint digest matches the checkpoint above, handoff integrity digest `a180faa80fdeb4784f5599b10f427b8a20c86bc02bae8dbaae73ff8148cf393e`; `allowed_operations` is empty and `permission_grant` is false.
+- After committing the final artifacts, `specforge restore --json` returned `READY`, `specforge context-audit --json` returned `READY` with zero issues, and `specforge handoff show` returned `VALID`. The current pointer SHA-256, handoff source checkpoint SHA-256, handoff integrity digest and generated Markdown-to-JSON parity all verified.
+- Final verification was on `main` with a clean worktree. Publication of these closure documents and artifacts is recorded in PR #4; local `main` and `origin/main` are synchronized at the final published HEAD.
+- CA-003-10 is satisfied and Sprint 003 is closed.
 - Sprint 004: not started and not planned by this work.
 - Global implementation readiness: remains blocked.
 - DC-001..DC-014 and CACCP-001..CACCP-012: unchanged and in force.
