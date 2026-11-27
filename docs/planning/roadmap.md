@@ -1,6 +1,6 @@
 # Roadmap oficial
 
-Secuencia aprobada por [DC-010](../architecture/adr/0001-approved-baseline.md), con las decisiones posteriores [DC-011..DC-014](../architecture/adr/0001-approved-baseline.md). Sprint 000 y Sprint 001 están cerrados; PR #2 está integrado. Sprint 002 recibió aceptación arquitectónica ponderada de 95% sobre el commit auditado `56f4830be7d546c842f8487aaf86eaaeaca91605`; H-01..H-06 y CA-002-01..CA-002-09 fueron aceptados. El cierre autorizado está condicionado al squash merge y a la validación de continuidad posterior documentada en el [addendum de evidencia](../operations/sprint-002-delivery-evidence.md). Sprint 003 sigue pendiente de planificación y autorización, y no ha iniciado. La readiness global de implementación permanece bloqueada; no se implementa aquí el motor general de readiness. Evidencia vigente en [checkpoint](../operations/checkpoint.md) y [plan de Sprint 002](sprints/sprint-002.md).
+Secuencia aprobada por [DC-010](../architecture/adr/0001-approved-baseline.md), con las decisiones posteriores [DC-011..DC-014](../architecture/adr/0001-approved-baseline.md). Sprint 000 y Sprint 001 están cerrados; PR #2 está integrado. Sprint 002 quedó cerrado tras el squash merge autorizado del PR #3 (`5d2100105e3fff935790dcfd3863bad411372e87`) y la verificación de continuidad en `main`. La revisión arquitectónica aceptó H-01..H-06 y CA-002-01..CA-002-09 con 95% ponderado; CA-002-10 cumplió su condición de continuidad posterior al merge. Sprint 003 está pendiente de planificación y autorización, y no ha iniciado. La readiness global de implementación permanece bloqueada; no se implementó el motor general de readiness. Evidencia vigente en el [addendum de entrega](../operations/sprint-002-delivery-evidence.md), el [checkpoint generado](../operations/checkpoint.md) y el [plan de Sprint 002](sprints/sprint-002.md).
 
 ## SpecForge Core
 
@@ -8,7 +8,7 @@ Secuencia aprobada por [DC-010](../architecture/adr/0001-approved-baseline.md), 
 |---|---|
 | 000 | Research & Benchmarking — cerrado; PR #1 integrado |
 | 001 | [Constitución y arquitectura — cerrado; PR #2 integrado](sprints/sprint-001.md) |
-| 002 | Contexto y continuidad — aceptación arquitectónica 95%; cierre efectivo pendiente del merge autorizado y verificación posterior |
+| 002 | Contexto y continuidad — cerrado tras squash merge autorizado y validación de continuidad |
 | 003 | Discovery y Readiness Gate — pendiente de planificación y autorización; no iniciado |
 | 004 | Stack, deployment, CI/CD y costos de IA |
 | 005 | Specs, sprints y progreso |

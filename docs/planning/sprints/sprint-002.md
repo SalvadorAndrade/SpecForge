@@ -1,6 +1,6 @@
 # Sprint 002 — Context Persistence Engine
 
-Status: implementation received 95% weighted architectural acceptance on audited commit `56f4830be7d546c842f8487aaf86eaaeaca91605`. The Product Owner's current brief explicitly authorizes the squash merge and Sprint 002 closure, conditional on the synthetic and post-merge continuity validations. Before merge, Sprint 002 remains active; closure becomes effective only after the post-merge evidence passes. Manual sprint-specific readiness is recorded in [readiness-sprint-002.md](../../operations/readiness-sprint-002.md). Global `framework.yaml` readiness remains `implementation: blocked`; Sprint 003 is not started.
+Status: closed after the Product Owner-authorized squash merge of PR #3 at `5d2100105e3fff935790dcfd3863bad411372e87` and successful post-merge continuity validation on `main`. The second independent architecture review accepted H-01..H-06 and CA-002-01..CA-002-09 with 95% weighted acceptance against audited commit `56f4830be7d546c842f8487aaf86eaaeaca91605`; CA-002-10's post-merge continuity condition is satisfied by the evidence in [sprint-002-delivery-evidence.md](../../operations/sprint-002-delivery-evidence.md). Sprint 003 is not started and remains subject to separate planning and authorization. Global `framework.yaml` readiness remains `implementation: blocked`.
 
 ## Goal and boundaries
 
@@ -57,7 +57,7 @@ Implementation artifacts/evidence are tracked separately from validation and ind
 | S002-07 | 15% | Read-only restore and four status classifications | Separate-process restore, commit/branch/dirty/reference checks | Accepted by architecture |
 | S002-08 | 10% | Deterministic context/handoff audit | Historical/expired handoffs, historical checkpoint selection, selected artifact vs actual pointer state, changed/unrelated evidence and incomplete operations | Accepted by architecture |
 | S002-09 | 10% | Explicit immutable handoff create/read; v1.1 integrity and expiry enforcement; no agent launch or permission grant | Separate-process consume, stale/expired/scope/source/content-digest rejection | Accepted by architecture |
-| S002-10 | 5% | Synthetic integration evidence plus first live SpecForge checkpoint and sample handoff; six review findings remediated | 54 passed, 0 failed, 0 skipped; original 45 plus nine regressions; final checkpoint/handoff restore and audit plus delivery scans verified | Conditional: closure evidence required after merge |
+| S002-10 | 5% | Synthetic integration evidence plus first live SpecForge checkpoint and sample handoff; six review findings remediated | 54 passed, 0 failed, 0 skipped; post-merge main checkpoint, pointer, restore, audit and history checks passed | Closure condition satisfied by post-merge evidence |
 
 | Criterion | Current evidence state | Independent acceptance |
 |---|---|---|
@@ -70,9 +70,9 @@ Implementation artifacts/evidence are tracked separately from validation and ind
 | CA-002-07 | New-process restore passes and does not mutate Git/files | Accepted by architecture |
 | CA-002-08 | Historical/expired handoffs do not block a newer checkpoint; historic selection reports selected artifact and actual current pointer separately | Accepted by architecture |
 | CA-002-09 | Second-process handoff validation, content mutation, dual-scope and expiry rejection cases pass | Accepted by architecture |
-| CA-002-10 | 54 tests pass, retaining the previous 45; final remediation checkpoint/handoff are committed and post-commit restore/audit and delivery scans pass | Conditional: post-merge continuity and final closure evidence required |
+| CA-002-10 | 54 tests pass; synthetic squash test passed; on real main, checkpoint `chk-f166d888d6db` has a valid pointer digest, restore `READY`, context audit `READY`, no issues and a clean tree | Post-merge continuity condition satisfied; final closure evidence recorded |
 
-Architectural acceptance is 95% and covers H-01..H-06 and CA-002-01..CA-002-09 on the audited feature commit. The synthetic squash continuity scenario passed before the real merge: the pre-squash feature checkpoint correctly classified `STALE` (`COMMIT_NOT_ANCESTOR`), and a new checkpoint on synthetic `main` restored and audited `READY`; previous checkpoint and handoff bytes remained unchanged. The real PR merge and post-merge continuity proof are pending at this pre-merge checkpoint. Cross-conversation ChatGPT recovery and Codex/Claude empirical parity remain independent validations for later phases and are not claimed complete.
+Architectural acceptance was 95% for H-01..H-06 and CA-002-01..CA-002-09 on the audited feature commit. The synthetic squash continuity scenario passed before the real merge. After PR #3 merged, the prior feature checkpoint correctly classified `STALE` (`COMMIT_NOT_ANCESTOR`); no ancestry rule was relaxed. A new main checkpoint `chk-f166d888d6db` returned restore `READY` and context audit `READY`, with a verified pointer digest, no issues and clean working tree. Its future-validation work is recorded under `pending`, not `non_persisted_information`. Cross-conversation ChatGPT recovery and Codex/Claude empirical parity remain independent validations for later phases and are not claimed complete.
 
 ## Data and persistence decisions
 

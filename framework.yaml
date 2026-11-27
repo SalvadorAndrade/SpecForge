@@ -47,5 +47,5 @@ runtime:
 
 sprint:
   current: "002"
-  state: active
-  implementation: in_progress
+  state: closed
+  implementation: complete

@@ -1,13 +1,13 @@
 # Sprint 002 — Delivery evidence addendum
 
-Status: second independent architecture review accepted H-01..H-06 and CA-002-01..CA-002-09, with 95% weighted acceptance, on audited commit `56f4830be7d546c842f8487aaf86eaaeaca91605`. CA-002-10 remains conditional on post-merge continuity and final closure evidence. The Product Owner explicitly authorized squash merge and closure in the current request. At this pre-merge point, Sprint 002 remains active; closure is not effective until post-merge validation succeeds. Sprint 003 has not started. This addendum preserves the approved task weights and separates pre-merge acceptance from effective closure.
+Status: the second independent architecture review accepted H-01..H-06 and CA-002-01..CA-002-09 with 95% weighted acceptance against `56f4830be7d546c842f8487aaf86eaaeaca91605`. The Product Owner authorized squash merge and closure; PR #3 merged at `5d2100105e3fff935790dcfd3863bad411372e87`. CA-002-10's post-merge continuity condition passed, so Sprint 002 is closed. Sprint 003 has not started; global implementation readiness remains blocked. This addendum separates pre-merge acceptance from the effective closure evidence below.
 
 ## Readiness and scope
 
 - Manual Sprint 002 readiness passed before implementation in [readiness-sprint-002.md](readiness-sprint-002.md). Global `framework.yaml` readiness remains `implementation: blocked`.
 - DC-001..DC-014 and CF-001..CF-019 remain the recovered approved baseline. The implementation applies DC-011..DC-014; it does not alter DC-001..DC-010.
 - Additional spend: USD 0. Sprint 003, public distribution, workflows, services, infrastructure, MCP, remote memory and provider-specific integration remain out of scope.
-- The authorized branch is `feature/sprint-002-context-engine`. PR [#3](https://github.com/SalvadorAndrade/SpecForge/pull/3) targets `main`; immediately before this acceptance record it was verified open, Draft, mergeable, unmerged, and at the audited head with no later unreviewed changes. The Product Owner's current brief authorizes squash merge once synthetic continuity passes.
+- The authorized branch was `feature/sprint-002-context-engine`. PR [#3](https://github.com/SalvadorAndrade/SpecForge/pull/3) targeted `main`, was verified open, Draft and mergeable at audited HEAD plus the acceptance-record documentation commit, then marked Ready for Review and squash-merged with the expected HEAD `007fb91ec7b2eae27b2b0e5d02f996ab2ad07946`.
 
 ## Task and acceptance evidence
 
@@ -24,7 +24,7 @@ Status: second independent architecture review accepted H-01..H-06 and CA-002-01
 | S002-07 | 15% | Read-only restore verified in a separate process; it distinguishes unsaved work and never rolls back files. | Accepted by architecture |
 | S002-08 | 10% | Deterministic audit separates current checkpoint, active handoffs, historical handoffs, selected artifact validity, actual pointer validity, valid checkpoint history and incomplete persistence. | Accepted by architecture |
 | S002-09 | 10% | Handoff create/read and separate-process validation implemented; content digest, both scope levels, operation expiry and authorization-reference provenance are checked; no permissions are expanded. | Accepted by architecture |
-| S002-10 | 5% | 54 local tests pass, including the original 45 plus nine new review regressions; real SpecForge checkpoint/handoff and generated Markdown evidence retained. | Conditional on post-merge continuity and final closure evidence |
+| S002-10 | 5% | 54 local tests pass, including the original 45 plus nine new review regressions; synthetic and real main recovery verified. | Post-merge closure condition satisfied |
 
 | Criterion | Local evidence | Independent acceptance |
 |---|---|---|
@@ -37,7 +37,7 @@ Status: second independent architecture review accepted H-01..H-06 and CA-002-01
 | CA-002-07 | New-process restore passes; final current checkpoint restore returned `READY` with a clean tree. | Accepted by architecture |
 | CA-002-08 | Expired/old-context handoffs, historical checkpoint selection and current pointer validity are distinguished; unrelated changes remain non-staling. | Accepted by architecture |
 | CA-002-09 | Separate-process handoff read returns `VALID`, `permission_grant: false`; tamper, scope, expiry and stale-source rejection cases pass. | Accepted by architecture |
-| CA-002-10 | 54 passed, 0 failed, 0 skipped; includes original 45 plus nine regressions; final remediation checkpoint/handoff are committed and restore, audit, link, secret/path and diff checks pass. | Conditional on post-merge continuity and final closure evidence |
+| CA-002-10 | 54 passed, 0 failed, 0 skipped; synthetic squash continuity passed; real main checkpoint `chk-f166d888d6db` has a valid pointer digest, restore `READY`, context audit `READY`, no issues and a clean tree. | Post-merge continuity condition satisfied; Sprint 002 closure recorded |
 
 ## Architectural review remediation evidence
 
@@ -56,7 +56,7 @@ Before this remediation, the latest live checkpoint was `chk-149b7927e885` and h
 
 ## Independent review and pre-merge continuity evidence
 
-The Product Owner reported that the second independent review of PR #3 accepted H-01..H-06 and architectural decisions DC-011..DC-014, with 95% weighted acceptance, against `56f4830be7d546c842f8487aaf86eaaeaca91605`. CA-002-01..CA-002-09 are accepted. CA-002-10 remains conditional until the real post-merge checkpoint, pointer, restore and context-audit evidence is recorded. The six finding resolutions above remain unchanged by this acceptance record.
+The Product Owner reported that the second independent review of PR #3 accepted H-01..H-06 and architectural decisions DC-011..DC-014, with 95% weighted acceptance, against `56f4830be7d546c842f8487aaf86eaaeaca91605`. CA-002-01..CA-002-09 are accepted. At the pre-merge review point, CA-002-10 was conditional; its real post-merge checkpoint, pointer, restore and context-audit condition passed as recorded below. The six finding resolutions above remain unchanged by this acceptance record.
 
 The authorized pre-merge synthetic scenario ran in a disposable temporary Git repository using the actual CLI, with no additional services or dependencies:
 
@@ -65,7 +65,16 @@ The authorized pre-merge synthetic scenario ran in a disposable temporary Git re
 3. A new checkpoint was created on synthetic `main` (`chk-1fe34b3d99e3`) with a new handoff (`hof-c404d5c19579`). Separate CLI processes returned restore `READY`, context audit `READY`, and handoff `VALID` with `permission_grant: false`; pointer digest verified.
 4. The prior checkpoint and handoff remained byte-for-byte unchanged (SHA-256: `6f0d352f7a955833c793585aa3b6554bec11a0a27041d43910d987b82a76cf27` and `4c476149a97037278cebc9f1ccbb267f536a8cca9c9f91450f4b41fc1304aecb`). The new Markdown matched the JSON-rendered checkpoint, and the synthetic tree was clean. The temporary repository was removed after recording these results.
 
-For the real PR's final feature artifacts, pre-merge immutability baselines are checkpoint `chk-c9eaac2f5ddd` SHA-256 `cb43bdfa3d2a6d07f0c946fd44b7afec9244f51c99b1d7bb4ca8bc6aba20049e` and handoff `hof-ba8d06e6c6ec` SHA-256 `c9e94481215216d92043be21649c7ba9b58d978f46e03701b5490e35e9e4da4a`. These will be compared after merge. At this stage the real merge has not occurred and Sprint 002 is still active.
+For the real PR's final feature artifacts, pre-merge immutability baselines are checkpoint `chk-c9eaac2f5ddd` SHA-256 `cb43bdfa3d2a6d07f0c946fd44b7afec9244f51c99b1d7bb4ca8bc6aba20049e` and handoff `hof-ba8d06e6c6ec` SHA-256 `c9e94481215216d92043be21649c7ba9b58d978f46e03701b5490e35e9e4da4a`.
+
+## Post-merge continuity and effective closure
+
+- GitHub merged PR #3 by squash at `5d2100105e3fff935790dcfd3863bad411372e87`. Local `main` fast-forwarded from `f284d94f6631d7ac660d4a6b1b9a3be9245a77e6` to that merge; HEAD and `origin/main` matched immediately after synchronization.
+- Post-merge `python -m unittest discover -s tests -v`: 54 passed, 0 failed, 0 skipped.
+- The feature checkpoint `chk-c9eaac2f5ddd` was `STALE` on `main` with `COMMIT_NOT_ANCESTOR`, as expected after squash. No Git ancestry rule was relaxed. The old handoff reports the feature/main branch mismatch; it remains preserved as history.
+- The original checkpoint SHA-256 remained `cb43bdfa3d2a6d07f0c946fd44b7afec9244f51c99b1d7bb4ca8bc6aba20049e`; the original handoff SHA-256 remained `c9e94481215216d92043be21649c7ba9b58d978f46e03701b5490e35e9e4da4a`. Prior checkpoint and handoff artifacts remain unchanged and classified as historical; no orphaned artifacts or incomplete operations were reported.
+- An initial transition checkpoint `chk-6847c3fbc85c` was retained unchanged as history after restore correctly returned `NEEDS_REVIEW` because its seed placed untested future work in `non_persisted_information`. A corrected checkpoint `chk-f166d888d6db` recorded those items as pending; after committing it, restore and `context-audit` both returned `READY`, with pointer digest valid, no issues, clean worktree and containing commit derived by Git.
+- Global `framework.yaml` readiness remains `implementation: blocked`; sprint state is closed, implementation complete. Sprint 003 is not started and remains pending separate planning and authorization. Additional spend: USD 0.
 
 ## Validation and dependencies
 
