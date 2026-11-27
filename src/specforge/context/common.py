@@ -14,6 +14,8 @@ from typing import Any
 
 from jsonschema import Draft202012Validator, FormatChecker
 
+from specforge.uri import is_uri
+
 
 class ContextError(RuntimeError):
     """A context contract or persistence operation could not be completed."""
@@ -45,7 +47,23 @@ def valid_date_time(value: Any) -> bool:
 def format_checker() -> FormatChecker:
     checker = FormatChecker()
     checker.checks("date-time")(valid_date_time)
+    checker.checks("uri")(is_uri)
     return checker
+
+
+def schema_formats(schema: Any) -> set[str]:
+    """Collect formats recursively so unsupported format annotations fail closed."""
+    formats: set[str] = set()
+    if isinstance(schema, dict):
+        value = schema.get("format")
+        if isinstance(value, str):
+            formats.add(value)
+        for child in schema.values():
+            formats.update(schema_formats(child))
+    elif isinstance(schema, list):
+        for child in schema:
+            formats.update(schema_formats(child))
+    return formats
 
 
 def load_schema(name: str) -> dict[str, Any]:
@@ -60,7 +78,11 @@ def validate_instance(schema_name: str, value: Any) -> list[str]:
     schema = load_schema(schema_name)
     try:
         Draft202012Validator.check_schema(schema)
-        validator = Draft202012Validator(schema, format_checker=format_checker())
+        checker = format_checker()
+        unsupported = schema_formats(schema) - set(checker.checkers)
+        if unsupported:
+            raise ContextError("schema uses unsupported format(s): " + ", ".join(sorted(unsupported)))
+        validator = Draft202012Validator(schema, format_checker=checker)
     except Exception as exc:
         raise ContextError(f"invalid packaged schema {schema_name}: {exc}") from exc
     errors = sorted(validator.iter_errors(value), key=lambda item: list(map(str, item.absolute_path)))

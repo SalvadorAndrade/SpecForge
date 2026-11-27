@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0.0",
+  "approval_id": "fixture-revoked-approval",
+  "declared_by": {"actor": "Synthetic Product Owner", "role": "product_owner"},
+  "action": "manifest.stack.approve",
+  "scope": ["project:sample-automation", "selection:stack"],
+  "destination": "project:sample-automation",
+  "source_reference": "examples/manifests/evidence/approval-source.md",
+  "valid_from": "2026-01-01T00:00:00Z",
+  "revocation": {"revoked_at": "2026-06-01T00:00:00Z", "reason": "synthetic revocation test"},
+  "authenticity": "not_verified",
+  "effective_permission": "not_verified"
+}

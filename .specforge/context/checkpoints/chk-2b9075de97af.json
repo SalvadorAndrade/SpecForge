@@ -1,0 +1,192 @@
+{
+  "acceptance_refs": [
+    "AC-004",
+    "AC-008"
+  ],
+  "authorized_scope": [
+    "Implement Sprint 003 Discovery and G0/G1/G2 readiness as specified in the approved sprint plan.",
+    "Run local validation, tests and synthetic dogfooding within the approved scope and USD 0 budget.",
+    "Commit and publish only feature/sprint-003-discovery-readiness and prepare its Draft pull request.",
+    "Independent architectural reviewer may inspect the Sprint 003 Draft PR and evidence, then record acceptance or findings for the Product Owner."
+  ],
+  "blockers": [],
+  "changes": [
+    {
+      "path": "src/specforge/discovery.py",
+      "summary": "Deterministic progressive Discovery analysis."
+    },
+    {
+      "path": "src/specforge/manifest.py",
+      "summary": "Canonical Project Manifest structural and semantic validation."
+    },
+    {
+      "path": "src/specforge/readiness.py",
+      "summary": "Manual G0/G1/G2 evaluation; G3-G5 remain blocked."
+    },
+    {
+      "path": "src/specforge/approvals.py",
+      "summary": "Scoped approval-evidence checks without authenticating actors or granting permissions."
+    },
+    {
+      "path": "src/specforge/cli.py",
+      "summary": "Added Discovery, manifest validation and readiness CLI commands."
+    },
+    {
+      "path": "docs/planning/sprints/sprint-003.md",
+      "summary": "Recorded weights, progress, evidence and review state."
+    }
+  ],
+  "checkpoint_id": "chk-2b9075de97af",
+  "constraints": [
+    "Do not merge PR #4 or close Sprint 003; await independent review and explicit Product Owner authorization.",
+    "Do not start Sprint 004; framework.yaml global readiness remains implementation: blocked.",
+    "No additional dependencies, spend, services, infrastructure, workflows, MCP activation or public distribution.",
+    "Approval declarations do not verify authenticity or effective platform permissions and grant no permissions.",
+    "The PR remains Draft; only the authorized feature/sprint-003-discovery-readiness branch is published."
+  ],
+  "created_at": "2026-11-27T03:02:44Z",
+  "decision_refs": [
+    "DC-001",
+    "DC-002",
+    "DC-003",
+    "DC-004",
+    "DC-005",
+    "DC-006",
+    "DC-007",
+    "DC-008",
+    "DC-009",
+    "DC-010",
+    "DC-011",
+    "DC-012",
+    "DC-013",
+    "DC-014"
+  ],
+  "evidence": [
+    {
+      "kind": "artifact",
+      "path": "docs/planning/sprints/sprint-003.md",
+      "result": "passed",
+      "summary": "Sprint 003 implementation evidence is complete; independent acceptance remains pending and the sprint is still active."
+    },
+    {
+      "kind": "artifact",
+      "path": null,
+      "result": "passed",
+      "summary": "PR #4 is open as Draft against main on the authorized feature branch."
+    },
+    {
+      "kind": "test",
+      "path": "tests/test_discovery_readiness.py",
+      "result": "passed",
+      "summary": "Full unittest suite: 73 passed, 0 failed, 0 skipped."
+    },
+    {
+      "kind": "test",
+      "path": ".specforge/context/current.json",
+      "result": "passed",
+      "summary": "Post-commit restore READY; context-audit READY; pointer digest matches; handoff integrity VALID with permission_grant false."
+    },
+    {
+      "kind": "artifact",
+      "path": "framework.yaml",
+      "result": "passed",
+      "summary": "Global framework readiness remains implementation blocked; no dependency was installed and additional spend is USD 0."
+    }
+  ],
+  "git": {
+    "branch": "feature/sprint-003-discovery-readiness",
+    "context_commit": "23768d197c37fd8ba6d4fcb8ea4f13e8b9863a85",
+    "detached": false,
+    "unpersisted_paths": [],
+    "working_tree": "clean"
+  },
+  "next_action": "Wait for independent architectural review of PR #4 and report its findings to the Product Owner; do not merge or close Sprint 003.",
+  "non_persisted_information": [],
+  "objective": "Persist the published Sprint 003 implementation state and verified local context while awaiting independent architectural review.",
+  "pending": [
+    {
+      "owner": "architect",
+      "phase": "Sprint 003 review",
+      "summary": "Independent architectural review and acceptance/findings on PR #4."
+    },
+    {
+      "owner": "product_owner",
+      "phase": "Sprint 003 closure",
+      "summary": "Product Owner acceptance and explicit sprint closure after review; Sprint 003 remains ACTIVE."
+    },
+    {
+      "owner": "architect",
+      "phase": "future acceptance validation",
+      "summary": "Independent AC-004 review and cross-conversation ChatGPT recovery remain unverified."
+    },
+    {
+      "owner": "architect",
+      "phase": "Sprint 006",
+      "summary": "Empirical Codex/Claude compatibility remains deferred to Sprint 006."
+    },
+    {
+      "owner": "product_owner",
+      "phase": "future planning",
+      "summary": "Sprint 004 remains unplanned and unauthorized."
+    }
+  ],
+  "persistence": {
+    "revision": 1,
+    "state": "local"
+  },
+  "project": {
+    "id": "specforge",
+    "repository_identity": "https://github.com/SalvadorAndrade/SpecForge.git"
+  },
+  "references": [
+    {
+      "path": "docs/planning/sprints/sprint-003.md",
+      "purpose": "authorized scope, weighted progress, dogfooding and current review state",
+      "sha256": "bc627714f43a27f850dbd176681f156b8f43b2ed76f6c6ef246fa31d49c3d6fd"
+    },
+    {
+      "path": "docs/operations/readiness-sprint-003.md",
+      "purpose": "manual sprint-specific readiness evidence",
+      "sha256": "8a5b2dc0165a71ca5cc13a33fedb400d48e2c48bc8736a05e8e241a1bd0603ed"
+    },
+    {
+      "path": "docs/architecture/discovery-readiness.md",
+      "purpose": "discovery and readiness architecture",
+      "sha256": "c2e220785aaa1b18d1e35540ccf78c32b228e6b9bbd41ff552b205196c2d5da7"
+    },
+    {
+      "path": "docs/operations/discovery-readiness.md",
+      "purpose": "commands and operational limitations",
+      "sha256": "520d1107f917a1a6bd2a733917df3d226a512871430f6be19fdcde72c14dc140"
+    },
+    {
+      "path": "docs/specifications/traceability.md",
+      "purpose": "acceptance and decision traceability",
+      "sha256": "65669b049d21477e62f1b741a74630c805b2960eaf880e310a3db3ef2a182fa6"
+    },
+    {
+      "path": "docs/architecture/project-manifest.md",
+      "purpose": "canonical manifest contract",
+      "sha256": "55eaac45aae6f3e6281441b3e36ce76661aed37eb623903c7b56b3df804a175c"
+    },
+    {
+      "path": "docs/planning/roadmap.md",
+      "purpose": "roadmap and sprint sequence",
+      "sha256": "132204265f2838f46aa9ad527b1abb77ac5337a8193b45576c972f31e60d600c"
+    },
+    {
+      "path": "framework.yaml",
+      "purpose": "global readiness remains blocked",
+      "sha256": "2f3bc1f1b82329b963545e4bcc8e3e3feb4357b2988bedef3f2bd4566f6fe3f3"
+    }
+  ],
+  "schema_version": "1.0",
+  "session": {
+    "actor_role": "implementer",
+    "session_id": "sprint-003-await-independent-review"
+  },
+  "sprint": {
+    "id": "S003",
+    "task_id": "S003-10"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0.0",
+  "profile_id": "web-high-risk-deploy-v1",
+  "project_type": "web",
+  "maturity": "production",
+  "risk_classification": "high",
+  "activity": "deploy",
+  "minimum_python": "3.12",
+  "required_discovery_fields": ["project.id", "project.name", "project.objective", "project.problem", "project.target_users", "project.type", "project.maturity", "project.risk_classification", "project.visibility", "requirements.functional", "requirements.non_functional", "scope.mvp", "scope.exclusions", "constraints", "budget.additional_usd", "assumptions", "open_questions", "success_criteria"],
+  "require_stack": true,
+  "require_deployment": true,
+  "require_starter": false,
+  "require_context": true,
+  "require_evidence": true,
+  "authorization_reference": "examples/readiness/approval.synthetic-deploy.json",
+  "operation_destination": "https://deployment.example.invalid/sample-automation",
+  "required_acceptance_refs": ["AC-007"]
+}

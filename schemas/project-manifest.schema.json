@@ -917,8 +917,30 @@
             ]
           },
           "uniqueItems": true
+        },
+        "approval_reference": {
+          "$ref": "#/$defs/approvalReference"
         }
-      }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "accepted-risk"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "required": [
+              "approval_reference"
+            ]
+          }
+        }
+      ]
     }
   }
 }

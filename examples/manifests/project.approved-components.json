@@ -17,12 +17,12 @@
   "stack": {
     "status": "approved",
     "language": "Python",
-    "approval_reference": "approvals/stack-001.md"
+    "approval_reference": "examples/manifests/approvals/stack.json"
   },
   "deployment": {
     "status": "approved",
     "target": "local",
-    "approval_reference": "approvals/deployment-001.md"
+    "approval_reference": "examples/manifests/approvals/deployment.json"
   },
   "starter": {
     "status": "approved",
@@ -31,13 +31,13 @@
     "version": "1.0.0",
     "license": "MIT",
     "commit": "0123456789abcdef0123456789abcdef01234567",
-    "approval_reference": "approvals/starter-001.md",
+    "approval_reference": "examples/manifests/approvals/starter.json",
     "compatibility": [
       "Python >=3.12"
     ],
     "security_review": {
       "status": "passed",
-      "evidence": "reviews/starter-001.md",
+      "evidence": "examples/manifests/evidence/starter-review.md",
       "permissions": [
         "filesystem-read"
       ]
@@ -63,7 +63,7 @@
     },
     "ai": {
       "additional_monthly_usd": 5,
-      "approval_reference": "approvals/budget-001.md"
+      "approval_reference": "examples/manifests/approvals/budget-ai.json"
     }
   },
   "context": {
@@ -81,10 +81,10 @@
         "codex"
       ],
       "approval": "approved",
-      "approval_reference": "approvals/skill-001.md",
+      "approval_reference": "examples/manifests/approvals/skill.json",
       "security_review": {
         "status": "passed",
-        "evidence": "reviews/skill-001.md",
+        "evidence": "examples/manifests/evidence/skill-review.md",
         "permissions": [
           "filesystem-read"
         ]
@@ -102,13 +102,13 @@
       "activation": "disabled",
       "approval": "approved",
       "commit": "fedcba9876543210fedcba9876543210fedcba98",
-      "approval_reference": "approvals/mcp-001.md",
+      "approval_reference": "examples/manifests/approvals/mcp.json",
       "compatibility": [
         "local-readonly"
       ],
       "security_review": {
         "status": "passed",
-        "evidence": "reviews/mcp-001.md",
+        "evidence": "examples/manifests/evidence/mcp-review.md",
         "permissions": [
           "filesystem-read"
         ]

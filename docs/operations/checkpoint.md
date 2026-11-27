@@ -1,61 +1,64 @@
-# Checkpoint — S002 context persisted
+# Checkpoint — S003 context persisted
 
 This file is generated from the structured checkpoint; JSON is authoritative.
 
 ## Identity and Git
 
-- Checkpoint: `chk-aa5090aa0c72` (schema 1.0).
-- Created (UTC): `2026-11-27T02:00:49Z`.
+- Checkpoint: `chk-784856bbacb4` (schema 1.0).
+- Created (UTC): `2026-11-27T16:10:49Z`.
 - Project: `specforge`; repository: `https://github.com/SalvadorAndrade/SpecForge.git`.
-- Branch: `main`; context commit: `cb5200eca49ce0d491d87b020a567d25e4e443ea`.
+- Branch: `feature/sprint-003-discovery-readiness`; context commit: `fef5ecbdd2bd6c9c4ce10a829402be83f775edad`.
 - Working tree at capture: `clean`.
 - Commit containing this checkpoint is derived from Git after the artifact is committed; it is not embedded here.
 - Persistence: `local`; local revision `1`.
 
 ## Session and goal
 
-- Session: `sprint-002-final-main-checkpoint`; role: `implementer`.
-- Sprint/task: `S002` / `S002-10`.
-- Objective: Preserve the closed Sprint 002 state and verify deterministic context recovery from main.
+- Session: `sprint-003-final-closure-2026-11-27`; role: `implementer`.
+- Sprint/task: `S003` / `S003-10`.
+- Objective: Persist reported independent acceptance and corrected synthetic continuity evidence before the authorized PR #4 squash merge.
 
 ## Authorized scope and references
 
-- Persist the final Sprint 002 closure context on main.
-- Verify restore, context-audit, pointer digest and handoff from main.
-- Keep Sprint 003 pending separate planning and authorization.
+- Record architect-reported acceptance H003-01..H003-07 and CA-003-01..CA-003-09 on audited HEAD 301ab72ebfc8fff1c24ef3991d6047f59cffe4f5.
+- Publish documentation and Context Engine artifacts only on feature/sprint-003-discovery-readiness and update existing PR #4.
+- Mark PR #4 Ready for Review and squash merge it to main only after final pre-merge validation passes.
+- Fast-forward synchronize main, update canonical closure records, generate post-merge checkpoint and handoff with Context Engine, verify them, and publish closure evidence.
+- Do not start or plan Sprint 004.
 - Decisions: DC-001, DC-002, DC-003, DC-004, DC-005, DC-006, DC-007, DC-008, DC-009, DC-010, DC-011, DC-012, DC-013, DC-014.
-- Acceptance: AC-003, AC-008, AC-009.
+- Acceptance: AC-004, AC-008.
 
 ## Evidence
 
-- [passed/artifact] PR #3 squash merged with explicit Product Owner authorization at 5d2100105e3fff935790dcfd3863bad411372e87. (`docs/operations/sprint-002-delivery-evidence.md`)
-- [passed/review] Second independent review accepted H-01..H-06 and CA-002-01..CA-002-09 at 95% weighted acceptance against 56f4830be7d546c842f8487aaf86eaaeaca91605. (`docs/operations/sprint-002-delivery-evidence.md`)
-- [passed/test] Post-merge suite passed: 54 tests, 0 failures, 0 skipped. (`tests`)
-- [passed/test] At main commit f32440311e7443e43942e519382d2f90d143f2c3, restore and context-audit both returned READY with valid pointer digest, no issues and clean tree. (`.specforge/context/checkpoints/chk-f166d888d6db.json`)
-- [passed/artifact] Pre-merge checkpoint hash is unchanged after squash; the corresponding pre-merge handoff hash is also unchanged. (`.specforge/context/checkpoints/chk-c9eaac2f5ddd.json`)
-- [informational/artifact] An intermediate checkpoint returned NEEDS_REVIEW because future validations were mistakenly recorded as non-persisted information; it remains unmodified history and was superseded by the READY bridge checkpoint. (`.specforge/context/checkpoints/chk-6847c3fbc85c.json`)
+- [passed/test] Executed local unittest suite: 83 passed, 0 failed, 0 skipped. (`tests/test_discovery_readiness.py`)
+- [passed/test] Corrected isolated synthetic squash continuity passed: feature-only context commit became non-ancestor, the old checkpoint returned STALE/COMMIT_NOT_ANCESTOR, historical hashes were unchanged, and fresh synthetic-main restore/audit/handoff returned READY/READY/VALID. (`docs/operations/sprint-003-delivery-evidence.md`)
+- [informational/review] Architectural acceptance of H003-01..H003-07 and CA-003-01..CA-003-09 at 95% on audited HEAD was reported by the Product Owner; GitHub review API had no submitted review object. (`docs/planning/sprints/sprint-003.md`)
+- [passed/artifact] PR #4 was verified open, Draft, mergeable and at the exact audited feature HEAD before the acceptance-record documentation commit. (`docs/operations/sprint-003-delivery-evidence.md`)
 
 ## Changes and unpersisted information
 
-- No change summary recorded.
+- `docs/planning/sprints/sprint-003.md` — Record reported independent acceptance and keep CA-003-10 conditional on post-merge continuity.
+- `docs/operations/sprint-003-delivery-evidence.md` — Record corrected synthetic squash procedure, 83-test result and pre-merge acceptance provenance.
 
 ## Blockers and pending work
 
 - No active implementation blockers recorded.
-- Authorize and plan Sprint 003 separately before starting any Sprint 003 work. (owner: product_owner; phase: planning)
-- Validate recovery through a distinct ChatGPT conversation with authorized GitHub access; not demonstrated by local-process tests. (owner: architect; phase: future-validation)
-- Empirically validate Codex and Claude Code compatibility in Sprint 006. (owner: architect; phase: Sprint-006)
+- Publish the acceptance-record commit and final feature checkpoint/handoff; update PR #4 evidence. (owner: implementer; phase: pre-merge)
+- Mark PR #4 Ready and perform the Product Owner-authorized squash merge only after all pre-merge checks pass. (owner: implementer; phase: authorized-closure)
+- Fast-forward main, record actual merge state, update canonical docs, generate main checkpoint/handoff, then verify restore/audit/handoff and clean synchronization. (owner: implementer; phase: post-merge)
+- Cross-conversation ChatGPT recovery remains independently unverified; Codex/Claude empirical parity remains for Sprint 006. (owner: architect/product_owner; phase: later-independent-validation)
 
 ## Constraints
 
-- Sprint 002 is closed; do not reopen or alter historical context artifacts.
-- Do not start Sprint 003 before separate Product Owner authorization.
-- Keep global framework.yaml readiness implementation blocked.
-- No additional spend, services, workflows, infrastructure, MCP or public distribution.
+- No Sprint 004 work or planning.
+- Keep global implementation readiness blocked.
+- Do not modify DC-001..DC-014 or CACCP-001..CACCP-012.
+- No functional code, dependencies, infrastructure, workflows, MCP, paid services or additional spend.
+- Merge only after all required pre-merge checks pass; no automatic rollback if post-merge validation fails.
 
 ## Next action
 
-Recommend planning Sprint 003 only after separate explicit Product Owner authorization; do not begin Sprint 003 from this checkpoint.
+Commit and publish the final feature checkpoint/handoff, refresh PR #4, verify all live pre-merge conditions, then follow the authorized closure sequence.
 
 ## Integrity and recovery
 

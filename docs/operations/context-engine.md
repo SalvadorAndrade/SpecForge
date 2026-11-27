@@ -26,6 +26,9 @@ specforge restore --id chk-0123456789ab --json
 specforge handoff create --input handoff-seed.json --json
 specforge handoff show hof-0123456789ab --json
 specforge context-audit --json
+specforge discover --input examples/discovery/brief.sufficient.json --json
+specforge manifest validate --input examples/manifests/project.valid.json --json
+specforge readiness evaluate --gate G0 --profile examples/readiness/profile.automation-local-read.json --discovery examples/discovery/brief.sufficient.json --json
 ```
 
 `python -m specforge` accepts the same commands. Every command supports human output or `--json`. Exit codes are stable: `0` completed/READY, `3` `NEEDS_REVIEW`, `4` `STALE`, `5` `BLOCKED`, `6` operational or partial-persistence error; argparse uses its standard usage error. A successful checkpoint/handoff command means local persistence only.
@@ -71,14 +74,26 @@ New handoffs use schema 1.1 and include a SHA-256 digest of canonical content ex
 
 `context-audit` distinguishes the selected artifact's schema/content validity, whether it matches the current pointer and whether that actual pointer digest verifies. Selecting an old checkpoint with `restore --id` does not imply that the current pointer points to it. An invalid or absent current pointer remains visible as a separate issue during historical selection. `pointer_valid` remains a compatibility field for the actual current pointer only.
 
+## Cross-agent continuity
+
+[CACCP](../../context/protocols/continuity.md) is the canonical session recovery and handoff policy. It defines checkpoint timing, evidence labels, active-branch selection, remote verification, provider-neutral handoffs and limits of local/remote recovery. `AGENTS.md`, `CLAUDE.md` and [handoff.md](../../context/protocols/handoff.md) refer to CACCP rather than copying its rules.
+
 Restore and audit are read-only. `READY` means recorded context and linked hashes match at this local observation, not that architectural criteria were accepted. `NEEDS_REVIEW` covers dirty work, branch changes or insufficient evidence. `STALE` means the commit relationship or explicitly linked artifact changed. `BLOCKED` means required context is missing, malformed or unverifiable. Locally known remote-tracking refs can be stale; no live remote verification is attempted. A containing commit is derived only when Git has the exact current artifact clean and committed.
 
 Checkpoints contain hashes/references and concise task information, not canonical document copies, secrets, environment data, conversation transcripts or third-party confidential content. A commit arriving later does not automatically invalidate checkpoint evidence. Changes to referenced files do.
 
 No automatic retry loop is implemented. Diagnose a recoverable write error and retry manually only after checking the pointer, lock and orphan files; the sprint policy allows at most two retries per recoverable failure.
 
-## Starting a new ChatGPT conversation
+## Recovery without a local checkout
 
-For authorized GitHub access, identify repository `SalvadorAndrade/SpecForge` and branch `feature/sprint-002-context-engine`. Read `.specforge/context/current.json`, follow its checkpoint ID to `.specforge/context/checkpoints/<id>.json`, and calculate SHA-256 over the exact file bytes; continue only if it matches `checkpoint_sha256`. Confirm the recorded repository identity, branch and context commit. Read each linked path in `references` and compare its exact SHA-256 before using it as current evidence. Then read the canonical documents referenced by the checkpoint and follow its `next_action` and constraints. Do not infer that the checkpoint's Git commit is the commit containing its own artifact; inspect Git history for that separately.
+ChatGPT must not assume access to the user's filesystem or terminal. With explicit authorized GitHub access, inspect `SalvadorAndrade/SpecForge`, `main`, active branches and open PRs. The authorized task may be on a feature branch while `main` represents the last closed sprint. Confirm the active branch and PR from the current authorization; if multiple candidates remain, ask the Product Owner rather than guessing.
 
-If a local checkout is available, run `specforge restore --json` for the deterministic status and report. GitHub access can provide the versioned JSON and documents, but the separate conversation must verify references itself if the local engine is unavailable. Sprint 002's tests prove recovery in a separate local process; **recovery by a new ChatGPT conversation through GitHub has not been independently tested and is not claimed satisfied**.
+Read `.specforge/context/current.json` from the selected branch, fetch its checkpoint by ID from that same branch, and verify the checkpoint SHA-256 over exact bytes. Check repository identity, branch, context commit and every linked document digest. Inspect the matching handoff and PR state; a handoff does not authorize operations. When exact-byte hashing or another verification is unavailable, report it as unverified and do not claim `READY`. Report which checks were performed through GitHub and which local restore/audit commands could not run.
+
+## Agent-specific recovery
+
+- **Codex with checkout:** verify remote and authorized branch, preserve worktree changes, run `specforge restore --json`, `specforge context-audit --json` and `specforge handoff show <id> --json`; compare linked hashes before editing.
+- **Claude Code with checkout:** follow the same Git and Context Engine checks, after reading `AGENTS.md` and CACCP. `CLAUDE.md` is an adapter; provider parity remains unverified until Sprint 006.
+- **ChatGPT with GitHub only:** follow “Recovery without a local checkout”; do not claim it ran the local CLI. The Product Owner reported favorable recovery from a new Codex session, but this is reported evidence. Recovery across distinct ChatGPT conversations is not independently demonstrated.
+
+For actual CLI use, `readiness evaluate --gate G2` accepts `--acceptance-catalog <repository-relative-json>` when the evaluated profile requires criterion references. The report includes canonical input digests, project/repository identity, context commit, policy version, evidence references and evaluation time. A different input fingerprint identifies a different assessment. Criterion reference resolution does not assert criterion satisfaction.

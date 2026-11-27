@@ -63,6 +63,8 @@ class GitInspector:
         self.start = Path(start or Path.cwd()).resolve()
         self.timeout = timeout
         self._root: Path | None = None
+        self._known_commits: set[str] = set()
+        self._commit_exists_cache: dict[str, bool] = {}
 
     def _run(self, *args: str, cwd: Path | None = None, allow_failure: bool = False) -> bytes:
         env = os.environ.copy()
@@ -93,6 +95,8 @@ class GitInspector:
 
     def inspect(self) -> GitSnapshot:
         commit = self._run("rev-parse", "--verify", "HEAD^{commit}").decode("ascii", "strict").strip()
+        self._known_commits.add(commit)
+        self._commit_exists_cache[commit] = True
         branch_raw = self._run("branch", "--show-current").decode("utf-8", "strict").strip()
         changes = self._parse_status(self._run("status", "--porcelain=v2", "-z", "--untracked-files=all"))
         remote_refs = self._read_remote_refs()
@@ -184,10 +188,12 @@ class GitInspector:
     def commit_exists(self, revision: str) -> bool:
         if not re.fullmatch(r"(?:[a-f0-9]{40}|[a-f0-9]{64})", revision):
             return False
-        return self._probe("cat-file", "-e", f"{revision}^{{commit}}")
+        if revision not in self._commit_exists_cache:
+            self._commit_exists_cache[revision] = self._probe("cat-file", "-e", f"{revision}^{{commit}}")
+        return self._commit_exists_cache[revision]
 
     def is_ancestor(self, ancestor: str, descendant: str) -> bool | None:
-        if not self.commit_exists(ancestor) or not self.commit_exists(descendant):
+        if not self.commit_exists(ancestor) or (descendant not in self._known_commits and not self.commit_exists(descendant)):
             return None
         env = os.environ.copy()
         env["GIT_OPTIONAL_LOCKS"] = "0"
@@ -196,6 +202,14 @@ class GitInspector:
         except (OSError, subprocess.TimeoutExpired):
             return None
         return result.returncode == 0 if result.returncode in {0, 1} else None
+
+    def read_blob_at_commit(self, revision: str, relative: str) -> bytes:
+        """Read exact blob bytes at a full commit ID without a shell or worktree writes."""
+        if not re.fullmatch(r"(?:[a-f0-9]{40}|[a-f0-9]{64})", revision):
+            raise GitInspectionError("source commit is not a full Git object ID")
+        if not relative or relative.startswith("/") or "\\" in relative or "\x00" in relative or any(part in {"", ".", ".."} for part in relative.split("/")):
+            raise GitInspectionError("artifact path is not a safe repository-relative path")
+        return self._run("cat-file", "blob", f"{revision}:{relative}")
 
     def commit_containing_artifact(self, relative: str) -> str | None:
         """Return the latest local commit containing the exact clean working file."""

@@ -9,11 +9,15 @@ import sys
 from typing import Any
 
 from specforge import __version__
+from specforge.contracts import packaged_schema, read_json, validate
 from specforge.context.audit import audit_context, restore_context
-from specforge.context.common import ContextError
+from specforge.context.common import ContextError, safe_repo_path
 from specforge.context.handoff import create_handoff
 from specforge.context.store import ContextStore, UnverifiedLegacyHandoffError, prepare_checkpoint
+from specforge.discovery import analyze_discovery
 from specforge.git.inspector import GitInspectionError, GitInspector
+from specforge.manifest import validate_manifest
+from specforge.readiness import _effective_controls, evaluate_readiness
 
 
 EXIT_OK = 0
@@ -57,15 +61,43 @@ def build_parser() -> argparse.ArgumentParser:
     audit = commands.add_parser("context-audit", help="audit pointer, checkpoint, Git and linked evidence")
     audit.add_argument("--id", help="audit a historical checkpoint instead of current")
     _add_json(audit)
+
+    discover = commands.add_parser("discover", help="validate a partial Discovery brief and list missing inputs")
+    discover.add_argument("--input", required=True, help="Discovery JSON file")
+    discover.add_argument("--profile", help="optional readiness profile JSON file")
+    _add_json(discover)
+
+    manifest = commands.add_parser("manifest", help="validate the canonical Project Manifest")
+    manifest_commands = manifest.add_subparsers(dest="manifest_command", required=True)
+    manifest_validate = manifest_commands.add_parser("validate", help="validate manifest structure and local references")
+    manifest_validate.add_argument("--input", required=True, help="manifest JSON file")
+    manifest_validate.add_argument("--as-of", help="RFC 3339 timestamp for expiry checks; defaults to current UTC")
+    _add_json(manifest_validate)
+
+    readiness = commands.add_parser("readiness", help="evaluate an implemented G0, G1 or G2 gate")
+    readiness_commands = readiness.add_subparsers(dest="readiness_command", required=True)
+    readiness_evaluate = readiness_commands.add_parser("evaluate", help="evaluate a read-only readiness report")
+    readiness_evaluate.add_argument("--gate", required=True, choices=["G0", "G1", "G2", "G3", "G4", "G5"])
+    readiness_evaluate.add_argument("--profile", required=True, help="readiness profile JSON file")
+    readiness_evaluate.add_argument("--discovery", help="Discovery brief JSON file")
+    readiness_evaluate.add_argument("--manifest", help="Project Manifest JSON file")
+    readiness_evaluate.add_argument("--evidence", help="JSON array of digest-bound evidence references")
+    readiness_evaluate.add_argument("--acceptance-catalog", help="project-relative JSON acceptance catalog with exact criterion IDs and evidence references")
+    readiness_evaluate.add_argument("--as-of", help="RFC 3339 timestamp for approval expiry checks")
+    _add_json(readiness_evaluate)
     return parser
 
 
-def _read_json_input(value: str) -> dict[str, Any]:
+def _read_json_value(value: str) -> Any:
     try:
-        raw = sys.stdin.read() if value == "-" else Path(value).read_text(encoding="utf-8")
-        data = json.loads(raw)
-    except (OSError, json.JSONDecodeError, UnicodeDecodeError) as exc:
+        data = json.loads(sys.stdin.read()) if value == "-" else read_json(Path(value))
+    except (OSError, json.JSONDecodeError, UnicodeDecodeError, ContextError) as exc:
         raise ContextError("input is not readable valid JSON") from exc
+    return data
+
+
+def _read_json_input(value: str) -> dict[str, Any]:
+    data = _read_json_value(value)
     if not isinstance(data, dict):
         raise ContextError("input JSON must contain one object")
     return data
@@ -79,6 +111,12 @@ def _emit(value: Any, json_mode: bool) -> None:
         print(value["status"])
         for issue in value.get("issues", []):
             print(f"- {issue['severity']}: {issue['message']}")
+        for check in value.get("checks", []):
+            print(f"- {check['id']}: {check['status']} — {check['reason']}")
+        for field in value.get("missing", []):
+            print(f"- Missing: {field}")
+        for question in value.get("questions", []):
+            print(f"- {'Blocking' if question['blocking'] else 'Optional'} question: {question['question']}")
         if value.get("error"):
             print(f"- {value['error']}")
         if value.get("checkpoint"):
@@ -134,6 +172,44 @@ def main(argv: list[str] | None = None) -> int:
             return _status_exit(report)
         if args.command == "context-audit":
             report = audit_context(root, args.id)
+            _emit(report, json_mode)
+            return _status_exit(report)
+        if args.command == "discover":
+            brief = _read_json_input(args.input)
+            required = None
+            if args.profile:
+                profile = _read_json_input(args.profile)
+                profile_errors = validate(packaged_schema("readiness-profile.schema.json"), profile)
+                if profile_errors:
+                    report = {"status": "INVALID", "errors": profile_errors, "missing": [], "questions": [], "contradictions": []}
+                else:
+                    controls = _effective_controls(profile)
+                    report = analyze_discovery(
+                        brief,
+                        controls["required_discovery_fields"],
+                        non_waivable_fields=controls["non_waivable_discovery_fields"],
+                    )
+            else:
+                report = analyze_discovery(brief, required)
+            _emit(report, json_mode)
+            return 0 if report["status"] == "COMPLETE" else (EXIT_NEEDS_REVIEW if report["status"] in {"NEEDS_INPUT", "NEEDS_REVIEW"} else EXIT_OPERATION_FAILED)
+        if args.command == "manifest" and args.manifest_command == "validate":
+            manifest = _read_json_input(args.input)
+            report = validate_manifest(root, manifest, as_of=args.as_of)
+            _emit(report, json_mode)
+            return 0 if report["status"] == "VALID" else EXIT_OPERATION_FAILED
+        if args.command == "readiness" and args.readiness_command == "evaluate":
+            profile = _read_json_input(args.profile)
+            discovery = _read_json_input(args.discovery) if args.discovery else None
+            manifest = _read_json_input(args.manifest) if args.manifest else None
+            evidence = _read_json_value(args.evidence) if args.evidence else None
+            acceptance_catalog = None
+            if args.acceptance_catalog:
+                acceptance_path = safe_repo_path(root, args.acceptance_catalog, must_exist=True)
+                acceptance_catalog = read_json(acceptance_path)
+            if evidence is not None and not isinstance(evidence, list):
+                raise ContextError("evidence input must be a JSON array")
+            report = evaluate_readiness(root, args.gate, profile=profile, discovery=discovery, manifest=manifest, evidence=evidence, acceptance_catalog=acceptance_catalog, acceptance_catalog_path=args.acceptance_catalog, as_of=args.as_of)
             _emit(report, json_mode)
             return _status_exit(report)
         if args.command == "handoff" and args.handoff_command == "create":

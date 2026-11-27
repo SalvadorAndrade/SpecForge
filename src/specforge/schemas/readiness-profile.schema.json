@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:specforge:schema:readiness-profile:1.0.0",
+  "title": "Small declarative readiness profile",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "profile_id", "project_type", "maturity", "risk_classification", "activity", "minimum_python", "required_discovery_fields", "require_stack", "require_deployment", "require_starter", "require_context", "require_evidence"],
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "profile_id": {"type": "string", "minLength": 1, "pattern": "\\S"},
+    "project_type": {"enum": ["web", "api", "saas", "internal", "library", "mobile", "cli", "other", "automation"]},
+    "maturity": {"enum": ["prototype", "mvp", "production", "maintenance", "beta"]},
+    "risk_classification": {"enum": ["low", "moderate", "high", "critical"]},
+    "activity": {"enum": ["discovery", "local_read", "implementation", "initialize", "deploy", "publish", "merge"]},
+    "minimum_python": {"type": "string", "pattern": "^3\\.[0-9]+$"},
+    "required_discovery_fields": {"type": "array", "items": {"type": "string", "minLength": 1, "pattern": "\\S"}, "uniqueItems": true},
+    "require_stack": {"type": "boolean"},
+    "require_deployment": {"type": "boolean"},
+    "require_starter": {"type": "boolean"},
+    "require_context": {"type": "boolean"},
+    "require_evidence": {"type": "boolean"},
+    "authorization_reference": {"type": "string", "minLength": 1, "pattern": "\\S"},
+    "operation_destination": {"type": "string", "minLength": 1, "pattern": "\\S"},
+    "required_acceptance_refs": {"type": "array", "items": {"type": "string", "minLength": 1, "pattern": "\\S"}, "uniqueItems": true}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"activity": {"enum": ["implementation", "initialize"]}}, "required": ["activity"]},
+      "then": {"required": ["authorization_reference"]}
+    },
+    {
+      "if": {"properties": {"activity": {"enum": ["deploy", "publish", "merge"]}}, "required": ["activity"]},
+      "then": {"required": ["authorization_reference", "operation_destination"]}
+    }
+  ]
+}

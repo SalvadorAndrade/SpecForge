@@ -1,6 +1,6 @@
 # Context persistence engine contract — Sprint 002
 
-Status: local implementation on `feature/sprint-002-context-engine`; independent architecture acceptance pending. This contract covers only the initial local context component. It does not make global implementation readiness `ready` and does not claim the Sprint 003 readiness engine exists.
+Status: local implementation was delivered on `feature/sprint-002-context-engine`, integrated into `main`, and accepted within Sprint 002's reviewed criteria. This contract covers only the initial local context component; cross-conversation ChatGPT recovery remains unverified. It does not make global implementation readiness `ready` or imply that future readiness gates are accepted.
 
 ## Source of truth and versions
 

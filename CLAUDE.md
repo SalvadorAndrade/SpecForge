@@ -1,2 +1,2 @@
 # Claude Code adapter
-Follow AGENTS.md as the canonical instructions. Read the checkpoint and current sprint before acting. Custom commands and hooks are not installed yet.
+Follow [AGENTS.md](AGENTS.md) and the canonical [CACCP protocol](context/protocols/continuity.md) before starting work. Recover the authorized branch and current checkpoint from Git; verify restore, audit, handoff, hashes, and linked documents with the local checkout. Do not assume parity with another agent or rely on conversation history. Custom commands and hooks are not installed.

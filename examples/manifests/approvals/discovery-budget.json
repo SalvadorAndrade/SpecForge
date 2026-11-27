@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0.0",
+  "approval_id": "fixture-discovery-budget",
+  "declared_by": {"actor": "Synthetic Product Owner", "role": "product_owner"},
+  "action": "budget.discovery.additional_usd",
+  "scope": ["project:sample-automation", "budget:discovery"],
+  "destination": "project:sample-automation",
+  "budget": {"currency": "USD", "amount": 10},
+  "source_reference": "examples/manifests/evidence/approval-source.md",
+  "valid_from": "2026-01-01T00:00:00Z",
+  "authenticity": "not_verified",
+  "effective_permission": "not_verified"
+}

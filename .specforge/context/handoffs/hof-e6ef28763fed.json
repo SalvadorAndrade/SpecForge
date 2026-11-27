@@ -1,0 +1,75 @@
+{
+  "allowed_operations": [],
+  "authorized_scope": [
+    "Implement Sprint 003 Discovery and G0/G1/G2 readiness as specified in the approved sprint plan.",
+    "Run local validation, tests and synthetic dogfooding within the approved scope and USD 0 budget.",
+    "Commit and publish only feature/sprint-003-discovery-readiness and prepare its Draft pull request.",
+    "Independent architectural reviewer may inspect the submitted evidence and report acceptance or findings."
+  ],
+  "blockers": [],
+  "completed": [
+    "Implemented S003-01..S003-10 scope and committed implementation at 8916b32.",
+    "Ran full suite: 73 tests passed, no failures or skips.",
+    "Ran schema, CLI, reference, synthetic dogfood, compile, wheel-content, link, whitespace, and security/path validations."
+  ],
+  "constraints": [
+    "Do not merge or close Sprint 003 before independent architectural review and Product Owner authorization.",
+    "Do not start Sprint 004; global framework.yaml readiness remains implementation: blocked.",
+    "No dependencies installed, additional spend, services, infrastructure, CI workflows, MCP activation, or public distribution.",
+    "Approval declarations do not establish actor authenticity or effective platform permissions.",
+    "Only the authorized feature/sprint-003-discovery-readiness branch may be published; PR stays Draft."
+  ],
+  "created_at": "2026-11-27T02:59:20Z",
+  "evidence": [
+    {
+      "reference": "docs/planning/sprints/sprint-003.md",
+      "summary": "Sprint plan, weighted progress and test evidence."
+    },
+    {
+      "reference": "docs/operations/readiness-sprint-003.md",
+      "summary": "Sprint-specific manual readiness and boundaries."
+    },
+    {
+      "reference": "tests/test_discovery_readiness.py",
+      "summary": "73-test suite for discovery/readiness and existing context engine."
+    },
+    {
+      "reference": "docs/architecture/discovery-readiness.md",
+      "summary": "Architectural contract and limitations."
+    }
+  ],
+  "expires_at": null,
+  "git": {
+    "branch": "feature/sprint-003-discovery-readiness",
+    "context_commit": "8916b32f90008f42a0ece0147d7a33eb6beccb09"
+  },
+  "handoff_id": "hof-e6ef28763fed",
+  "integrity": {
+    "algorithm": "sha256",
+    "digest": "28a0e360cb73f40a95b58e81282d27c016257a5451a0cb0e689fd1a8514ea2c0"
+  },
+  "next_action": "Review the Draft PR independently, record acceptance or findings, and return them to the Product Owner; do not merge or close the sprint.",
+  "pending": [
+    "Independent architectural review and findings.",
+    "Product Owner acceptance/closure after review.",
+    "Independent AC-004 and cross-conversation recovery evidence remain outstanding."
+  ],
+  "project": {
+    "id": "specforge",
+    "repository_identity": "https://github.com/SalvadorAndrade/SpecForge.git"
+  },
+  "recipient": {
+    "logical_id": "independent-reviewer",
+    "role": "architect"
+  },
+  "schema_version": "1.1",
+  "sender": {
+    "logical_id": "Codex",
+    "role": "implementer"
+  },
+  "source_checkpoint": {
+    "checkpoint_id": "chk-6b79478eaee5",
+    "sha256": "941e3abb6a6d409135cc652dcf7c103b4ec135a3221f7fd086373e055b0f7002"
+  },
+  "task": "Independently review Sprint 003 Discovery & Readiness implementation and evidence."
+}
