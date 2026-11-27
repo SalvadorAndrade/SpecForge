@@ -1,0 +1,68 @@
+{
+  "allowed_operations": [],
+  "authorized_scope": [
+    "Verify restore, context-audit, pointer digest and handoff from main.",
+    "Keep Sprint 003 pending separate planning and authorization."
+  ],
+  "blockers": [],
+  "completed": [
+    "Squash-merged PR #3 with explicit Product Owner authorization.",
+    "Validated post-merge recovery from main with restore READY and context-audit READY.",
+    "Recorded Sprint 002 closed and kept global implementation readiness blocked."
+  ],
+  "constraints": [
+    "Do not start Sprint 003 without separate Product Owner authorization.",
+    "The handoff grants no permissions; allowed_operations is empty.",
+    "Keep global framework.yaml readiness implementation blocked.",
+    "No additional spend, infrastructure, services, MCP, workflows or public distribution."
+  ],
+  "created_at": "2026-11-27T02:01:39Z",
+  "evidence": [
+    {
+      "reference": "docs/operations/sprint-002-delivery-evidence.md",
+      "summary": "Sprint 002 architectural acceptance, authorized merge, closure and continuity evidence."
+    },
+    {
+      "reference": "docs/planning/sprints/sprint-002.md",
+      "summary": "Closed Sprint 002 plan and CA-002-10 closure condition."
+    },
+    {
+      "reference": "framework.yaml",
+      "summary": "Global readiness blocked; Sprint 002 closed; Sprint 003 not started."
+    }
+  ],
+  "expires_at": null,
+  "git": {
+    "branch": "main",
+    "context_commit": "cb5200eca49ce0d491d87b020a567d25e4e443ea"
+  },
+  "handoff_id": "hof-4768aa279741",
+  "integrity": {
+    "algorithm": "sha256",
+    "digest": "763bc0741d4854e4f57d0bf939aa0fd11572b77d9103eb8f6b7445404c626065"
+  },
+  "next_action": "Wait for separate Product Owner authorization to plan Sprint 003; do not start the sprint from this handoff.",
+  "pending": [
+    "Plan Sprint 003 only after separate Product Owner authorization.",
+    "Test recovery from a distinct ChatGPT conversation through authorized GitHub access.",
+    "Empirically validate Codex and Claude Code parity in Sprint 006."
+  ],
+  "project": {
+    "id": "specforge",
+    "repository_identity": "https://github.com/SalvadorAndrade/SpecForge.git"
+  },
+  "recipient": {
+    "logical_id": "SpecForge-Product-Owner",
+    "role": "product_owner"
+  },
+  "schema_version": "1.1",
+  "sender": {
+    "logical_id": "sprint-002-final-closure-session",
+    "role": "implementer"
+  },
+  "source_checkpoint": {
+    "checkpoint_id": "chk-aa5090aa0c72",
+    "sha256": "afcb1aa07ca2c8964b085ebd6cf0241ed84d228211acdf62093f786ff263c0eb"
+  },
+  "task": "Continue from the closed Sprint 002 context; keep Sprint 003 pending separate planning authorization."
+}

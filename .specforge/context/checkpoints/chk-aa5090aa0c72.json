@@ -1,0 +1,167 @@
+{
+  "acceptance_refs": [
+    "AC-003",
+    "AC-008",
+    "AC-009"
+  ],
+  "authorized_scope": [
+    "Persist the final Sprint 002 closure context on main.",
+    "Verify restore, context-audit, pointer digest and handoff from main.",
+    "Keep Sprint 003 pending separate planning and authorization."
+  ],
+  "blockers": [],
+  "changes": [],
+  "checkpoint_id": "chk-aa5090aa0c72",
+  "constraints": [
+    "Sprint 002 is closed; do not reopen or alter historical context artifacts.",
+    "Do not start Sprint 003 before separate Product Owner authorization.",
+    "Keep global framework.yaml readiness implementation blocked.",
+    "No additional spend, services, workflows, infrastructure, MCP or public distribution."
+  ],
+  "created_at": "2026-11-27T02:00:49Z",
+  "decision_refs": [
+    "DC-001",
+    "DC-002",
+    "DC-003",
+    "DC-004",
+    "DC-005",
+    "DC-006",
+    "DC-007",
+    "DC-008",
+    "DC-009",
+    "DC-010",
+    "DC-011",
+    "DC-012",
+    "DC-013",
+    "DC-014"
+  ],
+  "evidence": [
+    {
+      "kind": "artifact",
+      "path": "docs/operations/sprint-002-delivery-evidence.md",
+      "result": "passed",
+      "summary": "PR #3 squash merged with explicit Product Owner authorization at 5d2100105e3fff935790dcfd3863bad411372e87."
+    },
+    {
+      "kind": "review",
+      "path": "docs/operations/sprint-002-delivery-evidence.md",
+      "result": "passed",
+      "summary": "Second independent review accepted H-01..H-06 and CA-002-01..CA-002-09 at 95% weighted acceptance against 56f4830be7d546c842f8487aaf86eaaeaca91605."
+    },
+    {
+      "kind": "test",
+      "path": "tests",
+      "result": "passed",
+      "summary": "Post-merge suite passed: 54 tests, 0 failures, 0 skipped."
+    },
+    {
+      "kind": "test",
+      "path": ".specforge/context/checkpoints/chk-f166d888d6db.json",
+      "result": "passed",
+      "summary": "At main commit f32440311e7443e43942e519382d2f90d143f2c3, restore and context-audit both returned READY with valid pointer digest, no issues and clean tree."
+    },
+    {
+      "kind": "artifact",
+      "path": ".specforge/context/checkpoints/chk-c9eaac2f5ddd.json",
+      "result": "passed",
+      "summary": "Pre-merge checkpoint hash is unchanged after squash; the corresponding pre-merge handoff hash is also unchanged."
+    },
+    {
+      "kind": "artifact",
+      "path": ".specforge/context/checkpoints/chk-6847c3fbc85c.json",
+      "result": "informational",
+      "summary": "An intermediate checkpoint returned NEEDS_REVIEW because future validations were mistakenly recorded as non-persisted information; it remains unmodified history and was superseded by the READY bridge checkpoint."
+    }
+  ],
+  "git": {
+    "branch": "main",
+    "context_commit": "cb5200eca49ce0d491d87b020a567d25e4e443ea",
+    "detached": false,
+    "unpersisted_paths": [],
+    "working_tree": "clean"
+  },
+  "next_action": "Recommend planning Sprint 003 only after separate explicit Product Owner authorization; do not begin Sprint 003 from this checkpoint.",
+  "non_persisted_information": [],
+  "objective": "Preserve the closed Sprint 002 state and verify deterministic context recovery from main.",
+  "pending": [
+    {
+      "owner": "product_owner",
+      "phase": "planning",
+      "summary": "Authorize and plan Sprint 003 separately before starting any Sprint 003 work."
+    },
+    {
+      "owner": "architect",
+      "phase": "future-validation",
+      "summary": "Validate recovery through a distinct ChatGPT conversation with authorized GitHub access; not demonstrated by local-process tests."
+    },
+    {
+      "owner": "architect",
+      "phase": "Sprint-006",
+      "summary": "Empirically validate Codex and Claude Code compatibility in Sprint 006."
+    }
+  ],
+  "persistence": {
+    "revision": 1,
+    "state": "local"
+  },
+  "project": {
+    "id": "specforge",
+    "repository_identity": "https://github.com/SalvadorAndrade/SpecForge.git"
+  },
+  "references": [
+    {
+      "path": "README.md",
+      "purpose": "Closed sprint status and user entry point.",
+      "sha256": "5047c2f6a73ba887baad730dc5f4fc3a94b940f8265e092f01e9cb373249d18f"
+    },
+    {
+      "path": "framework.yaml",
+      "purpose": "Closed Sprint 002 and globally blocked readiness state.",
+      "sha256": "2f3bc1f1b82329b963545e4bcc8e3e3feb4357b2988bedef3f2bd4566f6fe3f3"
+    },
+    {
+      "path": "docs/planning/roadmap.md",
+      "purpose": "Closed Sprint 002 and Sprint 003 pending planning.",
+      "sha256": "98ed18835a7c5c5869f472f39aa4aebbe48eb7aec4df0145b9dd85a1b7a6ac2f"
+    },
+    {
+      "path": "docs/planning/sprints/sprint-002.md",
+      "purpose": "Sprint 002 scope, weighted architectural acceptance and closure evidence.",
+      "sha256": "946892887f2958cf4113ed226cf3e5bce2b015fa26561bc604d0765e28df3660"
+    },
+    {
+      "path": "docs/operations/sprint-002-delivery-evidence.md",
+      "purpose": "Review decision, merge, post-merge validation and retained-history evidence.",
+      "sha256": "f67b300a5d6ca606f8c3d49df87e6fe32fbf7828e1c0aa5be44463e09efe92e7"
+    },
+    {
+      "path": "docs/architecture/context-persistence.md",
+      "purpose": "Persistence, integrity and recovery contracts.",
+      "sha256": "3184a68620f9831973ece51f3df5bccb9ea289d60e5ecf453d3cdb5ec4ac1af9"
+    },
+    {
+      "path": "docs/operations/context-engine.md",
+      "purpose": "CLI and recovery operations.",
+      "sha256": "27dd9f976ff953fd311ea2fa4ffbfbbead82b209c020e7d87e55152b888c483b"
+    },
+    {
+      "path": ".specforge/context/checkpoints/chk-f166d888d6db.json",
+      "purpose": "Verified bridge checkpoint from main before final closure documentation.",
+      "sha256": "3c95452528f6d0c57a4db1eaa79ac09a6d688fa28bc6e7439b2b16da98e49817"
+    },
+    {
+      "path": ".specforge/context/checkpoints/chk-6847c3fbc85c.json",
+      "purpose": "Preserved intermediate checkpoint history, superseded by the verified bridge checkpoint.",
+      "sha256": "137d9881def13f03519b78d0705ac333b597a701bb5ae0c66c339c5bed3cb610"
+    }
+  ],
+  "schema_version": "1.0",
+  "session": {
+    "actor_role": "implementer",
+    "session_id": "sprint-002-final-main-checkpoint"
+  },
+  "sprint": {
+    "id": "S002",
+    "task_id": "S002-10"
+  }
+}
