@@ -1,0 +1,73 @@
+{
+  "allowed_operations": [],
+  "authorized_scope": [
+    "Corregir semántica de atributos críticos de asesores",
+    "Propagar incertidumbre de almacenamiento a totales CI/CD",
+    "Validar semánticamente la proyección CI/CD contra Discovery y Manifest canónicos",
+    "Completar evaluación integral del presupuesto AI por escenarios y moneda",
+    "Actualizar evidencia y pruebas del PR #5 existente",
+    "Publicar solo feature/sprint-004-advisors-cost-governance y mantener el PR #5 Draft"
+  ],
+  "blockers": [],
+  "completed": [
+    "Las cuatro correcciones R1 fueron implementadas y publicadas en la rama autorizada feature/sprint-004-advisors-cost-governance",
+    "El PR #5 fue actualizado con evidencia y permanece abierto en Draft",
+    "La suite conserva 144 pruebas existentes y reporta 159 aprobadas, 0 fallidas y 0 omitidas",
+    "Restore y context-audit del checkpoint publicado anterior fueron READY; el handoff publicado anterior fue VALID; el puntero SHA-256 y el árbol limpio fueron verificados"
+  ],
+  "constraints": [
+    "Mantener PR #5 Draft; no hacer merge ni cerrar Sprint 004",
+    "No modificar main ni iniciar Sprint 005",
+    "Mantener bloqueada la readiness global de implementación",
+    "Presupuesto adicional USD 0; sin nuevas dependencias, infraestructura, servicios, workflows, APIs, MCP o costos",
+    "No autocertificar aceptación arquitectónica"
+  ],
+  "created_at": "2026-11-27T20:35:45Z",
+  "evidence": [
+    {
+      "reference": "docs/operations/sprint-004-delivery-evidence.md",
+      "summary": "Remediación y matriz de criterios y validaciones locales"
+    },
+    {
+      "reference": "docs/architecture/advisors-and-cost-governance.md",
+      "summary": "Políticas de evidencia, CI/CD, proyección y costos de IA"
+    },
+    {
+      "reference": "docs/operations/checkpoint.md",
+      "summary": "La verificación final de restore, context-audit y handoff para este checkpoint se ejecutará tras publicarlo"
+    }
+  ],
+  "expires_at": null,
+  "git": {
+    "branch": "feature/sprint-004-advisors-cost-governance",
+    "context_commit": "d0b00ca2ee8be4907b1b0fa2439272673777d7dc"
+  },
+  "handoff_id": "hof-81f42057fd98",
+  "integrity": {
+    "algorithm": "sha256",
+    "digest": "121315ba6fb0853a6fe60a5d851c5d2b74ae6490a766417c1247742758f27609"
+  },
+  "next_action": "Recuperar el contexto desde la rama del PR #5 mediante CACCP y efectuar la revisión arquitectónica independiente; reportar aceptación o hallazgos sin ejecutar merge.",
+  "pending": [
+    "Revisión arquitectónica independiente de H004-01-R1, H004-02-R1, H004-03-R1, H004-05-R1 y criterios CA-004 afectados",
+    "La instalación completa del wheel en un entorno nuevo está diferida a Sprint 007"
+  ],
+  "project": {
+    "id": "specforge",
+    "repository_identity": "https://github.com/SalvadorAndrade/SpecForge.git"
+  },
+  "recipient": {
+    "logical_id": "independent-review",
+    "role": "architect"
+  },
+  "schema_version": "1.1",
+  "sender": {
+    "logical_id": "codex-sprint-004-remediation-r1-final-2026-11-27",
+    "role": "implementer"
+  },
+  "source_checkpoint": {
+    "checkpoint_id": "chk-aba3da8d685f",
+    "sha256": "75f19bdef2fd455151008291557bbe58e0deebcde425bb37c34c84a6fba7ec57"
+  },
+  "task": "Independent final architectural review of the published Sprint 004 targeted remediation R1."
+}

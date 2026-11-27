@@ -4,19 +4,19 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 
 ## Identity and Git
 
-- Checkpoint: `chk-6fcadbc8a465` (schema 1.0).
-- Created (UTC): `2026-11-27T20:30:51Z`.
+- Checkpoint: `chk-aba3da8d685f` (schema 1.0).
+- Created (UTC): `2026-11-27T20:35:24Z`.
 - Project: `specforge`; repository: `https://github.com/SalvadorAndrade/SpecForge.git`.
-- Branch: `feature/sprint-004-advisors-cost-governance`; context commit: `b3e675ed6037bb30d67bb3f49ba66879b6fff6f6`.
+- Branch: `feature/sprint-004-advisors-cost-governance`; context commit: `d0b00ca2ee8be4907b1b0fa2439272673777d7dc`.
 - Working tree at capture: `clean`.
 - Commit containing this checkpoint is derived from Git after the artifact is committed; it is not embedded here.
 - Persistence: `local`; local revision `1`.
 
 ## Session and goal
 
-- Session: `codex-sprint-004-remediation-r1-2026-11-27`; role: `implementer`.
+- Session: `codex-sprint-004-remediation-r1-final-2026-11-27`; role: `implementer`.
 - Sprint/task: `S004` / `unspecified`.
-- Objective: Entregar las correcciones R1 de H004-01, H004-02, H004-03 y H004-05 para revisión arquitectónica independiente, sin cerrar el sprint.
+- Objective: Entregar la remediación puntual R1 de Sprint 004 publicada para revisión arquitectónica independiente.
 
 ## Authorized scope and references
 
@@ -53,8 +53,8 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 ## Blockers and pending work
 
 - No active implementation blockers recorded.
-- Revisar H004-01-R1, H004-02-R1, H004-03-R1, H004-05-R1 y CA-004 afectados en el Draft PR #5 (owner: Architect / Independent Reviewer; phase: Revisión final independiente de Sprint 004)
-- Instalación completa del wheel en un entorno nuevo permanece pendiente; no se repitió ni instaló ninguna dependencia (owner: Implementer; phase: Sprint 007)
+- Revisar H004-01-R1, H004-02-R1, H004-03-R1, H004-05-R1 y los criterios CA-004 afectados en el PR #5 Draft. (owner: Architect / Independent Reviewer; phase: Revisión final independiente de Sprint 004)
+- La instalación completa del wheel en un entorno nuevo permanece pendiente; no se repitió ni se instalaron dependencias. (owner: Implementer; phase: Sprint 007)
 
 ## Constraints
 
@@ -68,7 +68,7 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 
 ## Next action
 
-El arquitecto independiente debe recuperar el contexto desde la rama autorizada del PR #5 y revisar H004-01-R1, H004-02-R1, H004-03-R1, H004-05-R1 y los criterios CA-004 afectados.
+El arquitecto independiente debe recuperar la rama autorizada, verificar PR #5 y revisar la remediación R1; no hacer merge, no cerrar Sprint 004 ni iniciar Sprint 005.
 
 ## Integrity and recovery
 
