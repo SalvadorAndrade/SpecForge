@@ -1,0 +1,209 @@
+{
+  "acceptance_refs": [
+    "AC-002",
+    "AC-003",
+    "AC-004",
+    "AC-008"
+  ],
+  "authorized_scope": [
+    "Remediate H003-01..H003-07 and document CACCP-001..CACCP-012 on feature/sprint-003-discovery-readiness.",
+    "Commit and publish only the authorized branch and update existing PR #4 while it remains Draft."
+  ],
+  "blockers": [],
+  "changes": [
+    {
+      "path": "src/specforge/readiness.py",
+      "summary": "Enforce activity/risk minimum readiness controls and identify point-in-time evaluation inputs."
+    },
+    {
+      "path": "src/specforge/references.py",
+      "summary": "Verify source commits, ancestry and historical artifact blob digests."
+    },
+    {
+      "path": "src/specforge/acceptance.py",
+      "summary": "Resolve exact project-owned acceptance IDs and evidence without claiming criterion satisfaction."
+    },
+    {
+      "path": "context/protocols/continuity.md",
+      "summary": "Record canonical CACCP and recovery procedures for local agents and GitHub-only ChatGPT."
+    },
+    {
+      "path": "framework.yaml",
+      "summary": "Represent S002 closed, S003 active, S004 not started, and global readiness blocked."
+    }
+  ],
+  "checkpoint_id": "chk-a15e094187ae",
+  "constraints": [
+    "Keep PR #4 Draft; do not merge or close Sprint 003.",
+    "Do not start Sprint 004.",
+    "Do not modify DC-001..DC-014.",
+    "No new dependencies, services, infrastructure, workflows, MCP, public distribution or additional spend; budget USD 0.",
+    "Acceptance declarations and handoffs grant no permissions; effective platform permissions remain unverified."
+  ],
+  "created_at": "2026-11-27T04:04:44Z",
+  "decision_refs": [
+    "DC-001",
+    "DC-002",
+    "DC-003",
+    "DC-004",
+    "DC-005",
+    "DC-006",
+    "DC-007",
+    "DC-008",
+    "DC-009",
+    "DC-010",
+    "DC-011",
+    "DC-012",
+    "DC-013",
+    "DC-014"
+  ],
+  "evidence": [
+    {
+      "kind": "test",
+      "path": "tests/test_discovery_readiness.py",
+      "result": "passed",
+      "summary": "Full local unittest suite: 80 passed, 0 failed, 0 skipped using Python 3.12.13 and existing jsonschema 4.26.0."
+    },
+    {
+      "kind": "command",
+      "path": "src/specforge/readiness.py",
+      "result": "passed",
+      "summary": "Python source and test compileall completed without errors."
+    },
+    {
+      "kind": "test",
+      "path": "tests/test_discovery_readiness.py",
+      "result": "passed",
+      "summary": "Draft 2020-12 schema meta-validation, fixtures, malformed inputs, historical Git evidence, independent acceptance catalog and G3-G5 blocking regressions passed."
+    },
+    {
+      "kind": "test",
+      "path": "framework.yaml",
+      "result": "passed",
+      "summary": "Framework YAML parsing and lifecycle state checks passed; 14 changed Markdown documents had no broken relative links."
+    },
+    {
+      "kind": "command",
+      "path": null,
+      "result": "passed",
+      "summary": "git diff --check passed; changed/new files contained no detected credential patterns or personal absolute paths; no workflow or ADR/DC files changed."
+    },
+    {
+      "kind": "artifact",
+      "path": "docs/planning/sprints/sprint-003.md",
+      "result": "passed",
+      "summary": "PR #4 was verified open, Draft, based on main and tied to the authorized feature branch; its description was updated for this remediation."
+    }
+  ],
+  "git": {
+    "branch": "feature/sprint-003-discovery-readiness",
+    "context_commit": "5b5ed5efc93b082a6fa266b52583cf512cd407d9",
+    "detached": false,
+    "unpersisted_paths": [],
+    "working_tree": "clean"
+  },
+  "next_action": "Wait for the second independent architecture review of PR #4; respond only to reviewed findings within separately authorized scope.",
+  "non_persisted_information": [],
+  "objective": "Present Sprint 003 architecture remediation H003-01..H003-07 and CACCP for independent review while keeping the sprint active and the PR Draft.",
+  "pending": [
+    {
+      "owner": "architect",
+      "phase": "independent-review",
+      "summary": "Second independent architecture review of H003-01..H003-07 and CA-003-01..CA-003-10 on PR #4."
+    },
+    {
+      "owner": "architect/product_owner",
+      "phase": "AC-002/AC-008 independent validation",
+      "summary": "Distinct-conversation ChatGPT recovery with authorized GitHub access has not been demonstrated."
+    },
+    {
+      "owner": "implementer/reviewer",
+      "phase": "Sprint 006",
+      "summary": "Empirical Codex/Claude parity remains unverified until its planned validation phase."
+    },
+    {
+      "owner": "product_owner",
+      "phase": "future planning",
+      "summary": "Plan Sprint 004 only after Sprint 003 review, acceptance and separate Product Owner authorization."
+    }
+  ],
+  "persistence": {
+    "revision": 1,
+    "state": "local"
+  },
+  "project": {
+    "id": "specforge",
+    "repository_identity": "https://github.com/SalvadorAndrade/SpecForge.git"
+  },
+  "references": [
+    {
+      "path": "AGENTS.md",
+      "purpose": "Agent session recovery and project work boundaries",
+      "sha256": "3e5980ae896a2b201db968f8ebfbef8a3ae1a7ccb6596b20d4ac273670280ad9"
+    },
+    {
+      "path": "README.md",
+      "purpose": "Current project and sprint status",
+      "sha256": "4c39803538224e15c182cc5f90d218135d28c29d85d0c300aa1a52a64d4842dd"
+    },
+    {
+      "path": "core/constitution.md",
+      "purpose": "Approved project principles",
+      "sha256": "bd86aae790883b9ae271f9a0057b9511f35a33f0043132524780c21d8cdfb825"
+    },
+    {
+      "path": "framework.yaml",
+      "purpose": "Sprint lifecycle and global readiness state",
+      "sha256": "123dff84b3b8f16819edf5bc1cabfe12bd1203ebaa14f393142ac11233264f48"
+    },
+    {
+      "path": "docs/planning/roadmap.md",
+      "purpose": "Current roadmap and sprint sequencing",
+      "sha256": "dae6984a46d52b7e85c8e1f2aaf3f0c3f5616b57720ff29da1a7099ddd6954bc"
+    },
+    {
+      "path": "docs/planning/sprints/sprint-003.md",
+      "purpose": "Sprint scope, weights, remediation and acceptance evidence",
+      "sha256": "30bab8875959a809bbb4ea68fcbdf3772107fa758c81d69633705c0d6fd19e72"
+    },
+    {
+      "path": "docs/architecture/discovery-readiness.md",
+      "purpose": "Readiness policy, acceptance contract and schema trust",
+      "sha256": "60112ec4446b62327e57b037ab4afce1e31a1abaaf4a27b06c6f53e606341108"
+    },
+    {
+      "path": "docs/operations/discovery-readiness.md",
+      "purpose": "Readiness CLI and validation behavior",
+      "sha256": "813779f40fecbf8cfa161d079f4fe3e7f21b930eaa299ceaeed138e31ef3dc01"
+    },
+    {
+      "path": "docs/operations/context-engine.md",
+      "purpose": "Context Engine operations and recovery procedures",
+      "sha256": "abeaf37cfe3b9af542e76767803a7a8464ed05e90f2910084fb7155907b371d2"
+    },
+    {
+      "path": "docs/specifications/traceability.md",
+      "purpose": "AC-002, AC-003, AC-004 and AC-008 status",
+      "sha256": "122fdeb6a93fbe5c3eb8904043c944c661bffad599f8e462d3a73bd6ec53c110"
+    },
+    {
+      "path": "context/protocols/continuity.md",
+      "purpose": "Canonical CACCP rules and agent recovery procedures",
+      "sha256": "93949bcdd8f4a723181c55f9701fdf9f09c4828858f663a5320f43310ddd4601"
+    },
+    {
+      "path": "context/protocols/handoff.md",
+      "purpose": "Handoff adapter to CACCP",
+      "sha256": "619175992b7ffc933885f561e30ab54b3a79cf0b7f4e1c3b7a3203c89ab9550b"
+    }
+  ],
+  "schema_version": "1.0",
+  "session": {
+    "actor_role": "implementer",
+    "session_id": "sprint-003-h003-remediation"
+  },
+  "sprint": {
+    "id": "S003",
+    "task_id": null
+  }
+}

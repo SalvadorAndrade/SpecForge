@@ -4,66 +4,63 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 
 ## Identity and Git
 
-- Checkpoint: `chk-2b9075de97af` (schema 1.0).
-- Created (UTC): `2026-11-27T03:02:44Z`.
+- Checkpoint: `chk-a15e094187ae` (schema 1.0).
+- Created (UTC): `2026-11-27T04:04:44Z`.
 - Project: `specforge`; repository: `https://github.com/SalvadorAndrade/SpecForge.git`.
-- Branch: `feature/sprint-003-discovery-readiness`; context commit: `23768d197c37fd8ba6d4fcb8ea4f13e8b9863a85`.
+- Branch: `feature/sprint-003-discovery-readiness`; context commit: `5b5ed5efc93b082a6fa266b52583cf512cd407d9`.
 - Working tree at capture: `clean`.
 - Commit containing this checkpoint is derived from Git after the artifact is committed; it is not embedded here.
 - Persistence: `local`; local revision `1`.
 
 ## Session and goal
 
-- Session: `sprint-003-await-independent-review`; role: `implementer`.
-- Sprint/task: `S003` / `S003-10`.
-- Objective: Persist the published Sprint 003 implementation state and verified local context while awaiting independent architectural review.
+- Session: `sprint-003-h003-remediation`; role: `implementer`.
+- Sprint/task: `S003` / `unspecified`.
+- Objective: Present Sprint 003 architecture remediation H003-01..H003-07 and CACCP for independent review while keeping the sprint active and the PR Draft.
 
 ## Authorized scope and references
 
-- Implement Sprint 003 Discovery and G0/G1/G2 readiness as specified in the approved sprint plan.
-- Run local validation, tests and synthetic dogfooding within the approved scope and USD 0 budget.
-- Commit and publish only feature/sprint-003-discovery-readiness and prepare its Draft pull request.
-- Independent architectural reviewer may inspect the Sprint 003 Draft PR and evidence, then record acceptance or findings for the Product Owner.
+- Remediate H003-01..H003-07 and document CACCP-001..CACCP-012 on feature/sprint-003-discovery-readiness.
+- Commit and publish only the authorized branch and update existing PR #4 while it remains Draft.
 - Decisions: DC-001, DC-002, DC-003, DC-004, DC-005, DC-006, DC-007, DC-008, DC-009, DC-010, DC-011, DC-012, DC-013, DC-014.
-- Acceptance: AC-004, AC-008.
+- Acceptance: AC-002, AC-003, AC-004, AC-008.
 
 ## Evidence
 
-- [passed/artifact] Sprint 003 implementation evidence is complete; independent acceptance remains pending and the sprint is still active. (`docs/planning/sprints/sprint-003.md`)
-- [passed/artifact] PR #4 is open as Draft against main on the authorized feature branch.
-- [passed/test] Full unittest suite: 73 passed, 0 failed, 0 skipped. (`tests/test_discovery_readiness.py`)
-- [passed/test] Post-commit restore READY; context-audit READY; pointer digest matches; handoff integrity VALID with permission_grant false. (`.specforge/context/current.json`)
-- [passed/artifact] Global framework readiness remains implementation blocked; no dependency was installed and additional spend is USD 0. (`framework.yaml`)
+- [passed/test] Full local unittest suite: 80 passed, 0 failed, 0 skipped using Python 3.12.13 and existing jsonschema 4.26.0. (`tests/test_discovery_readiness.py`)
+- [passed/command] Python source and test compileall completed without errors. (`src/specforge/readiness.py`)
+- [passed/test] Draft 2020-12 schema meta-validation, fixtures, malformed inputs, historical Git evidence, independent acceptance catalog and G3-G5 blocking regressions passed. (`tests/test_discovery_readiness.py`)
+- [passed/test] Framework YAML parsing and lifecycle state checks passed; 14 changed Markdown documents had no broken relative links. (`framework.yaml`)
+- [passed/command] git diff --check passed; changed/new files contained no detected credential patterns or personal absolute paths; no workflow or ADR/DC files changed.
+- [passed/artifact] PR #4 was verified open, Draft, based on main and tied to the authorized feature branch; its description was updated for this remediation. (`docs/planning/sprints/sprint-003.md`)
 
 ## Changes and unpersisted information
 
-- `src/specforge/discovery.py` — Deterministic progressive Discovery analysis.
-- `src/specforge/manifest.py` — Canonical Project Manifest structural and semantic validation.
-- `src/specforge/readiness.py` — Manual G0/G1/G2 evaluation; G3-G5 remain blocked.
-- `src/specforge/approvals.py` — Scoped approval-evidence checks without authenticating actors or granting permissions.
-- `src/specforge/cli.py` — Added Discovery, manifest validation and readiness CLI commands.
-- `docs/planning/sprints/sprint-003.md` — Recorded weights, progress, evidence and review state.
+- `src/specforge/readiness.py` — Enforce activity/risk minimum readiness controls and identify point-in-time evaluation inputs.
+- `src/specforge/references.py` — Verify source commits, ancestry and historical artifact blob digests.
+- `src/specforge/acceptance.py` — Resolve exact project-owned acceptance IDs and evidence without claiming criterion satisfaction.
+- `context/protocols/continuity.md` — Record canonical CACCP and recovery procedures for local agents and GitHub-only ChatGPT.
+- `framework.yaml` — Represent S002 closed, S003 active, S004 not started, and global readiness blocked.
 
 ## Blockers and pending work
 
 - No active implementation blockers recorded.
-- Independent architectural review and acceptance/findings on PR #4. (owner: architect; phase: Sprint 003 review)
-- Product Owner acceptance and explicit sprint closure after review; Sprint 003 remains ACTIVE. (owner: product_owner; phase: Sprint 003 closure)
-- Independent AC-004 review and cross-conversation ChatGPT recovery remain unverified. (owner: architect; phase: future acceptance validation)
-- Empirical Codex/Claude compatibility remains deferred to Sprint 006. (owner: architect; phase: Sprint 006)
-- Sprint 004 remains unplanned and unauthorized. (owner: product_owner; phase: future planning)
+- Second independent architecture review of H003-01..H003-07 and CA-003-01..CA-003-10 on PR #4. (owner: architect; phase: independent-review)
+- Distinct-conversation ChatGPT recovery with authorized GitHub access has not been demonstrated. (owner: architect/product_owner; phase: AC-002/AC-008 independent validation)
+- Empirical Codex/Claude parity remains unverified until its planned validation phase. (owner: implementer/reviewer; phase: Sprint 006)
+- Plan Sprint 004 only after Sprint 003 review, acceptance and separate Product Owner authorization. (owner: product_owner; phase: future planning)
 
 ## Constraints
 
-- Do not merge PR #4 or close Sprint 003; await independent review and explicit Product Owner authorization.
-- Do not start Sprint 004; framework.yaml global readiness remains implementation: blocked.
-- No additional dependencies, spend, services, infrastructure, workflows, MCP activation or public distribution.
-- Approval declarations do not verify authenticity or effective platform permissions and grant no permissions.
-- The PR remains Draft; only the authorized feature/sprint-003-discovery-readiness branch is published.
+- Keep PR #4 Draft; do not merge or close Sprint 003.
+- Do not start Sprint 004.
+- Do not modify DC-001..DC-014.
+- No new dependencies, services, infrastructure, workflows, MCP, public distribution or additional spend; budget USD 0.
+- Acceptance declarations and handoffs grant no permissions; effective platform permissions remain unverified.
 
 ## Next action
 
-Wait for independent architectural review of PR #4 and report its findings to the Product Owner; do not merge or close Sprint 003.
+Wait for the second independent architecture review of PR #4; respond only to reviewed findings within separately authorized scope.
 
 ## Integrity and recovery
 
