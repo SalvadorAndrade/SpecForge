@@ -2,7 +2,7 @@
 
 ## Estado y alcance
 
-La rama autorizada es `feature/sprint-004-advisors-cost-governance`, basada en `main` `7feaf3224172603ab931a03fe0e62187d6e98016`. El Product Owner autorizó el diseño, DC-015..DC-021, implementación local, commits, publicación de esta rama y un Draft PR. No autorizó merge, cierre del sprint ni Sprint 005. El Sprint 004 sigue **activo**, con implementación local completa y aceptación arquitectónica independiente pendiente. `framework.yaml` conserva la readiness global `implementation: blocked`; Sprint 005 continúa `not_started`.
+La rama autorizada es `feature/sprint-004-advisors-cost-governance`, basada en `main` `7feaf3224172603ab931a03fe0e62187d6e98016`. El Product Owner autorizó el diseño, DC-015..DC-021, implementación local, commits, publicación de esta rama y un Draft PR. El [PR #5 está abierto como Draft](https://github.com/SalvadorAndrade/SpecForge/pull/5), con base `main`; su HEAD final se actualizará después de persistir el Context Engine. No se autorizó merge, cierre del sprint ni Sprint 005. El Sprint 004 sigue **activo**, con implementación local completa y aceptación arquitectónica independiente pendiente. `framework.yaml` conserva la readiness global `implementation: blocked`; Sprint 005 continúa `not_started`.
 
 La evaluación es local, determinista y de solo lectura. No toma decisiones finales, no cambia el manifiesto, no concede aprobaciones/permisos, no ejecuta infraestructura ni servicios. El presupuesto adicional autorizado y utilizado es **USD 0**.
 
@@ -54,7 +54,7 @@ Los estados describen evidencia preparada para el revisor. El implementador no a
 | CA-004-07 | Plan de IA neutral; UNKNOWN no se interpreta como cuota disponible y no autoriza gasto/ejecución | Evidencia preparada; arquitecto pendiente |
 | CA-004-08 | Contratos Manifest/Readiness extendidos mínimamente; no se muta manifiesto ni se evaden controles mínimos | Evidencia preparada; arquitecto pendiente |
 | CA-004-09 | `unittest discover -s tests`: 112 aprobadas, 0 fallidas; incluye la línea previa de 83 pruebas | Ejecutado; pendiente revisión arquitectónica |
-| CA-004-10 | Comandos CLI, documentación, enlaces, pruebas y Context Engine; restore/audit/handoff se verifican luego de publicar | Continuidad final pendiente de verificación posterior a publicación |
+| CA-004-10 | Comandos CLI, documentación, enlaces y pruebas; restore/audit/handoff se verifican después de publicar y persistir checkpoint/handoff | Evidencia funcional lista; el resultado de continuidad y la identidad de los artefactos vigentes se registrarán en el cuerpo del PR |
 
 ## Arquitectura implementada
 
