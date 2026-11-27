@@ -13,7 +13,7 @@ from specforge.context.common import ContextError
 from specforge.context.handoff import create_handoff
 from specforge.context.store import ContextStore, prepare_checkpoint
 from specforge.context.store import local_project_id
-from specforge.evidence import validate_evidence_record, validate_review_record
+from specforge.evidence import validate_evidence_record, validate_resource_record, validate_review_record
 from specforge.git.inspector import GitInspector
 from specforge.progress import calculate_progress
 from specforge.record_store import RecordStore
@@ -382,6 +382,50 @@ class Sprint005EngineTests(unittest.TestCase):
             self.assertEqual("BLOCKED", global_report["status"])
             self.assertEqual("BLOCKED", global_report["approval"]["status"])
             self.assertFalse(global_report["authorization_granted"])
+
+    def test_resource_record_preserves_unknown_host_and_consumption_without_execution_authority(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root, _ = prepared_root(Path(temporary) / "repo")
+            plan_path = root / "README.md"
+            record = {
+                "schema_version": "1.0.0", "id": "RUN-S005-UNKNOWN", "revision": 1,
+                "project_id": local_project_id(root), "sprint_id": "S005", "task_id": "TASK-S005-08",
+                "plan_reference": {"path": "README.md", "sha256": hashlib.sha256(plan_path.read_bytes()).hexdigest()},
+                "mode": "unknown", "requested_model": None, "observed_model": None,
+                "requested_effort": None, "observed_effort": None, "host_capability_status": "unknown",
+                "iterations": 1, "retries": 0, "max_iterations": 1, "max_retries": 2,
+                "consumption_status": "unknown", "budget_usd": 0, "budget_approval_reference": None,
+                "stop_condition": "Stop before any additional spend or unverified external operation.",
+                "context_references": [], "checkpoint_reference": None, "handoff_reference": None,
+                "recorded_at": "2026-11-27T00:00:00Z", "actor": "Synthetic fixture",
+            }
+            report = validate_resource_record(root, record)
+            self.assertEqual("NEEDS_REVIEW", report["status"])
+            self.assertFalse(report["execution_authorized"])
+            self.assertTrue(any("host capability" in error for error in report["errors"]))
+            self.assertTrue(any("consumption" in error for error in report["errors"]))
+
+    def test_resource_record_rejects_excess_retries_and_positive_budget_without_approval(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root, _ = prepared_root(Path(temporary) / "repo")
+            plan_path = root / "README.md"
+            record = {
+                "schema_version": "1.0.0", "id": "RUN-S005-EXCESS", "revision": 1,
+                "project_id": local_project_id(root), "sprint_id": "S005", "task_id": "TASK-S005-08",
+                "plan_reference": {"path": "README.md", "sha256": hashlib.sha256(plan_path.read_bytes()).hexdigest()},
+                "mode": "metered", "requested_model": "model-x", "observed_model": "model-x",
+                "requested_effort": "medium", "observed_effort": "medium", "host_capability_status": "verified",
+                "iterations": 3, "retries": 3, "max_iterations": 3, "max_retries": 2,
+                "consumption_status": "known", "budget_usd": 1, "budget_approval_reference": None,
+                "stop_condition": "Stop when the approved budget ceiling is reached.",
+                "context_references": [], "checkpoint_reference": None, "handoff_reference": None,
+                "recorded_at": "2026-11-27T00:00:00Z", "actor": "Synthetic fixture",
+            }
+            report = validate_resource_record(root, record)
+            self.assertEqual("NEEDS_REVIEW", report["status"])
+            self.assertFalse(report["execution_authorized"])
+            self.assertTrue(any("maximum of two" in error for error in report["errors"]))
+            self.assertTrue(any("approval evidence" in error for error in report["errors"]))
 
     def test_fixture_b_inconsistent_sprint_blocks_acceptance_and_close(self):
         with tempfile.TemporaryDirectory() as temporary:
