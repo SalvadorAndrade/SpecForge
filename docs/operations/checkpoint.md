@@ -4,37 +4,38 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 
 ## Identity and Git
 
-- Checkpoint: `chk-aba3da8d685f` (schema 1.0).
-- Created (UTC): `2026-11-27T20:35:24Z`.
+- Checkpoint: `chk-ec5ebfd9fb8b` (schema 1.0).
+- Created (UTC): `2026-11-27T20:59:34Z`.
 - Project: `specforge`; repository: `https://github.com/SalvadorAndrade/SpecForge.git`.
-- Branch: `feature/sprint-004-advisors-cost-governance`; context commit: `d0b00ca2ee8be4907b1b0fa2439272673777d7dc`.
+- Branch: `feature/sprint-004-advisors-cost-governance`; context commit: `e2a71638790b562e439e48b8f2d5e5a3ac3a3272`.
 - Working tree at capture: `clean`.
 - Commit containing this checkpoint is derived from Git after the artifact is committed; it is not embedded here.
 - Persistence: `local`; local revision `1`.
 
 ## Session and goal
 
-- Session: `codex-sprint-004-remediation-r1-final-2026-11-27`; role: `implementer`.
+- Session: `codex-sprint-004-authorized-closure-premerge-2026-11-27`; role: `implementer`.
 - Sprint/task: `S004` / `unspecified`.
-- Objective: Entregar la remediación puntual R1 de Sprint 004 publicada para revisión arquitectónica independiente.
+- Objective: Registrar aceptación arquitectónica previa al merge y preparar el cierre autorizado condicional de Sprint 004.
 
 ## Authorized scope and references
 
-- Corregir semántica de atributos críticos de asesores
-- Propagar incertidumbre de almacenamiento a totales CI/CD
-- Validar semánticamente la proyección CI/CD contra Discovery y Manifest canónicos
-- Completar evaluación integral del presupuesto AI por escenarios y moneda
-- Actualizar evidencia y pruebas del PR #5 existente
-- Publicar solo feature/sprint-004-advisors-cost-governance y mantener el PR #5 Draft
+- Registrar el dictamen pre-merge de 95% y diferenciarlo del cierre final
+- Repetir validaciones finales y documentar continuidad sintética corregida
+- Realizar squash merge del PR #5 solo si pasan todas las condiciones autorizadas
+- Actualizar documentos canónicos después del merge y verificar continuidad desde main
+- Mantener Sprint 005 no planificado y no iniciado
 - Decisions: DC-001, DC-002, DC-003, DC-004, DC-005, DC-006, DC-007, DC-008, DC-009, DC-010, DC-011, DC-012, DC-013, DC-014, DC-015, DC-016, DC-017, DC-018, DC-019, DC-020, DC-021.
 - Acceptance: AC-004.
 
 ## Evidence
 
-- [passed/test] Unittest completo: 159 aprobadas, 0 fallidas, 0 omitidas; conserva 144 pruebas y agrega 15 regresiones R1 (`docs/operations/sprint-004-delivery-evidence.md`)
-- [passed/command] Compileall, esquemas Draft 2020-12 y catálogo canónico de 23 candidatos/96 evidencias validados (`docs/operations/sprint-004-delivery-evidence.md`)
-- [passed/test] 205 enlaces relativos, git diff --check y escaneo de secretos/rutas personales sin errores (`docs/operations/sprint-004-delivery-evidence.md`)
-- [informational/review] Product Owner reporta que la segunda revisión acepta H004-04, H004-06 y H004-07 para el alcance de Core; H004 R1 espera revisión independiente (`docs/operations/sprint-004-delivery-evidence.md`)
+- [passed/test] Unittest completo ejecutado por implementador en HEAD auditado 34feb74269bc5cadd8c27cf8f255bb706f76afe4: 159 aprobadas, 0 fallidas, 0 omitidas (`docs/operations/sprint-004-delivery-evidence.md`)
+- [passed/command] Compileall; 13 esquemas Draft 2020-12; 10 fixtures positivos; CLI y verificación de siete hashes de referencias (`docs/operations/sprint-004-delivery-evidence.md`)
+- [passed/test] Repositorio temporal: feature commit antes de checkpoint/handoff, squash pierde ascendencia, checkpoint viejo STALE/COMMIT_NOT_ANCESTOR, artefactos intactos y nuevo contexto READY/READY/VALID (`docs/operations/sprint-004-delivery-evidence.md`)
+- [passed/command] 205 enlaces Markdown relativos verificados; git diff --check aprobado; escaneo de 65 rutas cambiadas sin coincidencias sensibles (`docs/operations/sprint-004-delivery-evidence.md`)
+- [informational/review] Dictamen comunicado por PO: arquitectura estática de solo lectura acepta H004-01..07 y CA-004-01..09, 95%; arquitecto no repitió 159 pruebas ni recalculó checkpoint R1 (`docs/operations/sprint-004-delivery-evidence.md`)
+- [informational/review] Autorización explícita del PO para squash merge condicionado a todas las validaciones finales; sin autorización de planificar Sprint 005 (`docs/operations/sprint-004-delivery-evidence.md`)
 
 ## Changes and unpersisted information
 
@@ -49,26 +50,27 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 - `tests/fixtures/sprint-004/fixture-b-stack.json` — Valores de evidencia sintética tipados y con dimensión general explícita
 - `tests/fixtures/sprint-004/fixture-c-stack.json` — Valores de evidencia sintética tipados y con dimensión general explícita
 - `tests/test_sprint004_advisors.py` — 15 regresiones R1 para los cuatro hallazgos
+- `docs/operations/sprint-004-delivery-evidence.md` — Dictamen pre-merge 95%, autorización condicionada, límites de revisión estática y resultado de continuidad sintética registrados
 
 ## Blockers and pending work
 
 - No active implementation blockers recorded.
-- Revisar H004-01-R1, H004-02-R1, H004-03-R1, H004-05-R1 y los criterios CA-004 afectados en el PR #5 Draft. (owner: Architect / Independent Reviewer; phase: Revisión final independiente de Sprint 004)
-- La instalación completa del wheel en un entorno nuevo permanece pendiente; no se repitió ni se instalaron dependencias. (owner: Implementer; phase: Sprint 007)
+- Revalidar branch/PR HEAD, Draft/mergeable/permisos, pasar validaciones finales, publicar checkpoint de premerge, convertir PR a Ready y hacer squash solo si las condiciones siguen satisfechas. (owner: Implementer; phase: Cierre autorizado Sprint 004)
+- Tras merge, sincronizar main fast-forward, actualizar canónicos, generar checkpoint/handoff definitivos y verificar hashes/restore/audit/handoff/árbol limpio. (owner: Implementer; phase: Cierre autorizado Sprint 004)
+- La instalación completa del wheel en un entorno nuevo permanece diferida; no instalar dependencias ahora. (owner: Implementer; phase: Sprint 007)
 
 ## Constraints
 
-- Mantener DC-001..DC-021 y CACCP-001..CACCP-012
-- No modificar main; no hacer merge; no cerrar Sprint 004; no iniciar Sprint 005
-- Mantener readiness global implementation: blocked
-- Mantener el PR #5 en Draft
-- No añadir dependencias, servicios, infraestructura, workflows, MCP ni costos
-- Presupuesto adicional USD 0
-- No autocertificar aceptación arquitectónica
+- Conservar DC-001..DC-021 y CACCP-001..CACCP-012
+- No cambiar funcionalidad después del HEAD auditado; commits adicionales solo documentales y de continuidad
+- No realizar merge si alguna validación final falla; no revertir automáticamente
+- Mantener framework.yaml readiness implementation: blocked
+- No planificar ni iniciar Sprint 005
+- Presupuesto adicional USD 0; no añadir dependencias, servicios, infraestructura, workflows o MCP
 
 ## Next action
 
-El arquitecto independiente debe recuperar la rama autorizada, verificar PR #5 y revisar la remediación R1; no hacer merge, no cerrar Sprint 004 ni iniciar Sprint 005.
+Completar las verificaciones de PR y contexto después de publicar este registro; si siguen pasando, convertir PR #5 a Ready, squash merge autorizado, sincronizar main y documentar/verificar cierre en main.
 
 ## Integrity and recovery
 

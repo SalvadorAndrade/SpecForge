@@ -1,0 +1,77 @@
+{
+  "allowed_operations": [],
+  "authorized_scope": [
+    "Registrar el dictamen pre-merge de 95% y diferenciarlo del cierre final",
+    "Repetir validaciones finales y documentar continuidad sintética corregida",
+    "Realizar squash merge del PR #5 solo si pasan todas las condiciones autorizadas",
+    "Actualizar documentos canónicos después del merge y verificar continuidad desde main",
+    "Mantener Sprint 005 no planificado y no iniciado"
+  ],
+  "blockers": [],
+  "completed": [
+    "Verificado HEAD auditado y remoto 34feb74269bc5cadd8c27cf8f255bb706f76afe4 antes de iniciar; no había cambios locales",
+    "PR #5 abierto, Draft y MERGEABLE; cuenta SalvadorAndrade tiene permiso admin según GitHub API",
+    "Restore READY, context-audit READY, handoff VALID; digest del checkpoint y siete hashes de referencias recalculados",
+    "Suite ejecutada por implementador: 159 aprobadas; compileall, esquemas, fixtures, CLI, links, diff check y escaneo sensible aprobados",
+    "Prueba sintética corrigió orden: feature-only commit antes del checkpoint/handoff; squash perdió ascendencia, artefactos históricos intactos y contexto nuevo READY/READY/VALID",
+    "Dictamen premerge documentado: H004-01..H004-07 y CA-004-01..09 aceptados, 95%; arquitecto revisión estática de solo lectura, no repitió pruebas ni hashes"
+  ],
+  "constraints": [
+    "Mantener DC-001..DC-021 y CACCP-001..CACCP-012",
+    "Readiness global implementation: blocked",
+    "Presupuesto adicional USD 0; sin dependencias, servicios, infraestructura, workflows ni MCP",
+    "No modificar funcionalidad desde el HEAD auditado",
+    "No merge si falla alguna validación; no revertir automáticamente",
+    "No planificar ni iniciar Sprint 005"
+  ],
+  "created_at": "2026-11-27T20:59:57Z",
+  "evidence": [
+    {
+      "reference": "docs/operations/sprint-004-delivery-evidence.md",
+      "summary": "Dictamen, validaciones del implementador y matriz premerge"
+    },
+    {
+      "reference": "docs/operations/sprint-004-delivery-evidence.md",
+      "summary": "Prueba sintética de continuidad y pérdida de ascendencia al squash"
+    },
+    {
+      "reference": "docs/operations/sprint-004-delivery-evidence.md",
+      "summary": "Autorización de cierre y límites de alcance"
+    }
+  ],
+  "expires_at": null,
+  "git": {
+    "branch": "feature/sprint-004-advisors-cost-governance",
+    "context_commit": "e2a71638790b562e439e48b8f2d5e5a3ac3a3272"
+  },
+  "handoff_id": "hof-13ab703d2e6a",
+  "integrity": {
+    "algorithm": "sha256",
+    "digest": "2acbe3df6711f3a3250eb25beae6f4a1e35366dd67e5958bc9d348aad4d3471c"
+  },
+  "next_action": "Completar preflight GitHub tras publicar este handoff; si HEAD, PR y validaciones continúan elegibles, marcar Ready y squash merge, luego cerrar y verificar continuidad desde main.",
+  "pending": [
+    "Reverificar HEAD/estado/mergeability y permisos del PR #5 después de publicar los registros de continuidad",
+    "Marcar PR #5 Ready for Review y hacer squash merge solo si pasan las condiciones finales",
+    "Sincronizar main fast-forward, actualizar documentos canónicos de cierre y generar checkpoint/handoff definitivos en main",
+    "Actualizar CA-004-10 y aceptación a 100% solo después de verificar continuidad postmerge"
+  ],
+  "project": {
+    "id": "specforge",
+    "repository_identity": "https://github.com/SalvadorAndrade/SpecForge.git"
+  },
+  "recipient": {
+    "logical_id": "authorized-closure-runner",
+    "role": "implementer"
+  },
+  "schema_version": "1.1",
+  "sender": {
+    "logical_id": "codex-sprint-004-authorized-closure-premerge-2026-11-27",
+    "role": "implementer"
+  },
+  "source_checkpoint": {
+    "checkpoint_id": "chk-ec5ebfd9fb8b",
+    "sha256": "65aea0ec8d5acb1efc1493d39825378663a11643ac47c50185e1f8cb0dd81f2c"
+  },
+  "task": "Complete the Product Owner-authorized conditional squash merge and post-merge Sprint 004 closure."
+}
