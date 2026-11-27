@@ -581,6 +581,35 @@ class Sprint005EngineTests(unittest.TestCase):
             self.assertEqual("READY", final["status"], final)
             self.assertFalse(final["merge_authorized"])
 
+    def test_g3_final_close_rejects_valid_handoff_from_noncurrent_checkpoint(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root, commit = prepared_root(Path(temporary) / "repo")
+            sprint = plan(root, [task()])
+            events = [
+                event(commit, event_id="EVT-READY", old="proposed", new="ready", role="product_owner", sequence=1),
+                event(commit, event_id="EVT-START", old="ready", new="in_progress", role="implementer", sequence=2),
+                event(commit, event_id="EVT-REVIEW", old="in_progress", new="review", role="implementer", sequence=3),
+                event(commit, event_id="EVT-ACCEPT", old="review", new="accepted", role="architect", sequence=4),
+            ]
+            events[1]["approval_reference"] = events[2]["approval_reference"] = events[3]["approval_reference"] = None
+            events[1]["actor"]["identity"] = events[2]["actor"]["identity"] = "Implementer"
+            bundle = accepted_bundle(root, commit, sprint, events)
+            _, old_handoff_id = persist_test_context(root)
+            bundle["context"] = {"handoff_id": old_handoff_id}
+
+            current = prepare_checkpoint(checkpoint_seed(), GitInspector(root).inspect())
+            ContextStore(root).save_checkpoint(current)
+            commit_all(root, "test: advance the current checkpoint pointer")
+            # The old handoff remains intrinsically valid, but no longer covers
+            # the checkpoint currently selected by current.json.
+            self.assertEqual(old_handoff_id, ContextStore(root).read_handoff(old_handoff_id)["handoff_id"])
+            report = evaluate_readiness(root, "G3", evaluation_bundle=bundle, stage="final_close", as_of="2026-11-27T12:00:00Z")
+            handoff_check = next(check for check in report["checks"] if check["id"] == "G3-HANDOFF")
+            self.assertEqual("FAIL", handoff_check["status"], handoff_check)
+            self.assertIn("does not reference the checkpoint", handoff_check["reason"])
+            self.assertFalse(report["close_authorized"])
+            self.assertFalse(report["merge_authorized"])
+
     def test_synthetic_squash_fixture_preserves_history_and_requires_new_context(self):
         with tempfile.TemporaryDirectory() as temporary:
             root, _ = prepared_root(Path(temporary) / "repo")

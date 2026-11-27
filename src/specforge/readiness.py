@@ -620,11 +620,22 @@ def _g3_close_gate(root: Path, bundle: Any, stage: str, as_of: str) -> dict[str,
         if isinstance(handoff_id, str):
             try:
                 from specforge.context.store import ContextStore
-                ContextStore(root).read_handoff(handoff_id)
-                handoff_status = "VALID"
+                store = ContextStore(root)
+                handoff = store.read_handoff(handoff_id)
+                pointer_pair = store.read_pointer()
+                current_checkpoint_id = pointer_pair[0]["checkpoint_id"] if pointer_pair else None
+                if handoff["source_checkpoint"]["checkpoint_id"] == current_checkpoint_id:
+                    handoff_status = "VALID"
+                else:
+                    handoff_status = "STALE"
             except (ContextError, OSError, ValueError):
                 pass
-        checks.append(_check("G3-HANDOFF", "G3", "PASS" if handoff_status == "VALID" else "FAIL", f"current handoff validation reports {handoff_status}", evidence=[handoff_id] if handoff_id else ["Context Engine handoff"]))
+        handoff_reason = (
+            "handoff is valid and references the checkpoint selected by the current pointer"
+            if handoff_status == "VALID"
+            else "handoff is missing, invalid or does not reference the checkpoint selected by the current pointer"
+        )
+        checks.append(_check("G3-HANDOFF", "G3", "PASS" if handoff_status == "VALID" else "FAIL", handoff_reason, evidence=[handoff_id] if handoff_id else ["Context Engine handoff"]))
     return _result("G3", checks, details={"implemented": True, "stage": stage, "plan": plan_report, "traceability": trace, "progress": progress, "context_status": context_status, "close_authorized": False, "merge_authorized": False})
 
 
