@@ -4,61 +4,58 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 
 ## Identity and Git
 
-- Checkpoint: `chk-d071ab7fe708` (schema 1.0).
-- Created (UTC): `2026-11-27T16:23:27Z`.
+- Checkpoint: `chk-dd244b10f8c7` (schema 1.0).
+- Created (UTC): `2026-11-27T16:29:59Z`.
 - Project: `specforge`; repository: `https://github.com/SalvadorAndrade/SpecForge.git`.
-- Branch: `main`; context commit: `58f348dc2e2c15449351e3cf9597bb4b100e251f`.
+- Branch: `main`; context commit: `2fc5922fc286077eda7dcfba7041a2d72f8fe0a4`.
 - Working tree at capture: `clean`.
 - Commit containing this checkpoint is derived from Git after the artifact is committed; it is not embedded here.
 - Persistence: `local`; local revision `1`.
 
 ## Session and goal
 
-- Session: `sprint-003-closure-in-progress`; role: `implementer`.
+- Session: `sprint-003-final-closure-2026-11-27`; role: `implementer`.
 - Sprint/task: `S003` / `S003-10`.
-- Objective: Persist the merged Sprint 003 state while final main checkpoint and handoff validation is pending.
+- Objective: Persist the completed Sprint 003 closure state on main after the authorized PR #4 squash merge and verified continuity procedure.
 
 ## Authorized scope and references
 
-- Complete post-merge validation and update Sprint 003 canonical closure records.
-- Persist and verify the final main checkpoint and handoff, then publish the closure evidence.
-- Do not start or plan Sprint 004.
+- Record final Sprint 003 closure evidence and publish it on main and PR #4.
+- Preserve global implementation readiness as blocked and leave Sprint 004 unstarted and unplanned.
 - Decisions: DC-001, DC-002, DC-003, DC-004, DC-005, DC-006, DC-007, DC-008, DC-009, DC-010, DC-011, DC-012, DC-013, DC-014.
 - Acceptance: AC-004, AC-008.
 
 ## Evidence
 
-- [passed/artifact] PR #4 was squash-merged at 287f31a50fa88c4528dbc979af2bfb292fa062e1 and main was fast-forwarded. (`docs/operations/sprint-003-delivery-evidence.md`)
-- [passed/command] Feature checkpoint chk-784856bbacb4 returned STALE/COMMIT_NOT_ANCESTOR on main; Git verified the old context commit is not an ancestor. (`docs/operations/sprint-003-delivery-evidence.md`)
-- [passed/test] Corrected synthetic squash continuity passed, and the full unittest suite passed with 83 tests. (`docs/operations/sprint-003-delivery-evidence.md`)
-- [passed/artifact] A post-merge transition checkpoint passed restore and context-audit READY before closure document changes. (`docs/operations/sprint-003-delivery-evidence.md`)
+- [passed/artifact] PR #4 was authorized, marked Ready and squash-merged at 287f31a50fa88c4528dbc979af2bfb292fa062e1. (`docs/operations/sprint-003-delivery-evidence.md`)
+- [passed/test] All 83 local unittest regressions passed before merge; no dependency was installed and additional spend was USD 0. (`tests/test_discovery_readiness.py`)
+- [passed/test] Corrected synthetic squash fixture verified pre-squash READY/READY/VALID, direct Git non-ancestry, STALE/COMMIT_NOT_ANCESTOR after squash, unchanged historical artifacts and fresh main READY/READY/VALID. (`docs/operations/sprint-003-delivery-evidence.md`)
+- [passed/command] Post-merge feature checkpoint chk-784856bbacb4 returned STALE/COMMIT_NOT_ANCESTOR on main, as expected; its original commit object and the historical artifacts remain preserved. (`docs/operations/sprint-003-delivery-evidence.md`)
+- [informational/review] The Product Owner reported architectural acceptance of H003-01..H003-07 and CA-003-01..CA-003-09 at 95% on audited HEAD 301ab72ebfc8fff1c24ef3991d6047f59cffe4f5. (`docs/planning/sprints/sprint-003.md`)
 
 ## Changes and unpersisted information
 
-- `README.md` — Record PR #4 merge and that final post-merge continuity validation is in progress.
-- `framework.yaml` — Keep S003 active with 95% acceptance recorded and global readiness blocked.
-- `docs/planning/roadmap.md` — Record S003 merge while final continuity remains in progress.
-- `docs/planning/sprints/sprint-003.md` — Keep CA-003-10 conditional until final main recovery checks pass.
-- `docs/operations/readiness-sprint-003.md` — Clarify the original readiness assessment was historical and merge was later separately authorized.
-- `docs/operations/sprint-003-delivery-evidence.md` — Record merge, expected stale feature checkpoint and transition restore/audit.
+- `README.md` — Record Sprint 003 closed after PR #4 merge and post-merge continuity.
+- `framework.yaml` — Record Sprint 003 closed and accepted at 95%, while global implementation readiness remains blocked.
+- `docs/planning/roadmap.md` — Record Sprint 003 closure and keep Sprint 004 not started.
+- `docs/planning/sprints/sprint-003.md` — Record H003/CA acceptance provenance, CA-003-10 satisfaction and closed state.
 
 ## Blockers and pending work
 
 - No active implementation blockers recorded.
-- Generate final main checkpoint and handoff from the closed canonical documents, commit them and verify restore/audit/handoff/digests/Markdown. (owner: implementer; phase: post-merge-closure)
-- Push the final main commits and confirm local main equals origin/main and is clean. (owner: implementer; phase: publication)
-- Mark CA-003-10 satisfied and Sprint 003 closed only after all final checks pass. (owner: implementer; phase: closure)
+- Cross-conversation ChatGPT recovery remains independently unverified; no claim of Codex/Claude parity before Sprint 006. (owner: architect/product_owner; phase: independent-continuity-validation)
+- Any Sprint 004 planning or authorization requires a separate future Product Owner decision; no Sprint 004 work is started by this closure. (owner: product_owner; phase: future-authorization)
 
 ## Constraints
 
-- Sprint 003 remains active until final continuity checks pass.
 - Keep global implementation readiness blocked.
-- Do not modify DC-001..DC-014 or CACCP-001..CACCP-012.
-- No Sprint 004 work or planning, dependencies, infrastructure, workflows, MCP or additional spend.
+- Do not start or plan Sprint 004 in this closure.
+- DC-001..DC-014 and CACCP-001..CACCP-012 remain unchanged.
+- No functional code change, dependency, infrastructure, workflow, MCP or additional spend.
 
 ## Next action
 
-Create and validate the final main checkpoint/handoff, then record CA-003-10 and Sprint 003 as closed and publish the completed evidence.
+Stop after publishing and verifying the closed Sprint 003 context; await any separate Product Owner instruction.
 
 ## Integrity and recovery
 
