@@ -4,10 +4,10 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 
 ## Identity and Git
 
-- Checkpoint: `chk-0e7bdd7fdc2e` (schema 1.0).
-- Created (UTC): `2026-11-27T19:33:45Z`.
+- Checkpoint: `chk-81d74e00eace` (schema 1.0).
+- Created (UTC): `2026-11-27T19:36:00Z`.
 - Project: `specforge`; repository: `https://github.com/SalvadorAndrade/SpecForge.git`.
-- Branch: `feature/sprint-004-advisors-cost-governance`; context commit: `45ce627b216d5e2728f30e0006dada3faa56ada6`.
+- Branch: `feature/sprint-004-advisors-cost-governance`; context commit: `c81208cd4b481bcf52b64f7dfe49aa539c6183e4`.
 - Working tree at capture: `clean`.
 - Commit containing this checkpoint is derived from Git after the artifact is committed; it is not embedded here.
 - Persistence: `local`; local revision `1`.
@@ -58,7 +58,7 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 
 ## Blockers and pending work
 
-- SPRINT-004-INDEPENDENT-ACCEPTANCE — Aceptación arquitectónica independiente de H004-01..H004-07 y CA-004-01..CA-004-10 pendiente. (owner: Architect / Independent Reviewer; recovery: Recuperar el contexto CACCP desde la rama y revisar el PR #5 en Draft.)
+- No active implementation blockers recorded.
 - Revisión arquitectónica independiente de remediaciones y criterios CA-004 (owner: Architect / Independent Reviewer; phase: Aceptación de Sprint 004)
 - Instalación limpia en un entorno nuevo no ejecutada; wheel e importación fuera del checkout sí verificados (owner: Implementer; phase: Validación de empaquetado cuando exista entorno autorizado sin instalar dependencias adicionales)
 

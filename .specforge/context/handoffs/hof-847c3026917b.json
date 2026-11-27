@@ -1,0 +1,68 @@
+{
+  "allowed_operations": [],
+  "authorized_scope": [
+    "Mantener el PR #5 en Draft para revisión independiente"
+  ],
+  "blockers": [],
+  "completed": [
+    "Implemented H004 remediations and regression tests",
+    "Ran final validation and built/checked a wheel without installing dependencies",
+    "Published commits 45ce627b216d5e2728f30e0006dada3faa56ada6 and c81208cd4b481bcf52b64f7dfe49aa539c6183e4",
+    "Persisted the current Sprint 004 checkpoint with no active blockers; independent review remains pending"
+  ],
+  "constraints": [
+    "No merge or Sprint 004 closure",
+    "Do not start Sprint 005",
+    "Global implementation readiness remains blocked",
+    "Budget additional spend USD 0",
+    "The handoff grants no permissions and authorizes no external operation"
+  ],
+  "created_at": "2026-11-27T19:36:11Z",
+  "evidence": [
+    {
+      "reference": "docs/operations/sprint-004-delivery-evidence.md",
+      "summary": "Sprint 004 remediation and validation report"
+    },
+    {
+      "reference": "docs/architecture/advisors-and-cost-governance.md",
+      "summary": "Architecture contracts and detailed H004 policy"
+    },
+    {
+      "reference": "https://github.com/SalvadorAndrade/SpecForge/pull/5",
+      "summary": "Existing Draft PR #5"
+    }
+  ],
+  "expires_at": null,
+  "git": {
+    "branch": "feature/sprint-004-advisors-cost-governance",
+    "context_commit": "c81208cd4b481bcf52b64f7dfe49aa539c6183e4"
+  },
+  "handoff_id": "hof-847c3026917b",
+  "integrity": {
+    "algorithm": "sha256",
+    "digest": "8ed1c6b90ba792cf2adeaf8d54b9bb876396d30ece42dcff367cd48995b059e3"
+  },
+  "next_action": "Recover the repository context from the authorized branch using CACCP, verify PR #5 HEAD and current checkpoint integrity, then independently review H004 and CA-004 evidence.",
+  "pending": [
+    "Independent architecture acceptance",
+    "Verify restore READY, context-audit READY and handoff VALID after committing/pushing this handoff"
+  ],
+  "project": {
+    "id": "specforge",
+    "repository_identity": "https://github.com/SalvadorAndrade/SpecForge.git"
+  },
+  "recipient": {
+    "logical_id": "ChatGPT independent architecture reviewer",
+    "role": "architect"
+  },
+  "schema_version": "1.1",
+  "sender": {
+    "logical_id": "Codex / local checkout",
+    "role": "implementer"
+  },
+  "source_checkpoint": {
+    "checkpoint_id": "chk-81d74e00eace",
+    "sha256": "3a6ec7a771aa97cfab83df988b544d4fccd04fffd71b0ae3157b50dba9e761ef"
+  },
+  "task": "Review Sprint 004 architecture remediation H004-01..H004-07 and evidence for CA-004-01..CA-004-10 in the existing Draft PR #5."
+}
