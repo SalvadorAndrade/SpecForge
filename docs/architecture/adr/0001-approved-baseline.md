@@ -39,3 +39,19 @@ Las decisiones siguientes se agregan sin cambiar DC-001 a DC-010. Aprobadas por 
 | DC-014 | Validación local y proporcional: priorizar biblioteca estándar, dependencias mínimas y pruebas según riesgo; CI no es obligatorio. Cada dependencia, formato y control debe justificarse por necesidad observada. |
 
 Aplicación: [constitución](../../../core/constitution.md), [arquitectura](../overview.md), [runtime](0002-runtime-proposal.md), [licencia](0003-license-proposal.md), [formato del manifiesto](../project-manifest.md), [validación](../../quality/validation-strategy.md) y [AI Resource Governance](../ai-resource-governance.md). La decisión DC-012 difiere la licencia; no cambia la titularidad, agrega licencia implícita ni autoriza publicación. Cualquier cambio requiere una decisión posterior del PO.
+
+## Decisiones aprobadas para Sprint 004
+
+El Product Owner aprobó expresamente este diseño arquitectónico y su implementación dentro del alcance de Sprint 004 el 2026-11-27. Esta autorización cubre trabajo local, commits, publicación de `feature/sprint-004-advisors-cost-governance` y un Draft PR hacia `main`; no autoriza merge, cierre del sprint, inicio de Sprint 005, gasto adicional, servicios, infraestructura, workflows ni distribución pública. Las decisiones no modifican DC-001..DC-014.
+
+| Decisión | Contenido aprobado |
+|---|---|
+| DC-015 | Usar un motor de evaluación multicriterio compartido y determinista para producir comparaciones explicables. |
+| DC-016 | Evaluar stacks completos y combinaciones compatibles de componentes, no lenguajes aislados. |
+| DC-017 | Mantener catálogos versionados con evidencia fechada; un valor desconocido nunca equivale a costo cero. |
+| DC-018 | Separar recomendación, aprobación, readiness, autorización y ejecución. |
+| DC-019 | Gobernar costos CI/CD mediante cuotas compartidas, datos de entitlement y escenarios reproducibles. |
+| DC-020 | Mantener la gobernanza de IA neutral al proveedor, con límites de trabajo y escalamiento explícitos. |
+| DC-021 | Comparar reutilización y construcción propia por costo total, compatibilidad, seguridad, licencia y mantenimiento. |
+
+Aplicación: [plan Sprint 004](../../planning/sprints/sprint-004.md), [readiness manual](../../operations/readiness-sprint-004.md), contratos JSON y operación local. Los catálogos no habilitan instalaciones, conexiones, gastos, aprobaciones ni acciones externas.

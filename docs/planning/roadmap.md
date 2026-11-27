@@ -1,6 +1,6 @@
 # Roadmap oficial
 
-Secuencia aprobada por [DC-010](../architecture/adr/0001-approved-baseline.md), con las decisiones posteriores [DC-011..DC-014](../architecture/adr/0001-approved-baseline.md). Sprint 000 y Sprint 001 están cerrados; PR #2 está integrado. Sprint 002 quedó cerrado tras el squash merge autorizado del PR #3 (`5d2100105e3fff935790dcfd3863bad411372e87`) y la verificación de continuidad en `main`. Sprint 003 quedó cerrado tras la aceptación arquitectónica ponderada del 95%, el squash merge autorizado del PR #4 (`287f31a50fa88c4528dbc979af2bfb292fa062e1`) y la validación de continuidad posterior en `main`; consulte el [plan Sprint 003](sprints/sprint-003.md) y la [evidencia de cierre](../operations/sprint-003-delivery-evidence.md). Sprint 004 no ha iniciado ni se planifica en esta entrega. La readiness global de implementación permanece bloqueada. La evidencia de Sprint 002 está en su [addendum de entrega](../operations/sprint-002-delivery-evidence.md), [checkpoint](../operations/checkpoint.md) y [plan](sprints/sprint-002.md).
+Secuencia aprobada por [DC-010](../architecture/adr/0001-approved-baseline.md), con las decisiones posteriores [DC-011..DC-021](../architecture/adr/0001-approved-baseline.md). Sprint 000 y Sprint 001 están cerrados; PR #2 está integrado. Sprint 002 quedó cerrado tras el squash merge autorizado del PR #3 (`5d2100105e3fff935790dcfd3863bad411372e87`) y la verificación de continuidad en `main`. Sprint 003 quedó cerrado tras la aceptación arquitectónica ponderada del 95% para CA-003-01..09 antes del merge, el cumplimiento posterior de CA-003-10 mediante continuidad y cierre efectivo del 100% de sus criterios, el squash merge autorizado del PR #4 (`287f31a50fa88c4528dbc979af2bfb292fa062e1`) y la validación posterior en `main`; consulte el [plan Sprint 003](sprints/sprint-003.md) y la [evidencia de cierre](../operations/sprint-003-delivery-evidence.md). Sprint 004 está autorizado y activo; su alcance, plan ponderado y readiness manual están registrados en [Sprint 004](sprints/sprint-004.md) y [readiness](../operations/readiness-sprint-004.md). La implementación aún no ha comenzado. La readiness global de implementación permanece bloqueada. La evidencia de Sprint 002 está en su [addendum de entrega](../operations/sprint-002-delivery-evidence.md), [checkpoint](../operations/checkpoint.md) y [plan](sprints/sprint-002.md).
 
 ## SpecForge Core
 
@@ -10,7 +10,7 @@ Secuencia aprobada por [DC-010](../architecture/adr/0001-approved-baseline.md), 
 | 001 | [Constitución y arquitectura — cerrado; PR #2 integrado](sprints/sprint-001.md) |
 | 002 | Contexto y continuidad — cerrado tras squash merge autorizado y validación de continuidad |
 | 003 | [Discovery y Readiness Gate — cerrado tras squash merge autorizado y continuidad verificada](sprints/sprint-003.md) |
-| 004 | Stack, deployment, CI/CD y costos de IA — no iniciado |
+| 004 | [Stack, deployment, starters y gobernanza de costos — autorizado y activo; implementación pendiente](sprints/sprint-004.md) |
 | 005 | Specs, sprints y progreso |
 | 006 | Adaptadores y skills |
 | 007 | Bootstrap de proyectos independientes |

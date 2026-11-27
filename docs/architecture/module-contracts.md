@@ -1,6 +1,6 @@
 # Contratos lógicos entre capacidades — S001-07 accepted baseline
 
-Status: conceptual interfaces accepted in S001; the Context Manager's local persistence and recovery scope was implemented in S002 and accepted at Sprint 002 closure. Broader cross-conversation recovery remains unverified. Discovery and G0/G1/G2 Readiness are being implemented only under the separately authorized Sprint 003 scope. A grouped in-process module boundary is sufficient; no service/network contract is implied. Canonical data structures are Git documents plus JSON schemas. Independent acceptance remains with the reviewer/PO.
+Status: conceptual interfaces accepted in S001; the Context Manager's local persistence and recovery scope was implemented in S002 and accepted at Sprint 002 closure. Broader cross-conversation ChatGPT recovery remains unverified; Codex/Claude parity remains pending Sprint 006. Discovery and G0/G1/G2 Readiness were implemented in Sprint 003 and their accepted scope was closed after the PR #4 squash merge and CA-003-10 continuity verification. Sprint 004 advisor interfaces are authorized and being implemented as local, deterministic, read-only operations; independent acceptance is pending. A grouped in-process module boundary is sufficient; no service/network contract is implied. Canonical data structures are Git documents plus JSON schemas. Independent acceptance remains with the reviewer/PO.
 
 | Capability / operation | Inputs and preconditions | Output / postcondition | Dependencies and errors | Authorized effects |
 |---|---|---|---|---|
