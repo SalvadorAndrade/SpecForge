@@ -4,10 +4,10 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 
 ## Identity and Git
 
-- Checkpoint: `chk-13cfedd77216` (schema 1.0).
-- Created (UTC): `2026-11-27T23:50:03Z`.
+- Checkpoint: `chk-683b8068c40a` (schema 1.0).
+- Created (UTC): `2026-11-27T23:53:21Z`.
 - Project: `specforge`; repository: `https://github.com/SalvadorAndrade/SpecForge.git`.
-- Branch: `feature/sprint-005-specs-sprints-progress`; context commit: `292d2c27569f43b2d652f7b528efb1c9f83d910b`.
+- Branch: `feature/sprint-005-specs-sprints-progress`; context commit: `223cef1fd53519452f03db02aeda63ca4422c403`.
 - Working tree at capture: `clean`.
 - Commit containing this checkpoint is derived from Git after the artifact is committed; it is not embedded here.
 - Persistence: `local`; local revision `1`.
@@ -32,7 +32,7 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 - [passed/command] All 21 packaged JSON schemas passed Draft 2020-12 meta-schema validation; compileall passed. (`src/specforge/schemas`)
 - [informational/artifact] Dogfooding bundle validates; progress reports 100.00 implementation, 100.00 verified, 0.00 accepted, and UNKNOWN global progress. (`docs/operations/sprint-005-dogfooding-bundle.json`)
 - [informational/decision] The Product Owner authorized local implementation, commits, branch publication and a Draft PR; the declaration does not prove human authenticity or effective host permission. (`docs/operations/authorizations/sprint-005-product-owner-approval.md`)
-- [informational/command] G3 evaluated before this checkpoint was refreshed and blocked on independent acceptance plus the previous checkpoint branch context; rerun against this persisted checkpoint before reporting current G3. (`docs/operations/readiness-sprint-005.md`)
+- [passed/command] After appending acceptance catalog revision 2 with the current Sprint plan hash, spec validate and trace audit return READY and sprint validate returns VALID. G3 is to be re-evaluated against this refreshed checkpoint. (`docs/operations/sprint-005-dogfooding-bundle.json`)
 
 ## Changes and unpersisted information
 
@@ -60,7 +60,7 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 
 ## Next action
 
-Verify restore, context-audit and the new handoff after persisting them; then create the delivery report, publish this branch and wait for independent review.
+Persist the updated checkpoint and matching handoff, run restore/context-audit/handoff show, re-evaluate G3 and record the final delivery report.
 
 ## Integrity and recovery
 
