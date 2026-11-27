@@ -2,7 +2,7 @@
 
 AI-native, spec-driven software engineering framework for reusable project initialization with Claude Code and Codex.
 
-**Status:** private, pre-alpha. Sprint 002 is closed after the authorized squash merge of PR #3 and successful post-merge context recovery on `main`. Sprint 003 has not started; global implementation readiness remains blocked. The general SpecForge framework, readiness engine and slash commands remain unimplemented.
+**Status:** private, pre-alpha. Sprint 002 is closed after the authorized squash merge of PR #3 and successful post-merge context recovery on `main`. Sprint 003 Discovery and G0/G1/G2 Readiness work is active under the Product Owner's separate authorization; global implementation readiness remains blocked. Sprint 003 is not closed, and Sprint 004 has not started.
 
 ## Purpose and audience
 For solo developers, founders, architects and small teams who want repeatable, cost-aware development without rebuilding authentication, deployment, documentation or agent workflows for every product. Supports SaaS, internal systems, websites, APIs, mobile apps and libraries; no mandatory language or cloud provider.
@@ -67,4 +67,4 @@ The remaining framework command syntax and adapter capabilities remain documenta
 Git is authoritative; session memory is replaceable. No coding before applicable gates pass. Progress is weighted and evidence-based. Agent roles are configurable. CI/CD complexity and cost must match risk and maturity. Reuse before build. Local-first capability; remote memory and vector search are optional. No secrets in Git. No paid services or production changes without approval.
 
 ## Roadmap and continuity
-See [official roadmap](docs/planning/roadmap.md), [approved decisions](docs/architecture/adr/0001-approved-baseline.md), [Sprint 002 plan](docs/planning/sprints/sprint-002.md) and the generated [checkpoint](docs/operations/checkpoint.md). Sprint 002 closed with 95% weighted architectural acceptance and the post-merge continuity condition satisfied. Sprint 003 remains pending separate planning and authorization; public distribution is not authorized.
+See [official roadmap](docs/planning/roadmap.md), [approved decisions](docs/architecture/adr/0001-approved-baseline.md), [Sprint 002 plan](docs/planning/sprints/sprint-002.md), [Sprint 003 plan](docs/planning/sprints/sprint-003.md), the [Discovery and Readiness contract](docs/architecture/discovery-readiness.md), its [local CLI guide](docs/operations/discovery-readiness.md), and the generated [checkpoint](docs/operations/checkpoint.md). Sprint 002 closed with 95% weighted architectural acceptance and the post-merge continuity condition satisfied. Sprint 003 is active under separate PO authorization; public distribution is not authorized.

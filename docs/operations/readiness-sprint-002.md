@@ -1,6 +1,6 @@
 # Manual readiness — Sprint 002
 
-Status: `READY_FOR_SPRINT_002_IMPLEMENTATION` for the scope authorized in the Product Owner's Sprint 002 brief. This is a one-sprint manual assessment, not an executable SpecForge readiness engine and not a change to global `framework.yaml` readiness (`implementation: blocked`). Assessment recorded before functional implementation on branch `feature/sprint-002-context-engine`, based on synchronized `main` at `f284d94f6631d7ac660d4a6b1b9a3be9245a77e6`.
+Historical record: `READY_FOR_SPRINT_002_IMPLEMENTATION` for the scope authorized in the Product Owner's Sprint 002 brief. This was a one-sprint manual assessment, not an executable SpecForge readiness engine and not a change to global `framework.yaml` readiness (`implementation: blocked`). It was recorded before S002 implementation on `feature/sprint-002-context-engine`, based on synchronized `main` at `f284d94f6631d7ac660d4a6b1b9a3be9245a77e6`; that branch is historical and is not the current work branch.
 
 | Gate | Evidence | Result |
 |---|---|---|

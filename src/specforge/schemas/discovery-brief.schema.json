@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:specforge:schema:discovery-brief:1.0.0",
+  "title": "SpecForge Discovery Brief",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "project"],
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "project": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {"type": "string", "minLength": 1, "pattern": "\\S"},
+        "name": {"type": "string", "minLength": 1, "pattern": "\\S"},
+        "objective": {"type": "string", "minLength": 1, "pattern": "\\S"},
+        "problem": {"type": "string", "minLength": 1, "pattern": "\\S"},
+        "target_users": {"type": "array", "items": {"type": "string", "minLength": 1, "pattern": "\\S"}, "uniqueItems": true},
+        "type": {"enum": ["web", "api", "saas", "internal", "library", "mobile", "cli", "other", "automation"]},
+        "maturity": {"enum": ["prototype", "mvp", "production", "maintenance", "beta"]},
+        "risk_classification": {"enum": ["low", "moderate", "high", "critical"]},
+        "visibility": {"enum": ["public", "private"]}
+      }
+    },
+    "requirements": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "functional": {"type": "array", "items": {"type": "string", "minLength": 1, "pattern": "\\S"}},
+        "non_functional": {"type": "array", "items": {"type": "string", "minLength": 1, "pattern": "\\S"}}
+      }
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "mvp": {"type": "array", "items": {"type": "string", "minLength": 1, "pattern": "\\S"}},
+        "exclusions": {"type": "array", "items": {"type": "string", "minLength": 1, "pattern": "\\S"}}
+      }
+    },
+    "constraints": {"type": "array", "items": {"type": "string", "minLength": 1, "pattern": "\\S"}},
+    "budget": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "additional_usd": {"type": "number", "minimum": 0},
+        "approval_reference": {"type": "string", "minLength": 1, "pattern": "\\S"}
+      },
+      "allOf": [{
+        "if": {"properties": {"additional_usd": {"exclusiveMinimum": 0}}, "required": ["additional_usd"]},
+        "then": {"required": ["approval_reference"]}
+      }]
+    },
+    "assumptions": {"type": "array", "items": {"type": "string", "minLength": 1, "pattern": "\\S"}},
+    "open_questions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["field", "question", "blocking"],
+        "properties": {
+          "field": {"type": "string", "minLength": 1, "pattern": "\\S"},
+          "question": {"type": "string", "minLength": 1, "pattern": "\\S"},
+          "blocking": {"type": "boolean"}
+        }
+      }
+    },
+    "decision_register": {
+      "description": "References to canonical decisions; does not duplicate stack, deployment or approval content.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "subject_ref", "status"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1, "pattern": "\\S"},
+          "subject_ref": {"type": "string", "minLength": 1, "pattern": "\\S"},
+          "status": {"enum": ["unknown", "not_applicable", "proposed", "approved"]},
+          "evidence_reference": {"type": "string", "minLength": 1, "pattern": "\\S"},
+          "rationale": {"type": "string", "minLength": 1, "pattern": "\\S"}
+        },
+        "allOf": [{
+          "if": {"properties": {"status": {"const": "approved"}}, "required": ["status"]},
+          "then": {"required": ["evidence_reference"]}
+        }]
+      }
+    },
+    "success_criteria": {"type": "array", "items": {"type": "string", "minLength": 1, "pattern": "\\S"}},
+    "explicit_contradictions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "description", "status"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1, "pattern": "\\S"},
+          "description": {"type": "string", "minLength": 1, "pattern": "\\S"},
+          "status": {"enum": ["open", "resolved"]}
+        }
+      }
+    }
+  }
+}

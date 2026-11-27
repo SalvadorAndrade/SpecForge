@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0.0",
+  "project": {
+    "id": "sample-automation",
+    "name": "Synthetic automation sample",
+    "objective": "Reduce repeated local status checks.",
+    "problem": "Operators repeat the same manual checks.",
+    "target_users": ["local operator"],
+    "type": "automation",
+    "maturity": "beta",
+    "risk_classification": "moderate",
+    "visibility": "private"
+  },
+  "requirements": {"functional": ["Report local status"], "non_functional": ["Run without network access"]},
+  "scope": {"mvp": ["Read local files and report status"], "exclusions": ["No writes or remote calls"]},
+  "constraints": ["Additional spend USD 0"],
+  "budget": {"additional_usd": 0},
+  "assumptions": [],
+  "open_questions": [],
+  "decision_register": [
+    {"id": "decision-deployment", "subject_ref": "manifest.deployment", "status": "not_applicable", "evidence_reference": "docs/architecture/project-manifest.md", "rationale": "This read-only local activity has no deployment target."}
+  ],
+  "success_criteria": ["A local operator can inspect status without changing files."],
+  "explicit_contradictions": []
+}

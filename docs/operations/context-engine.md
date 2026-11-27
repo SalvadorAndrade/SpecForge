@@ -26,6 +26,9 @@ specforge restore --id chk-0123456789ab --json
 specforge handoff create --input handoff-seed.json --json
 specforge handoff show hof-0123456789ab --json
 specforge context-audit --json
+specforge discover --input examples/discovery/brief.sufficient.json --json
+specforge manifest validate --input examples/manifests/project.valid.json --json
+specforge readiness evaluate --gate G0 --profile examples/readiness/profile.automation-local-read.json --discovery examples/discovery/brief.sufficient.json --json
 ```
 
 `python -m specforge` accepts the same commands. Every command supports human output or `--json`. Exit codes are stable: `0` completed/READY, `3` `NEEDS_REVIEW`, `4` `STALE`, `5` `BLOCKED`, `6` operational or partial-persistence error; argparse uses its standard usage error. A successful checkpoint/handoff command means local persistence only.
@@ -79,6 +82,6 @@ No automatic retry loop is implemented. Diagnose a recoverable write error and r
 
 ## Starting a new ChatGPT conversation
 
-For authorized GitHub access, identify repository `SalvadorAndrade/SpecForge` and branch `feature/sprint-002-context-engine`. Read `.specforge/context/current.json`, follow its checkpoint ID to `.specforge/context/checkpoints/<id>.json`, and calculate SHA-256 over the exact file bytes; continue only if it matches `checkpoint_sha256`. Confirm the recorded repository identity, branch and context commit. Read each linked path in `references` and compare its exact SHA-256 before using it as current evidence. Then read the canonical documents referenced by the checkpoint and follow its `next_action` and constraints. Do not infer that the checkpoint's Git commit is the commit containing its own artifact; inspect Git history for that separately.
+For authorized GitHub access, identify repository `SalvadorAndrade/SpecForge` and read the branch explicitly authorized for the current task (the S002 feature branch is historical). Read `.specforge/context/current.json`, follow its checkpoint ID to `.specforge/context/checkpoints/<id>.json`, and calculate SHA-256 over the exact file bytes; continue only if it matches `checkpoint_sha256`. Confirm the recorded repository identity, branch and context commit. Read each linked path in `references` and compare its exact SHA-256 before using it as current evidence. Then read the canonical documents referenced by the checkpoint and follow its `next_action` and constraints. Do not infer that the checkpoint's Git commit is the commit containing its own artifact; inspect Git history for that separately.
 
 If a local checkout is available, run `specforge restore --json` for the deterministic status and report. GitHub access can provide the versioned JSON and documents, but the separate conversation must verify references itself if the local engine is unavailable. Sprint 002's tests prove recovery in a separate local process; **recovery by a new ChatGPT conversation through GitHub has not been independently tested and is not claimed satisfied**.

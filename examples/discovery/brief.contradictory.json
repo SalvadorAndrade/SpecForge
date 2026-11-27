@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0.0",
+  "project": {"id": "sample-automation", "name": "Synthetic", "objective": "Test", "problem": "Test", "target_users": ["operator"], "type": "automation", "maturity": "beta", "risk_classification": "moderate", "visibility": "private"},
+  "requirements": {"functional": ["Read"], "non_functional": []},
+  "scope": {"mvp": ["Read"], "exclusions": ["Write"]},
+  "constraints": [],
+  "budget": {"additional_usd": 0},
+  "assumptions": [],
+  "open_questions": [],
+  "decision_register": [
+    {"id": "stack-proposed", "subject_ref": "manifest.stack", "status": "proposed"},
+    {"id": "stack-approved", "subject_ref": "manifest.stack", "status": "approved", "evidence_reference": "examples/manifests/approvals/stack.json"}
+  ],
+  "success_criteria": ["Report"],
+  "explicit_contradictions": []
+}

@@ -1,6 +1,6 @@
 # Sprint 002 — Delivery evidence addendum
 
-Status: the second independent architecture review accepted H-01..H-06 and CA-002-01..CA-002-09 with 95% weighted acceptance against `56f4830be7d546c842f8487aaf86eaaeaca91605`. The Product Owner authorized squash merge and closure; PR #3 merged at `5d2100105e3fff935790dcfd3863bad411372e87`. CA-002-10's post-merge continuity condition passed, so Sprint 002 is closed. Sprint 003 has not started; global implementation readiness remains blocked. This addendum separates pre-merge acceptance from the effective closure evidence below.
+Status: the second independent architecture review accepted H-01..H-06 and CA-002-01..CA-002-09 with 95% weighted acceptance against `56f4830be7d546c842f8487aaf86eaaeaca91605`. The Product Owner authorized squash merge and closure; PR #3 merged at `5d2100105e3fff935790dcfd3863bad411372e87`. CA-002-10's post-merge continuity condition passed, so Sprint 002 is closed. At that closure point, Sprint 003 had not started; its later authorization and current state are documented in the Sprint 003 plan. Global implementation readiness remains blocked. This addendum separates pre-merge acceptance from the effective closure evidence below.
 
 ## Readiness and scope
 
@@ -74,7 +74,7 @@ For the real PR's final feature artifacts, pre-merge immutability baselines are 
 - The feature checkpoint `chk-c9eaac2f5ddd` was `STALE` on `main` with `COMMIT_NOT_ANCESTOR`, as expected after squash. No Git ancestry rule was relaxed. The old handoff reports the feature/main branch mismatch; it remains preserved as history.
 - The original checkpoint SHA-256 remained `cb43bdfa3d2a6d07f0c946fd44b7afec9244f51c99b1d7bb4ca8bc6aba20049e`; the original handoff SHA-256 remained `c9e94481215216d92043be21649c7ba9b58d978f46e03701b5490e35e9e4da4a`. Prior checkpoint and handoff artifacts remain unchanged and classified as historical; no orphaned artifacts or incomplete operations were reported.
 - An initial transition checkpoint `chk-6847c3fbc85c` was retained unchanged as history after restore correctly returned `NEEDS_REVIEW` because its seed placed untested future work in `non_persisted_information`. A corrected checkpoint `chk-f166d888d6db` recorded those items as pending; after committing it, restore and `context-audit` both returned `READY`, with pointer digest valid, no issues, clean worktree and containing commit derived by Git.
-- Global `framework.yaml` readiness remains `implementation: blocked`; sprint state is closed, implementation complete. Sprint 003 is not started and remains pending separate planning and authorization. Additional spend: USD 0.
+- Global `framework.yaml` readiness remains `implementation: blocked`; Sprint 002 is closed and its implementation complete. At Sprint 002 closure, Sprint 003 awaited separate authorization. Current Sprint 003 status is maintained in its own plan. Additional spend: USD 0.
 
 ## Validation and dependencies
 
@@ -90,4 +90,4 @@ For the real PR's final feature artifacts, pre-merge immutability baselines are 
 - Cross-conversation ChatGPT recovery has not been demonstrated; no conversation history is persisted.
 - Codex/Claude empirical parity remains for Sprint 006.
 - Windows junction behavior and crash guarantees of other filesystems were not tested. Atomicity is per file only; there is no universal multi-file transaction.
-- The independent architectural acceptance and Product Owner's squash-merge authorization are recorded above. Do not declare effective closure until post-merge continuity validation passes. Sprint 003 remains unstarted and requires separate planning and authorization.
+- The independent architectural acceptance, Product Owner's squash-merge authorization, successful post-merge continuity validation, and Sprint 002 closure are recorded above. At the time of Sprint 002 closure, Sprint 003 awaited separate planning and authorization; its later authorization and active state are recorded in the Sprint 003 plan and readiness assessment.

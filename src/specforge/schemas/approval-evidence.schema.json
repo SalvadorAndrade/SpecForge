@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:specforge:schema:approval-evidence:1.0.0",
+  "title": "Declared approval evidence (not an authentication or permission token)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "approval_id", "declared_by", "action", "scope", "destination", "source_reference", "valid_from", "authenticity", "effective_permission"],
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "approval_id": {"type": "string", "minLength": 1, "pattern": "\\S"},
+    "declared_by": {
+      "type": "object", "additionalProperties": false, "required": ["actor", "role"],
+      "properties": {
+        "actor": {"type": "string", "minLength": 1, "pattern": "\\S"},
+        "role": {"enum": ["product_owner", "architect", "reviewer", "implementer", "other"]}
+      }
+    },
+    "action": {"type": "string", "minLength": 1, "pattern": "\\S"},
+    "scope": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1, "pattern": "\\S"}, "uniqueItems": true},
+    "destination": {"type": "string", "minLength": 1, "pattern": "\\S"},
+    "budget": {
+      "type": "object", "additionalProperties": false, "required": ["currency", "amount"],
+      "properties": {"currency": {"const": "USD"}, "amount": {"type": "number", "minimum": 0}}
+    },
+    "source_reference": {"type": "string", "minLength": 1, "pattern": "\\S"},
+    "valid_from": {"type": "string", "format": "date-time"},
+    "expires_at": {"type": "string", "format": "date-time"},
+    "revocation": {
+      "type": "object", "additionalProperties": false, "required": ["revoked_at", "reason"],
+      "properties": {"revoked_at": {"type": "string", "format": "date-time"}, "reason": {"type": "string", "minLength": 1, "pattern": "\\S"}}
+    },
+    "authenticity": {"const": "not_verified"},
+    "effective_permission": {"const": "not_verified"}
+  }
+}

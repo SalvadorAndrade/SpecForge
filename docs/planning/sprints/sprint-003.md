@@ -57,9 +57,11 @@ Global AC-001..AC-011 remain in force. Sprint 003 implementation of AC-004 requi
 
 | Dimension | Initial state | Rule |
 |---|---|---|
-| Implementation | 0% | Weighted task evidence only |
-| Validation | Baseline: 54 existing tests pass on Python 3.12.13 | Sprint evidence is recorded only after commands execute |
-| Independent acceptance | 0% | Implementer cannot self-accept AC-004 or other independent review criteria |
-| Blockers | None at planning start | Unverified URI format support is a tracked S003-03 risk, not silently treated as passed |
+| Implementation | 100% implementation evidence recorded for S003-01..S003-10 on the feature branch | Weighted task evidence only; this is implementation progress, not sprint closure |
+| Validation | Python 3.12.13; `jsonschema==4.26.0`; 73 tests passed, 0 failed, 0 skipped; `compileall`, Draft 2020-12 meta-schema checks, CLI cases, synthetic Context Engine integration, and wheel inclusion/hash of the canonical manifest schema passed | Only commands actually run are listed; no dependency installed |
+| Independent acceptance | 0% at publication preparation | Implementer cannot self-accept AC-004 or other independent review criteria; acceptance is awaiting the architect |
+| Blockers | No implementation blocker identified | The built-in URI checker lacked a `uri` format; the project registered and tested a strict standard-library checker without adding dependencies. Approval authenticity/effective platform permission remain explicitly unverified by design. |
+
+Dogfooding on the SpecForge repository with synthetic fixtures: incomplete G0 returned `BLOCKED` (exit 5); the sufficiently prepared automation `local_read` profile returned G0/G1/G2 `READY`; all reports kept authorization false and permissions unchecked. `manifest validate` returned `VALID` for the structurally and semantically valid discovery fixture; requesting G3 returned `BLOCKED` / `NOT_IMPLEMENTED`. Approved-component fixtures return G1 `NEEDS_REVIEW` because unsigned actor authenticity cannot be verified. Final checkpoint and handoff will be generated with the CLI after the implementation commit and verified in the branch's current context record.
 
 Planning HEAD: `61bf911c79044437d64f04852c0e14c0696c92d4`. Sprint-specific readiness is recorded in [readiness-sprint-003.md](../../operations/readiness-sprint-003.md). Historical checkpoints and handoffs are immutable; update current context only through the Context Engine CLI.

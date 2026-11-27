@@ -1,0 +1,7 @@
+{
+  "schema_version": "1.0.0",
+  "project": {"name": "Unresolved concept", "objective": "Explore an idea."},
+  "open_questions": [{"field": "project.problem", "question": "Which user problem should be addressed?", "blocking": true}],
+  "decision_register": [{"id": "deployment-unknown", "subject_ref": "manifest.deployment", "status": "unknown"}],
+  "success_criteria": []
+}

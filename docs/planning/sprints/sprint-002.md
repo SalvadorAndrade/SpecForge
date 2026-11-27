@@ -1,6 +1,6 @@
 # Sprint 002 — Context Persistence Engine
 
-Status: closed after the Product Owner-authorized squash merge of PR #3 at `5d2100105e3fff935790dcfd3863bad411372e87` and successful post-merge continuity validation on `main`. The second independent architecture review accepted H-01..H-06 and CA-002-01..CA-002-09 with 95% weighted acceptance against audited commit `56f4830be7d546c842f8487aaf86eaaeaca91605`; CA-002-10's post-merge continuity condition is satisfied by the evidence in [sprint-002-delivery-evidence.md](../../operations/sprint-002-delivery-evidence.md). Sprint 003 is not started and remains subject to separate planning and authorization. Global `framework.yaml` readiness remains `implementation: blocked`.
+Status: closed after the Product Owner-authorized squash merge of PR #3 at `5d2100105e3fff935790dcfd3863bad411372e87` and successful post-merge continuity validation on `main`. The second independent architecture review accepted H-01..H-06 and CA-002-01..CA-002-09 with 95% weighted acceptance against audited commit `56f4830be7d546c842f8487aaf86eaaeaca91605`; CA-002-10's post-merge continuity condition is satisfied by the evidence in [sprint-002-delivery-evidence.md](../../operations/sprint-002-delivery-evidence.md). At Sprint 002 closure, Sprint 003 had not started and still required separate planning and authorization; its later activation is tracked in its own plan. Global `framework.yaml` readiness remains `implementation: blocked`.
 
 ## Goal and boundaries
 
