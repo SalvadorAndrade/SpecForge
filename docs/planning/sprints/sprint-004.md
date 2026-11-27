@@ -1,12 +1,12 @@
 # Sprint 004 — Stack, Deployment, Starters & Cost Governance
 
-Status: `ACTIVE — IMPLEMENTATION COMPLETE; INDEPENDENT ACCEPTANCE PENDING`. The Product Owner approved the architecture and implementation scope on 2026-11-27. Local implementation and validation evidence are recorded in [the Sprint 004 delivery report](../../operations/sprint-004-delivery-evidence.md); the final checkpoint and handoff are recorded after publication. The manual sprint-specific readiness assessment is in [readiness-sprint-004.md](../../operations/readiness-sprint-004.md). Global `framework.yaml` implementation readiness remains `blocked`; this sprint-level assessment does not change it. Independent architectural acceptance is pending.
+Status: `CLOSED — IMPLEMENTATION COMPLETE; FINAL ACCEPTANCE 100% AFTER CA-004-10`. The Product Owner approved the architecture and implementation scope on 2026-11-27 and later authorized the conditional squash merge of PR #5. The PR was squash-merged as `47de961f034197e91595b2b67491979d80b3185a`; the post-merge Context Engine recovery gate passed on `main`. Delivery and closure evidence are in [the Sprint 004 delivery report](../../operations/sprint-004-delivery-evidence.md). The manual sprint-specific readiness assessment is in [readiness-sprint-004.md](../../operations/readiness-sprint-004.md). Global `framework.yaml` implementation readiness remains `blocked`; this sprint closure does not change it. Sprint 005 remains `not_started` and is not authorized by this closure.
 
 ## Goal and authorized scope
 
 Build local, deterministic, explainable and reusable advisors for technology stacks, deployment modes, starters/reuse, CI/CD cost and AI resource planning. Recommendations use explicit requirements, constraints, dated versioned catalog evidence, risks, costs and compatibility. They do not make final decisions, approve components, grant permissions, modify manifests, install or run third-party code, provision infrastructure, invoke external services, or activate workflows.
 
-The Product Owner authorizes local work, commits, publication of `feature/sprint-004-advisors-cost-governance`, and one Draft PR to `main`. Merge, sprint closure, Sprint 005, additional spend, public distribution, dependencies beyond the existing baseline, services, infrastructure, workflow changes, MCP, APIs and external execution are not authorized. Additional budget: **USD 0**.
+The original authorization covered local work, commits, publication of `feature/sprint-004-advisors-cost-governance`, and one Draft PR to `main`. A later explicit Product Owner instruction separately authorized closure and squash merge of PR #5, conditioned on final continuity checks. Sprint 005, additional spend, public distribution, dependencies beyond the existing baseline, services, infrastructure, workflow changes, MCP, APIs and external execution remain unauthorized. Additional budget: **USD 0**.
 
 ## Baseline and contracts
 
@@ -83,4 +83,11 @@ Use local `unittest`, `compileall`, existing Draft 2020-12 validator, CLI subpro
 
 ## State and acceptance
 
-Current state: Product Owner-authorized; manual scoped readiness passed; local implementation and validation evidence complete; independent architectural acceptance pending. Global `readiness.implementation` remains `blocked`. Implementation, validation and independent architectural acceptance are separate measures. Do not self-accept criteria requiring independent review. This plan does not close the sprint, merge a PR, unblock framework readiness or initiate Sprint 005.
+## Closure record
+
+- **Sprint:** `CLOSED`; implementation complete; all ten acceptance criteria accepted at final **100%** after CA-004-10 continuity verification.
+- **Pre-merge acceptance:** the independent architect accepted H004-01..H004-07 and CA-004-01..CA-004-09 at weighted **95%** on audited HEAD `34feb74269bc5cadd8c27cf8f255bb706f76afe4`. The architect's review was static/read-only and did not rerun 159 tests or recalculate the R1 checkpoint digests. The implementer separately reran the complete suite with 159 passed, 0 failed, 0 skipped.
+- **Closure authorization and merge:** the PO explicitly authorized conditional closure/squash merge. PR #5 merged to `main` as `47de961f034197e91595b2b67491979d80b3185a`.
+- **CA-004-10:** accepted after the synthetic squash continuity reproduction and post-merge `main` recovery returned restore `READY`, context-audit `READY`, and handoff `VALID`, with verified SHA-256 and no implicit permissions. The definitive checkpoint/handoff identifiers and post-publication verification are in the GitHub PR #5 closure record.
+- **Current global state:** `framework.yaml` readiness remains `implementation: blocked`; Sprint 005 remains `not_started` and was not planned or initiated.
+- **Deferred:** complete wheel installation in a new environment remains assigned to Sprint 007; AC-002 ChatGPT conversation continuity and AC-003 Codex/Claude parity remain pending in their existing phases.

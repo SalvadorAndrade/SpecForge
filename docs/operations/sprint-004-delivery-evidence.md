@@ -2,7 +2,7 @@
 
 ## Estado y alcance
 
-La rama autorizada es `feature/sprint-004-advisors-cost-governance`, basada en `main` `7feaf3224172603ab931a03fe0e62187d6e98016`. El Product Owner autorizó el diseño, DC-015..DC-021, implementación local, commits, publicación, Draft PR y, posteriormente, el cierre y squash merge condicionado a las validaciones finales. El [PR #5 está abierto como Draft](https://github.com/SalvadorAndrade/SpecForge/pull/5), con base `main`; el SHA y el contexto vigente se conservan en su cuerpo. Antes del merge, Sprint 004 permanece **activo**. `framework.yaml` conserva la readiness global `implementation: blocked`; Sprint 005 continúa `not_started` y no está autorizado.
+La rama autorizada `feature/sprint-004-advisors-cost-governance`, basada en `main` `7feaf3224172603ab931a03fe0e62187d6e98016`, fue squash-merged con autorización explícita del Product Owner mediante el [PR #5 integrado](https://github.com/SalvadorAndrade/SpecForge/pull/5). Merge commit: `47de961f034197e91595b2b67491979d80b3185a`. Sprint 004 está **CLOSED**; su aceptación final es 100% tras CA-004-10. El arquitecto aceptó H004-01..H004-07 y CA-004-01..09 con 95% ponderado antes del merge. Los hashes e identificadores definitivos de continuidad están en el comentario de cierre de PR #5. `framework.yaml` mantiene `implementation: blocked`; Sprint 005 continúa `not_started` y no fue planificado ni iniciado.
 
 La evaluación es local, determinista y de solo lectura. No toma decisiones finales, no cambia el manifiesto, no concede aprobaciones/permisos, no ejecuta infraestructura ni servicios. El presupuesto adicional autorizado y utilizado es **USD 0**.
 
@@ -37,11 +37,11 @@ La suma de pesos es 100%. El estado siguiente informa implementación y evidenci
 | S004-07 — AI Resource Governance | 10% | Plan acotado neutral al proveedor, presupuesto, incertidumbre, límites, escalamiento y parada | Implementación completa; aceptada por arquitecto para el alcance revisado |
 | S004-08 — Integración Manifest/Readiness | 5% | Integración aditiva para decisión consciente “sin starter”; aprobación, readiness y ejecución continúan separadas | Implementación completa; aceptada por arquitecto para el alcance revisado |
 | S004-09 — Pruebas y regresiones | 5% | Conserva las 144 pruebas anteriores al R1 y añade 15 regresiones dirigidas | Implementación completa; pruebas repetidas localmente, aceptación arquitectónica incluida en el dictamen |
-| S004-10 — Docs, CLI y continuidad | 5% | CLI, documentación, fixtures y wheel verificado; continuidad pre- y post-squash | Continuidad sintética y pre-merge verificada; CA-004-10 queda condicionada al cierre real |
+| S004-10 — Docs, CLI y continuidad | 5% | CLI, documentación, fixtures y wheel verificado; continuidad sintética y recuperación desde `main` después del squash | Completa y aceptada tras restore/audit/handoff `READY`/`READY`/`VALID` en `main` |
 
 ## Matriz de aceptación CA-004
 
-Los estados distinguen la aceptación del dictamen arquitectónico comunicado y la condición pendiente de CA-004-10. El implementador registra el dictamen; no lo emite ni lo autocertifica.
+El arquitecto aceptó CA-004-01..09 con 95% ponderado antes del merge. CA-004-10 se aceptó tras la recuperación post-merge de `main` descrita abajo, llevando la aceptación final a **100%**. El implementador registra el dictamen; no lo emite ni lo autocertifica.
 
 | Criterio | Evidencia en esta entrega | Estado de aceptación |
 |---|---|---|
@@ -54,13 +54,13 @@ Los estados distinguen la aceptación del dictamen arquitectónico comunicado y 
 | CA-004-07 | Plan AI por unidad/moneda y todos los escenarios presentes; presupuesto unknown no se declara verificado; no hay conversión FX ni permisos | Aceptado en dictamen arquitectónico previo al merge |
 | CA-004-08 | Integración conserva mínimos; proyección digest-bound también se compara semánticamente con Discovery/Manifest canónicos | Aceptado en dictamen arquitectónico previo al merge |
 | CA-004-09 | Suite completa conserva las 144 pruebas previas al R1 y agrega 15 regresiones; 159 aprobadas, 0 fallidas, 0 omitidas | Aceptado en dictamen arquitectónico previo al merge; ejecución local repetida y registrada abajo |
-| CA-004-10 | CLI/documentación previas conservadas; enlaces y continuidad R1 verificados con Context Engine tras publicar, incluido el ciclo squash | Condicionado a la verificación posterior al merge; no aceptado aún |
+| CA-004-10 | CLI/documentación previas conservadas; enlaces y continuidad R1 verificados con Context Engine tras publicar, incluido el ciclo squash | Aceptado después de continuidad post-merge; finalización ponderada 100% |
 
 ### Dictamen arquitectónico y autorización de cierre (pre-merge)
 
 El Product Owner comunicó el dictamen de segunda revisión independiente sobre el HEAD `34feb74269bc5cadd8c27cf8f255bb706f76afe4`: H004-01..H004-07 y CA-004-01..CA-004-09 aceptados; aceptación ponderada **95%**. CA-004-10 permanece condicionada a validar continuidad y cierre. La revisión arquitectónica fue estática y de solo lectura. El arquitecto no ejecutó independientemente las 159 pruebas ni recalculó los hashes del checkpoint de R1; esos resultados se registran por separado como verificados/ejecutados por el implementador durante este preflight.
 
-El Product Owner autorizó expresamente el cierre y squash merge de PR #5 sujeto a todas las validaciones finales. Esta autorización se aplica solo a Sprint 004 y no autoriza planificar ni implementar Sprint 005. Antes del merge el sprint sigue activo y su aceptación final todavía no es 100%.
+El Product Owner autorizó expresamente el cierre y squash merge de PR #5 sujeto a todas las validaciones finales. Esta autorización se aplica solo a Sprint 004 y no autoriza planificar ni implementar Sprint 005. En el punto pre-merge, el sprint aún estaba activo y la aceptación final era 95%, no 100%.
 
 ### Validaciones finales pre-merge ejecutadas por el implementador
 
@@ -71,6 +71,14 @@ Se verificó el código sin cambios funcionales posteriores al HEAD auditado `34
 En un repositorio temporal independiente se creó `main`, después `feature/squash-continuity`, luego un commit exclusivo de feature `90d3b4f3e13567cead7078050850845fae96bbc3`, y **después** el checkpoint y el handoff. Tras persistir ambos artefactos en `d19b91583f6c6870d576f570938b48428ba6e6f3`, restore/audit/handoff dieron `READY`/`READY`/`VALID`. El squash creó synthetic main `64716018ec5906c85ffa9cc53b0b37d9fa5abf67`; `git merge-base --is-ancestor` confirmó que el `context_commit` original no es ancestro. El contexto previo dio `STALE` en restore y audit con `COMMIT_NOT_ANCESTOR` (también se identificó el cambio de rama del contexto/handoff).
 
 Los bytes históricos permanecieron idénticos: SHA-256 del checkpoint `0aefbe73259c5f5e6beefdabf04278b2ad08e727d48685d0aba148dbf16c82b5`; SHA-256 del handoff `0a2c9412073c0fa57b5101389999646561bd5c55cb47af11270e15993e024300`. Desde synthetic main se generó y persistió checkpoint `chk-ace55d9c3d73` y handoff `hof-029fc6878277`; restore/audit/handoff recuperaron `READY`/`READY`/`VALID`, con `permission_grant: false` y `allowed_operations: []`. El synthetic main final fue `f4361007d10312e95d623b8c17e05c7c0e89985c`. El código de Context Engine no fue modificado para esta prueba y ningún artefacto sintético se incorporó al repositorio real.
+
+### Continuidad post-merge en el repositorio real
+
+El squash merge incorporó el checkpoint pre-merge `chk-ec5ebfd9fb8b` (SHA-256 `65aea0ec8d5acb1efc1493d39825378663a11643ac47c50185e1f8cb0dd81f2c`) cuyo `context_commit` era `e2a71638790b562e439e48b8f2d5e5a3ac3a3272`. En `main` el commit feature ya no es ancestro, por lo que restore/context-audit reportaron el esperado `STALE` con `COMMIT_NOT_ANCESTOR`; también se identificó `BRANCH_CHANGED`. El handoff de feature devolvió `BLOCKED` por diferencia de rama. Los artefactos históricos no fueron editados.
+
+Desde `main` se creó el checkpoint de recuperación `chk-eb25d25bead2` (SHA-256 `2af042d77146adfe5bc14318c9238d54bb82c5c034e40649b48b2843feb13784`) y el handoff `hof-c1833d24985b` (integridad SHA-256 `7e980e1b161fa5031696b4de934c6d1ddd742764d8e7d42e64595472af451ea9`). Tras publicar ambos, restore fue `READY`, context-audit `READY`, handoff `VALID`, `permission_grant: false`, puntero y hashes correctos, árbol limpio. Esta recuperación satisfizo CA-004-10 antes de actualizar el estado canónico a cerrado. El checkpoint/handoff definitivos, generados después de consolidar estos documentos, y su verificación posterior están registrados en el comentario de cierre de PR #5.
+
+Después de actualizar los documentos canónicos de cierre, `git diff --check` pasó; 205 enlaces relativos en 81 documentos Markdown resolvieron; un escaneo de 69 rutas cambiadas no encontró secretos, credenciales, claves privadas ni rutas personales. No se repitió la suite tras el merge porque los cambios posteriores al preflight fueron solo documentales y de Context Engine; no hubo cambios funcionales al código auditado.
 
 ## Matriz de remediación H004
 
@@ -127,31 +135,31 @@ Entorno local ya existente: Python `3.12.13`, `jsonschema==4.26.0`, `setuptools=
 | Suite completa | `.venv/bin/python -m unittest discover -s tests -q` | 159 pruebas; 159 aprobadas, 0 fallidas, 0 omitidas; incluye las 144 previas y 15 regresiones R1 |
 | Sintaxis/bytecode | `.venv/bin/python -m compileall -q src tests` | Aprobado |
 | Esquemas | `Draft202012Validator.check_schema` sobre Project Manifest y todos los esquemas de `src/specforge/schemas/` | 13 válidos |
-| Fixtures positivos | `FormatChecker` directo sobre cuatro escenarios de asesores, CI/CD, AI, checkpoint y handoff | 8 válidos; regresiones negativas/semánticas en suite completa |
+| Fixtures positivos | `FormatChecker` directo sobre asesores, CI/CD, AI, Discovery, Manifest y Context | 10 válidos; regresiones negativas/semánticas en suite completa |
 | Catálogos | Validación semántica de candidato; hashes SHA-256 listados arriba | 23 candidatos y 96 evidencias; catálogo de tarifas versionado y fechado |
-| CLI | `advise stack/deployment/starter/architecture`, `cicd estimate/audit`, `ai plan`, en JSON | 7 ejecutados; salidas esperadas (`RECOMMENDED`, `NOT_APPLICABLE` o `NEEDS_REVIEW`); pruebas de error y compatibilidad en unittest |
+| CLI | En la validación de implementación se reportaron los siete comandos; en preflight se reejecutaron stack, deployment, CI/CD estimate/audit, AI plan y la ayuda de starter/architecture | Estados esperados (`RECOMMENDED`, `NOT_APPLICABLE`, `NEEDS_REVIEW`); pruebas de error y compatibilidad en unittest |
 | Empaquetado | Wheel setuptools, contenido y comparación byte a byte; ejecución fuera del checkout | Aprobado; 35 recursos; no se afirmó instalación limpia |
 | Compatibilidad anterior | CLI, Context Engine, Manifest, Discovery y Readiness dentro de suite completa | Sin regresiones observadas |
-| Enlaces Markdown relativos | Escaneo de 79 documentos Markdown del repositorio | 205 referencias relativas; 0 rotas |
-| Secretos/rutas personales | Escaneo por claves privadas, tokens GitHub, credenciales de servicios, rutas de usuario y checkout | 17 archivos cambiados; 0 coincidencias |
-| `git diff --check` | Árbol completo | Aprobado después de quitar una línea final en blanco |
+| Enlaces Markdown relativos | Escaneo pre-merge de 81 documentos Markdown del repositorio | 205 referencias relativas; 0 rotas |
+| Secretos/rutas personales | Escaneo pre-merge por claves privadas, tokens GitHub, credenciales, rutas de usuario y checkout | 65 rutas cambiadas; 0 coincidencias; verificación post-merge de documentos de cierre registrada abajo |
+| `git diff --check` | Árbol completo pre-merge | Aprobado; verificación post-merge de documentos de cierre registrada abajo |
 | Workflows, infraestructura y dependencias | Inspección de diff y `pyproject.toml` | Sin nuevos workflows, infraestructura ni dependencias |
 
-El cuerpo del Draft PR conserva el reporte final de continuidad y publicación: URL/estado, SHA final, identificadores de checkpoint/handoff, restore `READY`, context-audit `READY`, handoff `VALID`, hash del puntero y límites de verificación remota. Esta evidencia no constituye aceptación arquitectónica; CA-004-10 queda sujeto a revisión independiente.
+El comentario de cierre de PR #5 conserva los SHA, checkpoint/handoff definitivos, sus hashes y la verificación posterior. La revisión independiente aceptó el alcance declarado; el arquitecto no ejecutó las 159 pruebas ni recalculó los hashes R1.
 
 ## Trazabilidad global y pendientes
 
 Los estados globales se conservan sin ampliarlos por documentación o resultados sintéticos:
 
-- **AC-001:** selección diferenciada parcialmente validada con tres fixtures sintéticos; inicialización real queda pendiente de Sprint 007.
+- **AC-001:** selección diferenciada parcialmente validada y Sprint 004 aceptado para el alcance evaluador; inicialización real y comparación contra manifiestos en repositorios independientes quedan pendientes de Sprint 007.
 - **AC-002:** recuperación entre conversaciones distintas de ChatGPT sigue pendiente.
 - **AC-003:** paridad empírica Codex/Claude sigue pendiente de Sprint 006.
 - **AC-004:** aceptado para el alcance Discovery y G0/G1/G2 de Sprint 003; no se extiende a gates futuros.
-- **AC-007:** estimación/auditoría local implementada para inputs declarados; entitlement real, enforcement de plataforma y cuentas externas no verificados.
+- **AC-007:** evaluación/auditoría local aceptada para el alcance Core de Sprint 004; entitlement real, facturación de cuentas y enforcement externo no demostrados.
 - **AC-008:** conservar la evidencia previa de continuidad; esta entrega no demuestra recuperación entre conversaciones ChatGPT.
 
-Bloqueos/pendientes: aceptación arquitectónica independiente del Draft PR; revalidación de snapshots volátiles antes de una decisión real; evidencia de entitlement y consumo de costos si se evaluara CI remoto; seguridad/licencia/compatibilidad no demostradas para varios componentes; pruebas entre conversaciones ChatGPT y paridad de agentes en sus fases asignadas. No se inicia Sprint 005.
+Pendientes posteriores: revalidación de snapshots volátiles antes de decisiones reales; evidencia de entitlement/consumo si se evalúa CI remoto; seguridad/licencia/compatibilidad aún desconocidas para algunos componentes; recuperación entre conversaciones ChatGPT (AC-002); paridad empírica Codex/Claude en Sprint 006 (AC-003); instalación limpia en Sprint 007. No se planifica ni inicia Sprint 005.
 
 ## Fuera de alcance / efectos
 
-No se modificó `main`, no se realizó merge ni se cerró Sprint 004. No se inició Sprint 005. No se crearon workflows, infraestructura, servicios, bases de datos, APIs, MCP, hooks ni dependencia nueva; no se publicaron paquetes; no se conectaron cuentas de proveedores; no se instaló ni ejecutó starter externo; no se invirtió gasto adicional.
+El único cambio de código fue el contenido aprobado de PR #5; el cierre post-merge solo actualiza documentos y Context Engine. No se inició Sprint 005. No se crearon workflows, infraestructura, servicios, bases de datos, APIs, MCP, hooks ni dependencias nuevas; no se publicaron paquetes; no se conectaron cuentas de proveedores; no se instaló ni ejecutó starter externo; no se invirtió gasto adicional.

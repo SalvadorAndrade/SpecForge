@@ -2,7 +2,7 @@
 
 AI-native, spec-driven software engineering framework for reusable project initialization with Claude Code and Codex.
 
-**Status:** private, pre-alpha. Sprint 002 is closed after the authorized squash merge of PR #3 and successful post-merge context recovery on `main`. Sprint 003 Discovery and G0/G1/G2 Readiness is closed after the authorized squash merge of PR #4 (`287f31a50fa88c4528dbc979af2bfb292fa062e1`) and successful post-merge continuity verification. Sprint 004 is authorized and active on `feature/sprint-004-advisors-cost-governance`; its manual scoped readiness and weighted plan are recorded, and local implementation and validation are complete pending independent architectural acceptance. Global implementation readiness remains blocked. Sprint 005 has not started.
+**Status:** private, pre-alpha. Sprint 002 is closed after the authorized squash merge of PR #3 and successful post-merge context recovery on `main`. Sprint 003 Discovery and G0/G1/G2 Readiness is closed after the authorized squash merge of PR #4 (`287f31a50fa88c4528dbc979af2bfb292fa062e1`) and successful post-merge continuity verification. Sprint 004 is closed after the Product Owner-authorized squash merge of PR #5 (`47de961f034197e91595b2b67491979d80b3185a`) and successful post-merge continuity recovery. The architect accepted H004-01..H004-07 and CA-004-01..09 with 95% weighted acceptance before merge; after CA-004-10 continuity verification, final acceptance is 100%. The architectural review was static and read-only; the implementer ran the 159-test suite and verified checkpoint hashes separately. Global implementation readiness remains blocked. Sprint 005 has not started and is not authorized by this closure.
 
 ## Purpose and audience
 For solo developers, founders, architects and small teams who want repeatable, cost-aware development without rebuilding authentication, deployment, documentation or agent workflows for every product. Supports SaaS, internal systems, websites, APIs, mobile apps and libraries; no mandatory language or cloud provider.
@@ -38,7 +38,7 @@ Checkpoint and handoff writes are explicit local operations. Reads do not mutate
 
 ## Local advisors (Sprint 004)
 
-The authorized Sprint 004 branch adds local, deterministic evaluation commands. Inputs use versioned JSON contracts and fixed local catalogs. Recommendations require separate approval and readiness; unknown account costs or component metadata remain unknown. These commands do not provision or connect services, install starters, activate workflows, grant permissions or run remote work.
+Sprint 004 added local, deterministic evaluation commands. Inputs use versioned JSON contracts and fixed local catalogs. Recommendations require separate approval and readiness; unknown account costs or component metadata remain unknown. These commands do not provision or connect services, install starters, activate workflows, grant permissions or run remote work.
 
 ```sh
 specforge advise stack --input evaluation.json --json
