@@ -303,7 +303,7 @@ def _manifest_gate(
         selection_states = {
             "manifest.stack": {"unknown": "undecided", "not_applicable": "undecided", "proposed": "proposed", "approved": "approved"},
             "manifest.deployment": {"unknown": "undecided", "not_applicable": "undecided", "proposed": "proposed", "approved": "approved"},
-            "manifest.starter": {"unknown": "none", "not_applicable": "none", "proposed": "candidate", "approved": "approved"},
+            "manifest.starter": {"unknown": "undecided", "not_applicable": "undecided", "none": "none", "proposed": "candidate", "approved": "approved"},
         }
         by_subject = {item["subject_ref"]: item["status"] for item in discovery.get("decision_register", [])}
         for subject, states in selection_states.items():
@@ -334,7 +334,16 @@ def _manifest_gate(
 
     starter = manifest["starter"]
     if controls["require_starter"]:
-        checks.append(_check("G1-STARTER", "G1", "PASS" if starter["status"] == "approved" else "FAIL", "approved starter is required for initialization" if starter["status"] != "approved" else "starter is approved", evidence=["manifest.starter"]))
+        if starter["status"] == "approved":
+            starter_ok, starter_reason = True, "approved external starter is recorded"
+        elif starter["status"] == "none":
+            decision = next((item for item in discovery.get("decision_register", []) if item.get("subject_ref") == "manifest.starter" and item.get("status") == "none"), {}) if isinstance(discovery, dict) else {}
+            approval = next((item for item in report["approval_evidence"] if item.get("reference") == starter.get("approval_reference")), {})
+            starter_ok = bool(starter.get("none_reason", "").strip()) and decision.get("evidence_reference") == starter.get("approval_reference") and approval.get("status") == "DECLARATION_VALID"
+            starter_reason = "no external starter is an explicit, scoped Product Owner decision; this does not waive feature/security requirements or verify actor authenticity" if starter_ok else "no-starter choice needs matching Discovery evidence and a valid scoped approval declaration"
+        else:
+            starter_ok, starter_reason = False, "initialization requires an approved starter or an explicit approved no-external-starter decision"
+        checks.append(_check("G1-STARTER", "G1", "PASS" if starter_ok else "FAIL", starter_reason, evidence=["manifest.starter", starter.get("approval_reference", "")]))
     else:
         checks.append(_check("G1-STARTER", "G1", "NOT_APPLICABLE", "starter does not apply to this activity", applicable=False, evidence=["readiness policy"]))
 

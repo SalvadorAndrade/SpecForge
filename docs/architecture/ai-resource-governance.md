@@ -1,6 +1,6 @@
 # AI Resource Governance — operation contract
 
-Status: declarative contract for [DC-007/DC-014](adr/0001-approved-baseline.md); no quota API or resource-control implementation. It names no provider, commercial model, price table or fixed provider limit. A capability, price or quota is usable only when the active host exposes verifiable current evidence.
+Status: declarative contract for [DC-007/DC-014](adr/0001-approved-baseline.md), with a local planning-only command delivered in Sprint 004. There is still no quota API, runtime resource control, usage monitor or autonomous agent loop. It names no provider, commercial model, price table or fixed provider limit. A capability, price or quota is usable only when the active host exposes verifiable current evidence. See [the Sprint 004 AI plan contract](advisors-and-cost-governance.md#ai-resource-plan) and [local CLI usage](../planning/sprints/sprint-004.md#cli-target).
 
 ## Inputs and preconditions
 
@@ -9,7 +9,7 @@ Before a task uses model-mediated work, the plan records:
 - Approved task ID, scope, acceptance criteria, destination and allowed effect class (`READ`, `LOCAL_WRITE`, `EXTERNAL_WRITE`, `COSTED`).
 - Complexity and risk classification with the reason; sensitivity class and only the context references required for the task.
 - Model identifier chosen by project configuration, requested reasoning effort, and the capability evidence/source/version that confirms the host supports them. Names and capability values are runtime inputs, never hardcoded policy defaults.
-- Maximum iterations and maximum retries for this task, including who authorized those limits. Retries count toward the total iteration ceiling; no automatic unbounded retry.
+- Maximum iterations and maximum retries for this task, including who authorized those limits. Retries count toward the total iteration ceiling; no automatic unbounded retry. Sprint 004 plan validation rejects retry limits above two, while still not enforcing agent execution.
 - Budget amount, currency, period/scope, and consumption modality (`included`, `metered`, `seat`, `credit`, or `unknown`); approval record for any additional spend. Baseline additional spend remains USD 0 unless the PO explicitly approves a change.
 - Required readiness/preflight results, current repository/branch/commit, effective tool permissions, and interruption/checkpoint location.
 

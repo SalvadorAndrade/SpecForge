@@ -1,6 +1,6 @@
 # Sprint 003 — Discovery & Readiness Gate
 
-Status: `CLOSED` after Product Owner-authorized squash merge of PR #4 at `287f31a50fa88c4528dbc979af2bfb292fa062e1` and successful post-merge continuity verification. The architect's 95% weighted acceptance of H003-01..H003-07 and CA-003-01..CA-003-09 on audited HEAD `301ab72ebfc8fff1c24ef3991d6047f59cffe4f5` was reported by the Product Owner. CA-003-10 is satisfied by the final main checkpoint, handoff and recovery evidence recorded in [Sprint 003 closure evidence](../../operations/sprint-003-delivery-evidence.md). Global `framework.yaml` readiness remains `implementation: blocked`. Sprint 004 has not started and is not planned in this closure.
+Status: `CLOSED` after Product Owner-authorized squash merge of PR #4 at `287f31a50fa88c4528dbc979af2bfb292fa062e1` and successful post-merge continuity verification. The architect's 95% weighted acceptance of H003-01..H003-07 and CA-003-01..CA-003-09 on audited HEAD `301ab72ebfc8fff1c24ef3991d6047f59cffe4f5` was reported by the Product Owner. CA-003-10 is satisfied by the final main checkpoint, handoff and recovery evidence recorded in [Sprint 003 closure evidence](../../operations/sprint-003-delivery-evidence.md). Global `framework.yaml` readiness remains `implementation: blocked`. Sprint 004 had not started at the time of this closure and was not planned by that closure; the Product Owner separately authorized Sprint 004 on 2026-11-27.
 
 ## Baseline and scope
 

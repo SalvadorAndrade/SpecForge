@@ -75,13 +75,16 @@
         "properties": {
           "id": {"type": "string", "minLength": 1, "pattern": "\\S"},
           "subject_ref": {"type": "string", "minLength": 1, "pattern": "\\S"},
-          "status": {"enum": ["unknown", "not_applicable", "proposed", "approved"]},
+          "status": {"enum": ["unknown", "not_applicable", "none", "proposed", "approved"]},
           "evidence_reference": {"type": "string", "minLength": 1, "pattern": "\\S"},
           "rationale": {"type": "string", "minLength": 1, "pattern": "\\S"}
         },
         "allOf": [{
           "if": {"properties": {"status": {"const": "approved"}}, "required": ["status"]},
           "then": {"required": ["evidence_reference"]}
+        }, {
+          "if": {"properties": {"status": {"const": "none"}}, "required": ["status"]},
+          "then": {"required": ["evidence_reference", "rationale"]}
         }]
       }
     },

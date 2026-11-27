@@ -302,6 +302,7 @@
       "properties": {
         "status": {
           "enum": [
+            "undecided",
             "none",
             "candidate",
             "approved"
@@ -347,6 +348,11 @@
         },
         "security_review": {
           "$ref": "#/$defs/securityReview"
+        },
+        "none_reason": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
         }
       },
       "allOf": [
@@ -398,6 +404,25 @@
                 "minItems": 1
               }
             }
+          }
+        },
+        {
+          "if": {
+            "properties": {"status": {"const": "none"}},
+            "required": ["status"]
+          },
+          "then": {
+            "required": ["none_reason", "approval_reference"],
+            "not": {"anyOf": [{"required": ["id"]}, {"required": ["version"]}, {"required": ["commit"]}, {"required": ["license"]}, {"required": ["source"]}, {"required": ["compatibility"]}, {"required": ["security_review"]}]}
+          }
+        },
+        {
+          "if": {
+            "properties": {"status": {"const": "undecided"}},
+            "required": ["status"]
+          },
+          "then": {
+            "not": {"anyOf": [{"required": ["none_reason"]}, {"required": ["approval_reference"]}, {"required": ["id"]}, {"required": ["version"]}, {"required": ["commit"]}, {"required": ["license"]}, {"required": ["source"]}, {"required": ["compatibility"]}, {"required": ["security_review"]}]}
           }
         }
       ]

@@ -1,0 +1,427 @@
+{
+  "schema_version": "1.0.0",
+  "catalog_version": "1.0.0",
+  "evaluation_id": "fixture-c-stack",
+  "domain": "stack",
+  "evaluated_on": "2026-11-27",
+  "project": {
+    "id": "synthetic-offline-automation",
+    "type": "Synthetic local automation",
+    "maturity": "prototype",
+    "risk": "low",
+    "visibility": "private"
+  },
+  "activity": "planning",
+  "applicability": {
+    "status": "applicable",
+    "rationale": "Synthetic Sprint 004 non-production fixture."
+  },
+  "requirements": [
+    {
+      "id": "file-processing",
+      "statement": "Synthetic fixture requires file processing.",
+      "kind": "functional",
+      "mandatory": true
+    },
+    {
+      "id": "offline-operation",
+      "statement": "Synthetic fixture requires offline operation.",
+      "kind": "operational",
+      "mandatory": true
+    },
+    {
+      "id": "no-required-cloud-service",
+      "statement": "Synthetic fixture requires no required cloud service.",
+      "kind": "operational",
+      "mandatory": true
+    }
+  ],
+  "criteria": [
+    {
+      "id": "fit",
+      "label": "Fit to explicit project requirements",
+      "weight": 60,
+      "rationale": "Synthetic fixture deliberately supplies a project-specific relative assessment."
+    },
+    {
+      "id": "operation",
+      "label": "Operational fit",
+      "weight": 40,
+      "rationale": "Synthetic fixture only; not a benchmark."
+    }
+  ],
+  "candidates": [
+    {
+      "candidate_id": "stack-python-local-automation",
+      "label": null,
+      "components": {
+        "stack_id": null,
+        "deployment_id": null,
+        "starter_id": null
+      },
+      "evidence": [
+        {
+          "id": "synthetic-c-0-assessment",
+          "claim": "Synthetic fixture assessment for stack-python-local-automation against synthetic-offline-automation.",
+          "value": {
+            "score": 4.9
+          },
+          "state": "synthetic",
+          "source": null,
+          "observed_on": "2026-11-27",
+          "revision": "fixture-v1",
+          "validity": "synthetic_fixture",
+          "limitations": [
+            "Invented test input, not research, benchmark, nor recommendation for a real project."
+          ],
+          "confidence": null
+        },
+        {
+          "id": "fixture-stack-python-local-automation-dimension-license",
+          "claim": "Synthetic test fixture only: license assessment scoped to this stack candidate.",
+          "value": "synthetic scoped evaluation",
+          "state": "synthetic",
+          "source": null,
+          "observed_on": "2026-11-27",
+          "revision": "fixture-v1",
+          "validity": "synthetic_fixture",
+          "limitations": [
+            "Not research, verification, or evidence for a real project."
+          ],
+          "confidence": null,
+          "dimension": "license",
+          "subject_id": "stack-python-local-automation"
+        },
+        {
+          "id": "fixture-stack-python-local-automation-dimension-version",
+          "claim": "Synthetic test fixture only: version assessment scoped to this stack candidate.",
+          "value": "synthetic scoped evaluation",
+          "state": "synthetic",
+          "source": null,
+          "observed_on": "2026-11-27",
+          "revision": "fixture-v1",
+          "validity": "synthetic_fixture",
+          "limitations": [
+            "Not research, verification, or evidence for a real project."
+          ],
+          "confidence": null,
+          "dimension": "version",
+          "subject_id": "stack-python-local-automation"
+        },
+        {
+          "id": "fixture-stack-python-local-automation-dimension-security",
+          "claim": "Synthetic test fixture only: security assessment scoped to this stack candidate.",
+          "value": "synthetic scoped evaluation",
+          "state": "synthetic",
+          "source": null,
+          "observed_on": "2026-11-27",
+          "revision": "fixture-v1",
+          "validity": "synthetic_fixture",
+          "limitations": [
+            "Not research, verification, or evidence for a real project."
+          ],
+          "confidence": null,
+          "dimension": "security",
+          "subject_id": "stack-python-local-automation"
+        },
+        {
+          "id": "fixture-stack-python-local-automation-dimension-cost",
+          "claim": "Synthetic test fixture only: cost assessment scoped to this stack candidate.",
+          "value": "synthetic scoped evaluation",
+          "state": "synthetic",
+          "source": null,
+          "observed_on": "2026-11-27",
+          "revision": "fixture-v1",
+          "validity": "synthetic_fixture",
+          "limitations": [
+            "Not research, verification, or evidence for a real project."
+          ],
+          "confidence": null,
+          "dimension": "cost",
+          "subject_id": "stack-python-local-automation"
+        },
+        {
+          "id": "fixture-stack-python-local-automation-dimension-compatibility",
+          "claim": "Synthetic test fixture only: compatibility assessment scoped to this stack candidate.",
+          "value": "synthetic scoped evaluation",
+          "state": "synthetic",
+          "source": null,
+          "observed_on": "2026-11-27",
+          "revision": "fixture-v1",
+          "validity": "synthetic_fixture",
+          "limitations": [
+            "Not research, verification, or evidence for a real project."
+          ],
+          "confidence": null,
+          "dimension": "compatibility",
+          "subject_id": "stack-python-local-automation"
+        },
+        {
+          "id": "fixture-stack-python-local-automation-dimension-maintenance",
+          "claim": "Synthetic test fixture only: maintenance assessment scoped to this stack candidate.",
+          "value": "synthetic scoped evaluation",
+          "state": "synthetic",
+          "source": null,
+          "observed_on": "2026-11-27",
+          "revision": "fixture-v1",
+          "validity": "synthetic_fixture",
+          "limitations": [
+            "Not research, verification, or evidence for a real project."
+          ],
+          "confidence": null,
+          "dimension": "maintenance",
+          "subject_id": "stack-python-local-automation"
+        },
+        {
+          "id": "fixture-stack-python-local-automation-dimension-dependencies",
+          "claim": "Synthetic test fixture only: dependencies assessment scoped to this stack candidate.",
+          "value": "synthetic scoped evaluation",
+          "state": "synthetic",
+          "source": null,
+          "observed_on": "2026-11-27",
+          "revision": "fixture-v1",
+          "validity": "synthetic_fixture",
+          "limitations": [
+            "Not research, verification, or evidence for a real project."
+          ],
+          "confidence": null,
+          "dimension": "dependencies",
+          "subject_id": "stack-python-local-automation"
+        }
+      ],
+      "requirements": [
+        {
+          "reference_id": "file-processing",
+          "status": "satisfied",
+          "rationale": "Explicit synthetic fixture assessment; this result does not assert a real candidate capability.",
+          "evidence_ids": [
+            "synthetic-c-0-assessment"
+          ]
+        },
+        {
+          "reference_id": "offline-operation",
+          "status": "satisfied",
+          "rationale": "Explicit synthetic fixture assessment; this result does not assert a real candidate capability.",
+          "evidence_ids": [
+            "synthetic-c-0-assessment"
+          ]
+        },
+        {
+          "reference_id": "no-required-cloud-service",
+          "status": "satisfied",
+          "rationale": "Explicit synthetic fixture assessment; this result does not assert a real candidate capability.",
+          "evidence_ids": [
+            "synthetic-c-0-assessment"
+          ]
+        }
+      ],
+      "compatibility": [],
+      "scores": [
+        {
+          "criterion_id": "fit",
+          "value": 4.9,
+          "state": "synthetic",
+          "rationale": "Synthetic fixture score; no empirical benchmark.",
+          "evidence_ids": [
+            "synthetic-c-0-assessment"
+          ]
+        },
+        {
+          "criterion_id": "operation",
+          "value": 4.9,
+          "state": "synthetic",
+          "rationale": "Synthetic fixture score; no empirical benchmark.",
+          "evidence_ids": [
+            "synthetic-c-0-assessment"
+          ]
+        }
+      ]
+    },
+    {
+      "candidate_id": "stack-python-web",
+      "label": null,
+      "components": {
+        "stack_id": null,
+        "deployment_id": null,
+        "starter_id": null
+      },
+      "evidence": [
+        {
+          "id": "synthetic-c-1-assessment",
+          "claim": "Synthetic fixture assessment for stack-python-web against synthetic-offline-automation.",
+          "value": {
+            "score": 1.8
+          },
+          "state": "synthetic",
+          "source": null,
+          "observed_on": "2026-11-27",
+          "revision": "fixture-v1",
+          "validity": "synthetic_fixture",
+          "limitations": [
+            "Invented test input, not research, benchmark, nor recommendation for a real project."
+          ],
+          "confidence": null
+        },
+        {
+          "id": "fixture-stack-python-web-dimension-license",
+          "claim": "Synthetic test fixture only: license assessment scoped to this stack candidate.",
+          "value": "synthetic scoped evaluation",
+          "state": "synthetic",
+          "source": null,
+          "observed_on": "2026-11-27",
+          "revision": "fixture-v1",
+          "validity": "synthetic_fixture",
+          "limitations": [
+            "Not research, verification, or evidence for a real project."
+          ],
+          "confidence": null,
+          "dimension": "license",
+          "subject_id": "stack-python-web"
+        },
+        {
+          "id": "fixture-stack-python-web-dimension-version",
+          "claim": "Synthetic test fixture only: version assessment scoped to this stack candidate.",
+          "value": "synthetic scoped evaluation",
+          "state": "synthetic",
+          "source": null,
+          "observed_on": "2026-11-27",
+          "revision": "fixture-v1",
+          "validity": "synthetic_fixture",
+          "limitations": [
+            "Not research, verification, or evidence for a real project."
+          ],
+          "confidence": null,
+          "dimension": "version",
+          "subject_id": "stack-python-web"
+        },
+        {
+          "id": "fixture-stack-python-web-dimension-security",
+          "claim": "Synthetic test fixture only: security assessment scoped to this stack candidate.",
+          "value": "synthetic scoped evaluation",
+          "state": "synthetic",
+          "source": null,
+          "observed_on": "2026-11-27",
+          "revision": "fixture-v1",
+          "validity": "synthetic_fixture",
+          "limitations": [
+            "Not research, verification, or evidence for a real project."
+          ],
+          "confidence": null,
+          "dimension": "security",
+          "subject_id": "stack-python-web"
+        },
+        {
+          "id": "fixture-stack-python-web-dimension-cost",
+          "claim": "Synthetic test fixture only: cost assessment scoped to this stack candidate.",
+          "value": "synthetic scoped evaluation",
+          "state": "synthetic",
+          "source": null,
+          "observed_on": "2026-11-27",
+          "revision": "fixture-v1",
+          "validity": "synthetic_fixture",
+          "limitations": [
+            "Not research, verification, or evidence for a real project."
+          ],
+          "confidence": null,
+          "dimension": "cost",
+          "subject_id": "stack-python-web"
+        },
+        {
+          "id": "fixture-stack-python-web-dimension-compatibility",
+          "claim": "Synthetic test fixture only: compatibility assessment scoped to this stack candidate.",
+          "value": "synthetic scoped evaluation",
+          "state": "synthetic",
+          "source": null,
+          "observed_on": "2026-11-27",
+          "revision": "fixture-v1",
+          "validity": "synthetic_fixture",
+          "limitations": [
+            "Not research, verification, or evidence for a real project."
+          ],
+          "confidence": null,
+          "dimension": "compatibility",
+          "subject_id": "stack-python-web"
+        },
+        {
+          "id": "fixture-stack-python-web-dimension-maintenance",
+          "claim": "Synthetic test fixture only: maintenance assessment scoped to this stack candidate.",
+          "value": "synthetic scoped evaluation",
+          "state": "synthetic",
+          "source": null,
+          "observed_on": "2026-11-27",
+          "revision": "fixture-v1",
+          "validity": "synthetic_fixture",
+          "limitations": [
+            "Not research, verification, or evidence for a real project."
+          ],
+          "confidence": null,
+          "dimension": "maintenance",
+          "subject_id": "stack-python-web"
+        },
+        {
+          "id": "fixture-stack-python-web-dimension-dependencies",
+          "claim": "Synthetic test fixture only: dependencies assessment scoped to this stack candidate.",
+          "value": "synthetic scoped evaluation",
+          "state": "synthetic",
+          "source": null,
+          "observed_on": "2026-11-27",
+          "revision": "fixture-v1",
+          "validity": "synthetic_fixture",
+          "limitations": [
+            "Not research, verification, or evidence for a real project."
+          ],
+          "confidence": null,
+          "dimension": "dependencies",
+          "subject_id": "stack-python-web"
+        }
+      ],
+      "requirements": [
+        {
+          "reference_id": "file-processing",
+          "status": "not_satisfied",
+          "rationale": "Explicit synthetic fixture assessment; this result does not assert a real candidate capability.",
+          "evidence_ids": [
+            "synthetic-c-1-assessment"
+          ]
+        },
+        {
+          "reference_id": "offline-operation",
+          "status": "not_satisfied",
+          "rationale": "Explicit synthetic fixture assessment; this result does not assert a real candidate capability.",
+          "evidence_ids": [
+            "synthetic-c-1-assessment"
+          ]
+        },
+        {
+          "reference_id": "no-required-cloud-service",
+          "status": "not_satisfied",
+          "rationale": "Explicit synthetic fixture assessment; this result does not assert a real candidate capability.",
+          "evidence_ids": [
+            "synthetic-c-1-assessment"
+          ]
+        }
+      ],
+      "compatibility": [],
+      "scores": [
+        {
+          "criterion_id": "fit",
+          "value": 1.8,
+          "state": "synthetic",
+          "rationale": "Synthetic fixture score; no empirical benchmark.",
+          "evidence_ids": [
+            "synthetic-c-1-assessment"
+          ]
+        },
+        {
+          "criterion_id": "operation",
+          "value": 1.8,
+          "state": "synthetic",
+          "rationale": "Synthetic fixture score; no empirical benchmark.",
+          "evidence_ids": [
+            "synthetic-c-1-assessment"
+          ]
+        }
+      ]
+    }
+  ]
+}

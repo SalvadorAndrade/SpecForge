@@ -1,6 +1,6 @@
 # Arquitectura lógica de SpecForge Core — baseline S001-02
 
-Estado: arquitectura declarativa aceptada en Sprint 001; el Context Manager tiene una implementación inicial en Sprint 002, pendiente de aceptación arquitectónica independiente. El resto describe responsabilidades lógicas, no módulos ejecutables ni servicios. Base: [DC](adr/0001-approved-baseline.md), [constitución aprobada](../../core/constitution.md), [roadmap](../planning/roadmap.md).
+Estado: la arquitectura declarativa se aceptó en Sprint 001; el Context Engine local se implementó y aceptó al cierre de Sprint 002; Discovery y Readiness para G0/G1/G2 se cerraron en Sprint 003. Sprint 004 implementa localmente asesores deterministas de stack, deployment, starters y gobernanza de costos; la revisión arquitectónica independiente está pendiente. Sprint 005 no ha iniciado. Fuera de estos alcances aceptados, el documento describe responsabilidades lógicas y no afirma que existan módulos ejecutables o servicios. Base: [DC](adr/0001-approved-baseline.md), [constitución aprobada](../../core/constitution.md), [roadmap](../planning/roadmap.md), [contrato de Sprint 004](advisors-and-cost-governance.md).
 
 ## Baseline de plataforma aprobada
 
@@ -35,4 +35,4 @@ Límites de confianza: 1) input/approval PO explícito; 2) skill/MCP/starter/scr
 Advanced: loops/orquestación, drift avanzado, hooks/CI automáticos, memoria remota/vector, MCP propio y dashboard según [roadmap](../planning/roadmap.md). CA: [plan Sprint 001](../planning/sprints/sprint-001.md).
 
 
-Detailed contracts: [manifest](project-manifest.md), [module operations](module-contracts.md), [project layout and write safety](project-structure.md), [states and permissions](state-and-permissions.md), [AI Resource Governance](ai-resource-governance.md), [validation strategy](../quality/validation-strategy.md), [runtime baseline/comparison](adr/0002-runtime-proposal.md) and [deferred license decision](adr/0003-license-proposal.md).
+Detailed contracts: [manifest](project-manifest.md), [module operations](module-contracts.md), [project layout and write safety](project-structure.md), [states and permissions](state-and-permissions.md), [AI Resource Governance](ai-resource-governance.md), [Sprint 004 advisors and cost governance](advisors-and-cost-governance.md), [validation strategy](../quality/validation-strategy.md), [runtime baseline/comparison](adr/0002-runtime-proposal.md) and [deferred license decision](adr/0003-license-proposal.md).

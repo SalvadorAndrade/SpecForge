@@ -53,7 +53,7 @@ sprint:
   previous_independent_architectural_acceptance: "95_percent_pre_merge_on_audited_scope"
   current: "004"
   state: active
-  implementation: not_started
+  implementation: complete
   acceptance: pending_independent_review
   next: "005"
   next_state: not_started

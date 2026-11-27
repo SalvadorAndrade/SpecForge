@@ -1,0 +1,126 @@
+# Sprint 004 — Delivery Evidence
+
+## Estado y alcance
+
+La rama autorizada es `feature/sprint-004-advisors-cost-governance`, basada en `main` `7feaf3224172603ab931a03fe0e62187d6e98016`. El Product Owner autorizó el diseño, DC-015..DC-021, implementación local, commits, publicación de esta rama y un Draft PR. No autorizó merge, cierre del sprint ni Sprint 005. El Sprint 004 sigue **activo**, con implementación local completa y aceptación arquitectónica independiente pendiente. `framework.yaml` conserva la readiness global `implementation: blocked`; Sprint 005 continúa `not_started`.
+
+La evaluación es local, determinista y de solo lectura. No toma decisiones finales, no cambia el manifiesto, no concede aprobaciones/permisos, no ejecuta infraestructura ni servicios. El presupuesto adicional autorizado y utilizado es **USD 0**.
+
+## Decisiones y preparación
+
+El registro canónico [ADR de baseline](../architecture/adr/0001-approved-baseline.md) conserva DC-001..DC-014 y agrega, sin modificarlas:
+
+| Decisión | Registro |
+|---|---|
+| DC-015 | Motor de evaluación multicriterio compartido y determinista |
+| DC-016 | Comparar stacks completos y combinaciones compatibles |
+| DC-017 | Catálogos con evidencia fechada; UNKNOWN nunca equivale a costo cero |
+| DC-018 | Separar recomendación, aprobación, readiness y ejecución |
+| DC-019 | Cuotas CI/CD compartidas y escenarios de consumo |
+| DC-020 | Gobernanza de IA neutral al proveedor, con límites y escalamiento |
+| DC-021 | Comparar reutilización y construcción propia por costo total, compatibilidad, seguridad y licencia |
+
+La aprobación del PO cubre únicamente el alcance de este sprint y la rama/PR indicados; no amplía autorizaciones externas. La preparación manual de Sprint 004 se conserva en [readiness específica](readiness-sprint-004.md). La preparación no es un motor de readiness automatizado ni altera el bloqueo global.
+
+## Matriz de tareas ponderadas
+
+La suma de pesos es 100%. El estado siguiente informa implementación y evidencia del implementador; no equivale a aceptación arquitectónica independiente.
+
+| Tarea | Peso | Evidencia entregada | Estado de implementación |
+|---|---:|---|---|
+| S004-01 — Contratos y catálogos | 10% | Esquemas JSON versionados Draft 2020-12 y catálogos canónicos con evidencia fechada, desconocidos explícitos y procedencia | Completa; revisión independiente pendiente |
+| S004-02 — Motor multicriterio | 15% | Validación semántica, límites obligatorios, compatibilidad, Decimal, cobertura, desconocidos y empates reproducibles | Completa; revisión independiente pendiente |
+| S004-03 — Stack Advisor | 15% | Tres proyectos sintéticos independientes con recomendaciones diferenciadas | Completa; revisión independiente pendiente |
+| S004-04 — Deployment Advisor | 10% | Alternativas de deployment, aplicabilidad y compatibilidad explícitas | Completa; revisión independiente pendiente |
+| S004-05 — Starter Advisor y reutilización | 15% | Catálogo con fuentes oficiales/pins, matriz funcional y alternativa explícita sin starter externo | Completa; revisión independiente pendiente |
+| S004-06 — CI/CD Governance | 10% | Escenarios bajo/base/alto, cuotas compartidas desconocidas, precios por runner, costo incremental y auditoría de cambios | Completa; revisión independiente pendiente |
+| S004-07 — AI Resource Governance | 10% | Plan acotado neutral al proveedor, presupuesto, incertidumbre, límites, escalamiento y parada | Completa; revisión independiente pendiente |
+| S004-08 — Integración Manifest/Readiness | 5% | Integración aditiva para decisión consciente “sin starter”; aprobación, readiness y ejecución continúan separadas | Completa; revisión independiente pendiente |
+| S004-09 — Pruebas y regresiones | 5% | Suite completa existente y nuevas regresiones locales | Completa; resultado reproducido abajo |
+| S004-10 — Docs, CLI y continuidad | 5% | CLI compatible, documentación, fixtures y entrega; checkpoint/handoff final quedan identificados en el Draft PR | Evidencia local completa; verificación final de continuidad tras publicación |
+
+## Matriz de aceptación CA-004
+
+Los estados describen evidencia preparada para el revisor. El implementador no autocertifica aceptación arquitectónica.
+
+| Criterio | Evidencia en esta entrega | Estado para revisión |
+|---|---|---|
+| CA-004-01 | 13 esquemas verificados contra Draft 2020-12; fixtures y catálogo versionado/procedente, UNKNOWN explícito | Evidencia preparada; arquitecto pendiente |
+| CA-004-02 | Regresiones para pesos, duplicados, no finitos, restricciones, compatibilidad, cobertura, desconocidos y empates | Evidencia preparada; arquitecto pendiente |
+| CA-004-03 | Fixtures A/B/C producen tres recomendaciones diferenciadas con puntajes sintéticos y limitaciones declaradas | Evidencia preparada; arquitecto pendiente |
+| CA-004-04 | Deployment `NOT_APPLICABLE` cuando no aplica y casos compatibles/incompatibles evaluados | Evidencia preparada; arquitecto pendiente |
+| CA-004-05 | Fuentes/pins, licencia y funcionalidades con estado por propiedad; evidencia incompleta produce `NEEDS_REVIEW`; “sin starter externo” distinto de “indeciso” | Evidencia preparada; arquitecto pendiente |
+| CA-004-06 | Cálculo Decimal reproducible por runner, escenarios, cuota compartida, almacenamiento separado, unknowns y rechazo contra USD 0 | Evidencia preparada; arquitecto pendiente |
+| CA-004-07 | Plan de IA neutral; UNKNOWN no se interpreta como cuota disponible y no autoriza gasto/ejecución | Evidencia preparada; arquitecto pendiente |
+| CA-004-08 | Contratos Manifest/Readiness extendidos mínimamente; no se muta manifiesto ni se evaden controles mínimos | Evidencia preparada; arquitecto pendiente |
+| CA-004-09 | `unittest discover -s tests`: 112 aprobadas, 0 fallidas; incluye la línea previa de 83 pruebas | Ejecutado; pendiente revisión arquitectónica |
+| CA-004-10 | Comandos CLI, documentación, enlaces, pruebas y Context Engine; restore/audit/handoff se verifican luego de publicar | Continuidad final pendiente de verificación posterior a publicación |
+
+## Arquitectura implementada
+
+- `src/specforge/advisors.py`: evaluación compartida determinista, comparación por criterios, restricciones obligatorias, compatibilidad, cobertura/estado de evidencia e identidad del resultado.
+- `src/specforge/governance.py`: estimación/auditoría CI/CD con `Decimal`, y planificación acotada de IA. No realiza llamadas remotas ni ejecuta planes.
+- `src/specforge/cli.py`: `specforge advise {stack,deployment,starter,architecture}`, `specforge cicd {estimate,audit}` y `specforge ai plan`, todos con JSON estructurado. Se mantienen los comandos anteriores de contexto, manifest y readiness.
+- `src/specforge/schemas/`: cinco contratos JSON nuevos; los catálogos canónicos están en `src/specforge/catalogs/`. No se mantiene una copia YAML divergente.
+- `schemas/project-manifest.schema.json`, `src/specforge/manifest.py` y `src/specforge/readiness.py`: distinción mínima entre starter `undecided` y una decisión aprobada `none`; no se elimina la obligación de cumplir gates funcionales o de seguridad.
+- `tests/fixtures/sprint-004/`: proyectos sintéticos A/B/C, caso de deployment no aplicable, CI/CD con cuota compartida desconocida y plan IA acotado.
+
+Las recomendaciones devuelven propuesta, no aprobación ni readiness. Los candidatos incompatibles se excluyen antes de puntuar. Datos obligatorios desconocidos, evidencia insuficiente, empates o cobertura materialmente distinta impiden una recomendación confirmada. El resultado no se persiste automáticamente.
+
+## Catálogos, procedencia y ejemplos
+
+El catálogo técnico versionado contiene 23 candidatos y 96 registros de evidencia; los desconocidos se representan explícitamente. Las fuentes externas de starters fueron páginas/repositorios oficiales con revisión fechada y pins de commit cuando estaban disponibles. No se clonó, descargó, instaló ni ejecutó código de terceros. Licencias, seguridad, compatibilidad y costos sin evidencia suficiente permanecen `UNKNOWN` y no pasan a selección confirmada. Los detalles, fuentes, limitaciones y fórmulas se documentan en [asesores y gobernanza de costos](../architecture/advisors-and-cost-governance.md).
+
+Resultados reproducidos en los fixtures sintéticos, no aplicables a Numera MX ni a un proyecto real:
+
+| Fixture | Comparación sintética | Resultado observado |
+|---|---|---|
+| A — SaaS web inspirado en Numera MX | TypeScript/Node web frente a PHP/Laravel web | TypeScript/Node web `4.70` frente a `3.30`; `RECOMMENDED` |
+| B — lealtad móvil | Cliente móvil frente a web; QR/backend/Wallet como requisitos del escenario | Cliente móvil `4.80`; web excluida por incompatibilidad declarada en el fixture |
+| C — automatización local | Python local/offline frente a Python web | Automatización local `4.90`; web excluida por incompatibilidad declarada en el fixture |
+
+Los puntajes y evidencias de A/B/C son datos de fixture, no benchmarks ni investigación comparativa de ecosistemas. La alternativa sin starter externo es una decisión explícita; no equivale a starter faltante, ni satisface por sí misma requisitos funcionales o de seguridad.
+
+## Costos y recursos de IA
+
+- El snapshot de precios GitHub Actions tiene fecha 2026-11-27, tasas por SKU y fuentes oficiales en el documento de asesores. El plan/entitlement de la cuenta, uso compartido real, cuota disponible, configuración y hard stops **no fueron inspeccionados**.
+- La fixture CI/CD propone 90 minutos base y `USD 0.18` de costo bruto de cómputo a las tasas incluidas. El costo incremental pagadero queda `null` y el resultado es `NEEDS_REVIEW`, porque cuota/uso compartido de la cuenta son desconocidos. El almacenamiento se modela separado; su overage incremental es desconocido si no hay evidencia de la cuota compartida.
+- La fixture AI produce `NEEDS_REVIEW` por cuota/capacidades del host desconocidas. Los límites de iteraciones incluyen reintentos; se rechazan más de dos reintentos. No hay monitor de consumo ni API de proveedor.
+- La estimación no autoriza ejecución remota. Un gasto positivo o desconocido con presupuesto adicional USD 0 no se convierte en permiso. Ningún workflow CI/CD se generó o ejecutó.
+
+## Validación ejecutada
+
+Entorno local ya existente: Python `3.12.13`, `jsonschema==4.26.0`; no se instaló ni añadió ninguna dependencia.
+
+| Validación | Comando/alcance | Resultado |
+|---|---|---|
+| Suite completa | `.venv/bin/python -m unittest discover -s tests` | 112 tests; 112 aprobados, 0 fallidos, 0 omitidos |
+| Sintaxis/bytecode | `.venv/bin/python -m compileall -q src tests` | Aprobado |
+| Esquemas | `Draft202012Validator.check_schema` sobre el schema de Manifest y todos los esquemas empaquetados | 13 válidos |
+| Fixtures positivos | `FormatChecker` para contratos y datos de ejemplo aplicables | 28 válidos; negativos/semánticos cubiertos por pruebas |
+| Catálogo | Validación semántica del catálogo versionado | 23 candidatos, 96 evidencias; SHA-256 `d9bdd9d77534e449ee2c20b63bcfcc6d574b945a470b300c51f28dbda00b28b6` |
+| CLI | Siete ejecuciones de `advise stack/deployment/starter/architecture`, `cicd estimate/audit` y `ai plan` con JSON | Todas ejecutables; estados observados `RECOMMENDED`, `NOT_APPLICABLE` o `NEEDS_REVIEW` según datos |
+| Compatibilidad anterior | Suite CLI y Discovery/Readiness incluidas en suite completa | Sin regresiones observadas |
+| `git diff --cached --check` | Validación de todos los cambios staged, incluidos archivos nuevos | Aprobado; sin whitespace errors |
+| Enlaces Markdown relativos | Escaneo de referencias locales de los Markdown cambiados/nuevos | 74 comprobados; todos resuelven |
+| Secretos/rutas personales | Escaneo por token, clave privada, asignación de credenciales, rutas locales y nombres sensibles | Sin coincidencias en 42 archivos cambiados |
+| Workflows, infraestructura y dependencias | Inspección de archivos staged y `pyproject.toml` | No se agregaron workflows/infraestructura ni dependencias; Python/jsonschema existentes |
+
+El reporte final de continuidad y publicación, incluyendo URL/estado del Draft PR, SHA final, identificadores de checkpoint/handoff y resultados `restore`, `context-audit` y `handoff show`, se conservará en el cuerpo del Draft PR tras la verificación posterior a push. No se afirmará CA-004-10 satisfecho antes de esa comprobación.
+
+## Trazabilidad global y pendientes
+
+Los estados globales se conservan sin ampliarlos por documentación o resultados sintéticos:
+
+- **AC-001:** selección diferenciada parcialmente validada con tres fixtures sintéticos; inicialización real queda pendiente de Sprint 007.
+- **AC-002:** recuperación entre conversaciones distintas de ChatGPT sigue pendiente.
+- **AC-003:** paridad empírica Codex/Claude sigue pendiente de Sprint 006.
+- **AC-004:** aceptado para el alcance Discovery y G0/G1/G2 de Sprint 003; no se extiende a gates futuros.
+- **AC-007:** estimación/auditoría local implementada para inputs declarados; entitlement real, enforcement de plataforma y cuentas externas no verificados.
+- **AC-008:** conservar la evidencia previa de continuidad; esta entrega no demuestra recuperación entre conversaciones ChatGPT.
+
+Bloqueos/pendientes: aceptación arquitectónica independiente del Draft PR; revalidación de snapshots volátiles antes de una decisión real; evidencia de entitlement y consumo de costos si se evaluara CI remoto; seguridad/licencia/compatibilidad no demostradas para varios componentes; pruebas entre conversaciones ChatGPT y paridad de agentes en sus fases asignadas. No se inicia Sprint 005.
+
+## Fuera de alcance / efectos
+
+No se modificó `main`, no se realizó merge ni se cerró Sprint 004. No se inició Sprint 005. No se crearon workflows, infraestructura, servicios, bases de datos, APIs, MCP, hooks ni dependencia nueva; no se publicaron paquetes; no se conectaron cuentas de proveedores; no se instaló ni ejecutó starter externo; no se invirtió gasto adicional.

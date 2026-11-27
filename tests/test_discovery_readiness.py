@@ -170,6 +170,46 @@ class DiscoveryReadinessTests(unittest.TestCase):
         self.assertEqual("INVALID", validate_manifest(root, derived)["status"])
         self.assertEqual("INVALID", validate_manifest(root, accepted_risk)["status"])
 
+    def test_starter_none_is_explicit_and_distinct_from_undecided(self):
+        undecided = fixture("examples/manifests/project.valid.json")
+        undecided["starter"] = {"status": "undecided"}
+        self.assertEqual("VALID", validate_manifest(ROOT, undecided)["status"])
+
+        incomplete_none = fixture("examples/manifests/project.valid.json")
+        incomplete_none["starter"] = {"status": "none", "approval_reference": "examples/manifests/approvals/starter-none.json"}
+        self.assertEqual("INVALID", validate_manifest(ROOT, incomplete_none)["status"])
+        undecided_with_component = fixture("examples/manifests/project.valid.json")
+        undecided_with_component["starter"] = {"status": "undecided", "id": "external-choice"}
+        self.assertEqual("INVALID", validate_manifest(ROOT, undecided_with_component)["status"])
+        wrong_action = fixture("examples/manifests/project.no-starter.json")
+        wrong_action["starter"]["approval_reference"] = "examples/manifests/approvals/starter.json"
+        self.assertEqual("INVALID", validate_manifest(ROOT, wrong_action)["status"])
+
+        invalid_none_decision = fixture("examples/discovery/brief.sufficient.json")
+        invalid_none_decision["decision_register"].append({"id": "starter-none-invalid", "subject_ref": "manifest.starter", "status": "none", "evidence_reference": "docs/operations/checkpoint.md"})
+        self.assertEqual("INVALID", analyze_discovery(invalid_none_decision)["status"])
+
+        explicit_none = validate_manifest(ROOT, fixture("examples/manifests/project.no-starter.json"), as_of="2026-11-26T00:00:00Z")
+        self.assertEqual("VALID", explicit_none["status"])
+        self.assertFalse(explicit_none["readiness_granted"])
+        self.assertEqual("not_verified", explicit_none["effective_permissions"])
+
+        profile = fixture("examples/readiness/profile.automation-implementation.json")
+        profile.update(activity="initialize", profile_id="automation-initialize-no-starter-v1")
+        manifest = fixture("examples/manifests/project.no-starter.json")
+        manifest["readiness_profile"] = profile["profile_id"]
+        discovery = fixture("examples/discovery/brief.sufficient.json")
+        discovery["decision_register"] = [
+            {"id": "deployment-choice", "subject_ref": "manifest.deployment", "status": "approved", "evidence_reference": "examples/manifests/approvals/deployment.json", "rationale": "Approved local target for this fixture."},
+            {"id": "starter-choice", "subject_ref": "manifest.starter", "status": "none", "evidence_reference": "examples/manifests/approvals/starter-none.json", "rationale": manifest["starter"]["none_reason"]},
+        ]
+        report = evaluate_readiness(ROOT, "G1", profile=profile, discovery=discovery, manifest=manifest, as_of="2026-11-26T00:00:00Z")
+        checks = {item["id"]: item for item in report["checks"]}
+        self.assertEqual("PASS", checks["G1-STARTER"]["status"])
+        self.assertIn("does not waive feature/security requirements", checks["G1-STARTER"]["reason"])
+        self.assertEqual("NEEDS_REVIEW", checks["G1-APPROVAL-DECLARATIONS"]["status"])
+        self.assertFalse(report["authorization_granted"])
+
     def test_all_named_invalid_manifest_fixtures_are_rejected(self):
         for path in sorted((ROOT / "examples/manifests").glob("project.invalid*.json")):
             with self.subTest(path=path.name):

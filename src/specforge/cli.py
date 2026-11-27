@@ -15,6 +15,8 @@ from specforge.context.common import ContextError, safe_repo_path
 from specforge.context.handoff import create_handoff
 from specforge.context.store import ContextStore, UnverifiedLegacyHandoffError, prepare_checkpoint
 from specforge.discovery import analyze_discovery
+from specforge.advisors import evaluate_advice
+from specforge.governance import audit_cicd, estimate_cicd, plan_ai
 from specforge.git.inspector import GitInspectionError, GitInspector
 from specforge.manifest import validate_manifest
 from specforge.readiness import _effective_controls, evaluate_readiness
@@ -32,7 +34,7 @@ def _add_json(parser: argparse.ArgumentParser) -> None:
 
 
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(prog="specforge", description="Local, read-only context recovery and explicit persistence")
+    parser = argparse.ArgumentParser(prog="specforge", description="Local context recovery, technical evaluation and explicit persistence")
     parser.add_argument("--version", action="version", version=f"specforge {__version__}")
     commands = parser.add_subparsers(dest="command", required=True)
 
@@ -85,6 +87,26 @@ def build_parser() -> argparse.ArgumentParser:
     readiness_evaluate.add_argument("--acceptance-catalog", help="project-relative JSON acceptance catalog with exact criterion IDs and evidence references")
     readiness_evaluate.add_argument("--as-of", help="RFC 3339 timestamp for approval expiry checks")
     _add_json(readiness_evaluate)
+
+    advise = commands.add_parser("advise", help="compare explicit technology candidates using the local versioned catalog")
+    advise_commands = advise.add_subparsers(dest="advise_command", required=True)
+    for domain in ("stack", "deployment", "starter", "architecture"):
+        sub = advise_commands.add_parser(domain, help=f"evaluate {domain} candidates")
+        sub.add_argument("--input", required=True, help="versioned evaluation JSON file")
+        _add_json(sub)
+
+    cicd = commands.add_parser("cicd", help="estimate local CI/CD consumption or audit a proposed plan")
+    cicd_commands = cicd.add_subparsers(dest="cicd_command", required=True)
+    for operation in ("estimate", "audit"):
+        sub = cicd_commands.add_parser(operation)
+        sub.add_argument("--input", required=True, help="CI/CD plan JSON file")
+        _add_json(sub)
+
+    ai = commands.add_parser("ai", help="plan bounded provider-neutral AI work")
+    ai_commands = ai.add_subparsers(dest="ai_command", required=True)
+    ai_plan = ai_commands.add_parser("plan")
+    ai_plan.add_argument("--input", required=True, help="AI resource plan JSON file")
+    _add_json(ai_plan)
     return parser
 
 
@@ -212,6 +234,22 @@ def main(argv: list[str] | None = None) -> int:
             report = evaluate_readiness(root, args.gate, profile=profile, discovery=discovery, manifest=manifest, evidence=evidence, acceptance_catalog=acceptance_catalog, acceptance_catalog_path=args.acceptance_catalog, as_of=args.as_of)
             _emit(report, json_mode)
             return _status_exit(report)
+        if args.command == "advise":
+            report = evaluate_advice(args.advise_command, _read_json_value(args.input))
+            _emit(report, json_mode)
+            status = report.get("status")
+            return EXIT_OK if status in {"RECOMMENDED", "NOT_APPLICABLE"} else EXIT_NEEDS_REVIEW if status == "NEEDS_REVIEW" else EXIT_BLOCKED if status == "BLOCKED" else EXIT_OPERATION_FAILED
+        if args.command == "cicd":
+            payload = _read_json_value(args.input)
+            report = estimate_cicd(payload) if args.cicd_command == "estimate" else audit_cicd(payload)
+            _emit(report, json_mode)
+            status = report.get("status")
+            return EXIT_OK if status == "ESTIMATED" else EXIT_NEEDS_REVIEW if status == "NEEDS_REVIEW" else EXIT_BLOCKED if status == "BLOCKED" else EXIT_OPERATION_FAILED
+        if args.command == "ai" and args.ai_command == "plan":
+            report = plan_ai(_read_json_value(args.input))
+            _emit(report, json_mode)
+            status = report.get("status")
+            return EXIT_OK if status == "PLANNED" else EXIT_NEEDS_REVIEW if status == "NEEDS_REVIEW" else EXIT_BLOCKED if status == "BLOCKED" else EXIT_OPERATION_FAILED
         if args.command == "handoff" and args.handoff_command == "create":
             seed = _read_json_input(args.input)
             handoff_record, path = create_handoff(seed, root)

@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://specforge.local/schemas/advisor-candidate-catalog-v1.schema.json",
+  "title": "SpecForge Advisor Candidate Catalog 1.0.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "catalog_id", "observed_on", "candidates", "evidence"],
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "catalog_id": {"type": "string", "minLength": 1},
+    "observed_on": {"type": "string", "format": "date"},
+    "candidates": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/candidate"}},
+    "evidence": {"type": "array", "items": {"$ref": "#/$defs/evidence"}}
+  },
+  "$defs": {
+    "evidence": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "claim", "value", "state", "source", "observed_on", "revision", "validity", "limitations", "confidence"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{0,79}$"},
+        "claim": {"type": "string", "minLength": 1, "pattern": "\\S"},
+        "value": {},
+        "state": {"enum": ["verified", "reported", "estimated", "synthetic", "unknown"]},
+        "source": {"type": ["string", "null"]},
+        "observed_on": {"type": ["string", "null"], "format": "date"},
+        "revision": {"type": ["string", "null"]},
+        "validity": {"enum": ["snapshot_only", "scope_snapshot", "policy_snapshot", "revalidate_before_use", "unknown", "not_applicable"]},
+        "limitations": {"type": "array", "items": {"type": "string", "minLength": 1}},
+        "confidence": {"type": ["number", "null"], "minimum": 0, "maximum": 1}
+      }
+    },
+    "feature": {
+      "type": "object", "additionalProperties": false,
+      "required": ["status", "evidence_ids"],
+      "properties": {
+        "status": {"enum": ["available", "partial", "missing", "unknown"]},
+        "evidence_ids": {"type": "array", "uniqueItems": true, "items": {"type": "string"}}
+      }
+    },
+    "candidate": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "kind", "label", "repository", "revision", "release_version", "attributes", "features", "evidence_ids"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{0,79}$"},
+        "kind": {"enum": ["stack", "deployment", "starter"]},
+        "label": {"type": "string", "minLength": 1, "pattern": "\\S"},
+        "repository": {"type": ["string", "null"]},
+        "revision": {"type": ["string", "null"]},
+        "release_version": {"type": ["string", "null"]},
+        "attributes": {"type": "object"},
+        "features": {"type": "object", "additionalProperties": {"$ref": "#/$defs/feature"}},
+        "evidence_ids": {"type": "array", "uniqueItems": true, "items": {"type": "string"}}
+      }
+    }
+  }
+}

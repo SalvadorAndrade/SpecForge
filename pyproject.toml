@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "specforge"
 version = "0.0.1.dev0"
-description = "Local-first context persistence engine for SpecForge"
+description = "Local-first, deterministic project context and technical evaluation engine for SpecForge"
 requires-python = ">=3.12"
 dependencies = [
   "jsonschema==4.26.0",
@@ -18,7 +18,7 @@ specforge = "specforge.cli:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-specforge = ["schemas/*.json"]
+specforge = ["schemas/*.json", "catalogs/*.json"]
 
 [tool.setuptools.data-files]
 "share/specforge/schemas" = ["schemas/project-manifest.schema.json"]

@@ -26,10 +26,10 @@ Assessment date: 2026-11-27. This is a scoped, manually recorded readiness asses
 
 ## Restriction and evidence handling
 
-No feature code is implemented yet. Prior records such as the Sprint 003 83-test result are historical evidence, not a claim that those tests were rerun during this assessment. Official product/license/pricing research is not repeated from prior sprints unless the existing repository has a dated, applicable source; new claims must be verified against official sources and dated or marked `UNKNOWN`. No fixtures use real Numera MX or subscriber data. Recommendations, approval, readiness, authorization and execution remain distinct.
+This is the manual readiness record made before implementation and is not retroactively an implementation or acceptance result. Subsequent local work is recorded in the Sprint 004 plan and delivery evidence. Prior records such as the Sprint 003 83-test result are historical evidence, not a claim that those tests were rerun during this assessment. Official product/license/pricing research is not repeated from prior sprints unless the existing repository has a dated, applicable source; new claims must be verified against official sources and dated or marked `UNKNOWN`. No fixtures use real Numera MX or subscriber data. Recommendations, approval, readiness, authorization and execution remain distinct.
 
 ## Stop conditions
 
 Stop before implementation if the scope requires added spend/dependency/remote execution, a critical baseline or permission is contradicted, or global readiness is represented as unblocked. Stop before publication if GitHub rejects the authorized branch/PR operation; do not change account, branch or destination. Never merge, close Sprint 004 or begin Sprint 005.
 
-Next action after this planning/readiness milestone is committed: begin S004-01 and preserve the resulting catalog provenance and validation evidence.
+The readiness decision above remains a historical pre-implementation gate. The authorized local implementation and its validation evidence are now complete; publication and final Context Engine persistence are recorded in [the delivery report](sprint-004-delivery-evidence.md). The next activity is independent architectural review of the Draft PR. This readiness record does not certify implementation or independent acceptance.

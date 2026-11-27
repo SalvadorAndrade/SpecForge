@@ -2,7 +2,7 @@
 
 AI-native, spec-driven software engineering framework for reusable project initialization with Claude Code and Codex.
 
-**Status:** private, pre-alpha. Sprint 002 is closed after the authorized squash merge of PR #3 and successful post-merge context recovery on `main`. Sprint 003 Discovery and G0/G1/G2 Readiness is closed after the authorized squash merge of PR #4 (`287f31a50fa88c4528dbc979af2bfb292fa062e1`) and successful post-merge continuity verification. Sprint 004 is authorized and active on `feature/sprint-004-advisors-cost-governance`; its manual scoped readiness and weighted plan are recorded, with implementation and independent acceptance pending. Global implementation readiness remains blocked. Sprint 005 has not started.
+**Status:** private, pre-alpha. Sprint 002 is closed after the authorized squash merge of PR #3 and successful post-merge context recovery on `main`. Sprint 003 Discovery and G0/G1/G2 Readiness is closed after the authorized squash merge of PR #4 (`287f31a50fa88c4528dbc979af2bfb292fa062e1`) and successful post-merge continuity verification. Sprint 004 is authorized and active on `feature/sprint-004-advisors-cost-governance`; its manual scoped readiness and weighted plan are recorded, and local implementation and validation are complete pending independent architectural acceptance. Global implementation readiness remains blocked. Sprint 005 has not started.
 
 ## Purpose and audience
 For solo developers, founders, architects and small teams who want repeatable, cost-aware development without rebuilding authentication, deployment, documentation or agent workflows for every product. Supports SaaS, internal systems, websites, APIs, mobile apps and libraries; no mandatory language or cloud provider.
@@ -36,6 +36,22 @@ specforge context-audit --json
 
 Checkpoint and handoff writes are explicit local operations. Reads do not mutate Git. See the [command and contract reference](docs/operations/context-engine.md).
 
+## Local advisors (Sprint 004)
+
+The authorized Sprint 004 branch adds local, deterministic evaluation commands. Inputs use versioned JSON contracts and fixed local catalogs. Recommendations require separate approval and readiness; unknown account costs or component metadata remain unknown. These commands do not provision or connect services, install starters, activate workflows, grant permissions or run remote work.
+
+```sh
+specforge advise stack --input evaluation.json --json
+specforge advise deployment --input evaluation.json --json
+specforge advise starter --input evaluation.json --json
+specforge advise architecture --input evaluation.json --json
+specforge cicd estimate --input cicd-plan.json --json
+specforge cicd audit --input cicd-plan.json --json
+specforge ai plan --input ai-task.json --json
+```
+
+See [advisor and cost governance contracts](docs/architecture/advisors-and-cost-governance.md) and the [Sprint 004 fixtures](tests/fixtures/sprint-004/).
+
 ## Planned framework commands (not implemented)
 | Command | Purpose |
 |---|---|
@@ -61,10 +77,10 @@ Checkpoint and handoff writes are explicit local operations. Reads do not mutate
 | /drift-audit | Compare specs, code and evidence |
 | /release | Prepare controlled release |
 
-The remaining framework command syntax and adapter capabilities remain documentary candidates; empirical compatibility validation is scheduled for Sprint 006. The context CLI is not an agent adapter and does not launch another agent.
+The slash-prefixed framework commands above remain documentary candidates. The Sprint 004 local CLI equivalents listed earlier are implemented on the authorized feature branch. Empirical cross-agent adapter compatibility is scheduled for Sprint 006. The context/advisor CLI is not an agent adapter and does not launch another agent.
 
 ## Design principles
 Git is authoritative; session memory is replaceable. No coding before applicable gates pass. Progress is weighted and evidence-based. Agent roles are configurable. CI/CD complexity and cost must match risk and maturity. Reuse before build. Local-first capability; remote memory and vector search are optional. No secrets in Git. No paid services or production changes without approval.
 
 ## Roadmap and continuity
-See [official roadmap](docs/planning/roadmap.md), [approved decisions](docs/architecture/adr/0001-approved-baseline.md), [Sprint 002 plan](docs/planning/sprints/sprint-002.md), [Sprint 003 plan](docs/planning/sprints/sprint-003.md), [Sprint 003 closure evidence](docs/operations/sprint-003-delivery-evidence.md), the [Sprint 004 plan](docs/planning/sprints/sprint-004.md) and [scoped readiness](docs/operations/readiness-sprint-004.md), the [Discovery and Readiness contract](docs/architecture/discovery-readiness.md), its [local CLI guide](docs/operations/discovery-readiness.md), and the generated [checkpoint](docs/operations/checkpoint.md). Sprint 002 closed with 95% weighted architectural acceptance and its post-merge continuity condition satisfied. For Sprint 003, 95% is the architect-reported pre-merge weighted acceptance of CA-003-01..09; the remaining CA-003-10 continuity condition was subsequently verified, completing the sprint's defined criteria. Public distribution is not authorized.
+See [official roadmap](docs/planning/roadmap.md), [approved decisions](docs/architecture/adr/0001-approved-baseline.md), [Sprint 002 plan](docs/planning/sprints/sprint-002.md), [Sprint 003 plan](docs/planning/sprints/sprint-003.md), [Sprint 003 closure evidence](docs/operations/sprint-003-delivery-evidence.md), the [Sprint 004 plan](docs/planning/sprints/sprint-004.md), [scoped readiness](docs/operations/readiness-sprint-004.md) and [delivery evidence](docs/operations/sprint-004-delivery-evidence.md), the [Discovery and Readiness contract](docs/architecture/discovery-readiness.md), its [local CLI guide](docs/operations/discovery-readiness.md), and the generated [checkpoint](docs/operations/checkpoint.md). Sprint 002 closed with 95% weighted architectural acceptance and its post-merge continuity condition satisfied. For Sprint 003, 95% is the architect-reported pre-merge weighted acceptance of CA-003-01..09; the remaining CA-003-10 continuity condition was subsequently verified, completing the sprint's defined criteria. Public distribution is not authorized.

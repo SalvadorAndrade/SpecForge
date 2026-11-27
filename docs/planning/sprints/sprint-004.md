@@ -1,6 +1,6 @@
 # Sprint 004 — Stack, Deployment, Starters & Cost Governance
 
-Status: `ACTIVE — IMPLEMENTATION NOT STARTED`. The Product Owner approved the architecture and implementation scope on 2026-11-27. The manual sprint-specific readiness assessment is recorded in [readiness-sprint-004.md](../../operations/readiness-sprint-004.md). Global `framework.yaml` implementation readiness remains `blocked`; this sprint-level assessment does not change it. Independent architectural acceptance is pending.
+Status: `ACTIVE — IMPLEMENTATION COMPLETE; INDEPENDENT ACCEPTANCE PENDING`. The Product Owner approved the architecture and implementation scope on 2026-11-27. Local implementation and validation evidence are recorded in [the Sprint 004 delivery report](../../operations/sprint-004-delivery-evidence.md); the final checkpoint and handoff are recorded after publication. The manual sprint-specific readiness assessment is in [readiness-sprint-004.md](../../operations/readiness-sprint-004.md). Global `framework.yaml` implementation readiness remains `blocked`; this sprint-level assessment does not change it. Independent architectural acceptance is pending.
 
 ## Goal and authorized scope
 
@@ -83,4 +83,4 @@ Use local `unittest`, `compileall`, existing Draft 2020-12 validator, CLI subpro
 
 ## State and acceptance
 
-Current state: Product Owner-authorized and manually ready for scoped Sprint 004 implementation; global `readiness.implementation` remains blocked. Implementation, validation and independent architectural acceptance are separate measures. Do not self-accept criteria requiring independent review. This plan does not close the sprint, merge a PR, unblock framework readiness or initiate Sprint 005.
+Current state: Product Owner-authorized; manual scoped readiness passed; local implementation and validation evidence complete; independent architectural acceptance pending. Global `readiness.implementation` remains `blocked`. Implementation, validation and independent architectural acceptance are separate measures. Do not self-accept criteria requiring independent review. This plan does not close the sprint, merge a PR, unblock framework readiness or initiate Sprint 005.
