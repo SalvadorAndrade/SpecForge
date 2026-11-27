@@ -4,58 +4,58 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 
 ## Identity and Git
 
-- Checkpoint: `chk-c9eaac2f5ddd` (schema 1.0).
-- Created (UTC): `2026-11-26T23:50:25Z`.
+- Checkpoint: `chk-6847c3fbc85c` (schema 1.0).
+- Created (UTC): `2026-11-27T01:55:52Z`.
 - Project: `specforge`; repository: `https://github.com/SalvadorAndrade/SpecForge.git`.
-- Branch: `feature/sprint-002-context-engine`; context commit: `63c3ea671fed5568b498060f4a1b9f3308750b56`.
+- Branch: `main`; context commit: `5d2100105e3fff935790dcfd3863bad411372e87`.
 - Working tree at capture: `clean`.
 - Commit containing this checkpoint is derived from Git after the artifact is committed; it is not embedded here.
 - Persistence: `local`; local revision `1`.
 
 ## Session and goal
 
-- Session: `codex-sprint-002-remediation`; role: `implementer`.
-- Sprint/task: `S002` / `S002-08`.
-- Objective: Resolver H-01 a H-06 de la revisión arquitectónica independiente del PR #3 y preparar la evidencia para nueva revisión.
+- Session: `sprint-002-final-closure`; role: `implementer`.
+- Sprint/task: `S002` / `S002-10`.
+- Objective: Close Sprint 002 after authorized squash merge and verify recovery from main.
 
 ## Authorized scope and references
 
-- Resolver exclusivamente H-01 a H-06 del Sprint 002 en la rama feature/sprint-002-context-engine.
-- Actualizar contratos, documentación, pruebas, checkpoint, handoff y el PR #3 existente manteniéndolo en Draft.
-- No hacer merge, no cerrar Sprint 002 y no iniciar Sprint 003.
-- Decisions: DC-011, DC-013, DC-014.
+- Complete post-merge continuity validation for Sprint 002 on main.
+- Record the authorized PR #3 squash merge and final closure evidence.
+- Create a final checkpoint and, if appropriate, an agent-neutral handoff on main.
+- Decisions: DC-001, DC-002, DC-003, DC-004, DC-005, DC-006, DC-007, DC-008, DC-009, DC-010, DC-011, DC-012, DC-013, DC-014.
 - Acceptance: AC-003, AC-008, AC-009.
 
 ## Evidence
 
-- [passed/test] La suite local completa pasó: 54 pruebas, 0 fallidas y 0 omitidas; se conservaron las 45 previas y se añadieron nueve regresiones. (`docs/operations/sprint-002-delivery-evidence.md`)
-- [passed/command] Python 3.12.13 y compileall pasaron; validación Draft 2020-12 y fixtures válidos e inválidos pasaron con jsonschema 4.26.0. (`tests/test_context_schemas.py`)
-- [passed/test] Se verificaron handoffs históricos/expirados, alcance doble, expiración por operación, digest de contenido, selección histórica, cambios locales y fallos parciales con recuperación. (`tests/test_context_engine.py`)
-- [passed/artifact] El commit de implementación y documentación fue publicado en la rama autorizada; PR #3 sigue abierto y en Draft. (`docs/operations/sprint-002-delivery-evidence.md`)
+- [passed/artifact] PR #3 was squash-merged with Product Owner authorization at 5d2100105e3fff935790dcfd3863bad411372e87; main is synchronized. (`docs/operations/sprint-002-delivery-evidence.md`)
+- [passed/test] Post-merge unittest suite: 54 passed, 0 failed, 0 skipped. (`tests`)
+- [passed/test] Disposable synthetic squash scenario reproduced expected STALE ancestry for the prior feature checkpoint and READY restore/audit for a new main checkpoint; historic artifacts remained byte-identical. (`docs/operations/sprint-002-delivery-evidence.md`)
+- [passed/artifact] The pre-merge checkpoint artifact and handoff retain their recorded SHA-256 values after squash merge. (`.specforge/context/checkpoints/chk-c9eaac2f5ddd.json`)
 
 ## Changes and unpersisted information
 
-- `src/specforge/context/audit.py` — Se separaron contexto actual/histórico, integridad del puntero y estados de persistencia incompleta.
-- `src/specforge/context/store.py` — Se añadieron validaciones de alcance/expiración, integridad v1.1 y journal de escritura.
-- `src/specforge/schemas/context-handoff-v1.1.schema.json` — Se versionó el contrato con digest SHA-256 del contenido canónico.
-- `tests/test_context_engine.py` — Se añadieron nueve pruebas de regresión para H-01 a H-06.
-- `docs/operations/sprint-002-delivery-evidence.md` — Se documentó evidencia local de remediación y aceptación independiente pendiente.
+- No change summary recorded.
+- Not persisted: Recovery from a distinct ChatGPT conversation through GitHub has not been tested.
+- Not persisted: Empirical Codex and Claude Code parity has not been tested.
 
 ## Blockers and pending work
 
 - No active implementation blockers recorded.
-- Revisión arquitectónica independiente de H-01 a H-06 en el PR #3 actualizado. (owner: architect; phase: review)
-- Aceptación y cierre del Sprint 002 por el Product Owner, en una autorización posterior. (owner: product_owner; phase: acceptance)
+- Record effective closure after post-merge restore, context-audit and final checkpoint verification. (owner: implementer; phase: closure)
+- Authorize Sprint 003 planning separately before any Sprint 003 work begins. (owner: product_owner; phase: planning)
+- Cross-conversation ChatGPT recovery and Codex/Claude empirical parity remain independent future validations. (owner: architect; phase: future-validation)
 
 ## Constraints
 
-- PR #3 permanece en Draft; no hacer merge.
-- No cerrar Sprint 002 ni iniciar Sprint 003.
-- Sin costos adicionales, servicios externos, infraestructura, workflows ni publicación pública.
+- Do not start Sprint 003.
+- Keep global framework.yaml readiness implementation blocked.
+- No merge beyond the authorized PR #3 squash merge.
+- No additional spend, services, workflows, infrastructure, MCP or public distribution.
 
 ## Next action
 
-Revisar de forma independiente la remediación H-01 a H-06 en el PR #3 Draft. Mantener el sprint abierto y esperar la decisión del arquitecto y del Product Owner; no hacer merge ni iniciar Sprint 003.
+Finish post-merge continuity checks and record Sprint 002 closure; leave Sprint 003 unstarted pending separate planning authorization.
 
 ## Integrity and recovery
 
