@@ -54,7 +54,7 @@ Los estados describen evidencia preparada para el revisor. El implementador no a
 | CA-004-07 | Plan de IA neutral; UNKNOWN no se interpreta como cuota disponible y no autoriza gasto/ejecución | Evidencia preparada; arquitecto pendiente |
 | CA-004-08 | Contratos Manifest/Readiness extendidos mínimamente; no se muta manifiesto ni se evaden controles mínimos | Evidencia preparada; arquitecto pendiente |
 | CA-004-09 | `unittest discover -s tests`: 112 aprobadas, 0 fallidas; incluye la línea previa de 83 pruebas | Ejecutado; pendiente revisión arquitectónica |
-| CA-004-10 | Comandos CLI, documentación, enlaces y pruebas; restore/audit/handoff se verifican después de publicar y persistir checkpoint/handoff | Evidencia funcional lista; el resultado de continuidad y la identidad de los artefactos vigentes se registrarán en el cuerpo del PR |
+| CA-004-10 | CLI, documentación, enlaces y pruebas; checkpoint/handoff y recuperación posteriores a publicación | Continuidad verificada en el cuerpo del PR; una instalación limpia en otro entorno no se revalidó |
 
 ## Arquitectura implementada
 
@@ -90,7 +90,7 @@ Los puntajes y evidencias de A/B/C son datos de fixture, no benchmarks ni invest
 
 ## Validación ejecutada
 
-Entorno local ya existente: Python `3.12.13`, `jsonschema==4.26.0`; no se instaló ni añadió ninguna dependencia.
+Entorno local ya existente: Python `3.12.13`, `jsonschema==4.26.0`; no se instaló ni añadió ninguna dependencia. El entry point existente `specforge` y `python -m specforge` funcionan en este entorno. No se ejecutó una reinstalación limpia: el entorno no tiene `pip` ni el paquete `wheel`, y no se autorizó instalar herramientas o dependencias para fabricar esa evidencia. `pyproject.toml` declara el src layout, entry point y los catálogos como package data; la reproducibilidad de instalación en un entorno nuevo queda pendiente de validación.
 
 | Validación | Comando/alcance | Resultado |
 |---|---|---|
