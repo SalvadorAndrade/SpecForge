@@ -17,7 +17,7 @@ from specforge.context.store import ContextStore, UnverifiedLegacyHandoffError, 
 from specforge.discovery import analyze_discovery
 from specforge.git.inspector import GitInspectionError, GitInspector
 from specforge.manifest import validate_manifest
-from specforge.readiness import evaluate_readiness
+from specforge.readiness import _effective_controls, evaluate_readiness
 
 
 EXIT_OK = 0
@@ -183,12 +183,16 @@ def main(argv: list[str] | None = None) -> int:
                 if profile_errors:
                     report = {"status": "INVALID", "errors": profile_errors, "missing": [], "questions": [], "contradictions": []}
                 else:
-                    required = profile.get("required_discovery_fields")
-                    report = analyze_discovery(brief, required)
+                    controls = _effective_controls(profile)
+                    report = analyze_discovery(
+                        brief,
+                        controls["required_discovery_fields"],
+                        non_waivable_fields=controls["non_waivable_discovery_fields"],
+                    )
             else:
                 report = analyze_discovery(brief, required)
             _emit(report, json_mode)
-            return 0 if report["status"] == "COMPLETE" else (EXIT_NEEDS_REVIEW if report["status"] == "NEEDS_INPUT" else EXIT_OPERATION_FAILED)
+            return 0 if report["status"] == "COMPLETE" else (EXIT_NEEDS_REVIEW if report["status"] in {"NEEDS_INPUT", "NEEDS_REVIEW"} else EXIT_OPERATION_FAILED)
         if args.command == "manifest" and args.manifest_command == "validate":
             manifest = _read_json_input(args.input)
             report = validate_manifest(root, manifest, as_of=args.as_of)

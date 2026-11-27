@@ -87,6 +87,65 @@ class DiscoveryReadinessTests(unittest.TestCase):
         result = analyze_discovery(brief, ["scope.mvp"])
         self.assertEqual("NEEDS_INPUT", result["status"])
 
+    def test_implementation_minimum_fields_cannot_be_waived_by_not_applicable_reference(self):
+        profile = fixture("examples/readiness/profile.automation-implementation.json")
+        brief = fixture("examples/discovery/brief.sufficient.json")
+        for field in ("requirements.functional", "constraints", "success_criteria"):
+            section, key = field.split(".") if "." in field else ("", field)
+            if section:
+                brief[section].pop(key)
+            else:
+                brief.pop(key)
+            brief["decision_register"].append({
+                "id": "na-" + field.replace(".", "-"),
+                "subject_ref": "discovery." + field,
+                "status": "not_applicable",
+                "evidence_reference": "docs/operations/checkpoint.md",
+                "rationale": "Negative test: existing evidence reference is not authority to waive an activity minimum.",
+            })
+        result = evaluate_readiness(ROOT, "G0", profile=profile, discovery=brief)
+        self.assertEqual("BLOCKED", result["status"])
+        self.assertTrue({"requirements.functional", "constraints", "success_criteria"}.issubset(set(result["discovery"]["missing"])))
+        self.assertEqual(3, len([item for item in result["discovery"]["exceptions_requiring_review"] if item["classification"] == "non_waivable"]))
+        self.assertTrue(all(item["status"] == "FAIL" for item in result["checks"] if item["id"].startswith("G0-NOT-APPLICABLE-")))
+        with tempfile.TemporaryDirectory() as temporary:
+            brief_path = Path(temporary) / "brief.json"
+            brief_path.write_text(json.dumps(brief), encoding="utf-8")
+            cli = self.run_cli("discover", "--input", str(brief_path), "--profile", "examples/readiness/profile.automation-implementation.json", "--json")
+        self.assertEqual(3, cli.returncode)
+        self.assertIn("requirements.functional", json.loads(cli.stdout)["missing"])
+
+        # Removing all criterion IDs from an implementation profile also cannot
+        # turn off the activity-level acceptance prerequisite.
+        profile["required_acceptance_refs"] = []
+        no_criteria = evaluate_readiness(ROOT, "G2", profile=profile, discovery=fixture("examples/discovery/brief.sufficient.json"))
+        acceptance = next(item for item in no_criteria["checks"] if item["id"] == "G2-ACCEPTANCE-CRITERIA")
+        self.assertEqual("FAIL", acceptance["status"])
+
+    def test_not_applicable_profile_addition_requires_independent_review(self):
+        profile = fixture("examples/readiness/profile.automation-local-read.json")
+        brief = fixture("examples/discovery/brief.sufficient.json")
+        brief["project"].pop("problem")
+        brief["decision_register"].append({
+            "id": "na-project-problem",
+            "subject_ref": "discovery.project.problem",
+            "status": "not_applicable",
+            "evidence_reference": "docs/operations/checkpoint.md",
+            "rationale": "Synthetic conditional exception for regression coverage.",
+        })
+        result = evaluate_readiness(ROOT, "G0", profile=profile, discovery=brief)
+        self.assertEqual("NEEDS_REVIEW", result["status"])
+        exception = result["discovery"]["exceptions_requiring_review"][0]
+        self.assertEqual("conditional", exception["classification"])
+        self.assertEqual("NEEDS_REVIEW", exception["status"])
+        self.assertTrue(any(item["id"].startswith("G0-NOT-APPLICABLE-PROJECT-PROBLEM") and item["status"] == "NEEDS_REVIEW" for item in result["checks"]))
+        with tempfile.TemporaryDirectory() as temporary:
+            brief_path = Path(temporary) / "brief.json"
+            brief_path.write_text(json.dumps(brief), encoding="utf-8")
+            cli = self.run_cli("discover", "--input", str(brief_path), "--profile", "examples/readiness/profile.automation-local-read.json", "--json")
+        self.assertEqual(3, cli.returncode)
+        self.assertEqual("NEEDS_REVIEW", json.loads(cli.stdout)["status"])
+
     def test_manifest_structural_and_semantic_cases(self):
         root = ROOT
         valid = validate_manifest(root, fixture("examples/manifests/project.valid.json"))
@@ -255,6 +314,44 @@ class DiscoveryReadinessTests(unittest.TestCase):
             context_check = next(item for item in result["checks"] if item["id"] == "G2-CURRENT-CONTEXT")
             self.assertEqual("PASS", context_check["status"])
             self.assertEqual("READY", result["status"])
+            context_observation = result["evaluation_identity"]["evidence_observations"]["context"]
+            self.assertEqual("READY", context_observation["status"])
+            self.assertTrue(context_observation["checkpoint_id"])
+            self.assertTrue(context_observation["references"])
+            self.assertTrue(all(item["validation_status"] == "MATCH" and item["observed_sha256"] for item in context_observation["references"]))
+
+    def test_evidence_observation_changes_effective_identity_without_declared_input_changes(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = init_repo(Path(temporary) / "independent-observation")
+            for relative in ("docs/product/vision.md", "docs/architecture/overview.md", "docs/architecture/project-manifest.md", "docs/specifications/acceptance.md"):
+                target = root / relative
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_text("Independent synthetic project documentation.\n", encoding="utf-8")
+            evidence_path = root / "evidence/observed.md"
+            evidence_path.parent.mkdir(parents=True)
+            evidence_path.write_text("First observed evidence.\n", encoding="utf-8")
+            commit_all(root, "test: prepare evidence observation repository")
+
+            profile = fixture("examples/readiness/profile.automation-local-read.json")
+            profile["profile_id"] = "independent-observation-profile"
+            discovery = fixture("examples/discovery/brief.sufficient.json")
+            manifest = fixture("examples/manifests/project.valid.json")
+            manifest["readiness_profile"] = profile["profile_id"]
+            declared = {"path": "evidence/observed.md", "purpose": "synthetic evidence", "sha256": hashlib.sha256(evidence_path.read_bytes()).hexdigest()}
+            first = evaluate_readiness(root, "G2", profile=profile, discovery=discovery, manifest=manifest, evidence=[declared], as_of="2026-11-26T00:00:00Z")
+            self.assertEqual("READY", first["status"])
+
+            evidence_path.write_text("Changed observed evidence.\n", encoding="utf-8")
+            second = evaluate_readiness(root, "G2", profile=profile, discovery=discovery, manifest=manifest, evidence=[declared], as_of="2026-11-26T00:00:00Z")
+            first_identity = first["evaluation_identity"]
+            second_identity = second["evaluation_identity"]
+            first_observed = first_identity["evidence_observations"]["declared_references"]["references"][0]
+            second_observed = second_identity["evidence_observations"]["declared_references"]["references"][0]
+            self.assertEqual(first_identity["declared_input_fingerprint"], second_identity["declared_input_fingerprint"])
+            self.assertNotEqual(first_observed["observed_sha256"], second_observed["observed_sha256"])
+            self.assertNotEqual(first_identity["effective_evaluation_id"], second_identity["effective_evaluation_id"])
+            self.assertNotEqual("READY", second["status"])
+            self.assertIn(second_observed["validation_status"], {"NEEDS_REVIEW", "STALE", "BLOCKED"})
 
     def test_acceptance_catalog_resolves_exact_ids_in_an_independent_project(self):
         with tempfile.TemporaryDirectory() as temporary:
@@ -307,6 +404,12 @@ class DiscoveryReadinessTests(unittest.TestCase):
             self.assertEqual("PASS", acceptance_check["status"])
             self.assertEqual("independent-project", result["evaluation_identity"]["project_id"])
             self.assertEqual(identity, result["evaluation_identity"]["repository_identity"])
+            observed_acceptance = result["evaluation_identity"]["evidence_observations"]["acceptance_criteria"]
+            self.assertEqual("READY", observed_acceptance["status"])
+            acceptance_evidence = observed_acceptance["criteria"][0]["evidence"][0]
+            self.assertEqual(digest, acceptance_evidence["declared_sha256"])
+            self.assertEqual(digest, acceptance_evidence["observed_sha256"])
+            self.assertEqual("READY", acceptance_evidence["validation_status"])
             self.assertFalse((root / "docs/planning/sprints/sprint-003.md").exists())
 
             catalog["criteria"][0]["applicability"] = "not_applicable"

@@ -29,7 +29,11 @@ QUESTION_TEXT = {
 }
 
 
-def _decision_marks_not_applicable(brief: dict[str, Any], field: str) -> bool:
+def _decision_marks_not_applicable(
+    brief: dict[str, Any], field: str, *, non_waivable_fields: set[str] | None = None,
+) -> bool:
+    if field in (non_waivable_fields or set()):
+        return False
     refs = {f"discovery.{field}", field}
     for decision in brief.get("decision_register", []):
         if decision.get("subject_ref") in refs and decision.get("status") == "not_applicable" and decision.get("evidence_reference"):
@@ -46,19 +50,51 @@ def _field_is_recorded(brief: dict[str, Any], field: str) -> bool:
     return False
 
 
-def analyze_discovery(brief: Any, required_fields: list[str] | None = None) -> dict[str, Any]:
+def analyze_discovery(
+    brief: Any,
+    required_fields: list[str] | None = None,
+    *,
+    non_waivable_fields: list[str] | None = None,
+) -> dict[str, Any]:
     errors = validate(packaged_schema(DISCOVERY_SCHEMA), brief)
     if errors:
         return {"status": "INVALID", "errors": errors, "missing": [], "questions": [], "contradictions": []}
     assert isinstance(brief, dict)
     required = required_fields or DEFAULT_REQUIRED_FIELDS
-    missing = [field for field in required if not _field_is_recorded(brief, field) and not _decision_marks_not_applicable(brief, field)]
+    non_waivable = set(non_waivable_fields or [])
+    missing: list[str] = []
+    exceptions_requiring_review: list[dict[str, str]] = []
+    for field in required:
+        if _field_is_recorded(brief, field):
+            continue
+        decisions = [
+            item for item in brief.get("decision_register", [])
+            if item["subject_ref"] in {f"discovery.{field}", field}
+            and item["status"] == "not_applicable"
+        ]
+        if not decisions:
+            missing.append(field)
+            continue
+        for decision in decisions:
+            classification = "non_waivable" if field in non_waivable else "conditional"
+            exceptions_requiring_review.append({
+                "field": field,
+                "classification": classification,
+                "decision_id": decision["id"],
+                "evidence_reference": decision.get("evidence_reference", ""),
+                "rationale": decision.get("rationale", ""),
+                "status": "REJECTED" if field in non_waivable else "NEEDS_REVIEW",
+            })
+        if not _decision_marks_not_applicable(brief, field, non_waivable_fields=non_waivable):
+            # A resolvable reference is evidence to review, not authority to
+            # remove a field that the requested activity requires.
+            missing.append(field)
     questions = []
     for field in missing:
         existing = next((item for item in brief.get("open_questions", []) if item["field"] == field), None)
         questions.append({
             "field": field,
-            "question": existing["question"] if existing else QUESTION_TEXT.get(field, f"Provide {field} or record why it is not applicable."),
+            "question": existing["question"] if existing else QUESTION_TEXT.get(field, f"Provide {field}; this field is required for the requested activity."),
             "blocking": True,
             "source": "recorded_open_question" if existing else "deterministic_missing_field",
         })
@@ -72,13 +108,14 @@ def analyze_discovery(brief: Any, required_fields: list[str] | None = None) -> d
     for subject, states in sorted(by_subject.items()):
         if len(states) > 1:
             contradictions.append({"id": "decision-conflict", "description": f"Conflicting decision states for {subject}", "status": "open"})
-    status = "NEEDS_INPUT" if missing or contradictions or any(item["blocking"] for item in questions) else "COMPLETE"
+    status = "NEEDS_INPUT" if missing or contradictions or any(item["blocking"] for item in questions) else ("NEEDS_REVIEW" if exceptions_requiring_review else "COMPLETE")
     return {
         "status": status,
         "errors": [],
         "missing": missing,
         "questions": questions,
         "contradictions": contradictions,
+        "exceptions_requiring_review": exceptions_requiring_review,
         "decision_states": {item["subject_ref"]: item["status"] for item in brief.get("decision_register", [])},
         "readiness_granted": False,
     }

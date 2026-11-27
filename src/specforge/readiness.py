@@ -42,13 +42,13 @@ _ACTIVITY_MINIMUMS: dict[str, dict[str, Any]] = {
         "require_acceptance": False,
     },
     "implementation": {
-        "required_discovery_fields": ["project.id", "project.objective", "project.type", "project.risk_classification", "scope.mvp", "scope.exclusions", "success_criteria"],
+        "required_discovery_fields": ["project.id", "project.objective", "project.type", "project.risk_classification", "requirements.functional", "scope.mvp", "scope.exclusions", "constraints", "success_criteria"],
         "require_context": True, "require_evidence": True, "require_stack": True,
         "require_deployment": False, "require_starter": False, "require_authorization": True,
         "require_acceptance": True,
     },
     "initialize": {
-        "required_discovery_fields": ["project.id", "project.name", "project.objective", "project.type", "project.risk_classification", "scope.mvp", "scope.exclusions", "success_criteria"],
+        "required_discovery_fields": ["project.id", "project.name", "project.objective", "project.type", "project.risk_classification", "requirements.functional", "scope.mvp", "scope.exclusions", "constraints", "success_criteria"],
         "require_context": True, "require_evidence": True, "require_stack": True,
         "require_deployment": False, "require_starter": True, "require_authorization": True,
         "require_acceptance": True,
@@ -127,6 +127,8 @@ def _effective_controls(profile: dict[str, Any]) -> dict[str, Any]:
     minimum = _ACTIVITY_MINIMUMS[activity]
     risk_floor = profile["risk_classification"] in {"high", "critical"} and activity != "discovery"
     required_fields = list(dict.fromkeys([*minimum["required_discovery_fields"], *profile["required_discovery_fields"]]))
+    non_waivable_fields = list(minimum["required_discovery_fields"])
+    conditional_discovery_fields = [field for field in required_fields if field not in non_waivable_fields]
     require_context = bool(minimum["require_context"] or profile["require_context"] or risk_floor)
     require_evidence = bool(minimum["require_evidence"] or profile["require_evidence"] or risk_floor)
     require_stack = bool(minimum["require_stack"] or (profile["require_stack"] and activity not in {"discovery", "local_read"}))
@@ -137,6 +139,7 @@ def _effective_controls(profile: dict[str, Any]) -> dict[str, Any]:
     required_acceptance = bool(minimum["require_acceptance"] or risk_floor or profile.get("required_acceptance_refs"))
     minimum_report = {
         "required_discovery_fields": minimum["required_discovery_fields"],
+        "non_waivable_discovery_fields": non_waivable_fields,
         "require_context": bool(minimum["require_context"] or risk_floor),
         "require_evidence": bool(minimum["require_evidence"] or risk_floor),
         "require_stack": bool(minimum["require_stack"]),
@@ -146,7 +149,7 @@ def _effective_controls(profile: dict[str, Any]) -> dict[str, Any]:
         "require_acceptance": bool(minimum["require_acceptance"] or risk_floor),
     }
     profile_additions = {
-        "required_discovery_fields": profile["required_discovery_fields"],
+        "required_discovery_fields": conditional_discovery_fields,
         "require_context": bool(profile["require_context"] and not minimum_report["require_context"]),
         "require_evidence": bool(profile["require_evidence"] and not minimum_report["require_evidence"]),
         "require_stack": bool(profile["require_stack"] and not minimum_report["require_stack"] and activity not in {"discovery", "local_read"}),
@@ -170,6 +173,8 @@ def _effective_controls(profile: dict[str, Any]) -> dict[str, Any]:
         "activity": activity,
         "risk_classification": profile["risk_classification"],
         "required_discovery_fields": required_fields,
+        "non_waivable_discovery_fields": non_waivable_fields,
+        "conditional_discovery_fields": conditional_discovery_fields,
         "require_context": require_context,
         "require_evidence": require_evidence,
         "require_stack": require_stack,
@@ -201,7 +206,11 @@ def _profile_selector_checks(profile: dict[str, Any], project: dict[str, Any] | 
 
 
 def _discovery_gate(root: Path, discovery: Any, profile: dict[str, Any], controls: dict[str, Any], as_of: str) -> dict[str, Any]:
-    report = analyze_discovery(discovery, controls["required_discovery_fields"])
+    report = analyze_discovery(
+        discovery,
+        controls["required_discovery_fields"],
+        non_waivable_fields=controls["non_waivable_discovery_fields"],
+    )
     checks = []
     if report["status"] == "INVALID":
         checks.append(_check("G0-DISCOVERY-SCHEMA", "G0", "FAIL", "Discovery brief does not satisfy Draft 2020-12 schema", evidence=report["errors"]))
@@ -211,6 +220,20 @@ def _discovery_gate(root: Path, discovery: Any, profile: dict[str, Any], control
     checks.extend(_profile_selector_checks(profile, project, "G0"))
     for field in report["missing"]:
         checks.append(_check("G0-REQUIRED-" + field.upper().replace(".", "-"), "G0", "FAIL", f"required discovery field {field} is missing or empty", evidence=[field]))
+    for exception in report["exceptions_requiring_review"]:
+        non_waivable = exception["classification"] == "non_waivable"
+        state = "FAIL" if non_waivable else "NEEDS_REVIEW"
+        reason = (
+            "not-applicable cannot waive a mandatory field for this activity"
+            if non_waivable else
+            "a profile-added conditional field was marked not applicable; independent review is required"
+        )
+        checks.append(_check(
+            "G0-NOT-APPLICABLE-" + exception["field"].upper().replace(".", "-") + "-" + exception["decision_id"].upper(),
+            "G0", state, reason,
+            evidence=[exception["field"], exception["decision_id"], exception["evidence_reference"]],
+            owner="architect/product_owner",
+        ))
     for item in report["questions"]:
         if item["blocking"] and item["field"] not in report["missing"]:
             checks.append(_check("G0-OPEN-QUESTION-" + item["field"].upper().replace(".", "-"), "G0", "FAIL", item["question"], evidence=[item["field"]]))
@@ -241,7 +264,7 @@ def _discovery_gate(root: Path, discovery: Any, profile: dict[str, Any], control
         checks.append(_check("G0-ADDITIONAL-BUDGET", "G0", "PASS", "no additional spend is requested", evidence=["Discovery budget"]))
     for conflict in report["contradictions"]:
         checks.append(_check("G0-CONTRADICTION-" + conflict["id"].upper(), "G0", "FAIL", conflict["description"], evidence=[conflict["id"]]))
-    if not report["missing"] and not report["contradictions"]:
+    if not report["missing"] and not report["contradictions"] and not report["exceptions_requiring_review"]:
         checks.append(_check("G0-REQUIRED-INPUTS", "G0", "PASS", "activity minimums and profile-required Discovery fields are represented", evidence=[profile["profile_id"]]))
     return _result("G0", checks, details={"discovery": report, "profile_id": profile["profile_id"]})
 
@@ -356,6 +379,31 @@ def _acceptance_check(
     return check, report
 
 
+def _acceptance_evidence_observations(report: dict[str, Any], catalog: Any) -> dict[str, Any]:
+    declared_by_criterion = {}
+    if isinstance(catalog, dict) and isinstance(catalog.get("criteria"), list):
+        declared_by_criterion = {
+            item.get("id"): item.get("evidence", [])
+            for item in catalog["criteria"] if isinstance(item, dict)
+        }
+    criteria = []
+    for item in report.get("criteria", []):
+        observed_evidence = []
+        declared_refs = declared_by_criterion.get(item.get("id"), [])
+        for ref in item.get("evidence", []):
+            declared = next((candidate for candidate in declared_refs if candidate.get("path") == ref.get("path")), {})
+            observed_evidence.append({
+                "path": ref.get("path"),
+                "declared_sha256": declared.get("sha256"),
+                "observed_sha256": ref.get("sha256"),
+                "source_sha256": ref.get("source_sha256"),
+                "source_commit": ref.get("source_commit"),
+                "validation_status": ref.get("status", item.get("status")),
+            })
+        criteria.append({"criterion_id": item.get("id"), "status": item.get("status"), "evidence": observed_evidence})
+    return {"status": report.get("status", "BLOCKED"), "criteria": criteria}
+
+
 def _readiness_gate(
     root: Path,
     manifest: Any,
@@ -371,6 +419,11 @@ def _readiness_gate(
 ) -> dict[str, Any]:
     g0 = _discovery_gate(root, discovery, profile, controls, as_of)
     g1 = _manifest_gate(root, manifest, discovery, profile, controls, as_of, inspector, snapshot)
+    evidence_observations: dict[str, Any] = {
+        "context": {"status": "NOT_APPLICABLE", "context_commit": None, "checkpoint_id": None, "references": []},
+        "declared_references": {"status": "NOT_PROVIDED", "repository_identity": snapshot.repository_identity, "commit": snapshot.commit, "references": []},
+        "acceptance_criteria": {"status": "NOT_APPLICABLE", "criteria": []},
+    }
     checks = [
         _check("G2-PREREQUISITE-G0", "G2", "PASS" if g0["status"] == "READY" else "FAIL", f"G0 result is {g0['status']}", evidence=["G0"]),
         _check("G2-PREREQUISITE-G1", "G2", "PASS" if g1["status"] == "READY" else ("NEEDS_REVIEW" if g1["status"] == "NEEDS_REVIEW" else "FAIL"), f"G1 result is {g1['status']}", evidence=["G1"]),
@@ -385,6 +438,8 @@ def _readiness_gate(
         project_id = discovery.get("project", {}).get("id")
     acceptance_check, acceptance_report = _acceptance_check(root, profile, controls, acceptance_catalog, snapshot, inspector, project_id)
     checks.append(acceptance_check)
+    if acceptance_report is not None:
+        evidence_observations["acceptance_criteria"] = _acceptance_evidence_observations(acceptance_report, acceptance_catalog)
 
     activity = controls["activity"]
     if activity in _EXTERNAL_ACTIVITIES:
@@ -430,6 +485,34 @@ def _readiness_gate(
         except (ContextError, GitInspectionError, OSError, ValueError, TypeError) as exc:
             context = {"status": "BLOCKED", "error": exc.__class__.__name__}
             context_status = "BLOCKED"
+        recovered = context.get("recovered_context") if isinstance(context, dict) else None
+        checkpoint = context.get("checkpoint") if isinstance(context, dict) else None
+        context_refs = []
+        if isinstance(recovered, dict):
+            for reference in recovered.get("references", []):
+                path = reference.get("path")
+                observed = None
+                ref_status = "UNAVAILABLE"
+                try:
+                    target = safe_repo_path(root, path, must_exist=True)
+                    observed = hashlib.sha256(target.read_bytes()).hexdigest()
+                    ref_status = "MATCH" if observed == reference.get("sha256") else "MISMATCH"
+                except (ContextError, OSError, TypeError):
+                    pass
+                context_refs.append({
+                    "path": path,
+                    "declared_sha256": reference.get("sha256"),
+                    "observed_sha256": observed,
+                    "purpose": reference.get("purpose"),
+                    "validation_status": ref_status,
+                })
+        evidence_observations["context"] = {
+            "status": context_status,
+            "repository_identity": context.get("repository_identity") if isinstance(context, dict) else None,
+            "context_commit": checkpoint.get("context_commit") if isinstance(checkpoint, dict) else None,
+            "checkpoint_id": checkpoint.get("id") if isinstance(checkpoint, dict) else None,
+            "references": context_refs,
+        }
         map_status = {"READY": "PASS", "NEEDS_REVIEW": "NEEDS_REVIEW", "STALE": "FAIL", "BLOCKED": "FAIL"}
         checks.append(_check("G2-CURRENT-CONTEXT", "G2", map_status.get(context_status, "NEEDS_REVIEW"), f"Context Engine restore reports {context_status}", evidence=[".specforge/context/current.json", ".specforge/context/checkpoints/"]))
     else:
@@ -443,14 +526,39 @@ def _readiness_gate(
             evidence_status = {"READY": "PASS", "NEEDS_REVIEW": "NEEDS_REVIEW", "STALE": "FAIL", "BLOCKED": "FAIL"}.get(evidence_report["status"], "NEEDS_REVIEW")
             refs = [item.get("path", "") for item in evidence if isinstance(item, dict)]
             checks.append(_check("G2-REFERENCED-EVIDENCE", "G2", evidence_status, f"reference audit reports {evidence_report['status']}", evidence=refs))
+            evidence_observations["declared_references"] = _observed_reference_report(evidence_report, evidence)
     elif isinstance(evidence, list) and evidence:
         evidence_report = validate_references(root, evidence, inspector=inspector, snapshot=snapshot)
         evidence_status = {"READY": "PASS", "NEEDS_REVIEW": "NEEDS_REVIEW", "STALE": "FAIL", "BLOCKED": "FAIL"}.get(evidence_report["status"], "NEEDS_REVIEW")
         checks.append(_check("G2-OPTIONAL-EVIDENCE", "G2", evidence_status, f"additional profile evidence audit reports {evidence_report['status']}", evidence=[item.get("path", "") for item in evidence if isinstance(item, dict)]))
+        evidence_observations["declared_references"] = _observed_reference_report(evidence_report, evidence)
     else:
         checks.append(_check("G2-REFERENCED-EVIDENCE", "G2", "NOT_APPLICABLE", "profile and activity minimums do not require additional evidence references", applicable=False, evidence=["readiness policy"]))
 
-    return _result("G2", checks, details={"prerequisites": {"G0": g0["status"], "G1": g1["status"]}, "profile_id": profile["profile_id"], "activity": activity, "acceptance_catalog": acceptance_report})
+    return _result("G2", checks, details={"prerequisites": {"G0": g0["status"], "G1": g1["status"]}, "profile_id": profile["profile_id"], "activity": activity, "acceptance_catalog": acceptance_report, "evidence_observations": evidence_observations})
+
+
+def _observed_reference_report(report: dict[str, Any], declarations: list[Any]) -> dict[str, Any]:
+    observed = report.get("references", [])
+    references = []
+    for index, item in enumerate(observed):
+        declared = declarations[index] if index < len(declarations) and isinstance(declarations[index], dict) else {}
+        references.append({
+            "path": item.get("path"),
+            "purpose": item.get("purpose"),
+            "declared_sha256": declared.get("sha256"),
+            "observed_sha256": item.get("sha256"),
+            "source_sha256": item.get("source_sha256"),
+            "source_commit": item.get("source_commit", declared.get("source_commit")),
+            "validation_status": item.get("status"),
+            "reason": item.get("reason"),
+        })
+    return {
+        "status": report.get("status", "BLOCKED"),
+        "repository_identity": report.get("repository_identity"),
+        "commit": report.get("commit"),
+        "references": references,
+    }
 
 
 def _input_digest(value: Any) -> str | None:
@@ -470,6 +578,8 @@ def _evaluation_identity(
     acceptance_catalog_path: str | None,
     evaluated_at: str,
     controls: dict[str, Any] | None,
+    evidence_observations: dict[str, Any] | None,
+    evaluation_status: str,
 ) -> dict[str, Any]:
     project_id = None
     if isinstance(manifest, dict):
@@ -500,10 +610,19 @@ def _evaluation_identity(
         "input_paths": {"acceptance_catalog": acceptance_catalog_path},
     }
     fingerprint = hashlib.sha256(canonical_json(identity_content)).hexdigest()
-    evaluation_id = hashlib.sha256(canonical_json({"input_fingerprint": fingerprint, "context_commit": snapshot.commit, "evaluated_at": evaluated_at})).hexdigest()
+    effective_identity_content = {
+        "declared_input_fingerprint": fingerprint,
+        "context_commit": snapshot.commit,
+        "evaluated_at": evaluated_at,
+        "evaluation_status": evaluation_status,
+        "evidence_observations": evidence_observations or {},
+    }
+    evaluation_id = hashlib.sha256(canonical_json(effective_identity_content)).hexdigest()
     return {
         "evaluation_id": evaluation_id,
+        "effective_evaluation_id": evaluation_id,
         "input_fingerprint": fingerprint,
+        "declared_input_fingerprint": fingerprint,
         "gate": gate,
         "project_id": project_id,
         "repository_identity": snapshot.repository_identity,
@@ -512,6 +631,8 @@ def _evaluation_identity(
         "input_digests": input_digests,
         "policy": {"id": POLICY_ID, "version": POLICY_VERSION, "controls": controls["policy_categories"] if controls else None},
         "evidence_references": refs,
+        "evidence_observations": evidence_observations or {},
+        "evaluation_status": evaluation_status,
         "input_paths": {"acceptance_catalog": acceptance_catalog_path},
         "evaluated_at": evaluated_at,
         "validity": "point_in_time_only; re-evaluate after any relevant input, evidence, policy, or context change",
@@ -558,11 +679,13 @@ def evaluate_readiness(
             result = _manifest_gate(root, manifest, discovery, profile, controls, observed_at, inspector, snapshot)
         else:
             result = _readiness_gate(root, manifest, discovery, profile, controls, gate, evidence, acceptance_catalog, observed_at, inspector, snapshot)
-        identity = _evaluation_identity(snapshot, gate, profile, discovery, manifest, evidence, acceptance_catalog, acceptance_catalog_path, observed_at, controls)
+        observations = result.get("evidence_observations", {})
+        identity = _evaluation_identity(snapshot, gate, profile, discovery, manifest, evidence, acceptance_catalog, acceptance_catalog_path, observed_at, controls, observations, result["status"])
         result["evaluation_identity"] = identity
         result["evaluated_at"] = observed_at
         result["input_fingerprint"] = identity["input_fingerprint"]
-        result["effective_controls"] = {key: controls[key] for key in ("activity", "risk_classification", "required_discovery_fields", "require_context", "require_evidence", "require_stack", "require_deployment", "require_starter", "require_authorization", "require_acceptance", "required_acceptance_refs", "minimum_python")}
+        result["declared_input_fingerprint"] = identity["declared_input_fingerprint"]
+        result["effective_controls"] = {key: controls[key] for key in ("activity", "risk_classification", "required_discovery_fields", "non_waivable_discovery_fields", "conditional_discovery_fields", "require_context", "require_evidence", "require_stack", "require_deployment", "require_starter", "require_authorization", "require_acceptance", "required_acceptance_refs", "minimum_python")}
         result["policy"] = identity["policy"]
         result["authorization_granted"] = False
         result["effective_permissions"] = "not_checked"
