@@ -2,7 +2,7 @@
 
 ## H005 final-remediation R2 — 2026-11-27
 
-This addendum records implementer changes for H005-R09..R14 on the existing authorized branch. It supplements the earlier remediation evidence without rewriting prior checkpoints, transitions, evidence or reviews. The starting local HEAD was `84c4c0f372d465b1ac36065735c1c1eb1cbf1479` (R2 authorization checkpoint); the fetched PR branch HEAD was `6cd7609bf9c359bfb54552c2af0efaf1cb8eedb2`. The implementation and third independent review remain pending; this report does not close Sprint 005 or authorize merge or Sprint 006.
+This addendum records implementer changes for H005-R09..R14 on the existing authorized branch. It supplements the earlier remediation evidence without rewriting prior checkpoints, transitions, evidence or reviews. The starting local HEAD was `84c4c0f372d465b1ac36065735c1c1eb1cbf1479` (R2 authorization checkpoint); the fetched PR branch HEAD was `6cd7609bf9c359bfb54552c2af0efaf1cb8eedb2`; the implementation commit is `e0453bffdfa3a89b5ececeb2de5f7a4f1b2698fe`. The implementation and third independent review remain pending; this report does not close Sprint 005 or authorize merge or Sprint 006.
 
 | Finding | Root cause and correction | Regression evidence |
 |---|---|---|
