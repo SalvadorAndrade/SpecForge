@@ -4,25 +4,25 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 
 ## Identity and Git
 
-- Checkpoint: `chk-23b38f2d4c30` (schema 1.0).
-- Created (UTC): `2026-11-28T02:12:30Z`.
+- Checkpoint: `chk-e7cc56d976c4` (schema 1.0).
+- Created (UTC): `2026-11-28T02:46:37Z`.
 - Project: `specforge`; repository: `https://github.com/SalvadorAndrade/SpecForge.git`.
-- Branch: `feature/sprint-005-specs-sprints-progress`; context commit: `ee6215b637c6beca0f972c8d824720a4b4bfde62`.
+- Branch: `feature/sprint-005-specs-sprints-progress`; context commit: `6cd7609bf9c359bfb54552c2af0efaf1cb8eedb2`.
 - Working tree at capture: `clean`.
 - Commit containing this checkpoint is derived from Git after the artifact is committed; it is not embedded here.
 - Persistence: `local`; local revision `1`.
 
 ## Session and goal
 
-- Session: `sprint-005-h005-final-continuity`; role: `implementer`.
+- Session: `sprint-005-remediation-r2`; role: `implementer`.
 - Sprint/task: `S005` / `S005-09`.
-- Objective: Persist the published H005-01 through H005-08 remediation and prepare verified continuity for independent review.
+- Objective: Resolve H005-R09 through H005-R14 on the authorized Sprint 005 branch and prepare the existing Draft PR 6 for a third independent review.
 
 ## Authorized scope and references
 
-- Resolve H005-01 through H005-08 on feature/sprint-005-specs-sprints-progress and update existing Draft PR 6.
-- Independent architect reviews the Sprint 005 remediation on PR 6 and returns criterion-specific findings.
-- No merge or Sprint 005 closure; do not plan or start Sprint 006.
+- Resolve H005-R09 through H005-R14 on feature/sprint-005-specs-sprints-progress and update existing Draft PR 6.
+- Preserve DC-001 through DC-028, CACCP-001 through CACCP-012, all CA-005 criteria/weights and all 200 existing tests.
+- No main changes, merge, Sprint 005 closure, Sprint 006 planning/start, dependencies or additional spending; global readiness remains blocked and AC-005 remains pending.
 - Decisions: DC-022, DC-023, DC-024, DC-025, DC-026, DC-027, DC-028.
 - Acceptance: AC-002, AC-003, AC-005, AC-007.
 
@@ -45,6 +45,7 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 ## Blockers and pending work
 
 - No active implementation blockers recorded.
+- Implement and validate H005-R09 through H005-R14; update functional CLI coverage, global baseline contract, dogfooding and CA-005 delivery evidence. (owner: Implementer; phase: Sprint 005 remediation R2)
 - Independent architectural review of H005-01 through H005-08 and CA-005-01 through CA-005-10 on Draft PR 6. (owner: Architect / independent reviewer; phase: Sprint 005 acceptance)
 - Cross-conversation ChatGPT recovery remains unverified. (owner: Independent validator; phase: existing AC-002 assignment)
 - Empirical Codex/Claude parity remains unverified; Sprint 006 is not authorized. (owner: Independent validator; phase: existing AC-003 assignment)
@@ -64,7 +65,7 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 
 ## Next action
 
-Wait for independent architectural review of the updated Draft PR 6.
+Implement chronological replay and exact lifecycle revision resolution, then add targeted regression tests before moving to CLI, historical review and global baseline changes.
 
 ## Integrity and recovery
 
