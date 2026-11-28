@@ -294,3 +294,15 @@ Checkpoint, handoff, branch and PR publication evidence follows after Context En
 - GitHub reports PR [#6](https://github.com/SalvadorAndrade/SpecForge/pull/6) `OPEN`, `Draft`, from `feature/sprint-005-specs-sprints-progress` to `main`, with its head matching the published feature branch at that verification point. Mergeability was `UNKNOWN` and is not claimed.
 - The delivery evidence, R09/R12 regressions, full-suite result, synthetic local G3/close result, and current checkpoint/handoff identifiers are published on the authorized branch. After the report-only commit was pushed, a fresh fetch confirmed local `HEAD` and `origin/feature/sprint-005-specs-sprints-progress` matched at `cae55878fc299775e1312405c405957fdc69b7d1`; `origin/main` remained unchanged. GitHub again reported PR #6 open and Draft, with mergeability `UNKNOWN`.
 - No merge, sprint closure, acceptance event, or Sprint 006 planning or implementation was performed. Independent architectural acceptance remains pending.
+
+## Architectural opinion and Product Owner closure authorization — pre-merge
+
+This section records the closure instructions received from the Product Owner for PR #6. The architect's opinion is attributed to ChatGPT as supplied by the Product Owner; it is not presented as work executed by the implementer.
+
+- The supplied independent architectural opinion accepts H005-01..H005-08, H005-R09..H005-R14, and CA-005-01..CA-005-09 for the delivered Core scope, with **95% weighted acceptance before merge**. CA-005-10 is conditional on post-merge continuity. CA-005-06 is accepted as a Core capability based on synthetic weighted-progress and multi-sprint aggregation fixtures; AC-005 remains only partially satisfied until a real approved global scope is evaluated.
+- The architect's review was static. The architect did not independently run the 214 tests, recalculate this delivery's continuity hashes, or reproduce every historical-recovery adversarial scenario. The implementer separately executed the validations recorded above.
+- The Product Owner's supplied instruction explicitly authorizes the squash merge, conditional on all pre-merge and synthetic-continuity validations passing. It does not authorize Sprint 006 planning or implementation.
+- At preflight, GitHub's PR review API returned no formal review objects. Under CACCP-008, this opinion is therefore recorded as supplied by the Product Owner, not as an API review event or an implementer-executed review.
+- Real-project dogfooding remains `BLOCKED` and does not establish real G3 readiness or a valid canonical automated close transition. The requested closure is administrative under the Product Owner's manual procedure. Its record will keep these states separate.
+
+The final 100% acceptance, administrative `CLOSED` state, and CA-005-10 satisfaction are conditional on successful squash merge and post-merge recovery. Until then, the sprint remains open and the pre-merge acceptance remains 95%.
