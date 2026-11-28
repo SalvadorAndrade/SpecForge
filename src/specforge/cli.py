@@ -117,7 +117,7 @@ def build_parser() -> argparse.ArgumentParser:
     record = commands.add_parser("record", help="preview or explicitly append an immutable canonical record")
     record_commands = record.add_subparsers(dest="record_command", required=True)
     record_save = record_commands.add_parser("save")
-    record_save.add_argument("--kind", required=True, choices=["specifications", "acceptance", "sprints", "scope_revisions", "transitions", "evidence", "reviews", "tests", "resources"])
+    record_save.add_argument("--kind", required=True, choices=["specifications", "acceptance", "sprints", "scope_revisions", "transitions", "evidence", "reviews", "tests", "resources", "global_scopes"])
     record_save.add_argument("--input", required=True, help="one canonical JSON record")
     record_save.add_argument("--apply", action="store_true", help="append after validation; default only previews the destination")
     _add_json(record_save)
@@ -303,17 +303,26 @@ def main(argv: list[str] | None = None) -> int:
             payload = _read_json_input(args.input)
             plan = payload.get("sprint_plan", payload)
             events = payload.get("transition_events", [])
+            complete_bundle = ({key: value for key, value in payload.items() if key != "event"}
+                               if isinstance(payload, dict) and isinstance(payload.get("spec_records"), dict) and isinstance(payload.get("sprint_plan"), dict)
+                               else None)
             if args.sprint_command == "validate":
                 report = validate_sprint_plan(root, plan)
             elif args.sprint_command == "status":
                 validation = validate_sprint_plan(root, plan)
-                history = derive_states(plan, events, root=root) if validation["status"] == "VALID" else {"status": "BLOCKED", "issues": validation.get("issues", [])}
-                report = {"status": history["status"], "plan": validation, "effective_states": history.get("states", {}), "issues": history.get("issues", []), "authorization_granted": False}
+                if validation["status"] == "VALID" and complete_bundle is not None:
+                    trace = audit_traceability(root, complete_bundle)
+                    history = trace.get("transition_history") or {"status": trace.get("status", "BLOCKED"), "states": {}, "issues": trace.get("issues", [])}
+                    overall = trace.get("status") if trace.get("status") in {"BLOCKED", "NEEDS_REVIEW", "INVALID"} else history.get("status", "BLOCKED")
+                    report = {"status": overall, "history_status": history.get("status"), "plan": validation, "effective_states": history.get("states", {}), "transition_history": history, "traceability": trace, "evidence_states": {f"{item.get('id')}@r{item.get('revision')}": item.get("status") for item in trace.get("evidence", [])}, "review_states": {f"{item.get('id')}@r{item.get('revision')}": item.get("status") for item in trace.get("review_results", [])}, "issues": [*history.get("issues", []), *trace.get("issues", [])], "authorization_granted": False}
+                else:
+                    history = derive_states(plan, events, root=root) if validation["status"] == "VALID" else {"status": "BLOCKED", "issues": validation.get("issues", [])}
+                    report = {"status": history["status"], "plan": validation, "effective_states": history.get("states", {}), "issues": history.get("issues", []), "authorization_granted": False}
             elif args.sprint_command == "next":
-                report = next_available(plan, events, approved_scope=validate_sprint_plan(root, plan)["status"] == "VALID", readiness_status=payload.get("readiness_status"), blockers=payload.get("blockers", []), root=root)
+                report = next_available(plan, events, approved_scope=validate_sprint_plan(root, plan)["status"] == "VALID", readiness_status=payload.get("readiness_status"), readiness_inputs=payload.get("readiness_inputs"), readiness_result=payload.get("readiness_result"), blockers=payload.get("blockers", []), root=root, evaluation_bundle=complete_bundle)
             else:
                 event = payload.get("event")
-                report = preview_transition(root, plan, event, events, apply=bool(getattr(args, "apply", False)))
+                report = preview_transition(root, plan, event, events, apply=bool(getattr(args, "apply", False)), evaluation_bundle=complete_bundle)
             _emit(report, json_mode)
             return _status_exit(report) if report.get("status") in {"READY", "BLOCKED", "NEEDS_REVIEW", "STALE", "INVALID"} else EXIT_OK if report.get("status") in {"VALID", "PREVIEW_VALID", "APPLIED_LOCAL", "AVAILABLE", "NO_AVAILABLE_TASK"} else EXIT_OPERATION_FAILED
         if args.command == "evidence" and args.evidence_command == "validate":

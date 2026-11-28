@@ -20,15 +20,20 @@
     "resource_records": {"type": "array", "items": {"type": "object"}},
     "global_scope": {"oneOf": [{"$ref": "#/$defs/globalScope"}, {"type": "null"}]},
     "sprint_evaluations": {"type": "array", "items": {"type": "object"}},
+    "readiness_inputs": {"type": ["object", "null"]},
+    "readiness_result": {"type": ["object", "null"]},
+    "readiness_status": {"type": ["string", "null"]},
+    "blockers": {"type": "array", "items": {"type": "string"}},
     "context": {"type": ["object", "null"]},
     "evaluated_at": {"type": "string", "format": "date-time"}
   },
   "$defs": {
     "globalScope": {
       "type": "object", "additionalProperties": false,
-      "required": ["schema_version", "scope_id", "revision", "approval_reference", "units"],
+      "required": ["schema_version", "project", "scope_id", "revision", "approval_reference", "units"],
       "properties": {
         "schema_version": {"const": "1.0.0"},
+        "project": {"type": "object", "additionalProperties": false, "required": ["id", "repository_identity"], "properties": {"id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{0,63}$"}, "repository_identity": {"type": "string", "minLength": 8, "pattern": "^(https?://|ssh://|git-local:)[^\\s]+$"}}},
         "scope_id": {"type": "string", "minLength": 1, "pattern": "\\S"},
         "revision": {"type": "integer", "minimum": 1},
         "approval_reference": {"type": "string", "minLength": 1, "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.?/)(?!.*\\\\)[^\\u0000]+$"},

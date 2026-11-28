@@ -20,6 +20,7 @@ def validate_approval(
     required_scope: tuple[str, ...] = (),
     expected_destination: str | None = None,
     expected_budget_usd: float | None = None,
+    expected_subject_digest: str | None = None,
     as_of: str | None = None,
 ) -> dict[str, Any]:
     try:
@@ -36,6 +37,8 @@ def validate_approval(
         return {"status": "BLOCKED", "reference": reference, "reason": "approval source evidence is incomplete: " + str(exc), "approval_id": record["approval_id"], "authenticity": "not_verified", "effective_permission": "not_verified"}
     if record["action"] != expected_action:
         return {"status": "BLOCKED", "reference": reference, "reason": "approval action does not match the requested subject", "approval_id": record["approval_id"], "authenticity": "not_verified", "effective_permission": "not_verified"}
+    if expected_subject_digest is not None and record.get("subject_digest") != expected_subject_digest:
+        return {"status": "BLOCKED", "reference": reference, "reason": "approval does not bind the exact canonical subject digest", "approval_id": record["approval_id"], "authenticity": "not_verified", "effective_permission": "not_verified"}
     required = {f"project:{project_id}", *required_scope}
     if not required.issubset(set(record["scope"])):
         return {"status": "BLOCKED", "reference": reference, "reason": "approval scope does not cover the project and subject", "approval_id": record["approval_id"], "authenticity": "not_verified", "effective_permission": "not_verified"}

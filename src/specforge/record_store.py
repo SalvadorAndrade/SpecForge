@@ -23,6 +23,7 @@ _KINDS = {
     "reviews": ("reviews", "review-record.schema.json", ("id", "revision")),
     "tests": ("tests", "validation-definition.schema.json", ("id", "revision")),
     "resources": ("resources", "resource-execution-record.schema.json", ("id", "revision")),
+    "global_scopes": ("global-scopes", "global-scope.schema.json", ("scope_id", "revision")),
 }
 _SAFE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,95}$")
 
@@ -41,6 +42,8 @@ def _identity(kind: str, record: Any) -> str:
         key = f"specifications-r{record.get('record_revision', '')}"
     elif kind == "acceptance":
         key = f"acceptance-r{record.get('catalog_revision', '')}"
+    elif kind == "global_scopes":
+        key = f"{record.get('scope_id', '')}-r{record.get('revision', '')}"
     elif kind == "scope_revisions":
         key = record.get("revision_id", "")
     else:

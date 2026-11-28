@@ -115,28 +115,33 @@ def sprint_lifecycle(commit: str) -> list[dict]:
     return rows
 
 
-def global_scope_approval(root: Path, *, action: str = "global.progress.baseline.approve", expires_at: str | None = None) -> str:
+def global_scope(root: Path, sprint: dict, *, task_refs: list[dict] | None = None, units: list[dict] | None = None, expires_at: str | None = None) -> dict:
+    scope_id, revision = "MVP", 1
+    approval_reference = f".specforge/records/approvals/global-{scope_id}-r{revision}.json"
+    scope = {
+        "schema_version": "1.0.0", "project": sprint["project"], "scope_id": scope_id,
+        "revision": revision, "approval_reference": approval_reference,
+        "units": units or [{"id": "MVP-UNIT-ONE", "effort_weight": 1, "task_refs": task_refs or [{"sprint_id": sprint["sprint"]["id"], "task_id": "TASK-ONE", "revision": 1}]}],
+    }
+    relative = f".specforge/records/global-scopes/{scope_id}-r{revision}.json"
+    sprint["global_scope_reference"] = relative
+    RecordStore(root).save("global_scopes", scope)
+    digest = hashlib.sha256((root / relative).read_bytes()).hexdigest()
     project_id = local_project_id(root)
-    record = {
-        "schema_version": "1.0.0", "approval_id": "global-scope-approval",
+    approval = {
+        "schema_version": "1.0.0", "approval_id": f"global-scope-{scope_id}-r{revision}",
         "declared_by": {"actor": "Owner", "role": "product_owner"},
-        "action": action, "scope": [f"project:{project_id}", "milestone:MVP"],
-        "destination": f"project:{project_id}", "source_reference": "approval.md",
+        "action": "global.progress.baseline.approve",
+        "scope": [f"project:{project_id}", f"milestone:{scope_id}", f"global_scope:{scope_id}@r{revision}:sha256:{digest}"],
+        "destination": f"project:{project_id}", "source_reference": "approval.md", "subject_digest": digest,
         "valid_from": "2026-01-01T00:00:00Z", "authenticity": "not_verified", "effective_permission": "not_verified",
     }
     if expires_at is not None:
-        record["expires_at"] = expires_at
-    path = root / ".specforge/records/approvals/global.json"
-    path.write_text(json.dumps(record), encoding="utf-8")
-    return ".specforge/records/approvals/global.json"
-
-
-def global_scope(root: Path, *, task_refs: list[dict] | None = None, units: list[dict] | None = None, approval_reference: str | None = None) -> dict:
-    return {
-        "schema_version": "1.0.0", "scope_id": "MVP", "revision": 1,
-        "approval_reference": approval_reference or global_scope_approval(root),
-        "units": units or [{"id": "MVP-UNIT-ONE", "effort_weight": 1, "task_refs": task_refs or [{"sprint_id": "S005", "task_id": "TASK-ONE", "revision": 1}]}],
-    }
+        approval["expires_at"] = expires_at
+    approval_path = root / approval_reference
+    approval_path.parent.mkdir(parents=True, exist_ok=True)
+    approval_path.write_text(json.dumps(approval), encoding="utf-8")
+    return scope
 
 
 def accepted_bundle(root: Path, commit: str, sprint: dict, transitions: list[dict] | None = None) -> dict:
@@ -173,9 +178,76 @@ def accepted_bundle(root: Path, commit: str, sprint: dict, transitions: list[dic
 
 class Sprint005EngineTests(unittest.TestCase):
     def test_new_schemas_pass_draft_2020_12_meta_validation(self):
-        for name in ("requirements-specifications.schema.json", "sprint-plan.schema.json", "scope-revision.schema.json", "transition-event.schema.json", "evidence-record.schema.json", "review-record.schema.json", "resource-execution-record.schema.json", "validation-definition.schema.json", "evaluation-bundle.schema.json", "acceptance-catalog.schema.json"):
+        for name in ("requirements-specifications.schema.json", "sprint-plan.schema.json", "scope-revision.schema.json", "transition-event.schema.json", "evidence-record.schema.json", "review-record.schema.json", "resource-execution-record.schema.json", "validation-definition.schema.json", "evaluation-bundle.schema.json", "acceptance-catalog.schema.json", "global-scope.schema.json", "approval-evidence.schema.json"):
             with self.subTest(schema=name):
                 check_schema(packaged_schema(name))
+
+    def test_replay_orders_dependency_events_by_time_and_rejects_future_or_tied_acceptance(self):
+        project = {"id": "synthetic", "repository_identity": "git-local:synthetic-repo"}
+        dependency = task("TASK-A-BASE", 50)
+        dependent = task("TASK-Z-DEPENDENT", 50, dependencies=["TASK-A-BASE"])
+        sprint = {"project": project, "sprint": {"id": "S005", "revision": 1}, "scope_revision": "SCOPE-r1", "tasks": [dependent, dependency]}
+        commit = "a" * 40
+        semantic = {
+            "evidence_by_id": {("EVD-ONE", 1): {"id": "EVD-ONE", "revision": 1, "recorded_at": "2026-11-27T00:00:02Z", "status": "VALID", "outcome": "passed", "evidence_class": "execution_recorded", "task_ref": {"id": "TASK-A-BASE", "revision": 1}, "criteria": [{"id": "AC-ONE", "revision": 1}]}},
+            "reviews": {("REV-ONE", 1): {"id": "REV-ONE", "revision": 1, "reviewed_at": "2026-11-27T00:00:03Z", "status": "VALID", "decision": "accepted", "reviewer": {"identity": "Synthetic reviewer"}}},
+            "catalog": {"AC-ONE": {"id": "AC-ONE", "revision": 1, "mandatory": True, "applicability": "applicable"}},
+            "accepted_evidence_matrix": [{"task_ref": {"id": "TASK-A-BASE", "revision": 1}, "criterion": {"id": "AC-ONE", "revision": 1}, "evidence_ref": {"id": "EVD-ONE", "revision": 1}, "review_refs": [{"id": "REV-ONE", "revision": 1}]}],
+        }
+
+        def evt(identifier: str, sequence: int, old: str, new: str, at: str, role: str, actor: str, refs: list[dict] | None = None) -> dict:
+            row = event(commit, event_id=f"EVT-{identifier}-{sequence}", old=old, new=new, role=role, sequence=sequence)
+            row.update({"entity_id": identifier, "project": project, "occurred_at": at, "actor": {"identity": actor, "role": role}})
+            row["approval_reference"] = ".specforge/records/approvals/sprint.json" if new == "ready" else None
+            row["evidence_refs"] = refs or []
+            return row
+
+        base_events = [
+            evt("TASK-A-BASE", 1, "proposed", "ready", "2026-11-27T00:00:01Z", "product_owner", "Owner"),
+            evt("TASK-A-BASE", 2, "ready", "in_progress", "2026-11-27T00:00:02Z", "implementer", "Implementer"),
+            evt("TASK-A-BASE", 3, "in_progress", "review", "2026-11-27T00:00:03Z", "implementer", "Implementer", [{"id": "EVD-ONE", "revision": 1}]),
+            evt("TASK-A-BASE", 4, "review", "accepted", "2026-11-27T00:00:04Z", "architect", "Synthetic reviewer", [{"id": "EVD-ONE", "revision": 1}, {"id": "REV-ONE", "revision": 1}]),
+        ]
+        dependent_ready = evt("TASK-Z-DEPENDENT", 1, "proposed", "ready", "2026-11-27T00:00:03.500Z", "product_owner", "Owner")
+        dependent_start = evt("TASK-Z-DEPENDENT", 2, "ready", "in_progress", "2026-11-27T00:00:04.500Z", "implementer", "Implementer")
+        before = derive_states(sprint, [dependent_start, *base_events, dependent_ready], semantic=semantic, as_of="2026-11-27T00:01:00Z")
+        self.assertEqual("in_progress", before["states"]["task:TASK-Z-DEPENDENT"])
+
+        after_start = json.loads(json.dumps(dependent_start))
+        after_start["occurred_at"] = "2026-11-27T00:00:04.500Z"
+        dependent_ready["occurred_at"] = "2026-11-27T00:00:03.500Z"
+        delayed_acceptance = json.loads(json.dumps(base_events))
+        delayed_acceptance[3]["occurred_at"] = "2026-11-27T00:00:06Z"
+        blocked = derive_states(sprint, [dependent_ready, after_start, *delayed_acceptance], semantic=semantic, as_of="2026-11-27T00:01:00Z")
+        self.assertNotEqual("in_progress", blocked["states"]["task:TASK-Z-DEPENDENT"])
+        self.assertIn("DEPENDENCIES_UNSATISFIED", {item["code"] for item in blocked["issues"]})
+
+        tied = json.loads(json.dumps(dependent_start))
+        tied["occurred_at"] = base_events[3]["occurred_at"]
+        dependent_ready["occurred_at"] = "2026-11-27T00:00:03.500Z"
+        ambiguous = derive_states(sprint, [*base_events, dependent_ready, tied], semantic=semantic, as_of="2026-11-27T00:01:00Z")
+        self.assertNotEqual("in_progress", ambiguous["states"]["task:TASK-Z-DEPENDENT"])
+        self.assertIn("TRANSITION_CAUSAL_TIMESTAMP_AMBIGUOUS", {item["code"] for item in ambiguous["issues"]})
+
+    def test_lifecycle_replay_resolves_exact_evidence_revision(self):
+        project = {"id": "synthetic", "repository_identity": "git-local:synthetic-repo"}
+        sprint = {"project": project, "sprint": {"id": "S005", "revision": 1}, "scope_revision": "SCOPE-r1", "tasks": [task()]}
+        commit = "a" * 40
+        semantic = {"evidence_by_id": {
+            ("EVD-ONE", 1): {"id": "EVD-ONE", "revision": 1, "recorded_at": "2026-11-27T00:00:00Z", "status": "VALID", "outcome": "passed", "evidence_class": "execution_recorded"},
+            ("EVD-ONE", 2): {"id": "EVD-ONE", "revision": 2, "recorded_at": "2026-11-27T00:00:00Z", "status": "VALID", "outcome": "passed", "evidence_class": "execution_recorded"},
+        }}
+        lifecycle = event(commit, event_id="EVT-EVD-R2", old="submitted", new="accepted", role="architect")
+        lifecycle.update({"entity_type": "evidence", "entity_id": "EVD-ONE", "project": project, "actor": {"identity": "Synthetic reviewer", "role": "architect"}, "evidence_refs": [{"id": "EVD-ONE", "revision": 2}]})
+        report = derive_states(sprint, [lifecycle], semantic=semantic, as_of="2026-11-27T12:00:00Z")
+        self.assertEqual("submitted", report["states"]["evidence:EVD-ONE@r1"])
+        self.assertEqual("accepted", report["states"]["evidence:EVD-ONE@r2"])
+
+        ambiguous = json.loads(json.dumps(lifecycle))
+        ambiguous["event_id"] = "EVT-EVD-AMBIGUOUS"
+        ambiguous["evidence_refs"] = [{"id": "EVD-ONE", "revision": 1}, {"id": "EVD-ONE", "revision": 2}]
+        rejected = derive_states(sprint, [ambiguous], semantic=semantic, as_of="2026-11-27T12:00:00Z")
+        self.assertIn("TRANSITION_ENTITY_UNKNOWN", {item["code"] for item in rejected["issues"]})
 
     def test_record_store_is_confined_and_immutable(self):
         with tempfile.TemporaryDirectory() as temporary:
@@ -441,8 +513,9 @@ class Sprint005EngineTests(unittest.TestCase):
                     item["approval_reference"] = None
                 if item["event_id"] in {"EVT-START", "EVT-REVIEW"}:
                     item["actor"]["identity"] = "Implementer"
+            scope = global_scope(root, sprint)
             bundle = accepted_bundle(root, commit, sprint, events)
-            bundle["global_scope"] = global_scope(root)
+            bundle["global_scope"] = scope
             report = calculate_progress(root, bundle, as_of="2026-11-27T12:00:00Z")
             global_report = report["progress"]["global_mvp_release"]
             self.assertEqual("CALCULATED", global_report["status"], global_report)
@@ -462,8 +535,10 @@ class Sprint005EngineTests(unittest.TestCase):
     def test_global_progress_is_unknown_when_scope_references_other_sprints(self):
         with tempfile.TemporaryDirectory() as temporary:
             root, commit = prepared_root(Path(temporary) / "repo")
-            bundle = accepted_bundle(root, commit, plan(root, [task()]))
-            bundle["global_scope"] = global_scope(root, task_refs=[{"sprint_id": "S004", "task_id": "TASK-ONE", "revision": 1}])
+            sprint = plan(root, [task()])
+            scope = global_scope(root, sprint, task_refs=[{"sprint_id": "S004", "task_id": "TASK-ONE", "revision": 1}])
+            bundle = accepted_bundle(root, commit, sprint)
+            bundle["global_scope"] = scope
             report = calculate_progress(root, bundle, as_of="2026-11-27T12:00:00Z")
             global_report = report["progress"]["global_mvp_release"]
             self.assertEqual("UNKNOWN", global_report["status"])
@@ -473,8 +548,10 @@ class Sprint005EngineTests(unittest.TestCase):
     def test_global_progress_requires_exact_task_revision(self):
         with tempfile.TemporaryDirectory() as temporary:
             root, commit = prepared_root(Path(temporary) / "repo")
-            bundle = accepted_bundle(root, commit, plan(root, [task()]))
-            bundle["global_scope"] = global_scope(root, task_refs=[{"sprint_id": "S005", "task_id": "TASK-ONE", "revision": 2}])
+            sprint = plan(root, [task()])
+            scope = global_scope(root, sprint, task_refs=[{"sprint_id": "S005", "task_id": "TASK-ONE", "revision": 2}])
+            bundle = accepted_bundle(root, commit, sprint)
+            bundle["global_scope"] = scope
             report = calculate_progress(root, bundle, as_of="2026-11-27T12:00:00Z")
             global_report = report["progress"]["global_mvp_release"]
             self.assertEqual("UNKNOWN", global_report["status"])
@@ -483,11 +560,13 @@ class Sprint005EngineTests(unittest.TestCase):
     def test_global_progress_rejects_duplicate_task_contribution(self):
         with tempfile.TemporaryDirectory() as temporary:
             root, commit = prepared_root(Path(temporary) / "repo")
-            bundle = accepted_bundle(root, commit, plan(root, [task()]))
-            bundle["global_scope"] = global_scope(root, units=[
+            sprint = plan(root, [task()])
+            scope = global_scope(root, sprint, units=[
                 {"id": "MVP-UNIT-ONE", "effort_weight": 1, "task_refs": [{"sprint_id": "S005", "task_id": "TASK-ONE", "revision": 1}]},
                 {"id": "MVP-UNIT-TWO", "effort_weight": 1, "task_refs": [{"sprint_id": "S005", "task_id": "TASK-ONE", "revision": 1}]},
             ])
+            bundle = accepted_bundle(root, commit, sprint)
+            bundle["global_scope"] = scope
             report = calculate_progress(root, bundle, as_of="2026-11-27T12:00:00Z")
             self.assertEqual("INVALID", report["progress"]["global_mvp_release"]["status"])
             self.assertIn("more than once", report["progress"]["global_mvp_release"]["reason"])
@@ -495,14 +574,53 @@ class Sprint005EngineTests(unittest.TestCase):
     def test_global_progress_requires_current_approval_declaration(self):
         with tempfile.TemporaryDirectory() as temporary:
             root, commit = prepared_root(Path(temporary) / "repo")
-            bundle = accepted_bundle(root, commit, plan(root, [task()]))
-            reference = global_scope_approval(root, expires_at="2026-11-01T00:00:00Z")
-            bundle["global_scope"] = global_scope(root, approval_reference=reference)
+            sprint = plan(root, [task()])
+            scope = global_scope(root, sprint, expires_at="2026-11-01T00:00:00Z")
+            bundle = accepted_bundle(root, commit, sprint)
+            bundle["global_scope"] = scope
             report = calculate_progress(root, bundle, as_of="2026-11-27T12:00:00Z")
             global_report = report["progress"]["global_mvp_release"]
             self.assertEqual("BLOCKED", global_report["status"])
             self.assertEqual("BLOCKED", global_report["approval"]["status"])
             self.assertFalse(global_report["authorization_granted"])
+
+    def test_global_baseline_caller_projection_cannot_change_canonical_units_or_weights(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root, commit = prepared_root(Path(temporary) / "repo")
+            sprint = plan(root, [task()])
+            scope = global_scope(root, sprint)
+            bundle = accepted_bundle(root, commit, sprint)
+            bundle["global_scope"] = json.loads(json.dumps(scope))
+            bundle["global_scope"]["units"][0]["effort_weight"] = 999
+            report = calculate_progress(root, bundle, as_of="2026-11-27T12:00:00Z")
+            self.assertNotEqual("CALCULATED", report["progress"]["global_mvp_release"]["status"])
+            self.assertIn("differs", report["progress"]["global_mvp_release"]["reason"])
+
+    def test_global_baseline_digest_is_bound_to_exact_canonical_bytes(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root, commit = prepared_root(Path(temporary) / "repo")
+            sprint = plan(root, [task()])
+            scope = global_scope(root, sprint)
+            bundle = accepted_bundle(root, commit, sprint)
+            bundle["global_scope"] = scope
+            baseline_path = root / sprint["global_scope_reference"]
+            baseline_path.write_bytes(baseline_path.read_bytes() + b" ")
+            report = calculate_progress(root, bundle, as_of="2026-11-27T12:00:00Z")
+            global_report = report["progress"]["global_mvp_release"]
+            self.assertEqual("BLOCKED", global_report["status"])
+            self.assertIn("exact canonical subject digest", global_report["approval"]["reason"])
+
+    def test_global_scope_projection_without_plan_reference_is_not_authoritative(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root, commit = prepared_root(Path(temporary) / "repo")
+            sprint = plan(root, [task()])
+            scope = global_scope(root, sprint)
+            sprint["global_scope_reference"] = None
+            bundle = accepted_bundle(root, commit, sprint)
+            bundle["global_scope"] = scope
+            report = calculate_progress(root, bundle, as_of="2026-11-27T12:00:00Z")
+            self.assertEqual("BLOCKED", report["progress"]["global_mvp_release"]["status"])
+            self.assertIn("no canonical reference", report["progress"]["global_mvp_release"]["reason"])
 
     def test_resource_record_preserves_unknown_host_and_consumption_without_execution_authority(self):
         with tempfile.TemporaryDirectory() as temporary:
@@ -586,6 +704,37 @@ class Sprint005EngineTests(unittest.TestCase):
             self.assertEqual("VALID", canceled["status"], canceled)
             self.assertTrue(canceled["denominator_retained"])
             self.assertEqual(["TASK-ONE"], canceled["cancelled_task_ids"])
+
+    def test_scope_revision_transition_preview_and_apply_use_effective_plan_but_recheck_baseline(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root, commit = prepared_root(Path(temporary) / "repo")
+            sprint = plan(root, [task(weight=100)])
+            bundle = accepted_bundle(root, commit, sprint)
+            (root / ".specforge/records/approvals/scope.json").write_text(json.dumps({
+                "schema_version": "1.0.0", "approval_id": "scope-r2", "declared_by": {"actor": "Owner", "role": "product_owner"},
+                "action": "sprint.scope.revise", "scope": ["project:specforge", "sprint:S005", "scope:SCOPE-r2"],
+                "destination": "synthetic-local-repository", "source_reference": "approval.md", "valid_from": "2026-01-01T00:00:00Z",
+                "authenticity": "not_verified", "effective_permission": "not_verified",
+            }), encoding="utf-8")
+            added = {"schema_version": "1.0.0", "revision_id": "SCOPE-r2", "sprint_id": "S005", "base_plan_revision": 1, "previous_revision": "SCOPE-r1",
+                "approval_reference": ".specforge/records/approvals/scope.json", "reason": "Add the second synthetic task", "created_at": "2026-11-27T00:01:00Z", "changes": [
+                    {"task_id": "TASK-ONE", "action": "reweight", "previous_weight": 100, "new_weight": 60, "rationale": "Rebalance approved work"},
+                    {"task_id": "TASK-TWO", "action": "add", "previous_weight": None, "new_weight": 40, "new_task": task("TASK-TWO", 40), "rationale": "Add approved task"},
+                ]}
+            RecordStore(root).save("scope_revisions", added)
+            bundle["scope_revisions"] = [added]
+            transition = event(commit, event_id="EVT-TASK-TWO-READY", old="proposed", new="ready", role="product_owner", sequence=1)
+            transition.update({"entity_id": "TASK-TWO", "project": sprint["project"], "scope_revision": "SCOPE-r2", "occurred_at": "2026-11-27T00:02:00Z"})
+            preview = preview_transition(root, sprint, transition, [], as_of="2026-11-27T00:03:00Z", evaluation_bundle=bundle)
+            self.assertEqual("PREVIEW_VALID", preview["status"], preview)
+            self.assertFalse(preview["event_written"])
+            applied = preview_transition(root, sprint, transition, [], apply=True, as_of="2026-11-27T00:03:00Z", evaluation_bundle=bundle)
+            self.assertEqual("APPLIED_LOCAL", applied["status"], applied)
+            persisted = RecordStore(root).read("transitions", transition["event_id"])
+            self.assertEqual("SCOPE-r2", persisted["scope_revision"])
+            bundle["transition_events"] = [persisted]
+            replay = audit_traceability(root, bundle, as_of="2026-11-27T00:03:00Z")
+            self.assertEqual("ready", replay["transition_history"]["states"]["task:TASK-TWO"])
 
     def test_fixture_c_scope_change_recalculates_progress_without_dropping_cancelled_effort(self):
         with tempfile.TemporaryDirectory() as temporary:
@@ -849,6 +998,38 @@ class Sprint005EngineTests(unittest.TestCase):
             self.assertEqual("0.00", after_squash["progress"]["accepted"]["percent"], after_squash)
             self.assertNotEqual("READY", after_squash["traceability_status"])
 
+            # Historical recovery may account for squash-induced staleness only
+            # when the same reviewer, assignee, exact evidence and bytes still
+            # satisfy the common review validator.
+            historical_evidence = {
+                **bundle["evidence"][0], "status": "STALE", "superseded": False,
+                "lifecycle_state": "submitted",
+            }
+
+            def historical_review(candidate_review, candidate_evidence=historical_evidence):
+                return validate_review_record(
+                    root, candidate_review, [candidate_evidence], project=bundle["project"],
+                    sprint_plan=sprint, acceptance_catalog=bundle["acceptance_catalog"],
+                    as_of="2026-11-27T12:00:00Z", historical_context_commit=feature_only_commit,
+                )
+
+            self.assertEqual("VALID", historical_review(bundle["reviews"][0])["status"])
+            wrong_implementer = json.loads(json.dumps(bundle["reviews"][0]))
+            wrong_implementer["implementer"]["identity"] = "Different implementer"
+            self.assertNotEqual("VALID", historical_review(wrong_implementer)["status"])
+            wrong_evidence_actor = json.loads(json.dumps(historical_evidence))
+            wrong_evidence_actor["actor"]["identity"] = "Different implementer"
+            self.assertNotEqual("VALID", historical_review(bundle["reviews"][0], wrong_evidence_actor)["status"])
+            unassigned_reviewer = json.loads(json.dumps(bundle["reviews"][0]))
+            unassigned_reviewer["reviewer"]["identity"] = "Unassigned reviewer"
+            self.assertNotEqual("VALID", historical_review(unassigned_reviewer)["status"])
+            modified_evidence = json.loads(json.dumps(historical_evidence))
+            modified_evidence["artifacts"][0]["sha256"] = "0" * 64
+            self.assertNotEqual("VALID", historical_review(bundle["reviews"][0], modified_evidence)["status"])
+            substituted_evidence_review = json.loads(json.dumps(bundle["reviews"][0]))
+            substituted_evidence_review["evidence_refs"] = [{"id": "EVD-ONE", "revision": 2}]
+            self.assertNotEqual("VALID", historical_review(substituted_evidence_review)["status"])
+
             new_main_commit = GitInspector(root).inspect().commit
             refreshed_evidence = json.loads(json.dumps(bundle["evidence"][0]))
             refreshed_evidence["revision"] = 2
@@ -867,11 +1048,13 @@ class Sprint005EngineTests(unittest.TestCase):
             revalidate_review = event(new_main_commit, event_id="EVT-REVALIDATE", old="stale", new="review", role="implementer", sequence=5)
             revalidate_review["project"] = bundle["project"]
             revalidate_review["actor"]["identity"] = "Implementer"
+            revalidate_review["occurred_at"] = "2026-11-27T00:03:00Z"
             revalidate_review["evidence_refs"] = [{"id": "EVD-ONE", "revision": 2}]
             reaccept = event(new_main_commit, event_id="EVT-REACCEPT", old="review", new="accepted", role="architect", sequence=6)
             reaccept["evidence_refs"] = [{"id": "EVD-ONE", "revision": 2}, {"id": "REV-ONE", "revision": 2}]
             reaccept["project"] = bundle["project"]
             reaccept["actor"]["identity"] = "Synthetic reviewer"
+            reaccept["occurred_at"] = "2026-11-27T00:04:00Z"
             revalidate_review["recorded_by"] = {"identity": "Implementer", "role": "implementer"}
             store.save("transitions", revalidate_review, evaluation_bundle=bundle)
             store.save("transitions", reaccept, evaluation_bundle=bundle)
@@ -989,6 +1172,53 @@ class Sprint005EngineTests(unittest.TestCase):
             self.assertEqual("FAIL", acceptance["status"])
             self.assertFalse(report["close_authorized"])
 
+    def test_later_task_acceptance_cannot_retroactively_satisfy_historical_close_gate(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root, commit = prepared_root(Path(temporary) / "repo")
+            sprint = plan(root, [task()])
+            (root / ".specforge/records/approvals/close.json").write_text(json.dumps({
+                "schema_version": "1.0.0", "approval_id": "synthetic-close", "declared_by": {"actor": "Owner", "role": "product_owner"},
+                "action": "sprint.close", "scope": ["project:specforge", "sprint:S005"], "destination": "sprint:S005",
+                "source_reference": "approval.md", "valid_from": "2026-01-01T00:00:00Z", "authenticity": "not_verified", "effective_permission": "not_verified",
+            }), encoding="utf-8")
+            task_events = [
+                event(commit, event_id="EVT-TASK-READY", old="proposed", new="ready", role="product_owner", sequence=1),
+                event(commit, event_id="EVT-TASK-START", old="ready", new="in_progress", role="implementer", sequence=2),
+                event(commit, event_id="EVT-TASK-REVIEW", old="in_progress", new="review", role="implementer", sequence=3),
+                event(commit, event_id="EVT-TASK-ACCEPT", old="review", new="accepted", role="architect", sequence=4),
+            ]
+            timeline = ["2026-11-27T00:01:30Z", "2026-11-27T00:02:00Z", "2026-11-27T00:03:00Z", "2026-11-27T00:06:00Z"]
+            for row, stamp in zip(task_events, timeline):
+                row.update({"project": sprint["project"], "occurred_at": stamp, "approval_reference": ".specforge/records/approvals/sprint.json" if row["to_state"] == "ready" else None})
+            task_events[1]["actor"] = {"identity": "Implementer", "role": "implementer"}
+            task_events[2]["actor"] = {"identity": "Implementer", "role": "implementer"}
+            task_events[3]["actor"] = {"identity": "Synthetic reviewer", "role": "architect"}
+            task_events[3]["recorded_by"] = {"identity": "Implementer", "role": "implementer"}
+            sprint_events = []
+            for sequence, (old, new, stamp, role, actor, approval) in enumerate([
+                ("proposed", "planned", "2026-11-27T00:00:30Z", "implementer", "Implementer", None),
+                ("planned", "approved", "2026-11-27T00:00:40Z", "product_owner", "Owner", ".specforge/records/approvals/sprint.json"),
+                ("approved", "active", "2026-11-27T00:00:50Z", "product_owner", "Owner", None),
+                ("active", "review", "2026-11-27T00:04:00Z", "implementer", "Implementer", None),
+                ("review", "accepted", "2026-11-27T00:04:30Z", "architect", "Synthetic reviewer", None),
+                ("accepted", "closed", "2026-11-27T00:05:00Z", "product_owner", "Owner", ".specforge/records/approvals/close.json"),
+            ], 1):
+                row = event(commit, event_id=f"EVT-SPRINT-{sequence}", old=old, new=new, role=role, sequence=sequence)
+                row.update({"entity_type": "sprint", "entity_id": "S005", "project": sprint["project"], "occurred_at": stamp, "actor": {"identity": actor, "role": role}, "recorded_by": {"identity": "Implementer", "role": "implementer"}, "approval_reference": approval, "evidence_refs": []})
+                sprint_events.append(row)
+            captured: list[list[str]] = []
+            def readiness_stub(_root, _gate, *, evaluation_bundle, **_kwargs):
+                ids = [item["event_id"] for item in evaluation_bundle.get("transition_events", [])]
+                captured.append(ids)
+                return {"status": "READY" if "EVT-TASK-ACCEPT" in ids else "BLOCKED", "close_authorized": False, "merge_authorized": False}
+            bundle = accepted_bundle(root, commit, sprint, [*sprint_events, *task_events])
+            with patch("specforge.readiness.evaluate_readiness", side_effect=readiness_stub):
+                report = audit_traceability(root, bundle, as_of="2026-11-27T00:07:00Z")
+            self.assertTrue(captured)
+            self.assertNotIn("EVT-TASK-ACCEPT", captured[0])
+            self.assertNotEqual("closed", report["transition_history"]["states"]["sprint:S005"])
+            self.assertIn("G3_FINAL_CLOSE_NOT_READY", {item["code"] for item in report["transition_history"]["issues"]})
+
     def test_global_progress_uses_two_independent_accepted_sprint_records(self):
         with tempfile.TemporaryDirectory() as temporary:
             root, commit = prepared_root(Path(temporary) / "repo")
@@ -1013,6 +1243,10 @@ class Sprint005EngineTests(unittest.TestCase):
                     item["approval_reference"] = None
                 if item["event_id"] in {"EVT-START", "EVT-REVIEW"}:
                     item["actor"]["identity"] = "Implementer"
+            scope = global_scope(root, first_plan, units=[
+                {"id": "GLOBAL-ONE", "effort_weight": 2, "task_refs": [{"sprint_id": "S005", "task_id": "TASK-ONE", "revision": 1}]},
+                {"id": "GLOBAL-TWO", "effort_weight": 3, "task_refs": [{"sprint_id": "S006", "task_id": "TASK-ONE", "revision": 1}]},
+            ])
             first_bundle = accepted_bundle(root, commit, first_plan, first_events)
             second_plan = json.loads(json.dumps(first_plan))
             second_plan["sprint"] = {"id": "S006", "revision": 1, "title": "Independent synthetic sprint"}
@@ -1025,10 +1259,7 @@ class Sprint005EngineTests(unittest.TestCase):
                     item["approval_reference"] = ".specforge/records/approvals/sprint-006.json"
             second_bundle = accepted_bundle(root, commit, second_plan, second_events)
             first_bundle["sprint_evaluations"] = [second_bundle]
-            first_bundle["global_scope"] = global_scope(root, units=[
-                {"id": "GLOBAL-ONE", "effort_weight": 2, "task_refs": [{"sprint_id": "S005", "task_id": "TASK-ONE", "revision": 1}]},
-                {"id": "GLOBAL-TWO", "effort_weight": 3, "task_refs": [{"sprint_id": "S006", "task_id": "TASK-ONE", "revision": 1}]},
-            ])
+            first_bundle["global_scope"] = scope
             report = calculate_progress(root, first_bundle, as_of="2026-11-27T12:00:00Z")
             global_report = report["progress"]["global_mvp_release"]
             self.assertEqual("CALCULATED", global_report["status"], global_report)

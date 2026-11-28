@@ -3,10 +3,14 @@
 from __future__ import annotations
 
 from decimal import Decimal, InvalidOperation
+import hashlib
 from pathlib import Path
 from typing import Any
 
 from specforge.approvals import validate_approval
+from specforge.context.common import ContextError, canonical_json, safe_repo_path
+from specforge.contracts import packaged_schema, validate as validate_contract
+from specforge.record_store import RecordStore
 from specforge.spec_engine import audit_traceability
 from specforge.sprint_engine import derive_states, validate_scope_revision, validate_sprint_plan
 
@@ -181,12 +185,35 @@ def _global_progress(
     A bundle that omits tasks from other sprints cannot claim global completion.
     """
     unknown = {"status": "UNKNOWN", "reason": "no approved global MVP/release work-unit denominator is supplied", "percent": None, "authorization_granted": False}
-    if scope is None:
+    reference = plan.get("global_scope_reference")
+    if not reference:
+        if scope is not None:
+            return {"status": "BLOCKED", "reason": "caller-supplied global scope has no canonical reference in the approved sprint plan", "percent": None, "authorization_granted": False}
         return unknown
-    if not isinstance(scope, dict):
-        return {"status": "INVALID", "reason": "global scope must be an object or null", "percent": None, "authorization_granted": False}
-    required = {"schema_version", "scope_id", "revision", "approval_reference", "units"}
-    if set(scope) != required or scope.get("schema_version") != "1.0.0" or not isinstance(scope.get("scope_id"), str) or not scope["scope_id"].strip() or not isinstance(scope.get("revision"), int) or scope["revision"] < 1:
+    if not isinstance(reference, str):
+        return {"status": "INVALID", "reason": "global_scope_reference must be a confined canonical record path", "percent": None, "authorization_granted": False}
+    try:
+        baseline_path = safe_repo_path(root, reference, must_exist=True)
+        relative = baseline_path.relative_to(root.resolve(strict=True)).as_posix()
+        from specforge.contracts import read_json
+        candidate = read_json(baseline_path)
+        schema_errors = validate_contract(packaged_schema("global-scope.schema.json"), candidate)
+        if schema_errors:
+            return {"status": "BLOCKED", "reason": "canonical global scope does not satisfy its schema", "errors": schema_errors, "percent": None, "authorization_granted": False}
+        scope_key = f"{candidate.get('scope_id')}-r{candidate.get('revision')}"
+        canonical_path = f".specforge/records/global-scopes/{scope_key}.json"
+        canonical = RecordStore(root).read("global_scopes", scope_key)
+        raw_digest = hashlib.sha256(baseline_path.read_bytes()).hexdigest()
+    except (ContextError, OSError, ValueError, TypeError) as exc:
+        return {"status": "BLOCKED", "reason": "canonical global scope reference cannot be verified", "error": type(exc).__name__, "percent": None, "authorization_granted": False}
+    if relative != canonical_path or canonical_json(candidate) != canonical_json(canonical):
+        return {"status": "BLOCKED", "reason": "global scope reference does not resolve to its exact immutable canonical record", "percent": None, "authorization_granted": False}
+    if canonical.get("project") != plan.get("project"):
+        return {"status": "BLOCKED", "reason": "global scope project/repository differs from the sprint plan", "percent": None, "authorization_granted": False}
+    if scope is not None and (not isinstance(scope, dict) or canonical_json(scope) != canonical_json(canonical)):
+        return {"status": "BLOCKED", "reason": "evaluation bundle global_scope projection differs from the canonical approved baseline", "percent": None, "authorization_granted": False}
+    scope = canonical
+    if scope.get("schema_version") != "1.0.0" or not isinstance(scope.get("scope_id"), str) or not scope["scope_id"].strip() or not isinstance(scope.get("revision"), int) or scope["revision"] < 1:
         return {"status": "INVALID", "reason": "global scope identity or schema is invalid", "percent": None, "authorization_granted": False}
     units = scope.get("units")
     if not isinstance(units, list) or not units:
@@ -253,8 +280,9 @@ def _global_progress(
         expected_action="global.progress.baseline.approve",
         project_id=plan["project"]["id"],
         required_role="product_owner",
-        required_scope=(f"milestone:{scope['scope_id']}",),
+        required_scope=(f"milestone:{scope['scope_id']}", f"global_scope:{scope['scope_id']}@r{scope['revision']}:sha256:{raw_digest}"),
         expected_destination=f"project:{plan['project']['id']}",
+        expected_subject_digest=raw_digest,
         as_of=as_of,
     )
     if approval.get("status") != "DECLARATION_VALID":

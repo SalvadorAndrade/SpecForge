@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
@@ -369,10 +370,21 @@ def audit_traceability(root: Path, bundle: Any, *, as_of: str | None = None) -> 
                 continue
             expected_kind = "evidence" if transition.get("entity_type") == "evidence" else "review" if transition.get("entity_type") == "review" else None
             if expected_kind:
-                for ref in transition.get("evidence_refs", []):
-                    if not isinstance(ref, dict) or (ref.get("id"), ref.get("revision")) not in known_entity_refs[expected_kind]:
-                        ref_id = ref.get("id") if isinstance(ref, dict) else "malformed"
-                        issues.append(_issue("TRANSITION_EVIDENCE_REFERENCE", f"transition references absent {expected_kind} record {ref_id}"))
+                refs = transition.get("evidence_refs", [])
+                identifier = transition.get("entity_id")
+                primary = [
+                    ref for ref in refs if isinstance(ref, dict) and ref.get("id") == identifier
+                    and (ref.get("id"), ref.get("revision")) in known_entity_refs[expected_kind]
+                ]
+                if len(primary) != 1:
+                    issues.append(_issue("TRANSITION_EVIDENCE_REFERENCE", f"{expected_kind} transition must resolve exactly one immutable {expected_kind} revision for its entity ID"))
+                for ref in refs:
+                    if not isinstance(ref, dict):
+                        issues.append(_issue("TRANSITION_EVIDENCE_REFERENCE", f"transition references a malformed {expected_kind}/evidence record"))
+                        continue
+                    resolved_kinds = [kind for kind, identities in known_entity_refs.items() if (ref.get("id"), ref.get("revision")) in identities]
+                    if len(resolved_kinds) != 1:
+                        issues.append(_issue("TRANSITION_EVIDENCE_REFERENCE", f"transition reference does not resolve uniquely to an exact evidence or review revision: {ref.get('id')}"))
             elif transition.get("entity_type") == "task" and transition.get("to_state") in {"review", "accepted"}:
                 refs = transition.get("evidence_refs", [])
                 available = known_entity_refs["evidence"] | known_entity_refs["review"]
@@ -460,23 +472,64 @@ def audit_traceability(root: Path, bundle: Any, *, as_of: str | None = None) -> 
             closed_events = [item for item in transitions if isinstance(item, dict) and item.get("entity_type") == "sprint" and item.get("to_state") == "closed"]
             if closed_events:
                 from specforge.readiness import evaluate_readiness
-                preclose_bundle = {**bundle, "transition_events": [item for item in transitions if item not in closed_events]}
-                close_report = evaluate_readiness(root, "G3", evaluation_bundle=preclose_bundle, stage="final_close", as_of=as_of)
-                semantic["closure_reports"] = {item.get("event_id"): close_report for item in closed_events}
+                closure_reports = {}
+                for close_event in closed_events:
+                    close_at = close_event.get("occurred_at")
+                    try:
+                        close_time = datetime.fromisoformat(str(close_at).replace("Z", "+00:00"))
+                        if close_time.tzinfo is None:
+                            raise ValueError("timezone missing")
+                    except (TypeError, ValueError):
+                        closure_reports[close_event.get("event_id")] = {"status": "NEEDS_REVIEW", "issues": [_issue("G3_CLOSE_TIME_INVALID", "close event has no unambiguous timezone-aware timestamp")]}
+                        continue
+                    prior_events = []
+                    for candidate in transitions:
+                        if not isinstance(candidate, dict):
+                            continue
+                        try:
+                            candidate_time = datetime.fromisoformat(str(candidate.get("occurred_at", "")).replace("Z", "+00:00"))
+                            if candidate_time.tzinfo is not None and candidate_time.astimezone(timezone.utc) < close_time.astimezone(timezone.utc):
+                                prior_events.append(candidate)
+                        except (TypeError, ValueError):
+                            continue
+                    def prior_records(name: str, time_field: str) -> list[dict[str, Any]]:
+                        records = bundle.get(name, [])
+                        if not isinstance(records, list):
+                            return []
+                        kept = []
+                        for record in records:
+                            try:
+                                stamp = datetime.fromisoformat(str(record.get(time_field, "")).replace("Z", "+00:00"))
+                                if stamp.tzinfo is not None and stamp.astimezone(timezone.utc) < close_time.astimezone(timezone.utc):
+                                    kept.append(record)
+                            except (TypeError, ValueError):
+                                continue
+                        return kept
+                    preclose_bundle = {
+                        **bundle,
+                        "transition_events": prior_events,
+                        "evidence": prior_records("evidence", "recorded_at"),
+                        "reviews": prior_records("reviews", "reviewed_at"),
+                        "scope_revisions": prior_records("scope_revisions", "created_at"),
+                        "resource_records": prior_records("resource_records", "recorded_at"),
+                    }
+                    closure_reports[close_event.get("event_id")] = evaluate_readiness(
+                        root, "G3", evaluation_bundle=preclose_bundle, stage="final_close", as_of=close_at,
+                    )
+                semantic["closure_reports"] = closure_reports
             transition_report = derive_states(effective_plan, transitions, root=root, as_of=as_of, semantic=semantic)
             lifecycle_states = transition_report.get("states", {})
             invalid_lifecycle = {"rejected", "stale", "invalidated", "withdrawn"}
             for key, item in evidence_by_id.items():
-                item["lifecycle_state"] = lifecycle_states.get(f"evidence:{item.get('id')}", "submitted")
+                item["lifecycle_state"] = lifecycle_states.get(f"evidence:{item.get('id')}@r{item.get('revision')}", "submitted")
             for key, item in reviews.items():
-                item["lifecycle_state"] = lifecycle_states.get(f"review:{item.get('id')}", "submitted")
+                item["lifecycle_state"] = lifecycle_states.get(f"review:{item.get('id')}@r{item.get('revision')}", "submitted")
             effective_accepted = []
             for item in accepted_matrix:
                 evidence_id = item["evidence_ref"]["id"]
-                review_ids = [ref["id"] for ref in item.get("review_refs", [])]
                 if evidence_by_id.get((evidence_id, item["evidence_ref"]["revision"]), {}).get("lifecycle_state") in invalid_lifecycle:
                     continue
-                if any(lifecycle_states.get(f"review:{identifier}", "submitted") in invalid_lifecycle for identifier in review_ids):
+                if any(lifecycle_states.get(f"review:{ref['id']}@r{ref['revision']}", "submitted") in invalid_lifecycle for ref in item.get("review_refs", [])):
                     continue
                 effective_accepted.append(item)
             accepted_matrix = effective_accepted

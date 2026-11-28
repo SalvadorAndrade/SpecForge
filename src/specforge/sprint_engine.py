@@ -98,6 +98,135 @@ def _decimal(value: Any) -> Decimal | None:
     return result if result.is_finite() else None
 
 
+def _event_time(value: Any) -> datetime | None:
+    """Parse an RFC 3339 event time as one comparable UTC instant."""
+    if not isinstance(value, str):
+        return None
+    try:
+        parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    if parsed.tzinfo is None or parsed.utcoffset() is None:
+        return None
+    return parsed.astimezone(timezone.utc)
+
+
+def _lifecycle_reference(event: dict[str, Any], kind: str) -> tuple[str, int] | None:
+    """Resolve evidence/review events only through one exact referenced revision."""
+    identifier = event.get("entity_id")
+    matches = {
+        (item.get("id"), item.get("revision"))
+        for item in event.get("evidence_refs", [])
+        if isinstance(item, dict) and item.get("id") == identifier and isinstance(item.get("revision"), int)
+    }
+    if len(matches) != 1:
+        return None
+    return next(iter(matches))
+
+
+def _state_key(event: dict[str, Any]) -> str:
+    kind, identifier = event.get("entity_type"), event.get("entity_id")
+    if kind in {"evidence", "review"}:
+        exact = _lifecycle_reference(event, kind)
+        return f"{kind}:{exact[0]}@r{exact[1]}" if exact else f"{kind}:{identifier}@ambiguous"
+    return f"{kind}:{identifier}"
+
+
+def _semantic_at_event(semantic: dict[str, Any] | None, event: dict[str, Any]) -> dict[str, Any]:
+    """Limit declared records and derived matrices to facts recorded by an event."""
+    context = dict(semantic or {})
+    cutoff = _event_time(event.get("occurred_at"))
+    if cutoff is None:
+        return context
+
+    def existed(record: Any, field: str) -> bool:
+        recorded = _event_time(record.get(field)) if isinstance(record, dict) else None
+        return recorded is not None and recorded <= cutoff
+
+    evidence = {
+        key: value for key, value in context.get("evidence_by_id", {}).items()
+        if existed(value, "recorded_at")
+    }
+    reviews = {
+        key: value for key, value in context.get("reviews", {}).items()
+        if existed(value, "reviewed_at")
+    }
+    # ``superseded`` is derived against the currently supplied bundle. Recompute
+    # it from records that existed at this event's time so a later revision does
+    # not retroactively invalidate a historically valid review.
+    latest_evidence: dict[str, int] = {}
+    for identifier, revision in evidence:
+        latest_evidence[identifier] = max(latest_evidence.get(identifier, 0), revision)
+    evidence = {
+        key: {**value, "superseded": key[1] != latest_evidence.get(key[0])}
+        for key, value in evidence.items()
+    }
+    latest_reviews: dict[str, int] = {}
+    for identifier, revision in reviews:
+        latest_reviews[identifier] = max(latest_reviews.get(identifier, 0), revision)
+    reviews = {
+        key: {**value, "superseded": key[1] != latest_reviews.get(key[0])}
+        for key, value in reviews.items()
+    }
+    evidence_keys = set(evidence)
+    review_keys = set(reviews)
+    matrix = []
+    for item in context.get("accepted_evidence_matrix", []):
+        evidence_ref = item.get("evidence_ref", {}) if isinstance(item, dict) else {}
+        evidence_key = (evidence_ref.get("id"), evidence_ref.get("revision"))
+        review_refs = {(ref.get("id"), ref.get("revision")) for ref in item.get("review_refs", []) if isinstance(ref, dict)} if isinstance(item, dict) else set()
+        if evidence_key in evidence_keys and review_refs and review_refs.issubset(review_keys):
+            matrix.append(item)
+    context["evidence_by_id"] = evidence
+    context["reviews"] = reviews
+    context["accepted_evidence_matrix"] = matrix
+    context["scope_revisions"] = [
+        item for item in context.get("scope_revisions", [])
+        if existed(item, "created_at")
+    ]
+    revision_ids = {item.get("revision_id") for item in context["scope_revisions"] if isinstance(item, dict)}
+    baseline_plan = context.get("baseline_plan")
+    baseline_scope = baseline_plan.get("scope_revision") if isinstance(baseline_plan, dict) else None
+    if not context.get("scope_revision_chain") and baseline_scope:
+        context["scope_revision_chain"] = [baseline_scope]
+    context["scope_revision_chain"] = [
+        revision for revision in context.get("scope_revision_chain", [])
+        if revision == baseline_scope or revision in revision_ids
+    ]
+    raw_resources = context.get("resource_records_by_id", {})
+    allowed_resource_ids = {
+        key for key, record in raw_resources.items() if existed(record, "recorded_at")
+    }
+    if raw_resources:
+        context["resource_reports"] = [
+            report for report in context.get("resource_reports", [])
+            if report.get("id") in allowed_resource_ids
+        ]
+    return context
+
+
+def _ambiguous_causal_tie(event: dict[str, Any], tied: list[dict[str, Any]], plan: dict[str, Any]) -> bool:
+    """Reject favorable events whose causal prerequisites share an unordered instant."""
+    others = [item for item in tied if item is not event]
+    if not others:
+        return False
+    kind, identifier, target = event.get("entity_type"), event.get("entity_id"), event.get("to_state")
+    if kind == "sprint" and target == "closed":
+        return any(item.get("entity_type") != "sprint" or item.get("entity_id") != identifier for item in others)
+    if kind == "task" and target == "in_progress":
+        task_record = next((row for row in plan.get("tasks", []) if row.get("id") == identifier), None)
+        dependencies = set(task_record.get("dependencies", [])) if isinstance(task_record, dict) else set()
+        return any(item.get("entity_type") == "task" and item.get("entity_id") in dependencies and item.get("to_state") == "accepted" for item in others)
+    if target == "accepted":
+        refs = {(item.get("id"), item.get("revision")) for item in event.get("evidence_refs", []) if isinstance(item, dict)}
+        return any(
+            item.get("entity_type") in {"evidence", "review"}
+            and _lifecycle_reference(item, item.get("entity_type")) in refs
+            for item in others
+        )
+    return False
+
+
 def _approval_request(plan: dict[str, Any], event: dict[str, Any]) -> dict[str, Any] | None:
     """Return the narrow approval declaration required for this transition."""
     if event.get("entity_type") == "task" and event.get("from_state") == "cancelled" and event.get("to_state") == "proposed":
@@ -391,40 +520,33 @@ def _transition_semantic_errors(
                     item for item in matrix
                     if item.get("task_ref") == {"id": identifier, "revision": task.get("revision")}
                     and (item.get("evidence_ref", {}).get("id"), item.get("evidence_ref", {}).get("revision")) in refs
-                    and states.get(f"evidence:{item.get('evidence_ref', {}).get('id')}", "submitted") not in invalid_lifecycle
-                    and all(states.get(f"review:{ref.get('id')}", "submitted") not in invalid_lifecycle for ref in item.get("review_refs", []))
+                    and states.get(f"evidence:{item.get('evidence_ref', {}).get('id')}@r{item.get('evidence_ref', {}).get('revision')}", "submitted") not in invalid_lifecycle
+                    and all(states.get(f"review:{ref.get('id')}@r{ref.get('revision')}", "submitted") not in invalid_lifecycle for ref in item.get("review_refs", []))
                 ]
                 if not matches and (semantic or {}).get("historical_event"):
                     review_index = (semantic or {}).get("reviews", {})
-                    evidence_refs = {ref for ref in refs if ref[0].startswith("EVD-")}
-                    historical_valid_refs = {key for key in evidence_refs if _historical_artifact_bytes_match(root, (semantic or {}).get("evidence_by_id", {}).get(key), event.get("source_commit", ""))}
                     for ref in refs:
                         if not ref[0].startswith("REV-"):
                             continue
                         review = review_index.get(ref, {})
-                        review_errors = review.get("errors", [])
-                        stale_review_errors_only = all(
-                            error == "review source commit is not a verified ancestor of the evaluated context"
-                            or error.startswith("review evidence is failed, stale, reported or unverified:")
-                            or error.startswith("accepted review criterion is not covered by its exact evidence:")
-                            for error in review_errors
-                        )
-                        historical_review_shape_valid = (
-                            review.get("status") in {"VALID", "STALE", "NEEDS_REVIEW"}
-                            and review.get("decision") == "accepted"
-                            and review.get("task_ref") == {"id": identifier, "revision": task.get("revision")}
-                            and review.get("implementer", {}).get("identity", "").casefold() != review.get("reviewer", {}).get("identity", "").casefold()
-                            and review.get("reviewer", {}).get("identity", "").casefold() in {actor.casefold() for actor in task.get("reviewer_actors", [])}
-                            and stale_review_errors_only
-                            and (bool(review_errors) or review.get("status") == "VALID")
-                        )
-                        if not historical_review_shape_valid:
+                        if not review:
                             continue
-                        review_commit = review.get("source_commit")
-                        if not isinstance(review_commit, str) or root is None or GitInspector(root).is_ancestor(review_commit, event.get("source_commit", "")) is not True:
+                        raw_review = {key: value for key, value in review.items() if key not in {"status", "errors", "superseded", "authenticity", "context_commit", "lifecycle_state"}}
+                        evidence_index = (semantic or {}).get("evidence_by_id", {})
+                        evidence_records = [
+                            value for key, value in evidence_index.items()
+                            if isinstance(key, tuple) and isinstance(value, dict)
+                        ]
+                        from specforge.evidence import validate_review_record
+                        review_check = validate_review_record(
+                            root, raw_review, evidence_records, project=plan["project"],
+                            sprint_plan=plan, acceptance_catalog={"criteria": list((semantic or {}).get("catalog", {}).values())},
+                            as_of=event.get("occurred_at"), historical_context_commit=event.get("source_commit"),
+                        )
+                        if review_check.get("status") != "VALID" or review.get("decision") != "accepted":
                             continue
                         review_evidence_keys = {(item.get("id"), item.get("revision")) for item in review.get("evidence_refs", []) if isinstance(item, dict)}
-                        if not review_evidence_keys.issubset(historical_valid_refs):
+                        if not review_evidence_keys or not review_evidence_keys.issubset(refs):
                             continue
                         for criterion in review.get("criteria", []):
                             if criterion.get("decision") == "accepted":
@@ -432,7 +554,7 @@ def _transition_semantic_errors(
                                     evidence_key = (evidence_ref.get("id"), evidence_ref.get("revision"))
                                     evidence_record = (semantic or {}).get("evidence_by_id", {}).get(evidence_key, {})
                                     evidence_covers = any(item.get("id") == criterion.get("id") and item.get("revision") == criterion.get("revision") for item in evidence_record.get("criteria", []) if isinstance(item, dict))
-                                    if evidence_key in historical_valid_refs and evidence_covers:
+                                    if evidence_covers:
                                         matches.append({"task_ref": {"id": identifier, "revision": task.get("revision")}, "criterion": {"id": criterion.get("id"), "revision": criterion.get("revision")}, "evidence_ref": {"id": evidence_key[0], "revision": evidence_key[1]}, "review_refs": [{"id": ref[0], "revision": ref[1]}]})
                 review_refs = {ref for item in matches for ref in ((row.get("id"), row.get("revision")) for row in item.get("review_refs", []))}
                 matched_criteria = {
@@ -449,10 +571,10 @@ def _transition_semantic_errors(
                     reject("TASK_REVIEWER_MISMATCH", "accepting actor must be the reviewer recorded for the exact accepted evidence")
     elif event_type in {"evidence", "review"}:
         records = (semantic or {}).get("evidence_by_id" if event_type == "evidence" else "reviews", {})
-        record = next((value for ref, value in records.items() if isinstance(ref, tuple) and ref[0] == identifier), None)
-        exact = (record or {}).get("id"), (record or {}).get("revision")
+        exact = _lifecycle_reference(event, event_type)
+        record = records.get(exact) if exact is not None else None
         refs = {(item.get("id"), item.get("revision")) for item in event.get("evidence_refs", []) if isinstance(item, dict)}
-        if record is None or exact not in refs:
+        if record is None or exact not in refs or sum(1 for item in event.get("evidence_refs", []) if isinstance(item, dict) and item.get("id") == identifier) != 1:
             reject("TRANSITION_RECORD_REFERENCE", f"{event_type} lifecycle event must reference its exact immutable record revision")
         elif event_type == "evidence":
             if target == "accepted" and (record.get("status") != "VALID" or record.get("outcome") != "passed" or record.get("evidence_class") == "reported"):
@@ -488,12 +610,15 @@ def derive_states(plan: dict[str, Any], events: list[dict[str, Any]], *, root: P
         baseline_validation = validate_sprint_plan(root, baseline_plan, approval_check=False, as_of=as_of) if canonical.get("status") == "VALID" else {"status": "BLOCKED"}
         if canonical.get("status") != "VALID" or baseline_validation.get("status") != "VALID":
             return {"states": {}, "implementation_recorded": {}, "issues": [_issue("TRANSITION_PLAN_NOT_CANONICAL", "state replay requires the immutable canonical sprint plan and a structurally valid baseline", detail=canonical)], "status": "BLOCKED", "stale_event_ids": [], "recovered_entities": []}
+    semantic = dict(semantic or {})
+    semantic.setdefault("baseline_plan", plan)
+    semantic.setdefault("scope_revision_chain", [plan.get("scope_revision")])
     states = {"sprint:" + plan["sprint"]["id"]: "proposed"}
     states.update({"task:" + task["id"]: "proposed" for task in plan["tasks"]})
     for key in (semantic or {}).get("evidence_by_id", {}):
-        states.setdefault(f"evidence:{key[0]}", "submitted")
+        states.setdefault(f"evidence:{key[0]}@r{key[1]}", "submitted")
     for key in (semantic or {}).get("reviews", {}):
-        states.setdefault(f"review:{key[0]}", "submitted")
+        states.setdefault(f"review:{key[0]}@r{key[1]}", "submitted")
     for revision in (semantic or {}).get("scope_revisions", []):
         if isinstance(revision, dict) and isinstance(revision.get("revision_id"), str):
             states.setdefault(f"scope_revision:{revision['revision_id']}", "proposed")
@@ -509,12 +634,31 @@ def derive_states(plan: dict[str, Any], events: list[dict[str, Any]], *, root: P
     inspector = GitInspector(root) if root is not None else None
     snapshot = inspector.inspect() if inspector is not None else None
     evaluated_at = as_of or datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
-    for event in sorted(events, key=lambda item: (item.get("entity_type", ""), item.get("entity_id", ""), item.get("sequence", 0))):
+    valid_times: dict[int, datetime] = {}
+    for index, event in enumerate(events):
+        if isinstance(event, dict):
+            moment = _event_time(event.get("occurred_at"))
+            if moment is not None:
+                valid_times[index] = moment
+    tie_groups: dict[datetime, list[dict[str, Any]]] = defaultdict(list)
+    for index, event in enumerate(events):
+        if index in valid_times and isinstance(event, dict):
+            tie_groups[valid_times[index]].append(event)
+    ordered = [
+        (valid_times[index], index, event)
+        for index, event in enumerate(events)
+        if index in valid_times and isinstance(event, dict)
+    ]
+    ordered.sort(key=lambda row: (row[0], row[2].get("entity_type", ""), row[2].get("entity_id", ""), row[2].get("sequence", 0), row[1]))
+    invalid_times = len(events) - len(ordered)
+    if invalid_times:
+        issues.append(_issue("TRANSITION_TIME_INVALID", "one or more events lack an unambiguous timezone-aware occurred_at and were excluded from replay"))
+    for moment, _index, event in ordered:
         errs = validate(packaged_schema("transition-event.schema.json"), event)
         if errs:
             issues.append(_issue("INVALID_TRANSITION_EVENT", "transition event schema is invalid", detail=errs))
             continue
-        key = f"{event['entity_type']}:{event['entity_id']}"
+        key = _state_key(event)
         if event["event_id"] in seen_ids:
             issues.append(_issue("DUPLICATE_EVENT", f"duplicate transition event ID: {event['event_id']}"))
             continue
@@ -522,15 +666,13 @@ def derive_states(plan: dict[str, Any], events: list[dict[str, Any]], *, root: P
         entity_exists = key in states
         if event["entity_type"] in {"evidence", "review"}:
             records = (semantic or {}).get("evidence_by_id" if event["entity_type"] == "evidence" else "reviews", {})
-            entity_exists = any(ref[0] == event["entity_id"] for ref in records if isinstance(ref, tuple) and len(ref) == 2)
+            exact_ref = _lifecycle_reference(event, event["entity_type"])
+            entity_exists = exact_ref in records if exact_ref else False
         if event["entity_type"] == "scope_revision":
             entity_exists = any(item.get("revision_id") == event["entity_id"] for item in (semantic or {}).get("scope_revisions", []) if isinstance(item, dict))
         if not entity_exists:
             issues.append(_issue("TRANSITION_ENTITY_UNKNOWN", f"transition entity does not exist in evaluated project/scope: {key}"))
             continue
-        if key not in states:
-            initial = "submitted" if event["entity_type"] in {"evidence", "review"} else "proposed"
-            states[key] = initial
         expected_sequence = last_sequence[key] + 1
         current = states[key]
         source_current = True
@@ -549,13 +691,27 @@ def derive_states(plan: dict[str, Any], events: list[dict[str, Any]], *, root: P
         if event["sequence"] != expected_sequence or event["from_state"] != current:
             issues.append(_issue("TRANSITION_CHAIN_MISMATCH", f"transition sequence or prior state mismatch for {key}"))
             continue
+        if _ambiguous_causal_tie(event, tie_groups[moment], plan):
+            issues.append(_issue("TRANSITION_CAUSAL_TIMESTAMP_AMBIGUOUS", "a favorable transition shares its timestamp with an event needed to establish causal order", event_id=event["event_id"]))
+            continue
         if event["to_state"] not in TRANSITIONS.get(event["entity_type"], {}).get(current, set()):
             issues.append(_issue("TRANSITION_NOT_ALLOWED", f"transition {current} -> {event['to_state']} is not authorized for {event['entity_type']}"))
             continue
         # Replay asks whether the event was valid at its source commit. Preview
         # separately applies current eligibility rules before offering a write.
-        event_semantic = {**(semantic or {}), "historical_event": True}
-        semantic_errors = _transition_semantic_errors(plan, event, states, root=root, semantic=event_semantic, evaluated_at=evaluated_at)
+        event_semantic = {**_semantic_at_event(semantic, event), "historical_event": True}
+        # Lifecycle state is also time-dependent. A squash may make an old
+        # transition stale in today's context, but that must not rewrite the
+        # state against which the original event was recorded.
+        event_semantic["evidence_by_id"] = {
+            key: {**value, "lifecycle_state": states.get(f"evidence:{key[0]}@r{key[1]}", "submitted")}
+            for key, value in event_semantic.get("evidence_by_id", {}).items()
+        }
+        event_semantic["reviews"] = {
+            key: {**value, "lifecycle_state": states.get(f"review:{key[0]}@r{key[1]}", "submitted")}
+            for key, value in event_semantic.get("reviews", {}).items()
+        }
+        semantic_errors = _transition_semantic_errors(plan, event, states, root=root, semantic=event_semantic, evaluated_at=event["occurred_at"])
         if semantic_errors:
             issues.extend(semantic_errors)
             continue
@@ -586,19 +742,21 @@ def preview_transition(
     canonical_plan = _canonical_plan_check(root, plan)
     if plan_report["status"] != "VALID" or canonical_plan["status"] != "VALID":
         return {"status": "BLOCKED", "errors": ["sprint plan or scope is not the immutable approved canonical plan"], "plan": plan_report, "canonical_plan": canonical_plan, "authorization_granted": False, "event_written": False}
+    baseline_plan = canonical_plan["plan"]
+    effective_plan = baseline_plan
     inspector = GitInspector(root)
     snapshot = inspector.inspect()
-    if event.get("project") != plan.get("project"):
+    if event.get("project") != baseline_plan.get("project"):
         return {"status": "BLOCKED", "errors": ["new transition must identify the canonical project and repository"], "authorization_granted": False, "event_written": False}
     if event["source_commit"] != snapshot.commit:
         return {"status": "STALE", "errors": ["event source commit differs from the current context commit"], "authorization_granted": False, "event_written": False}
     if not isinstance(events, list):
         return {"status": "INVALID", "errors": ["transition history must be an array"], "authorization_granted": False, "event_written": False}
     now = as_of or datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
-    semantic: dict[str, Any] = {"scope_revisions": (evaluation_bundle or {}).get("scope_revisions", []), "scope_revision_chain": [plan.get("scope_revision")], "baseline_plan": canonical_plan.get("plan", plan)}
+    semantic: dict[str, Any] = {"scope_revisions": (evaluation_bundle or {}).get("scope_revisions", []), "scope_revision_chain": [baseline_plan.get("scope_revision")], "baseline_plan": baseline_plan}
     if evaluation_bundle is not None:
         from specforge.spec_engine import audit_traceability
-        evaluation_bundle = {**evaluation_bundle, "sprint_plan": canonical_plan["plan"], "transition_events": events}
+        evaluation_bundle = {**evaluation_bundle, "sprint_plan": baseline_plan, "transition_events": events}
         trace = audit_traceability(root, evaluation_bundle, as_of=as_of)
         evidence_reports = {(item.get("id"), item.get("revision")): item for item in trace.get("evidence", []) if isinstance(item, dict)}
         evidence_by_id = {
@@ -616,30 +774,35 @@ def preview_transition(
             "accepted_evidence_matrix": trace.get("accepted_evidence_matrix", []),
             "catalog": {item.get("id"): item for item in (evaluation_bundle.get("acceptance_catalog") or {}).get("criteria", []) if isinstance(item, dict)},
             "resource_reports": trace.get("resource_results", []),
-            "scope_revision_chain": trace.get("scope_resolution", {}).get("revision_chain", [plan.get("scope_revision")]),
+            "scope_revision_chain": trace.get("scope_resolution", {}).get("revision_chain", [baseline_plan.get("scope_revision")]),
         })
         recovery_preview = event.get("entity_type") == "task" and event.get("from_state") == "stale" and event.get("to_state") == "review"
-        if trace.get("status") != "READY" and not (recovery_preview and trace.get("status") == "NEEDS_REVIEW" and not any(item.get("severity") == "blocking" for item in trace.get("issues", []))):
+        incremental_task_transition = event.get("entity_type") == "task" and event.get("to_state") in {"ready", "in_progress", "blocked"}
+        review_only_trace = trace.get("status") == "NEEDS_REVIEW" and not any(item.get("severity") == "blocking" for item in trace.get("issues", []))
+        if trace.get("status") != "READY" and not (review_only_trace and (recovery_preview or incremental_task_transition)):
             return {"status": "BLOCKED", "errors": ["evaluation bundle is not semantically valid for transition preview"], "traceability": trace, "authorization_granted": False, "event_written": False}
         if isinstance(trace.get("effective_plan"), dict):
-            plan = trace["effective_plan"]
+            effective_plan = trace["effective_plan"]
+            plan = effective_plan
     if event.get("entity_type") == "sprint" and event.get("to_state") == "closed":
         if evaluation_bundle is None:
             return {"status": "BLOCKED", "errors": ["G3 final-close requires the complete evaluation bundle"], "authorization_granted": False, "event_written": False}
         from specforge.readiness import evaluate_readiness
-        preclose_bundle = {**evaluation_bundle, "transition_events": events}
-        close_report = evaluate_readiness(root, "G3", evaluation_bundle=preclose_bundle, stage="final_close", as_of=now)
+        cutoff = _event_time(event.get("occurred_at"))
+        prior_events = [item for item in events if isinstance(item, dict) and cutoff is not None and _event_time(item.get("occurred_at")) is not None and _event_time(item.get("occurred_at")) < cutoff]
+        preclose_bundle = {**evaluation_bundle, "transition_events": prior_events}
+        close_report = evaluate_readiness(root, "G3", evaluation_bundle=preclose_bundle, stage="final_close", as_of=event.get("occurred_at"))
         semantic["closure_reports"] = {event.get("event_id"): close_report}
     history = derive_states(plan, events, root=root, as_of=now, semantic=semantic)
     recovering_stale_task = event.get("entity_type") == "task" and event.get("from_state") == "stale" and event.get("to_state") == "review"
     history_recoverable = history.get("status") == "NEEDS_REVIEW" and recovering_stale_task and all(item.get("code") == "TRANSITION_CONTEXT_STALE" for item in history.get("issues", []))
     if history["status"] != "VALID" and not history_recoverable:
         return {"status": "BLOCKED", "errors": ["transition history does not satisfy the shared semantic preconditions"], "history": history, "authorization_granted": False, "event_written": False}
-    key = f"{event['entity_type']}:{event['entity_id']}"
+    key = _state_key(event)
     current = history["states"].get(key)
     if current != event["from_state"]:
         return {"status": "STALE", "errors": ["expected prior state changed since preview"], "current_state": current, "authorization_granted": False, "event_written": False}
-    expected_sequence = max((item.get("sequence", 0) for item in events if item.get("entity_type") == event["entity_type"] and item.get("entity_id") == event["entity_id"]), default=0) + 1
+    expected_sequence = max((item.get("sequence", 0) for item in events if isinstance(item, dict) and _state_key(item) == key), default=0) + 1
     if event["sequence"] != expected_sequence:
         return {"status": "STALE", "errors": ["event sequence changed since preview"], "expected_sequence": expected_sequence, "authorization_granted": False, "event_written": False}
     if event["to_state"] not in TRANSITIONS.get(event["entity_type"], {}).get(current, set()):
@@ -657,12 +820,12 @@ def preview_transition(
     if candidate["status"] != "VALID" or candidate["states"].get(key) != event["to_state"]:
         return {"status": "BLOCKED", "errors": ["replay rejected this event under the same transition rules"], "history": candidate, "authorization_granted": False, "event_written": False}
     if not apply:
-        return {"status": "PREVIEW_VALID", "event": event, "current_state": current, "approval": approval, "authorization_granted": False, "effective_permissions": "not_checked", "event_written": False}
+        return {"status": "PREVIEW_VALID", "event": event, "current_state": current, "effective_plan": effective_plan, "approval": approval, "authorization_granted": False, "effective_permissions": "not_checked", "event_written": False}
 
     try:
         directory = ensure_directory(root.resolve(strict=True), ".specforge/records/transitions")
         with StoreLock(directory / ".lock"):
-            canonical_plan = _canonical_plan_check(root, plan)
+            canonical_plan = _canonical_plan_check(root, baseline_plan)
             current_snapshot = GitInspector(root).inspect()
             if canonical_plan["status"] != "VALID" or _git_context_signature(current_snapshot) != _git_context_signature(snapshot):
                 return {"status": "STALE", "errors": ["canonical plan or Git context changed while applying the transition"], "authorization_granted": False, "event_written": False}
@@ -683,11 +846,12 @@ def preview_transition(
             current_preview = preview_transition(root, canonical_plan["plan"], event, canonical_events, apply=False, as_of=now, evaluation_bundle=current_bundle)
             if current_preview.get("status") != "PREVIEW_VALID":
                 return {"status": "STALE" if current_preview.get("status") == "STALE" else "BLOCKED", "errors": ["transition preconditions or linked evidence changed while applying"], "revalidation": current_preview, "authorization_granted": False, "event_written": False}
-            latest = derive_states(plan, canonical_events, root=root, as_of=now, semantic=semantic)
+            latest_plan = current_preview.get("effective_plan", canonical_plan["plan"])
+            latest = derive_states(latest_plan, canonical_events, root=root, as_of=now, semantic=semantic)
             latest_recoverable = latest.get("status") == "NEEDS_REVIEW" and recovering_stale_task and all(item.get("code") == "TRANSITION_CONTEXT_STALE" for item in latest.get("issues", []))
             if (latest["status"] != "VALID" and not latest_recoverable) or latest["states"].get(key) != event["from_state"]:
                 return {"status": "STALE", "errors": ["canonical effective state changed while applying the transition"], "history": latest, "authorization_granted": False, "event_written": False}
-            application_errors = _transition_semantic_errors(plan, event, latest["states"], root=root, semantic=semantic, evaluated_at=now, preview=True)
+            application_errors = _transition_semantic_errors(latest_plan, event, latest["states"], root=root, semantic=semantic, evaluated_at=now, preview=True)
             if application_errors:
                 return {"status": "STALE", "errors": ["transition preconditions changed before the write", *application_errors], "authorization_granted": False, "event_written": False}
             if approval_request:

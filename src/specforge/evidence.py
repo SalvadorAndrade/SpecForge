@@ -8,6 +8,7 @@ from __future__ import annotations
 
 from datetime import datetime, timezone
 from decimal import Decimal, InvalidOperation
+import hashlib
 import json
 from pathlib import Path
 from typing import Any
@@ -159,6 +160,7 @@ def validate_review_record(
     inspector: GitInspector | None = None,
     snapshot: GitSnapshot | None = None,
     as_of: str | None = None,
+    historical_context_commit: str | None = None,
 ) -> dict[str, Any]:
     errors = validate(packaged_schema("review-record.schema.json"), record)
     if errors:
@@ -178,7 +180,10 @@ def validate_review_record(
         return {"id": record["id"], "revision": record["revision"], "status": "BLOCKED", "errors": ["review belongs to another project or repository"]}
     if not inspector.commit_exists(record["source_commit"]):
         return {"id": record["id"], "revision": record["revision"], "status": "BLOCKED", "errors": ["review source commit does not exist"]}
-    if inspector.is_ancestor(record["source_commit"], snapshot.commit) is not True:
+    context_commit = historical_context_commit or snapshot.commit
+    if not inspector.commit_exists(context_commit):
+        return {"id": record["id"], "revision": record["revision"], "status": "BLOCKED", "errors": ["historical review context commit does not exist"]}
+    if inspector.is_ancestor(record["source_commit"], context_commit) is not True:
         return {"id": record["id"], "revision": record["revision"], "status": "STALE", "errors": ["review source commit is not a verified ancestor of the evaluated context"]}
 
     task_ref = record.get("task_ref")
@@ -208,7 +213,8 @@ def validate_review_record(
         if evidence is None:
             errors.append(f"review evidence reference is absent: {evidence_ref['id']}")
             continue
-        if evidence.get("status") != "VALID" or evidence.get("outcome") != "passed" or evidence.get("evidence_class") == "reported" or evidence.get("superseded") or evidence.get("lifecycle_state") in {"rejected", "stale", "invalidated", "withdrawn"}:
+        historically_valid = bool(historical_context_commit) and evidence.get("status") == "STALE" and _historical_evidence_bytes_match(root, evidence, context_commit, inspector)
+        if (evidence.get("status") != "VALID" and not historically_valid) or evidence.get("outcome") != "passed" or evidence.get("evidence_class") == "reported" or evidence.get("superseded") or evidence.get("lifecycle_state") in {"rejected", "stale", "invalidated", "withdrawn"}:
             errors.append(f"review evidence is failed, stale, reported or unverified: {evidence_ref['id']}")
             continue
         if task and evidence.get("task_ref") != task_ref:
@@ -223,6 +229,8 @@ def validate_review_record(
         evidence_commit = evidence.get("source_commit")
         if isinstance(evidence_commit, str) and inspector.is_ancestor(evidence_commit, record["source_commit"]) is not True:
             errors.append(f"review source commit does not descend from its exact evidence revision: {evidence_ref['id']}")
+        if historically_valid and not _historical_evidence_bytes_match(root, evidence, record["source_commit"], inspector):
+            errors.append(f"historical evidence bytes or ancestry do not match the exact reviewed revision: {evidence_ref['id']}")
         actor = evidence.get("actor") if isinstance(evidence.get("actor"), dict) else {}
         evidence_actor_ids.add((str(actor.get("identity", "")).casefold(), str(actor.get("role", ""))))
         for ref in evidence.get("criteria", []):
@@ -260,6 +268,35 @@ def validate_review_record(
     if errors:
         return {"id": record["id"], "revision": record["revision"], "status": "NEEDS_REVIEW", "errors": errors, "authenticity": "not_verified"}
     return {"id": record["id"], "revision": record["revision"], "status": "VALID", "decision": record["decision"], "criteria": record["criteria"], "evidence_refs": record["evidence_refs"], "authenticity": "not_verified"}
+
+
+def _historical_evidence_bytes_match(root: Path, evidence: dict[str, Any], context_commit: str, inspector: GitInspector) -> bool:
+    """Check exact evidence artifact bytes and ancestry at a historical context."""
+    if not isinstance(evidence, dict) or not inspector.commit_exists(context_commit):
+        return False
+    source_commit = evidence.get("source_commit")
+    if not isinstance(source_commit, str) or not inspector.commit_exists(source_commit) or inspector.is_ancestor(source_commit, context_commit) is not True:
+        return False
+    artifacts = evidence.get("artifacts")
+    if not isinstance(artifacts, list) or not artifacts:
+        return False
+    for artifact in artifacts:
+        if not isinstance(artifact, dict):
+            return False
+        artifact_commit = artifact.get("source_commit")
+        if not isinstance(artifact_commit, str) or not inspector.commit_exists(artifact_commit) or inspector.is_ancestor(artifact_commit, source_commit) is not True:
+            return False
+        try:
+            content = inspector.read_blob_at_commit(artifact_commit, artifact["path"])
+        except (GitInspectionError, OSError, KeyError):
+            return False
+        # The audit report overlays the current working-tree digest into
+        # ``sha256``; historical replay must bind to the immutable digest that
+        # was declared for the artifact's recorded source revision.
+        digest = artifact.get("source_sha256") or artifact.get("sha256")
+        if hashlib.sha256(content).hexdigest() != digest:
+            return False
+    return True
 
 
 def validate_resource_record(
