@@ -1,0 +1,216 @@
+{
+  "acceptance_refs": [
+    "AC-002",
+    "AC-003",
+    "AC-008"
+  ],
+  "authorized_scope": [
+    "Continue Sprint 006 documentation and continuity work on feature/sprint-006-agent-adapters-skills under the existing Product Owner authorization",
+    "Preserve all Claude Code adapter files, fourteen projections, and original Test A producer evidence",
+    "Prepare and execute only the producer phase of a new isolated Codex-to-Codex continuity fixture and persist its Context Engine checkpoint and handoff",
+    "Publish the authorized feature branch and update the existing Draft PR #7 while leaving Sprint 006 open"
+  ],
+  "blockers": [
+    {
+      "id": "S006-08-CLAUDE-UNAVAILABLE",
+      "owner": "Product Owner",
+      "recovery": "Resume only if authorized access becomes available or the Product Owner formally approves a criterion adjustment; keep affected phases DEFERRED_UNAVAILABLE until then.",
+      "summary": "The Product Owner reports no authorized Claude Code session is available; no new subscription or prior-employer account may be used, leaving the Claude-dependent empirical phases unexecuted."
+    }
+  ],
+  "changes": [
+    {
+      "path": "docs/architecture/proposals/dc-036-empirical-validation-availability.md",
+      "summary": "Added a clearly unapproved DC-036 proposal and proposed CA-006-03/08 wording."
+    },
+    {
+      "path": "docs/operations/sprint-006-empirical-tests.md",
+      "summary": "Recorded Claude unavailability, Test C report/limitation, and the separate Codex-to-Codex receiver procedure and producer evidence."
+    },
+    {
+      "path": "docs/operations/sprint-006-delivery-evidence.md",
+      "summary": "Updated empirical status without claiming any unexecuted phase passed."
+    },
+    {
+      "path": "docs/specifications/traceability.md",
+      "summary": "Recorded AC-002 functional-scope acceptance and AC-003 partial status with evidence provenance."
+    },
+    {
+      "path": "README.md",
+      "summary": "Aligned current acceptance and availability summary."
+    },
+    {
+      "path": "docs/architecture/agent-adapters-and-skills.md",
+      "summary": "Aligned the host evidence table with reported unavailability and Test C limits."
+    }
+  ],
+  "checkpoint_id": "chk-8a198a34c175",
+  "constraints": [
+    "Preserve DC-001..DC-035; DC-036 remains only a proposal pending formal PO approval.",
+    "Preserve the Claude adapter, canonical skills and all fourteen Claude Code projections.",
+    "Do not modify original Test A evidence in /tmp/specforge-ac003-test-a.",
+    "Do not mark unexecuted Claude sessions or native skill discovery PASS.",
+    "Do not use former-employer accounts or credentials; do not purchase subscriptions; budget USD 0.",
+    "Do not install dependencies or agents, activate MCP, call inference APIs, or create services/workflows.",
+    "Do not modify main, merge, close Sprint 006, or plan/start Sprint 007.",
+    "The Codex-to-Codex fallback cannot establish Codex/Claude parity; AC-003 remains partial.",
+    "Keep global implementation readiness blocked; no checkpoint or handoff grants permission."
+  ],
+  "created_at": "2026-11-28T22:57:58Z",
+  "decision_refs": [
+    "DC-029",
+    "DC-030",
+    "DC-031",
+    "DC-032",
+    "DC-033",
+    "DC-034",
+    "DC-035"
+  ],
+  "evidence": [
+    {
+      "kind": "artifact",
+      "path": "docs/operations/sprint-006-delivery-evidence.md",
+      "result": "informational",
+      "summary": "The Product Owner reports that no authorized Claude Code account/session is available and no subscription will be purchased; this report was not independently inspected. The Claude-dependent A/B phases are recorded DEFERRED_UNAVAILABLE, not PASS."
+    },
+    {
+      "kind": "artifact",
+      "path": "docs/specifications/traceability.md",
+      "result": "informational",
+      "summary": "The architect accepted AC-002 for functional recovery scope based on a Product Owner-reported favorable Test C result on 2026-11-28; the reported limitation in independent cryptographic verification remains. This implementer did not repeat Test C."
+    },
+    {
+      "kind": "test",
+      "path": "docs/operations/sprint-006-empirical-tests.md",
+      "result": "passed",
+      "summary": "Test D producer assertion executed: 17 bytes, SHA-256 9eb0ed9413cd656394069cb3eae40309f9df007610bd97a78a02ed786ce2456e. Local fixture Context Engine returned restore READY, audit READY, handoff VALID; receiver discovery/action remain pending."
+    },
+    {
+      "kind": "decision",
+      "path": "docs/architecture/proposals/dc-036-empirical-validation-availability.md",
+      "result": "pending",
+      "summary": "DC-036 and proposed CA-006-03/08 wording are pending formal PO approval and independent review; original criteria remain authoritative."
+    }
+  ],
+  "git": {
+    "branch": "feature/sprint-006-agent-adapters-skills",
+    "context_commit": "f0f58c43f0082ffd940f754e615731870a166db0",
+    "detached": false,
+    "unpersisted_paths": [],
+    "working_tree": "clean"
+  },
+  "next_action": "The Product Owner manually opens /tmp/specforge-ac003-codex-to-codex in a new independent Codex session and directs that session to follow docs/receiver-instructions.md, using the fixture's current checkpoint chk-41afe12a579d and handoff hof-3ba2eb80f6cb; stop after its actual receiver result and native skill-discovery observation are recorded.",
+  "non_persisted_information": [],
+  "objective": "Record the reported Claude Code unavailability and limited AC-002 acceptance, document a pending DC-036/CA adjustment proposal, and prepare a local independent Codex receiver fixture without claiming cross-provider acceptance.",
+  "pending": [
+    {
+      "owner": "Product Owner with independent Codex receiver session",
+      "phase": "Sprint 006 Test D; same-agent fallback only",
+      "summary": "Open /tmp/specforge-ac003-codex-to-codex manually in a distinct Codex session, test native discovery of specforge-restore before manually reading it, recover through the fixture-specific checkpoint/handoff, and perform only the receiver action if all checks pass."
+    },
+    {
+      "owner": "Product Owner",
+      "phase": "Sprint 006 scope and acceptance change control",
+      "summary": "Formally approve, reject, or revise proposed DC-036 and CA-006-03/CA-006-08 changes; do not treat this proposal as approved."
+    },
+    {
+      "owner": "Architect / independent reviewer",
+      "phase": "Sprint 006 acceptance",
+      "summary": "Review the updated Draft PR #7 and distinguish implemented adapters from pending empirical acceptance."
+    }
+  ],
+  "persistence": {
+    "revision": 1,
+    "state": "local"
+  },
+  "project": {
+    "id": "specforge",
+    "repository_identity": "https://github.com/SalvadorAndrade/SpecForge.git"
+  },
+  "references": [
+    {
+      "path": "AGENTS.md",
+      "purpose": "repository constraints and CACCP entry",
+      "sha256": "5188ea178d0ea6e061b2d590b5e58a6185499f52e97782aebea2c7842fc5e2e0"
+    },
+    {
+      "path": "context/protocols/continuity.md",
+      "purpose": "canonical CACCP-001..012",
+      "sha256": "93949bcdd8f4a723181c55f9701fdf9f09c4828858f663a5320f43310ddd4601"
+    },
+    {
+      "path": "README.md",
+      "purpose": "current Sprint 006 status and limitations",
+      "sha256": "9acec054ee70411acca22e673fc50060d779fdaf498903b929aa7a7c51576b22"
+    },
+    {
+      "path": "core/constitution.md",
+      "purpose": "approved project principles and boundaries",
+      "sha256": "bd86aae790883b9ae271f9a0057b9511f35a33f0043132524780c21d8cdfb825"
+    },
+    {
+      "path": "framework.yaml",
+      "purpose": "current sprint and blocked global readiness",
+      "sha256": "564d322fd769e5e407adfd75c99bb73399565c7d0bf2f5652a50408cd29d8996"
+    },
+    {
+      "path": "docs/architecture/adr/0001-approved-baseline.md",
+      "purpose": "approved DC-001..035; DC-036 is not added here",
+      "sha256": "2c8e2ca9adf9a9b4dac9357e84acda657817c26b43e0233c0b46f0ae90c3abdd"
+    },
+    {
+      "path": "docs/architecture/agent-adapters-and-skills.md",
+      "purpose": "agent surface and adapter evidence",
+      "sha256": "f8f7e9bfe4423b0e88bfd7f2e9b1f01a550d7bdba8345907cc7bb5b30acf36f9"
+    },
+    {
+      "path": "docs/architecture/proposals/dc-036-empirical-validation-availability.md",
+      "purpose": "unapproved availability and criterion-adjustment proposal",
+      "sha256": "d4d85f09b96ebc8898d99a6d68f8fe201fa88784d218985dea095b890b86af3f"
+    },
+    {
+      "path": "docs/operations/authorizations/sprint-006-product-owner-approval.md",
+      "purpose": "authorized Sprint 006 branch and PR scope",
+      "sha256": "686ea47726eadb3ba9196240335fc1e4eb99165c887b4aee0f6941a07eb38d4f"
+    },
+    {
+      "path": "docs/operations/readiness-sprint-006.md",
+      "purpose": "scoped readiness and budget restrictions",
+      "sha256": "da6137c19e5237b834db81f0d2ea35810b1b500d4c4e4855c45053796c36ab98"
+    },
+    {
+      "path": "docs/operations/sprint-006-empirical-tests.md",
+      "purpose": "Test A/B/C status and Test D procedure/evidence",
+      "sha256": "6756c4aad32cf5e6c054e14505bcd332e958a962b1786e7fcd2231ef5d196176"
+    },
+    {
+      "path": "docs/operations/sprint-006-delivery-evidence.md",
+      "purpose": "current delivery status, criteria and evidence limits",
+      "sha256": "388024395a588b826aa422fe69b5d2302f94f6db3ec65fad2ee336c9a8ba9ac5"
+    },
+    {
+      "path": "docs/planning/sprints/sprint-006.md",
+      "purpose": "original Sprint 006 tasks, weights and criteria",
+      "sha256": "fc32233cbc64eae92798a505e65a26ce6cce6c14975e4a5e03ec13c7db29c954"
+    },
+    {
+      "path": "docs/specifications/acceptance.md",
+      "purpose": "global acceptance summary",
+      "sha256": "e155baae305fad74cb3658cfa08d7ac6f5ab545a506b6f35b073714450ece9eb"
+    },
+    {
+      "path": "docs/specifications/traceability.md",
+      "purpose": "AC-002, AC-003 and AC-008 status",
+      "sha256": "02683aba8f0312a5d3b54c84cd2e7a4766a7af8e5ab777819e8895e42cf6b938"
+    }
+  ],
+  "schema_version": "1.0",
+  "session": {
+    "actor_role": "implementer",
+    "session_id": "codex-sprint006-availability-adjustment"
+  },
+  "sprint": {
+    "id": "S006",
+    "task_id": "S006-08"
+  }
+}
