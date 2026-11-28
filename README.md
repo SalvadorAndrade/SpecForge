@@ -87,7 +87,7 @@ specforge mcp evaluate --input mcp-needs.json --json
 specforge mcp plan --input mcp-needs.json --json
 ```
 
-`adapter plan`, `adapter audit` and diagnostics are read-only. The repository-only projection helper requires explicit `--apply`, writes only missing project-scope skill files, and never edits global settings. See [adapter, skills and MCP contract](docs/architecture/agent-adapters-and-skills.md), the [empirical continuity procedures](docs/operations/sprint-006-empirical-tests.md), and [Sprint 006 fixtures](tests/fixtures/sprint-006/). Real Claude sessions and a new ChatGPT conversation remain necessary for empirical cross-agent acceptance.
+`adapter plan`, `adapter audit` and diagnostics are read-only. The repository-only projection helper requires explicit `--apply`, writes only missing project-scope skill files, and never edits global settings. See [adapter, skills and MCP contract](docs/architecture/agent-adapters-and-skills.md), the [empirical continuity procedures](docs/operations/sprint-006-empirical-tests.md), and [Sprint 006 fixtures](tests/fixtures/sprint-006/). The architect accepted AC-002 for its functional recovery scope after a Product Owner-reported favorable new-ChatGPT recovery on 2026-11-28, with limitations in independent cryptographic verification. AC-003 remains partial: real Claude Code sessions are `DEFERRED_UNAVAILABLE` per the Product Owner report; a prepared Codex-to-Codex fallback can show same-agent session continuity but cannot establish provider parity. Proposed DC-036 and CA-006-03/CA-006-08 adjustments are pending formal approval and independent review.
 
 ## Planned framework commands (not implemented)
 | Command | Purpose |

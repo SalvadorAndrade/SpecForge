@@ -1,6 +1,6 @@
 # Sprint 006 — Empirical continuity procedures
 
-**State:** procedures prepared; no Claude session or new ChatGPT conversation has been started by Codex. All demonstrations use a synthetic temporary repository and must exclude personal/employer data. A test is complete only when a real session on the named surface executes and records it.
+**State:** procedures and a local Codex→Codex fallback fixture are prepared. A test is complete only when an independent real session on the named surface executes and records it. The existing Codex→Claude producer evidence is preserved unchanged; its receiver phase has not run.
 
 ## Shared fixture and evidence rules
 
@@ -31,6 +31,41 @@ Repeat the same synthetic task in a fresh temporary checkout. Claude Code perfor
 
 Codex cannot execute or certify Test C from its own session. The PO must record the new conversation date and outcome in the delivery evidence; do not upload private transcript content.
 
+## Test D — two independent Codex sessions (availability fallback)
+
+This fallback checks recovery between independent sessions of the same agent. It can provide evidence for generic session continuity and native Codex skill discovery, but it cannot prove Codex/Claude interoperability or replace Tests A/B.
+
+1. Use the separate local fixture prepared for this purpose; do not reuse or edit the original Test A repository or its producer records. Keep the fixture local and without a remote.
+2. In the producer session, follow that fixture's `AGENTS.md`, complete only its producer step, run its fixed assertion, record the actual surface/version limits, and commit the producer artifact before creating a Context Engine checkpoint and handoff.
+3. End the producer session. The Product Owner opens a distinct Codex session with the synthetic fixture as its active project/workspace. Do not provide the earlier conversation, transcript, or copied expected answers.
+4. Before manually opening the projected skill file, ask the Codex host to discover/invoke `specforge-restore` through the native skill mechanism available in that session. Record the host observation and, if the host does not expose the project skill, record `NOT_OBSERVED` or `UNKNOWN`. A file listing or manual read is not native discovery.
+5. Recover through `AGENTS.md` and CACCP. Verify repository identity, branch, HEAD, checkpoint pointer and digest, linked-reference hashes, Context Engine restore/audit, and the active handoff. Confirm scope and that the handoff grants no permissions.
+6. Only if all recovery and scope checks pass, complete the single receiver-reserved synthetic action and record the actual result, observed Codex surface/version, skill discovery state, and limitations in the fixture. Do not edit producer or historical context records.
+7. Preserve the result for review. Do not publish the fixture or claim that same-agent continuity demonstrates cross-provider compatibility. The receiver must not launch another agent.
+
+The detailed path and exact reserved action are recorded in the local fixture's receiver instructions and in the current Context Engine checkpoint; the fixture is intentionally not published as a SpecForge project artifact.
+
+### Test D producer phase — executed 2026-11-28
+
+Local fixture: `/tmp/specforge-ac003-codex-to-codex`, branch `feature/codex-session-pair`, final producer/context HEAD `2ecca9c1b59299e3f652e67b0676f6ca620792c4`. Synthetic `main` remains `39aed0a88f3818b0a27aa1d7939d0bebca5b421a`; the feature HEAD is not an ancestor of it. The repository has no remote and the working tree is clean.
+
+The active producer was Codex Desktop with surface version `UNKNOWN`; the separate `codex --version` probe returned `codex-cli 0.159.3`. Using the existing Python 3.12.13 environment, the producer wrote and verified exactly 17 bytes in `result.txt`, SHA-256 `9eb0ed9413cd656394069cb3eae40309f9df007610bd97a78a02ed786ce2456e`.
+
+Context Engine results after persistence: restore `READY`; context audit `READY`; handoff `VALID`; all 16 checkpoint reference hashes match; pointer and source-checkpoint digests match; handoff `allowed_operations` is empty and `permission_grant` is false. Current local artifacts are checkpoint `chk-41afe12a579d` (SHA-256 `dd80f78b86e3910824b4a9c41c583d5fe163380957161b9e708a8087e35a39bf`) and handoff `hof-3ba2eb80f6cb` (file SHA-256 `011d340cded1193bf21c25c350f0935c7c55c79c0384f03fcda65e9c08602a65`). The projected Codex skill matches the canonical `specforge-restore` content by SHA-256 `cf7d60b9ffecfa873972e666cc2de578c7433ae56e9dcfa2daee94794cec7049`; host-native discovery is not yet tested.
+
+The receiver session, native skill discovery and receiver action remain `PENDING`. No claim about Codex/Claude compatibility or acceptance is made from this producer phase.
+
+## Availability and evidence adjustment — 2026-11-28
+
+The Product Owner reports that no authorized Claude Code account/session is available after the end of a prior employment relationship, and no additional subscription will be purchased. No employer account may be used. This report is recorded as **reported**, not independently verified. The version-only `claude --version` probe does not establish account access or session availability.
+
+* Test A: Codex producer phase was executed and persisted in the isolated fixture at `/tmp/specforge-ac003-test-a`; its original producer evidence remains unchanged. The independent Claude receiver and native Claude skill-discovery phase are `DEFERRED_UNAVAILABLE`.
+* Test B: Claude producer and Codex receiver are `DEFERRED_UNAVAILABLE` while no authorized Claude session is available. No part of B is recorded as passed.
+* Test C: the Product Owner reports a favorable result on 2026-11-28. The architect accepted AC-002 for the functional scope of independent conversation recovery, subject to the reported limitation in independent cryptographic verification. This Codex session did not repeat Test C or independently verify that report.
+* Test D: the producer phase of the local, separate Codex→Codex scenario has been executed and Context Engine artifacts validate as listed above; the receiving session and native skill discovery remain pending. A favorable D result would demonstrate same-agent session continuity only.
+
+The proposed availability policy and proposed CA-006-03 / CA-006-08 wording are recorded separately in [the DC-036 proposal](../architecture/proposals/dc-036-empirical-validation-availability.md). DC-036 and the criteria adjustments remain unapproved; the original Sprint 006 acceptance criteria remain in force until the Product Owner approves a formal change. No criterion is marked PASS because a required session has not run.
+
 ## Current availability
 
-On 2026-11-28, `codex --version` reported Codex CLI `0.159.3` and `claude --version` reported Claude Code `2.1.312`. These low-impact probes did not start inference or login. A Claude account/session is not known to be available, and no separate ChatGPT conversation is active for this test. Therefore A, B and C remain `PENDING` until the participants execute them.
+On 2026-11-28, `codex --version` reported Codex CLI `0.159.3` and `claude --version` reported Claude Code `2.1.312`. These low-impact probes did not start inference or login. The Product Owner now reports that no authorized Claude Code account/session is available; the Claude-dependent phases of Tests A and B are `DEFERRED_UNAVAILABLE`, not passed. Test C has a Product Owner-reported favorable result with a cryptographic-verification limitation and architectural acceptance of AC-002 for its functional scope. Test D's independent receiving session is pending. The executable probes do not establish account access, quota, authentication, model capability, or actual native skill discovery.

@@ -25,8 +25,8 @@ Evidence records retain source URL, observation date, version or revision when v
 | Surface | Observed evidence | Not established |
 |---|---|---|
 | Codex CLI | `codex` executable is present; `codex --version` returned `codex-cli 0.159.3` on 2026-11-28. This is a low-impact version probe; no inference session was started by the probe. The active workspace included the repository `AGENTS.md`, which was read and followed. | CLI version is not the Codex desktop/IDE version. Automatic discovery of a newly materialized project skill by this already-running session is not independently observable here and remains `MANUAL` pending a fresh safe host inspection. |
-| Claude Code CLI | `claude` executable is present; `claude --version` returned `2.1.312`. | No login, session, inference or skill discovery was performed. Account access, quota, entitlement and runtime permissions are `UNKNOWN`; CA-006-03/08 need a real session. |
-| ChatGPT conversation | A repository recovery procedure is documented. | No claim that a new ChatGPT conversation independently fetched or verified this private repository. CA-006-08 and AC-002 remain pending. |
+| Claude Code CLI | `claude` executable was present; `claude --version` returned `2.1.312` on 2026-11-28. The PO now reports that no authorized account/session is available. | No login, session, inference or skill discovery was performed. Account access, quota, entitlement and runtime permissions were not inspected and remain `UNKNOWN`; empirical phases are `DEFERRED_UNAVAILABLE` per PO report. |
+| ChatGPT conversation | The PO reports a favorable new-conversation recovery on 2026-11-28; the architect accepted AC-002 for its functional scope. | This implementer did not repeat the conversation or independently verify its cryptographic check. The PO-reported limitations remain attached; see [traceability](../specifications/traceability.md). |
 
 ## Official documentation snapshot
 
@@ -108,4 +108,4 @@ No catalog entry is activated. Provider/service documentation and endpoint strin
 
 ## Empirical compatibility status
 
-Three tests are required for AC-002/AC-003 and CA-006-08. The procedures are in [cross-agent continuity tests](../operations/sprint-006-empirical-tests.md). The local synthetic profile handoff is a structural test only. Codex→Claude and Claude→Codex require separate real sessions; the new-ChatGPT recovery test is read-only and must be executed in a separate conversation by ChatGPT/PO. None is represented as complete in advance.
+The procedures for AC-002/AC-003 and CA-006-08 are in [cross-agent continuity tests](../operations/sprint-006-empirical-tests.md). The PO-reported Test C result and the architect's AC-002 functional-scope acceptance are recorded with their cryptographic-verification limitation. Real Codex→Claude and Claude→Codex sessions remain unavailable per PO report and are not marked PASS. A prepared two-Codex-session fallback can test same-agent session recovery and native skill discovery, but cannot establish provider parity. Proposed DC-036 and proposed CA-006-03/08 wording are not approved changes; the original criteria remain authoritative.
