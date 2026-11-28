@@ -36,10 +36,11 @@ Real dogfooding remains blocked and emits no progress metrics; AC-005/global MVP
 
 ### R2 Context Engine artifacts
 
-- Current checkpoint: `chk-7a4c3a62216f`; SHA-256 `498a6d04a6a0c2560a2f02d97e58269ceab9380233bb792401c1be6a89ceaa7d`.
-- Current handoff: `hof-364273be046e`; file SHA-256 `c5331e56b4426014f80d37df595d9e402c3491e34d034ce904191c390c0acd1f`; embedded integrity digest `78a3e7feaf6cbecb2261f763fd7607ad468b3589673f2e8167e1cbde39578afd`.
-- Context commit recorded in both artifacts: `8a96336b70c2140630dbd546d604c4e7f592ddb3`. The containing commit is derived from Git after these artifacts are committed and is not embedded in the checkpoint.
+- Current checkpoint: `chk-cb91e47e9de4`; SHA-256 `5d797e7127ee80885e1247ea797a8cf4dcca887d0e0fd95b7bae63014346ba68`.
+- Current handoff: `hof-fda82db71cf2`; file SHA-256 `5e9778c70ba4ca7107bafeb1ac552bd01f0c1fa77b006de520e920472576242b`; embedded integrity digest `1dbfdf4cb63e9f9351c7762022c6e72900819d92862a1f4f77096b23d0f7f4ad`.
+- Context commit recorded in both artifacts: `39ec897d5f58a3dd21e7839f3ad06dc29a62bad2`. The containing commit is derived from Git after these artifacts are committed and is not embedded in the checkpoint.
 - `allowed_operations` is empty. The next activity is review of the published existing Draft PR #6; this handoff grants no permissions.
+- The earlier R2 checkpoint `chk-7a4c3a62216f` and handoff `hof-364273be046e` remain historical and unchanged; the checkpoint treated pending independent review as an active blocker and was replaced at the current pointer. The original pre-R2 pointer checkpoint `chk-e7cc56d976c4` separately remains stale because its linked spec-engine, dogfooding and test references changed during remediation.
 - The previous pointer checkpoint `chk-e7cc56d976c4` verified its own pointer digest but was `STALE` because its linked spec-engine, dogfooding and test references changed during this remediation. It has not been edited; the new checkpoint is the current pointer.
 - Restore, context-audit, handoff validation, clean-tree state, and remote HEAD are recorded only after the Context Engine artifacts are committed and published.
 

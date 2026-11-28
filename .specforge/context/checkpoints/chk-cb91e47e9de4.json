@@ -1,0 +1,218 @@
+{
+  "acceptance_refs": [
+    "AC-002",
+    "AC-003",
+    "AC-005",
+    "AC-007"
+  ],
+  "authorized_scope": [
+    "Resolve H005-R09..H005-R14 on feature/sprint-005-specs-sprints-progress.",
+    "Preserve all CA-005 criteria and weights, DC-001..DC-028, CACCP-001..CACCP-012, and the 200-test starting baseline.",
+    "Publish only the authorized branch and update existing Draft PR #6."
+  ],
+  "blockers": [],
+  "changes": [
+    {
+      "path": "src/specforge/sprint_engine.py",
+      "summary": "Chronological event-time replay, causal ordering, shared transition/scope validation and exact lifecycle keys."
+    },
+    {
+      "path": "src/specforge/spec_engine.py",
+      "summary": "Complete CLI trace reconstruction and exact type/id/revision lifecycle relation checks."
+    },
+    {
+      "path": "src/specforge/evidence.py",
+      "summary": "Strict shared historical review validation with source-revision SHA-256 verification."
+    },
+    {
+      "path": "src/specforge/progress.py",
+      "summary": "Canonical digest-bound cross-sprint global scope resolution; real denominator remains UNKNOWN."
+    },
+    {
+      "path": "src/specforge/cli.py",
+      "summary": "Complete evaluation context passed to sprint status, next, transition preview and apply."
+    },
+    {
+      "path": "src/specforge/schemas/global-scope.schema.json",
+      "summary": "Versioned canonical global scope schema stored immutably."
+    },
+    {
+      "path": "docs/operations/sprint-005-delivery-evidence.md",
+      "summary": "R2 H005 root cause, solution, regression, validation and CA-005 evidence."
+    },
+    {
+      "path": "docs/operations/sprint-005-remediation-dogfooding.md",
+      "summary": "Re-run of real Sprint 005 CLI outcomes; no synthetic acceptance or fabricated progress."
+    }
+  ],
+  "checkpoint_id": "chk-cb91e47e9de4",
+  "constraints": [
+    "No main changes, merge, Sprint 005 closure, Sprint 006 planning or implementation.",
+    "Preserve historical transition, evidence, review, checkpoint and handoff records.",
+    "Keep global readiness implementation blocked; AC-005 global denominator UNKNOWN.",
+    "No dependencies, services, infrastructure, workflows, APIs, MCP or additional spend; USD 0.",
+    "Checkpoint and handoff do not grant permissions; authenticity and platform permissions remain separate."
+  ],
+  "created_at": "2026-11-28T03:40:58Z",
+  "decision_refs": [
+    "DC-022",
+    "DC-023",
+    "DC-024",
+    "DC-025",
+    "DC-026",
+    "DC-027",
+    "DC-028"
+  ],
+  "evidence": [
+    {
+      "kind": "test",
+      "path": "tests/test_sprint005_engines.py",
+      "result": "passed",
+      "summary": "Complete local unittest suite: 211 passed, 0 failed, 0 skipped; the 200 test methods at R2 start remain, with 11 additive regressions."
+    },
+    {
+      "kind": "command",
+      "path": "src/specforge/schemas",
+      "result": "passed",
+      "summary": "Compileall passed and all 22 packaged schemas passed Draft 2020-12 meta-validation."
+    },
+    {
+      "kind": "command",
+      "path": "docs/operations/sprint-005-remediation-dogfooding.md",
+      "result": "informational",
+      "summary": "Real CLI dogfooding: spec NEEDS_REVIEW, sprint VALID, trace/status/progress BLOCKED, next BLOCKED; no progress metrics or historical record edits."
+    },
+    {
+      "kind": "artifact",
+      "path": "docs/operations/sprint-005-delivery-evidence.md",
+      "result": "informational",
+      "summary": "R2 root causes, corrections, regression mapping and CA-005-01..10 matrix are documented; independent review remains pending."
+    }
+  ],
+  "git": {
+    "branch": "feature/sprint-005-specs-sprints-progress",
+    "context_commit": "39ec897d5f58a3dd21e7839f3ad06dc29a62bad2",
+    "detached": false,
+    "unpersisted_paths": [],
+    "working_tree": "clean"
+  },
+  "next_action": "Publish the authorized branch and verify the updated Draft PR #6; then wait for the third independent architectural review.",
+  "non_persisted_information": [],
+  "objective": "Resolve H005-R09 through H005-R14, publish the corrected existing Draft PR #6, and prepare the branch for third independent review.",
+  "pending": [
+    {
+      "owner": "Implementer",
+      "phase": "Sprint 005 remediation R2 publication",
+      "summary": "Publish the authorized branch and verify the remote HEAD and existing PR #6 remains Draft."
+    },
+    {
+      "owner": "Architect / independent reviewer",
+      "phase": "Sprint 005 acceptance",
+      "summary": "Third independent architectural review remains pending; no merge or Sprint 005 closure."
+    },
+    {
+      "owner": "Product Owner and architect",
+      "phase": "AC-005 scope baseline",
+      "summary": "AC-005 and real global MVP/release progress remain pending an approved comparable global denominator and independent evidence."
+    },
+    {
+      "owner": "Independent validator",
+      "phase": "existing AC-002 / AC-003 assignments",
+      "summary": "Cross-conversation ChatGPT recovery and Codex/Claude empirical parity remain unverified."
+    },
+    {
+      "owner": "Independent validator",
+      "phase": "Sprint 007",
+      "summary": "Clean-environment package installation remains deferred to Sprint 007."
+    }
+  ],
+  "persistence": {
+    "revision": 1,
+    "state": "local"
+  },
+  "project": {
+    "id": "specforge",
+    "repository_identity": "https://github.com/SalvadorAndrade/SpecForge.git"
+  },
+  "references": [
+    {
+      "path": "AGENTS.md",
+      "purpose": "repository agent instructions",
+      "sha256": "3e5980ae896a2b201db968f8ebfbef8a3ae1a7ccb6596b20d4ac273670280ad9"
+    },
+    {
+      "path": "README.md",
+      "purpose": "project status and operation entry points",
+      "sha256": "7b328d0d864c25587cb78ac8488439d24f570a1559e3c28d2727bd7b1ba60a79"
+    },
+    {
+      "path": "core/constitution.md",
+      "purpose": "governance and security constraints",
+      "sha256": "bd86aae790883b9ae271f9a0057b9511f35a33f0043132524780c21d8cdfb825"
+    },
+    {
+      "path": "framework.yaml",
+      "purpose": "global readiness remains blocked",
+      "sha256": "79682c43799f8555ab83ac8d4387f5ac761a2ec84ef51dc3a63a09f9f7c5cbab"
+    },
+    {
+      "path": "context/protocols/continuity.md",
+      "purpose": "canonical CACCP-001..CACCP-012",
+      "sha256": "93949bcdd8f4a723181c55f9701fdf9f09c4828858f663a5320f43310ddd4601"
+    },
+    {
+      "path": "docs/architecture/adr/0001-approved-baseline.md",
+      "purpose": "approved DC-001..DC-028",
+      "sha256": "5b60d044c219069fb04509b7db9b3a506e6c46851fd0662f132be620ffbfda1f"
+    },
+    {
+      "path": "docs/architecture/spec-engine.md",
+      "purpose": "Sprint 005 engine and progress semantics",
+      "sha256": "97a52ef420fd2cfb690671383798aa3105f40f715ffef718b1372eef05efb6ed"
+    },
+    {
+      "path": "docs/architecture/state-and-permissions.md",
+      "purpose": "transition and permission policy",
+      "sha256": "e9a6ef056b9c46a0fb362be5f54c670271d1db9919df2cddd0753584ac73af1a"
+    },
+    {
+      "path": "docs/planning/sprints/sprint-005.md",
+      "purpose": "approved sprint tasks and weights",
+      "sha256": "afaf54b2c5b2eb8fa9e8ef725a84f2361bd6132b2a070eed40913539257d63f5"
+    },
+    {
+      "path": "docs/operations/readiness-sprint-005.md",
+      "purpose": "manual scoped readiness assessment",
+      "sha256": "ad9562e4f6d14b9b55081e92b82e7666f5eb7a6b72131c476a40bf81fea2ed69"
+    },
+    {
+      "path": "docs/specifications/traceability.md",
+      "purpose": "global AC-005 limitations and status",
+      "sha256": "9852c30e81f669ce5e86462a8727b1c39e4f815071df1de5819ebcfe7766aaa7"
+    },
+    {
+      "path": "docs/operations/sprint-005-remediation-dogfooding.md",
+      "purpose": "real bundle CLI results",
+      "sha256": "35e673f080109a18f019cdfff4751de95a699f7a5d9c43dae667b5e796422db7"
+    },
+    {
+      "path": "tests/test_sprint005_engines.py",
+      "purpose": "engine and squash regressions",
+      "sha256": "1337fc31b835886875473055edf1f8e99c37756cd22aad1c9faeb2f58f3e53dd"
+    },
+    {
+      "path": "tests/test_cli.py",
+      "purpose": "functional CLI regressions",
+      "sha256": "b07521a4cd6107d2bdd28ce9ea98262cb6af8432af25b9c6ade8e89cc66fc3cf"
+    }
+  ],
+  "schema_version": "1.0",
+  "session": {
+    "actor_role": "implementer",
+    "session_id": "sprint005-final-remediation-r2-review-ready"
+  },
+  "sprint": {
+    "id": "S005",
+    "task_id": "S005-09"
+  }
+}
