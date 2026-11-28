@@ -287,3 +287,10 @@ Checkpoint, handoff, branch and PR publication evidence follows after Context En
 - After persisting the artifacts, local `specforge restore --json` returned `READY`, `context-audit --json` returned `READY` with no issues, and `handoff show hof-081313687db6 --json` returned `VALID`. The pointer digest verified; all nine checkpoint references are current; the working tree was clean.
 - An earlier checkpoint/handoff pair created during this task remains immutable historical evidence. Its review-pending item was initially classified as an active blocker and yielded `BLOCKED`; that pair was superseded, not edited. The current checkpoint classifies independent acceptance as pending and has no active blockers, so restore is `READY` while Sprint 005 remains open.
 - The checkpoint's `remote_verified` field is not a remote query. Branch availability is confirmed separately after publication below.
+
+### Remote publication and PR state
+
+- Before this final report-only update, `git fetch origin` confirmed the authorized feature branch at `07422cc7400ea1374dcb8c001dd0082c6d06c9f6`, matching local `HEAD`; `origin/main` remained `48917f3a5be22540c65140065cd5b6e294383d9d`. No `main` ref was modified.
+- GitHub reports PR [#6](https://github.com/SalvadorAndrade/SpecForge/pull/6) `OPEN`, `Draft`, from `feature/sprint-005-specs-sprints-progress` to `main`, with its head matching the published feature branch at that verification point. Mergeability was `UNKNOWN` and is not claimed.
+- The delivery evidence, R09/R12 regressions, full-suite result, synthetic local G3/close result, and current checkpoint/handoff identifiers are published on the authorized branch. After this report-only commit is pushed, the remote branch and PR head will be checked again; the final SHA is derived from Git rather than embedded in the checkpoint.
+- No merge, sprint closure, acceptance event, or Sprint 006 planning or implementation was performed. Independent architectural acceptance remains pending.
