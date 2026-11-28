@@ -74,7 +74,7 @@ La implementación permanece local-first, de solo lectura por defecto, sin efect
 
 ## Decisiones aprobadas para Sprint 006
 
-El Product Owner aprobó expresamente el diseño, DC-029..DC-035, las diez tareas y criterios de Sprint 006, así como implementación local, commits, publicación de `feature/sprint-006-agent-adapters-skills` y un Draft PR. No se autorizan merge, cierre, planificación/implementación de Sprint 007, instalación automática de agentes/skills externas, activación MCP, servicios, gasto, cambios de configuración global ni lanzamiento autónomo de agentes. La [autorización registrada](../../operations/authorizations/sprint-006-product-owner-approval.md) conserva el alcance textual declarado y no autentica identidad o permisos efectivos.
+El Product Owner aprobó expresamente el diseño, DC-029..DC-035, las diez tareas y criterios de Sprint 006, así como implementación local, commits, publicación de `feature/sprint-006-agent-adapters-skills` y un Draft PR. No se autorizaron merge, cierre, planificación/implementación de Sprint 007, instalación automática de agentes/skills externas, activación MCP, servicios, gasto, cambios de configuración global ni lanzamiento autónomo de agentes. La [autorización registrada](../../operations/authorizations/sprint-006-product-owner-approval.md) conserva el alcance declarado y no autentica identidad o permisos efectivos.
 
 | Decisión | Contenido aprobado |
 |---|---|
@@ -87,3 +87,9 @@ El Product Owner aprobó expresamente el diseño, DC-029..DC-035, las diez tarea
 | DC-035 | Producir proyecciones reproducibles, detectar conflictos y no sobrescribir personalizaciones ni cambiar configuración global automáticamente. |
 
 La política conserva DC-001..DC-028 y CF-001..CF-019. La autorización cubre únicamente el alcance descrito en Sprint 006 y no convierte soporte documentado, habilidad disponible, aprobación declarada o plan MCP en autorización técnica.
+
+El Product Owner aprobó DC-036 y los cambios limitados a CA-006-03 y CA-006-08 el 2026-11-28. Los pesos originales se conservan. Las fases de Claude Code no disponibles se registran `DEFERRED_UNAVAILABLE`, nunca PASS; la decisión no permite inferir paridad ni autoriza gasto, merge, cierre o Sprint 007. Consulte la [adenda de autorización](../../operations/authorizations/sprint-006-product-owner-approval.md).
+
+| Decisión | Contenido aprobado |
+|---|---|
+| DC-036 | Validar empíricamente interoperabilidad solo cuando exista una sesión real y autorizada dentro de límites aprobados. Si el agente requerido no está disponible sin recurrir a cuenta prohibida o costo nuevo, y el PO autoriza el diferimiento, registrar solo esa fase como `DEFERRED_UNAVAILABLE`. No marcarla PASS/FAIL ni inferir compatibilidad entre proveedores. El diferimiento no concede permisos ni amplía presupuesto. |

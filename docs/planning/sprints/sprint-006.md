@@ -18,15 +18,19 @@ Preserve all Sprint 005 outcomes and limitations: it closed administratively; re
 |---|---:|---|---|
 | S006-01 | 10% | CA-006-01 | Versioned provider-neutral contracts for capabilities, evidence, profiles, projections, skills, MCP and empirical tests. |
 | S006-02 | 10% | CA-006-02 | Codex adapter for an identified surface/version; official sources, instruction/skill paths and conservative local diagnosis. |
-| S006-03 | 10% | CA-006-03 | Claude Code adapter for an identified surface/version; official sources and pending real-session checks recorded honestly. |
+| S006-03 | 10% | CA-006-03 | Claude Code adapter implemented and structurally validated; empirical host validation is `DEFERRED_UNAVAILABLE` without authorized access. |
 | S006-04 | 10% | CA-006-04 | One canonical skills registry with conservative frontmatter, path, dependency, provenance and compatibility validation. |
 | S006-05 | 20% | CA-006-05 | Fourteen concise `specforge-*` Agent Skills on Core workflows, with reproducible Codex/Claude project-scope projections. |
 | S006-06 | 10% | CA-006-06 | Deterministic, need-based selection and documented assessment of Spec Kit, Impeccable, Claude Mem, GoalSpec and UI references; no install. |
 | S006-07 | 10% | CA-006-07 | MCP candidate registry and inactive least-privilege evaluations; no server start, connection, OAuth or package installation. |
-| S006-08 | 10% | CA-006-08 | Evidence procedures and tests for Codex→Claude, Claude→Codex, and new ChatGPT conversation. Only real sessions count; unavailable sessions remain pending. |
+| S006-08 | 10% | CA-006-08 | Independent recovery from a new ChatGPT conversation and between independent Codex sessions, including receiver-side native skill discovery when observable; real Codex/Claude phases remain `DEFERRED_UNAVAILABLE`. |
 | S006-09 | 5% | CA-006-09 | Functional local read-only CLI, diagnostics and regression tests; preserve the 214-test baseline. |
 | S006-10 | 5% | CA-006-10 | Architecture, documented official sources, candidate analysis, empirical procedures, dogfooding and CACCP continuity. |
 | **Total** | **100%** |  |  |
+
+### Approved empirical criteria adjustment — 2026-11-28
+
+The Product Owner approved DC-036 and amended only CA-006-03 and CA-006-08. Their original 10% weights remain unchanged. CA-006-03 requires structural validation of the Claude Code adapter; host-specific empirical validation is deferred because no authorized Claude session is available within the approved budget. CA-006-08 covers Test C's independent ChatGPT recovery and Test D's independent Codex-session continuity. Test A's Claude receiver and Test B remain `DEFERRED_UNAVAILABLE`. This does not establish Claude compatibility or complete AC-003. See the [decision and approval record](../../architecture/proposals/dc-036-empirical-validation-availability.md).
 
 ## Dependencies and contracts
 

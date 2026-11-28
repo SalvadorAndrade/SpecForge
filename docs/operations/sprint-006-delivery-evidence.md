@@ -93,16 +93,16 @@ All entries are declarative catalog candidates only. The registry reports `defau
 |---|---:|---|---|
 | S006-01 Contracts and catalogs | 10% | Versioned Draft 2020-12 schemas and canonical JSON catalogs; catalog validation passed. | Implemented; independent review pending |
 | S006-02 Codex adapter | 10% | Codex CLI version observed as 0.159.3; AGENTS.md used; 14 project-scope projections audit as `MATCH`. Automatic discovery of the new skills by a fresh host session was not independently observed. | Partial host evidence; review pending |
-| S006-03 Claude Code adapter | 10% | Claude Code CLI version probe reported 2.1.312; 14 `.claude/skills` projections audit as `MATCH`. The PO reports no authorized account/session is available and will not purchase a subscription. No login, inference, native discovery or real Claude session was executed. | Adapter and projections preserved; empirical validation `DEFERRED_UNAVAILABLE`; acceptance adjustment proposed, not approved |
+| S006-03 Claude Code adapter | 10% | Claude Code CLI version probe reported 2.1.312; 14 `.claude/skills` projections audit as `MATCH`. The PO reports no authorized account/session is available and will not purchase a subscription. No login, inference, native discovery or real Claude session was executed. | Revised CA-006-03: adapter implemented and structurally validated; host validation `DEFERRED_UNAVAILABLE`. Independent review pending |
 | S006-04 Skills registry | 10% | One canonical JSON catalog; all 14 skills validate with unique IDs, supported frontmatter, hashes, paths and acyclic dependencies. | Implemented; independent review pending |
 | S006-05 Fourteen Core skills | 20% | Fourteen concise canonical `specforge-*` skills and 28 hash-checked project-scope projections. | Implemented; independent review pending |
 | S006-06 External skill selection | 10% | Need-based local selection; Spec Kit, Impeccable, Claude Mem and GoalSpec assessed conservatively; UI references are not classified as Agent Skills. No install or third-party code use. | Implemented with candidate limitations; review pending |
 | S006-07 MCP governance | 10% | Seven provider/server candidates represented separately; least-privilege evaluations and inactive plans; no connection or activation. | Implemented; independent review pending |
-| S006-08 Empirical continuity | 10% | Test A Codex producer phase was executed in its original local fixture; Claude receiver phase is `DEFERRED_UNAVAILABLE`. Test B is `DEFERRED_UNAVAILABLE`. Test C has a favorable result reported by the PO with limited independent cryptographic verification; the architect accepted AC-002 for its functional scope. A separate Codex→Codex fallback fixture is prepared, with its receiver session and native skill discovery pending. | Partially evidenced; no unrun phase marked PASS; criterion adjustment proposed, not approved |
+| S006-08 Empirical continuity | 10% | Test A producer executed; Claude receiver and Test B `DEFERRED_UNAVAILABLE`. Test C was reported favorable with stated verification limits; architect accepted AC-002's functional scope. Test D receiver `PASS` is reported; fixture and result bytes are directly verified by this implementer. Native skill catalog exposure remains receiver-reported. | Architect accepted CA-006-08 for the PO-amended scope per PO report; no Claude parity or activation claim |
 | S006-09 CLI, diagnostics and regressions | 5% | Functional commands, safe version probes, fixture operations and full regression suite. | Implemented and locally verified; review pending |
-| S006-10 Documentation and continuity | 5% | Architecture, source references, procedures, delivery evidence and final Context Engine artifacts. | Documentation implemented; final continuity verification pending |
+| S006-10 Documentation and continuity | 5% | Architecture, source references, procedures, portable evidence, and current Context Engine artifacts. | Documentation and continuity evidence prepared; final independent acceptance pending |
 
-No criterion is self-accepted as architect. CA-006-08 is not satisfied by synthetic fixtures or version probes.
+No other criterion is self-accepted as architect. CA-006-08 acceptance is recorded only for the PO-amended scope and architect decision reported by the PO; Test D is synthetic same-agent continuity evidence and does not establish Claude compatibility.
 
 ## Candidate and MCP results
 
@@ -146,6 +146,10 @@ All fixtures are synthetic and are not project acceptance evidence.
 
 No dependencies were added or installed. The existing environment used Python 3.12.13 and `jsonschema 4.26.0`. No services, APIs, MCP, agent inference, workflow, OAuth, infrastructure or additional spending were used.
 
+### Consolidation verification — 2026-11-28
+
+The 235-test suite result above is from the previously executed full run. It was not rerun for this documentation/evidence-only consolidation. Git comparison confirms that functional code, schemas, skills, adapters and tests remain unchanged from the previously validated HEAD. The new Test D evidence record validates against `empirical-compatibility.schema.json` Draft 2020-12. The eleven updated Markdown documents have zero broken relative links; `git diff --check` passes, and the scoped secret/personal-path scan returned no matches. The local fixture's producer and receiver files, Git ancestry, no-remote state, checkpoint/handoff integrity and exact post-receiver working-tree changes were inspected directly; native discovery and receiver-session identity remain reported, not independently observed. Current post-action restore/audit are `STALE` and handoff is `BLOCKED` because the historical producer result reference changed and the receiver edits are uncommitted; this is expected and recorded without rewriting historical artifacts.
+
 ## Empirical continuity
 
 | Direction | Evidence state | Required independent action |
@@ -153,7 +157,7 @@ No dependencies were added or installed. The existing environment used Python 3.
 | A: Codex → Claude Code | Producer executed; Claude receiver `DEFERRED_UNAVAILABLE` | Original producer artifacts remain in `/tmp/specforge-ac003-test-a` and were not modified. No Claude session or native Claude skill discovery was executed. |
 | B: Claude Code → Codex | `DEFERRED_UNAVAILABLE` | The PO reports no authorized Claude Code session and no new subscription will be purchased. No part of B is recorded as PASS. |
 | C: new ChatGPT conversation | `REPORTED_FAVORABLE`; AC-002 accepted for functional scope | The PO reports execution on 2026-11-28; the architect accepts AC-002 for its functional scope. Independent cryptographic verification had limitations. This implementer did not repeat or independently verify the conversation report. |
-| D: Codex → Codex (fallback) | Producer phase executed; receiver pending | Local fixture `/tmp/specforge-ac003-codex-to-codex`, feature HEAD `2ecca9c1b59299e3f652e67b0676f6ca620792c4`; producer assertion passed for 17 bytes, SHA-256 `9eb0ed9413cd656394069cb3eae40309f9df007610bd97a78a02ed786ce2456e`. Checkpoint `chk-41afe12a579d`, handoff `hof-3ba2eb80f6cb`; restore READY, audit READY, handoff VALID, no permissions. Receiver session and native skill discovery remain pending. This can demonstrate same-agent session continuity only, not Codex/Claude parity. |
+| D: Codex → Codex (fallback) | Receiver result `PASS` reported and architect-accepted for amended CA-006-08; artifact bytes and provenance directly inspected | Portable evidence: [Test D record](evidence/sprint-006-test-d-codex-to-codex.json). Fixture HEAD `2ecca9c1b59299e3f652e67b0676f6ca620792c4`; receiver left only `result.txt` plus `evidence/codex-receiver.json` uncommitted, with no remote. The result is 33 bytes, SHA-256 `a7dd5a25b783f1e1577f528ac9ca973e549da5549923666273cf337387e937c5`. Receiver reports native catalog exposure of `specforge-restore` before manual read; this implementer did not observe the session/catalog. Activation not demonstrated; receiver host version UNKNOWN. After the action, current restore/audit are STALE and handoff BLOCKED because the historical checkpoint references the pre-action result and the work is unpersisted. This demonstrates same-agent continuity only, not Codex/Claude parity. |
 
 Procedures and result fields are in [empirical continuity tests](sprint-006-empirical-tests.md). The host probes only establish that local executables and their reported versions are present; they do not establish account access, quota, authentication, model capability, or actual skill discovery.
 
@@ -161,20 +165,20 @@ Procedures and result fields are in [empirical continuity tests](sprint-006-empi
 
 * AC-001 remains partial; project initialization remains assigned to Sprint 007.
 * AC-002 is accepted by the architect for functional independent-conversation recovery based on the PO-reported favorable Test C result of 2026-11-28; the reported limitation in independent cryptographic verification remains attached to that scope. This implementer did not rerun Test C.
-* AC-003 remains partially satisfied. The PO-reported new-Codex-session result and local CACCP flow do not prove provider parity. Claude-dependent Tests A/B are `DEFERRED_UNAVAILABLE`; the prepared two-Codex-session alternative remains pending and cannot establish Claude/Codex compatibility.
+* AC-003 remains partially satisfied. Test D is architect-accepted for the amended CA-006-08 scope, but same-agent Codex continuity does not prove provider parity. Claude-dependent Tests A/B are `DEFERRED_UNAVAILABLE`; no Claude compatibility claim is made.
 * AC-008 retains the previously accepted local recovery scope and the reported evidence; it does not imply that this implementer repeated a new ChatGPT conversation test.
 * AC-004 remains accepted only for Discovery and G0–G2 scope. AC-005 remains partial; real dogfooding and global progress remain blocked/unknown. AC-006 remains Advanced. AC-007 remains accepted only for local cost evaluation, with external enforcement unproven. AC-009 and core AC-010 remain pending; AC-011 remains pilot-pending.
 * Sprint 005 records and known limitations were preserved; no historical checkpoint, handoff, transition, evidence or review was rewritten.
 * The Sprint 006 manual readiness result applies only to local work in the approved scope. Global implementation readiness remains `blocked`.
 * Sprint 006 remains `ACTIVE` / submitted for review. No merge, closure or Sprint 007 planning is performed.
 
-## Empirical availability adjustment — reported 2026-11-28
+## Empirical availability adjustment — approved 2026-11-28
 
 The Product Owner reports that authorized Claude Code account access ended with a prior employment relationship. No account or credentials from that employer will be used, and no additional subscription will be purchased. The report is classified as `reported`; no account access was inspected. The Claude Code adapter, canonical skill definitions, all fourteen `.claude/skills/` projections and original Test A producer evidence are preserved.
 
-DC-036 is recorded only as a proposal in [the separate proposal document](../architecture/proposals/dc-036-empirical-validation-availability.md); it is not added to the approved ADR baseline pending formal Product Owner approval. The proposed changes to CA-006-03 and CA-006-08 likewise remain proposals. Original Sprint 006 criteria and weights are unchanged, no acceptance is self-certified, and unavailable empirical work remains `DEFERRED_UNAVAILABLE` rather than `PASS`.
+DC-036 and the revised CA-006-03 / CA-006-08 are approved by the Product Owner and recorded in the [canonical ADR](../architecture/adr/0001-approved-baseline.md). Only those two criteria changed; their original weights are preserved. No other acceptance is self-certified. Claude-dependent phases remain `DEFERRED_UNAVAILABLE`, not PASS.
 
-The detailed alternative procedure is [Test D in the empirical test plan](sprint-006-empirical-tests.md). Its receiver phase and native skill discovery have not run.
+Test C and D results and their provenance are recorded in [empirical procedures](sprint-006-empirical-tests.md) and [portable Test D evidence](evidence/sprint-006-test-d-codex-to-codex.json). Sprint 006 remains active pending final independent review.
 
 ## Final publication and continuity record
 

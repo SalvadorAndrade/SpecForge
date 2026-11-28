@@ -10,3 +10,9 @@ The Product Owner explicitly approved the Sprint 006 design, DC-029..DC-035, all
 It does not authorize merge, sprint closure, Sprint 007 planning or implementation, automatic agent installation, MCP activation, service contracts, additional spend, global user-configuration changes, or autonomous launch of other agents. Additional budget is USD 0. No dependency, infrastructure, workflow, external API, or service is authorized by this record.
 
 This is a compact record of the Product Owner's declarative instruction in the Codex conversation on 2026-11-28. It records scope and authorization but does not authenticate a human identity or replace effective host/platform permissions. The current GitHub account and repository permissions are checked separately.
+
+## Approval addendum — empirical availability and criteria adjustment
+
+On 2026-11-28, the Product Owner explicitly approved DC-036, the revised CA-006-03 and CA-006-08, and deferral of unavailable Claude Code empirical phases without treating them as passed. The approval scope is recorded in the [canonical ADR](../../architecture/adr/0001-approved-baseline.md) and [DC-036 decision record](../../architecture/proposals/dc-036-empirical-validation-availability.md).
+
+Only CA-006-03 and CA-006-08 changed; each retains its original 10% weight. This approval does not modify DC-001..DC-035 or CACCP-001..CACCP-012, authorize a subscription or other additional cost, permit use of an employer account, activate MCP, modify `main`, merge, close Sprint 006, or plan/start Sprint 007. AC-003 remains partial. The record is declarative and does not authenticate a person or replace effective permissions.
