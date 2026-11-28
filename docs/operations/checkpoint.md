@@ -4,19 +4,19 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 
 ## Identity and Git
 
-- Checkpoint: `chk-cb91e47e9de4` (schema 1.0).
-- Created (UTC): `2026-11-28T03:40:58Z`.
+- Checkpoint: `chk-119e3173d0b3` (schema 1.0).
+- Created (UTC): `2026-11-28T03:53:15Z`.
 - Project: `specforge`; repository: `https://github.com/SalvadorAndrade/SpecForge.git`.
-- Branch: `feature/sprint-005-specs-sprints-progress`; context commit: `39ec897d5f58a3dd21e7839f3ad06dc29a62bad2`.
+- Branch: `feature/sprint-005-specs-sprints-progress`; context commit: `6b15355cb6063687498809a0ddfc63d0fa30ab70`.
 - Working tree at capture: `clean`.
 - Commit containing this checkpoint is derived from Git after the artifact is committed; it is not embedded here.
 - Persistence: `local`; local revision `1`.
 
 ## Session and goal
 
-- Session: `sprint005-final-remediation-r2-review-ready`; role: `implementer`.
+- Session: `sprint-005-r2-publication`; role: `implementer`.
 - Sprint/task: `S005` / `S005-09`.
-- Objective: Resolve H005-R09 through H005-R14, publish the corrected existing Draft PR #6, and prepare the branch for third independent review.
+- Objective: Publish Sprint 005 R2 remediation for H005-R09 through H005-R14 on the existing Draft PR #6 and await independent review.
 
 ## Authorized scope and references
 
@@ -28,29 +28,28 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 
 ## Evidence
 
-- [passed/test] Complete local unittest suite: 211 passed, 0 failed, 0 skipped; the 200 test methods at R2 start remain, with 11 additive regressions. (`tests/test_sprint005_engines.py`)
-- [passed/command] Compileall passed and all 22 packaged schemas passed Draft 2020-12 meta-validation. (`src/specforge/schemas`)
-- [informational/command] Real CLI dogfooding: spec NEEDS_REVIEW, sprint VALID, trace/status/progress BLOCKED, next BLOCKED; no progress metrics or historical record edits. (`docs/operations/sprint-005-remediation-dogfooding.md`)
-- [informational/artifact] R2 root causes, corrections, regression mapping and CA-005-01..10 matrix are documented; independent review remains pending. (`docs/operations/sprint-005-delivery-evidence.md`)
+- [passed/test] Complete unittest suite: 211 passed, 0 failed, 0 skipped; the 200 methods present at the R2 starting HEAD remain, with 11 additions. (`tests/test_sprint005_engines.py`)
+- [passed/command] compileall passed and all 22 package schemas passed Draft 2020-12 meta-validation. (`src/specforge/schemas`)
+- [informational/command] Real dogfooding: spec NEEDS_REVIEW, plan VALID, trace/status/next/progress BLOCKED as reported, with no false progress metrics. (`docs/operations/sprint-005-remediation-dogfooding.md`)
+- [informational/command] H005-R09..R14 and CA-005-01..10 evidence is recorded; independent acceptance remains pending. (`docs/operations/sprint-005-delivery-evidence.md`)
+- [passed/artifact] Six unpublished local commits were republished with the SalvadorAndrade GitHub noreply author/committer address after GitHub GH007 rejection; commit trees and messages were preserved. (`docs/operations/sprint-005-delivery-evidence.md`)
 
 ## Changes and unpersisted information
 
-- `src/specforge/sprint_engine.py` — Chronological event-time replay, causal ordering, shared transition/scope validation and exact lifecycle keys.
-- `src/specforge/spec_engine.py` — Complete CLI trace reconstruction and exact type/id/revision lifecycle relation checks.
-- `src/specforge/evidence.py` — Strict shared historical review validation with source-revision SHA-256 verification.
-- `src/specforge/progress.py` — Canonical digest-bound cross-sprint global scope resolution; real denominator remains UNKNOWN.
-- `src/specforge/cli.py` — Complete evaluation context passed to sprint status, next, transition preview and apply.
-- `src/specforge/schemas/global-scope.schema.json` — Versioned canonical global scope schema stored immutably.
-- `docs/operations/sprint-005-delivery-evidence.md` — R2 H005 root cause, solution, regression, validation and CA-005 evidence.
-- `docs/operations/sprint-005-remediation-dogfooding.md` — Re-run of real Sprint 005 CLI outcomes; no synthetic acceptance or fabricated progress.
+- `src/specforge/sprint_engine.py` — Chronological replay, shared transition checks, exact lifecycle revisions, effective scope and resource validation.
+- `src/specforge/evidence.py` — Historical reviews reuse semantic validation and source-revision artifact digests.
+- `src/specforge/progress.py` — Progress resolves the approved canonical global baseline; real MVP denominator remains UNKNOWN.
+- `src/specforge/cli.py` — Sprint status, next and transition CLI commands pass and reconstruct the full evaluation context.
+- `tests/test_sprint005_engines.py` — Eleven additive R2 regressions preserve the 200 test-method baseline.
+- `docs/operations/sprint-005-delivery-evidence.md` — H005-R09..R14 evidence, CA-005 matrix and final publication details.
+- `docs/operations/sprint-005-remediation-dogfooding.md` — Actual repository CLI outcomes recorded without synthetic acceptance or progress.
 
 ## Blockers and pending work
 
 - No active implementation blockers recorded.
-- Publish the authorized branch and verify the remote HEAD and existing PR #6 remains Draft. (owner: Implementer; phase: Sprint 005 remediation R2 publication)
-- Third independent architectural review remains pending; no merge or Sprint 005 closure. (owner: Architect / independent reviewer; phase: Sprint 005 acceptance)
-- AC-005 and real global MVP/release progress remain pending an approved comparable global denominator and independent evidence. (owner: Product Owner and architect; phase: AC-005 scope baseline)
-- Cross-conversation ChatGPT recovery and Codex/Claude empirical parity remain unverified. (owner: Independent validator; phase: existing AC-002 / AC-003 assignments)
+- Third independent architectural review of the published existing Draft PR #6; no merge or sprint closure. (owner: Architect / independent reviewer; phase: Sprint 005 acceptance)
+- A real approved MVP/release denominator and independent evidence remain pending; global progress is UNKNOWN. (owner: Product Owner and architect; phase: AC-005 global progress)
+- Cross-conversation ChatGPT recovery and empirical Codex/Claude parity remain unverified. (owner: Independent validator; phase: existing AC-002 / AC-003 assignments)
 - Clean-environment package installation remains deferred to Sprint 007. (owner: Independent validator; phase: Sprint 007)
 
 ## Constraints
@@ -63,7 +62,7 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 
 ## Next action
 
-Publish the authorized branch and verify the updated Draft PR #6; then wait for the third independent architectural review.
+Perform the third independent architectural review from the published Draft PR #6; do not merge, close Sprint 005, or start Sprint 006.
 
 ## Integrity and recovery
 
