@@ -1,0 +1,156 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://specforge.local/schemas/skill-selection-result-v1.schema.json",
+  "title": "SpecForge Skill Selection Result",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "status",
+    "project_id",
+    "recommendations",
+    "external_candidates",
+    "authorization_granted",
+    "installation_performed"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "status": {
+      "enum": [
+        "RECOMMENDED",
+        "NOT_NEEDED",
+        "INVALID",
+        "BLOCKED"
+      ]
+    },
+    "project_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]{0,79}$"
+    },
+    "context": {
+      "type": "object"
+    },
+    "recommendations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "path",
+          "matched_needs",
+          "status",
+          "activation",
+          "permissions"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9._-]{0,79}$"
+          },
+          "path": {
+            "type": "string"
+          },
+          "matched_needs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "status": {
+            "const": "CANDIDATE"
+          },
+          "activation": {
+            "type": "string"
+          },
+          "permissions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "external_candidates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "status",
+          "kind",
+          "source",
+          "license",
+          "version",
+          "compatibility",
+          "cost",
+          "budget_state",
+          "reason",
+          "limitations",
+          "installation_performed"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9._-]{0,79}$"
+          },
+          "status": {
+            "const": "NEEDS_REVIEW"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "source": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "license": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          },
+          "compatibility": {
+            "type": "string"
+          },
+          "cost": {
+            "type": "string"
+          },
+          "budget_state": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "limitations": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "installation_performed": {
+            "const": false
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "issues": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "authorization_granted": {
+      "const": false
+    },
+    "installation_performed": {
+      "const": false
+    }
+  },
+  "additionalProperties": true
+}

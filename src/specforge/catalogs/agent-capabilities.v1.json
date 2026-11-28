@@ -1,0 +1,373 @@
+{
+  "schema_version": "1.0.0",
+  "observed_on": "2026-11-28",
+  "agents": [
+    {
+      "id": "codex",
+      "display_name": "Codex",
+      "status": "VERIFIED",
+      "surfaces": [
+        {
+          "id": "cli",
+          "version": "0.159.3",
+          "status": "VERIFIED",
+          "capabilities": [
+            {
+              "id": "project-instructions",
+              "status": "VERIFIED",
+              "method": "AGENTS.md was read in this checkout",
+              "effects": [
+                "READ"
+              ],
+              "limitations": [],
+              "evidence_refs": [
+                "codex-docs"
+              ],
+              "activation_method": "Host project instruction discovery; AGENTS.md applies when the host resolves it."
+            },
+            {
+              "id": "project-skills",
+              "status": "SUPPORTED",
+              "method": "Official docs describe .agents/skills; repo projection is prepared, discovery must be checked by host",
+              "effects": [
+                "READ",
+                "LOCAL_WRITE"
+              ],
+              "limitations": [],
+              "evidence_refs": [
+                "codex-skills"
+              ],
+              "activation_method": "Project-scope .agents/skills; host discovery/invocation remains unverified for this workspace."
+            },
+            {
+              "id": "mcp",
+              "status": "SUPPORTED",
+              "method": "Official CLI-surface documentation reviewed; no server activated",
+              "effects": [
+                "READ",
+                "EXTERNAL_WRITE",
+                "COSTED"
+              ],
+              "limitations": [],
+              "evidence_refs": [
+                "codex-mcp"
+              ],
+              "activation_method": "Manual host configuration only; no server is configured here."
+            },
+            {
+              "id": "approvals-and-sandbox",
+              "status": "SUPPORTED",
+              "method": "Official docs reviewed; effective host settings not inspected",
+              "effects": [
+                "READ",
+                "LOCAL_WRITE",
+                "EXTERNAL_WRITE"
+              ],
+              "limitations": [],
+              "evidence_refs": [
+                "codex-config"
+              ],
+              "activation_method": "Host-specific approval/sandbox settings; no settings inspected or changed."
+            }
+          ]
+        },
+        {
+          "id": "ide",
+          "version": null,
+          "status": "UNKNOWN",
+          "capabilities": [
+            {
+              "id": "project-instructions",
+              "status": "SUPPORTED",
+              "method": "Documentation only; IDE version and discovery not empirically checked",
+              "effects": [
+                "READ"
+              ],
+              "limitations": [
+                "Do not infer CLI parity"
+              ],
+              "evidence_refs": [
+                "codex-docs"
+              ],
+              "activation_method": "Host project instruction discovery; AGENTS.md applies when the host resolves it."
+            }
+          ]
+        },
+        {
+          "id": "desktop",
+          "version": null,
+          "status": "UNKNOWN",
+          "capabilities": [
+            {
+              "id": "project-instructions",
+              "status": "UNKNOWN",
+              "method": "Surface-specific behavior not independently observed",
+              "effects": [
+                "READ"
+              ],
+              "limitations": [],
+              "evidence_refs": [
+                "codex-docs"
+              ],
+              "activation_method": "Host project instruction discovery; AGENTS.md applies when the host resolves it."
+            }
+          ]
+        },
+        {
+          "id": "cloud",
+          "version": null,
+          "status": "UNKNOWN",
+          "capabilities": [
+            {
+              "id": "project-instructions",
+              "status": "UNKNOWN",
+              "method": "Cloud surface not independently observed",
+              "effects": [
+                "READ"
+              ],
+              "limitations": [],
+              "evidence_refs": [
+                "codex-docs"
+              ],
+              "activation_method": "Host project instruction discovery; AGENTS.md applies when the host resolves it."
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "uri": "https://learn.chatgpt.com/docs/agent-configuration/agents-md",
+          "observed_on": "2026-11-28",
+          "evidence_state": "documented",
+          "revision": null,
+          "limitations": [
+            "Documentation does not prove local availability"
+          ],
+          "id": "codex-docs"
+        },
+        {
+          "uri": "https://learn.chatgpt.com/docs/build-skills",
+          "observed_on": "2026-11-28",
+          "evidence_state": "documented",
+          "revision": null,
+          "limitations": [
+            "Host discovery requires empirical check"
+          ],
+          "id": "codex-skills"
+        },
+        {
+          "uri": "https://learn.chatgpt.com/docs/extend/mcp?surface=cli",
+          "observed_on": "2026-11-28",
+          "evidence_state": "documented",
+          "revision": null,
+          "limitations": [
+            "No MCP activated"
+          ],
+          "id": "codex-mcp"
+        },
+        {
+          "id": "codex-config",
+          "uri": "https://learn.chatgpt.com/docs/config-file/config-reference",
+          "observed_on": "2026-11-28",
+          "evidence_state": "documented",
+          "revision": null,
+          "limitations": [
+            "Docs are surface-specific; no global configuration was read"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "claude-code",
+      "display_name": "Claude Code",
+      "status": "MANUAL",
+      "surfaces": [
+        {
+          "id": "cli",
+          "version": "2.1.312",
+          "status": "VERIFIED",
+          "capabilities": [
+            {
+              "id": "project-instructions",
+              "status": "SUPPORTED",
+              "method": "CLAUDE.md and AGENTS.md behavior documented; no session started",
+              "effects": [
+                "READ"
+              ],
+              "limitations": [],
+              "evidence_refs": [
+                "claude-overview",
+                "claude-memory"
+              ],
+              "activation_method": "Manual project startup reads CLAUDE.md/AGENTS.md according to surface documentation; no session started."
+            },
+            {
+              "id": "project-skills",
+              "status": "SUPPORTED",
+              "method": "Official docs describe .claude/skills",
+              "effects": [
+                "READ",
+                "LOCAL_WRITE"
+              ],
+              "limitations": [],
+              "evidence_refs": [
+                "claude-skills"
+              ],
+              "activation_method": "Project-scope .claude/skills discovery documented; no real invocation observed."
+            },
+            {
+              "id": "mcp",
+              "status": "SUPPORTED",
+              "method": "Official configuration docs reviewed; no server activated",
+              "effects": [
+                "READ",
+                "EXTERNAL_WRITE",
+                "COSTED"
+              ],
+              "limitations": [],
+              "evidence_refs": [
+                "claude-mcp"
+              ],
+              "activation_method": "Manual project/user configuration only; no server is configured here."
+            },
+            {
+              "id": "permissions-and-sandbox",
+              "status": "SUPPORTED",
+              "method": "Official docs reviewed; effective local settings not inspected",
+              "effects": [
+                "READ",
+                "LOCAL_WRITE",
+                "EXTERNAL_WRITE"
+              ],
+              "limitations": [],
+              "evidence_refs": [
+                "claude-overview"
+              ],
+              "activation_method": "Host-specific settings; none inspected or changed."
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "uri": "https://code.claude.com/docs/en/overview",
+          "observed_on": "2026-11-28",
+          "evidence_state": "documented",
+          "revision": null,
+          "limitations": [
+            "CLI version was observed; no account/session availability was verified"
+          ],
+          "id": "claude-overview"
+        },
+        {
+          "uri": "https://code.claude.com/docs/en/skills",
+          "observed_on": "2026-11-28",
+          "evidence_state": "documented",
+          "revision": null,
+          "limitations": [
+            "No empirical skill invocation"
+          ],
+          "id": "claude-skills"
+        },
+        {
+          "uri": "https://code.claude.com/docs/en/mcp",
+          "observed_on": "2026-11-28",
+          "evidence_state": "documented",
+          "revision": null,
+          "limitations": [
+            "No server configured"
+          ],
+          "id": "claude-mcp"
+        },
+        {
+          "id": "claude-memory",
+          "uri": "https://code.claude.com/docs/en/memory",
+          "observed_on": "2026-11-28",
+          "evidence_state": "documented",
+          "revision": null,
+          "limitations": [
+            "Instructions/memory behavior is surface-specific; not equivalent to Git checkpoints"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chatgpt",
+      "display_name": "ChatGPT",
+      "status": "UNKNOWN",
+      "surfaces": [
+        {
+          "id": "new-conversation-private-github",
+          "version": null,
+          "status": "UNKNOWN",
+          "capabilities": [
+            {
+              "id": "repository-recovery",
+              "status": "MANUAL",
+              "method": "CACCP read-only procedure prepared; this session cannot certify a distinct future conversation",
+              "effects": [
+                "READ"
+              ],
+              "limitations": [
+                "New conversation test remains pending"
+              ],
+              "evidence_refs": [],
+              "activation_method": "Manual read-only recovery in a separate conversation with authorized GitHub access; not performed here."
+            }
+          ]
+        }
+      ],
+      "evidence": []
+    }
+  ],
+  "profiles": [
+    {
+      "profile_id": "codex-cli-current-host",
+      "agent_id": "codex",
+      "surface_id": "cli",
+      "version": "0.159.3",
+      "status": "VERIFIED",
+      "capability_ids": [
+        "project-instructions",
+        "project-skills",
+        "mcp",
+        "approvals-and-sandbox"
+      ],
+      "limitations": [
+        "Version probe and repository instruction read do not prove skill auto-discovery, account entitlement or effective permission"
+      ],
+      "schema_version": "1.0.0"
+    },
+    {
+      "profile_id": "claude-code-cli-current-host",
+      "agent_id": "claude-code",
+      "surface_id": "cli",
+      "version": "2.1.312",
+      "status": "VERIFIED",
+      "capability_ids": [
+        "project-instructions",
+        "project-skills",
+        "mcp",
+        "permissions-and-sandbox"
+      ],
+      "limitations": [
+        "Only version probe; no login, session or skill invocation"
+      ],
+      "schema_version": "1.0.0"
+    },
+    {
+      "profile_id": "chatgpt-private-github-new-conversation",
+      "agent_id": "chatgpt",
+      "surface_id": "new-conversation-private-github",
+      "version": null,
+      "status": "UNKNOWN",
+      "capability_ids": [
+        "repository-recovery"
+      ],
+      "limitations": [
+        "Procedure is prepared; independent conversation and connector evidence pending"
+      ],
+      "schema_version": "1.0.0"
+    }
+  ]
+}

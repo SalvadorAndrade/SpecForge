@@ -1,3 +1,5 @@
-status: draft
-candidates: [github, cloudflare, supabase, render, vercel, context7, playwright]
-policy: activate only required integrations with least privilege
+# Pointer only. Canonical metadata is packaged in JSON.
+status: pointer
+canonical_registry: src/specforge/catalogs/mcp-registry.v1.json
+default_active: false
+policy: proposals remain inactive and grant no permission

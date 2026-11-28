@@ -1,0 +1,9 @@
+{
+  "fixture_type": "synthetic_structural_handoff",
+  "agents": ["codex", "claude-code"],
+  "assertions": [
+    "handoff contract contains no provider-specific permission grants",
+    "handoff is linked to a checkpoint and verified by Context Engine",
+    "this fixture does not prove empirical cross-agent continuity"
+  ]
+}

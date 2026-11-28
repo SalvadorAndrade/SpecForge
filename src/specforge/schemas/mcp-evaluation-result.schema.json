@@ -1,0 +1,169 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://specforge.local/schemas/mcp-evaluation-result-v1.schema.json",
+  "title": "SpecForge MCP Evaluation Result",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "status",
+    "active",
+    "authorization_granted",
+    "execution_authorized"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "status": {
+      "enum": [
+        "NOT_NEEDED",
+        "NEEDS_REVIEW",
+        "INVALID"
+      ]
+    },
+    "project_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]{0,79}$"
+    },
+    "context": {
+      "type": "object"
+    },
+    "needs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "candidates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "status",
+          "scope_compatibility",
+          "matched_capability_terms",
+          "capabilities",
+          "requested_effects",
+          "declared_effects",
+          "additional_declared_effects",
+          "effects",
+          "cost",
+          "permissions",
+          "alternatives",
+          "limitations"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9._-]{0,79}$"
+          },
+          "status": {
+            "const": "NEEDS_REVIEW"
+          },
+          "scope_compatibility": {
+            "enum": [
+              "MATCHES_DECLARED_EFFECTS",
+              "REQUIRED_EFFECT_NOT_DOCUMENTED"
+            ]
+          },
+          "matched_capability_terms": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "capabilities": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "requested_effects": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "declared_effects": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "additional_declared_effects": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "effects": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "cost": {
+            "type": "string"
+          },
+          "permissions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "alternatives": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "limitations": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "installation_performed": {
+            "const": false
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "review_reasons": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "cost": {
+      "type": "string"
+    },
+    "active": {
+      "const": false
+    },
+    "authorization_granted": {
+      "const": false
+    },
+    "execution_authorized": {
+      "const": false
+    },
+    "configuration": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "write_performed": {
+      "const": false
+    },
+    "issues": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": true
+}

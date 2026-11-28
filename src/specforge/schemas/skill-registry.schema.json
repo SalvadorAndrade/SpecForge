@@ -1,0 +1,233 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://specforge.local/schemas/skill-registry-v1.schema.json",
+  "title": "SpecForge Skills Registry",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "observed_on",
+    "source_of_truth",
+    "skills",
+    "candidates"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "observed_on": {
+      "type": "string",
+      "format": "date"
+    },
+    "source_of_truth": {
+      "const": "skills/core"
+    },
+    "skills": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "description",
+          "version",
+          "path",
+          "sha256",
+          "origin",
+          "license",
+          "compatibility",
+          "tags",
+          "dependencies",
+          "permissions",
+          "effects",
+          "cost",
+          "activation",
+          "review_status"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9._-]{0,79}$"
+          },
+          "name": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+            "maxLength": 64
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024,
+            "pattern": "\\S"
+          },
+          "version": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "path": {
+            "type": "string",
+            "pattern": "^skills/core/[a-z0-9-]+/SKILL\\.md$"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "origin": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "license": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "compatibility": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "uniqueItems": true
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "uniqueItems": true
+          },
+          "dependencies": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9._-]{0,79}$"
+            },
+            "uniqueItems": true
+          },
+          "permissions": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "READ",
+                "LOCAL_WRITE",
+                "EXTERNAL_WRITE",
+                "COSTED"
+              ]
+            },
+            "uniqueItems": true
+          },
+          "effects": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "READ",
+                "LOCAL_WRITE",
+                "EXTERNAL_WRITE",
+                "COSTED"
+              ]
+            },
+            "uniqueItems": true
+          },
+          "cost": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "activation": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "review_status": {
+            "enum": [
+              "reviewed",
+              "needs_review",
+              "blocked"
+            ]
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "candidates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "kind",
+          "status",
+          "source",
+          "license",
+          "version",
+          "compatibility",
+          "cost",
+          "limitations"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9._-]{0,79}$"
+          },
+          "kind": {
+            "enum": [
+              "external_skill",
+              "standard",
+              "memory",
+              "ui_reference"
+            ]
+          },
+          "status": {
+            "enum": [
+              "SELECTED_FORMAT",
+              "CANDIDATE",
+              "NEEDS_REVIEW",
+              "NOT_SELECTED"
+            ]
+          },
+          "source": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "license": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "version": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "compatibility": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "cost": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "limitations": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            }
+          }
+        }
+      }
+    }
+  }
+}

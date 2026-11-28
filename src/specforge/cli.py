@@ -25,6 +25,10 @@ from specforge.sprint_engine import derive_states, next_available, preview_trans
 from specforge.evidence import validate_evidence_record, validate_review_record
 from specforge.progress import calculate_progress
 from specforge.record_store import RecordStore
+from specforge.interop import (
+    adapter_audit, adapter_plan, describe_agent, evaluate_mcp, list_mcp,
+    list_skills, mcp_plan, recommend_skills, validate_skills,
+)
 
 
 EXIT_OK = 0
@@ -155,6 +159,39 @@ def build_parser() -> argparse.ArgumentParser:
     ai_plan = ai_commands.add_parser("plan")
     ai_plan.add_argument("--input", required=True, help="AI resource plan JSON file")
     _add_json(ai_plan)
+
+    agent = commands.add_parser("agent", help="describe an agent surface or run a low-impact local diagnostic")
+    agent_commands = agent.add_subparsers(dest="agent_command", required=True)
+    for operation in ("describe", "doctor"):
+        sub = agent_commands.add_parser(operation)
+        sub.add_argument("--agent", required=True, choices=["codex", "claude-code", "chatgpt"])
+        _add_json(sub)
+
+    adapter = commands.add_parser("adapter", help="plan or audit read-only agent skill projections")
+    adapter_commands = adapter.add_subparsers(dest="adapter_command", required=True)
+    for operation in ("plan", "audit"):
+        sub = adapter_commands.add_parser(operation)
+        sub.add_argument("--input", required=True, help="JSON object containing the agent id")
+        _add_json(sub)
+
+    skills = commands.add_parser("skills", help="inspect and validate the canonical skills registry")
+    skills_commands = skills.add_subparsers(dest="skills_command", required=True)
+    skills_list = skills_commands.add_parser("list")
+    _add_json(skills_list)
+    skills_validate = skills_commands.add_parser("validate")
+    _add_json(skills_validate)
+    skills_recommend = skills_commands.add_parser("recommend")
+    skills_recommend.add_argument("--input", required=True, help="project needs JSON")
+    _add_json(skills_recommend)
+
+    mcp = commands.add_parser("mcp", help="inspect inactive MCP candidates and local evaluation plans")
+    mcp_commands = mcp.add_subparsers(dest="mcp_command", required=True)
+    mcp_list = mcp_commands.add_parser("list")
+    _add_json(mcp_list)
+    for operation in ("evaluate", "plan"):
+        sub = mcp_commands.add_parser(operation)
+        sub.add_argument("--input", required=True, help="project needs and effect scope JSON")
+        _add_json(sub)
     return parser
 
 
@@ -370,6 +407,41 @@ def main(argv: list[str] | None = None) -> int:
             _emit(report, json_mode)
             status = report.get("status")
             return EXIT_OK if status == "PLANNED" else EXIT_NEEDS_REVIEW if status == "NEEDS_REVIEW" else EXIT_BLOCKED if status == "BLOCKED" else EXIT_OPERATION_FAILED
+        if args.command == "agent":
+            report = describe_agent(root, args.agent, doctor=args.agent_command == "doctor")
+            _emit(report, json_mode)
+            if args.agent_command == "doctor" and report.get("status") in {"READY", "NEEDS_REVIEW", "STALE", "BLOCKED", "INVALID"}:
+                return _status_exit(report)
+            return EXIT_OK if report.get("status") in {"VERIFIED", "SUPPORTED", "MANUAL", "UNKNOWN"} else EXIT_OPERATION_FAILED
+        if args.command == "adapter":
+            payload = _read_json_input(args.input)
+            errors = validate(packaged_schema("adapter-projection-request.schema.json"), payload)
+            if errors:
+                report = {"status": "INVALID", "issues": errors, "write_performed": False, "authorization_granted": False}
+                _emit(report, json_mode)
+                return EXIT_OPERATION_FAILED
+            agent_id = payload.get("agent")
+            report = adapter_plan(root, agent_id) if args.adapter_command == "plan" else adapter_audit(root, agent_id)
+            _emit(report, json_mode)
+            return EXIT_OK if report.get("status") in {"PLANNED", "MATCH", "NEEDS_REVIEW"} else EXIT_NEEDS_REVIEW if report.get("status") == "CONFLICT" else EXIT_OPERATION_FAILED
+        if args.command == "skills":
+            if args.skills_command == "list":
+                report = list_skills(root)
+            elif args.skills_command == "validate":
+                report = validate_skills(root)
+            else:
+                report = recommend_skills(root, _read_json_value(args.input))
+            _emit(report, json_mode)
+            return EXIT_OK if report.get("status") in {"VALID", "RECOMMENDED", "NOT_NEEDED"} else EXIT_NEEDS_REVIEW if report.get("status") == "NEEDS_REVIEW" else EXIT_OPERATION_FAILED
+        if args.command == "mcp":
+            if args.mcp_command == "list":
+                report = list_mcp()
+            elif args.mcp_command == "evaluate":
+                report = evaluate_mcp(_read_json_value(args.input))
+            else:
+                report = mcp_plan(_read_json_value(args.input))
+            _emit(report, json_mode)
+            return EXIT_OK if report.get("status") in {"VALID", "NOT_NEEDED"} else EXIT_NEEDS_REVIEW if report.get("status") == "NEEDS_REVIEW" else EXIT_OPERATION_FAILED
         if args.command == "handoff" and args.handoff_command == "create":
             seed = _read_json_input(args.input)
             handoff_record, path = create_handoff(seed, root)

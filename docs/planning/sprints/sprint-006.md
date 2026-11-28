@@ -1,0 +1,56 @@
+# Sprint 006 — Agent Adapters, Skills Registry & Empirical Compatibility
+
+**State:** ACTIVE (implementation and evidence gathering)
+**Branch:** `feature/sprint-006-agent-adapters-skills`
+**Budget:** USD 0 additional
+**Global implementation readiness:** remains `blocked`
+**Independent acceptance:** pending; no merge or closure authorized
+
+## Goal and approved scope
+
+Build a thin, local interoperability layer for Codex, Claude Code, and ChatGPT that describes agent-surface capabilities, validates and selects reusable skills, evaluates optional MCP candidates, and produces reproducible inactive projection plans. Existing Core engines remain canonical. Agent discovery and capability declarations never grant permission. Work is bounded by the [Product Owner authorization](../../operations/authorizations/sprint-006-product-owner-approval.md) and the [manual Sprint 006 readiness record](../../operations/readiness-sprint-006.md).
+
+Preserve all Sprint 005 outcomes and limitations: it closed administratively; real Sprint Engine state after squash is stale; real G3 final-close and real dogfooding remain blocked; AC-005 is partial and global progress is unknown. These facts are not repaired in this sprint and do not imply G3 READY. Cross-agent and cross-conversation empirical tests remain evidence requirements and are not simulated.
+
+## Tasks, weights, and acceptance
+
+| Task | Weight | Acceptance criterion | Scope summary |
+|---|---:|---|---|
+| S006-01 | 10% | CA-006-01 | Versioned provider-neutral contracts for capabilities, evidence, profiles, projections, skills, MCP and empirical tests. |
+| S006-02 | 10% | CA-006-02 | Codex adapter for an identified surface/version; official sources, instruction/skill paths and conservative local diagnosis. |
+| S006-03 | 10% | CA-006-03 | Claude Code adapter for an identified surface/version; official sources and pending real-session checks recorded honestly. |
+| S006-04 | 10% | CA-006-04 | One canonical skills registry with conservative frontmatter, path, dependency, provenance and compatibility validation. |
+| S006-05 | 20% | CA-006-05 | Fourteen concise `specforge-*` Agent Skills on Core workflows, with reproducible Codex/Claude project-scope projections. |
+| S006-06 | 10% | CA-006-06 | Deterministic, need-based selection and documented assessment of Spec Kit, Impeccable, Claude Mem, GoalSpec and UI references; no install. |
+| S006-07 | 10% | CA-006-07 | MCP candidate registry and inactive least-privilege evaluations; no server start, connection, OAuth or package installation. |
+| S006-08 | 10% | CA-006-08 | Evidence procedures and tests for Codex→Claude, Claude→Codex, and new ChatGPT conversation. Only real sessions count; unavailable sessions remain pending. |
+| S006-09 | 5% | CA-006-09 | Functional local read-only CLI, diagnostics and regression tests; preserve the 214-test baseline. |
+| S006-10 | 5% | CA-006-10 | Architecture, documented official sources, candidate analysis, empirical procedures, dogfooding and CACCP continuity. |
+| **Total** | **100%** |  |  |
+
+## Dependencies and contracts
+
+Depends on accepted Core-scope contracts through Sprint 005, packaged JSON Schema Draft 2020-12, `GitInspector`, `validate_references()`, `validate_approval()`, Context Engine and AI/CI governance. It must not rebuild those engines. `skills/registry.yaml` and `mcp/registry.yaml` are legacy pointers to their respective canonical JSON registries; no YAML parser dependency is added. YAML frontmatter support is limited to the documented subset used by these repository-owned skills.
+
+## Risks and controls
+
+| Risk | Control / recovery |
+|---|---|
+| Surface support differs across CLI, IDE, desktop and cloud | Record capability per surface; unknown unless direct docs or local/empirical evidence supports it. |
+| Old Sprint 005 records derive stale after squash | Preserve and disclose the limitation; do not treat administrative closure as G3. |
+| Generated skill copies conflict with custom files | Plan/audit are read-only; generate only missing repository projections, compare exact digests and preserve conflicts. |
+| External skills or MCP content is untrusted | Metadata validation is not security review; no install, execution, connection or activation. |
+| Claude or new ChatGPT session unavailable | Prepare reproducible handoff procedures; mark empirical acceptance pending, without blocking other technical delivery. |
+| YAML parser or dependency scope expands | Parse only two required scalar frontmatter keys; reject unsupported structures and keep existing dependencies. |
+
+## Validation strategy
+
+Preserve and run the full existing `unittest` suite; `compileall`; Draft 2020-12 schema meta-validation; all skill/frontmatter and catalog checks; CLI behavior tests; projection safety; selection and MCP policy tests; Fixtures A–E; G0–G3 compatibility and G4/G5 blocked behavior; links; `git diff --check`; and secret/personal-path scans. Automated tests must remain local and avoid network, agent inference, installs, MCP or external APIs. Tests cannot satisfy empirical CA-006-08.
+
+## Required evidence and exclusions
+
+Persist per-task and CA-006-01..10 evidence, DC-029..035, official documentation snapshot dates and URLs, agent versions actually observed, fixture outputs, remaining UNKNOWN values, and an implementer/architect acceptance distinction. No agent installation, login, global config edits, MCP activation, service, paid usage, dependency, workflow, bootstrap, Sprint 007 work, merge or Sprint 006 closure.
+
+## Decision record
+
+DC-029..DC-035 and their explicit scope are recorded in the [approved baseline ADR](../../architecture/adr/0001-approved-baseline.md). The global readiness field in `framework.yaml` remains blocked.

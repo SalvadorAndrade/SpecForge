@@ -1,0 +1,8 @@
+{
+  "schema_version": "1.0.0",
+  "agent": "codex",
+  "expected_existing_state": "CUSTOM",
+  "expected_effect": "LOCAL_WRITE",
+  "expected_write_performed": false,
+  "existing_content": "# User customized skill; preserve this file.\n"
+}
