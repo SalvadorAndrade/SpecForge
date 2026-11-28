@@ -1,0 +1,68 @@
+{
+  "allowed_operations": [],
+  "authorized_scope": [
+    "Verify Context Engine continuity on the merged main branch.",
+    "Finalize administrative closure documentation only if restore, audit, handoff and hashes pass.",
+    "Do not modify Sprint Engine history or plan/start Sprint 006."
+  ],
+  "blockers": [],
+  "completed": [
+    "PR #6 squash merge is on main.",
+    "The 214-test pre-merge suite and synthetic squash/local-close fixtures passed.",
+    "The prior feature checkpoint was verified STALE after squash with historical bytes preserved.",
+    "Canonical documents record the merge and keep closure validation pending."
+  ],
+  "constraints": [
+    "No real G3 READY claim or automated close event.",
+    "Do not modify immutable historical Sprint 005 records.",
+    "AC-005 global progress stays UNKNOWN without an approved real denominator.",
+    "Global readiness implementation remains blocked.",
+    "No Sprint 006 planning or implementation.",
+    "Allowed operations are empty; this handoff grants no permission."
+  ],
+  "created_at": "2026-11-28T18:51:58Z",
+  "evidence": [
+    {
+      "reference": "docs/operations/sprint-005-delivery-evidence.md",
+      "summary": "Sprint 005 closure-candidate and pre-merge validation evidence."
+    },
+    {
+      "reference": "docs/planning/sprints/sprint-005.md",
+      "summary": "Sprint 005 approved scope and acceptance criteria."
+    }
+  ],
+  "expires_at": null,
+  "git": {
+    "branch": "main",
+    "context_commit": "0be767b950c750b9e06a838462b42f69c73c7991"
+  },
+  "handoff_id": "hof-af9e42666409",
+  "integrity": {
+    "algorithm": "sha256",
+    "digest": "8b24ce3d7540891d1837aaae8c0975cfa5a8729040abfc1669e4b659572f311a"
+  },
+  "next_action": "Verify the post-merge checkpoint and this handoff after committing them; only if all continuity checks are READY/VALID, record final administrative closure and create final Context Engine artifacts.",
+  "pending": [
+    "Verify current checkpoint pointer and all references on main.",
+    "Commit this handoff and verify restore READY, context-audit READY and handoff VALID.",
+    "If continuity passes, update canonical documents to administrative CLOSED / final Core acceptance 100%, generate definitive checkpoint/handoff, publish and verify again."
+  ],
+  "project": {
+    "id": "specforge",
+    "repository_identity": "https://github.com/SalvadorAndrade/SpecForge.git"
+  },
+  "recipient": {
+    "logical_id": "independent-review",
+    "role": "architect"
+  },
+  "schema_version": "1.1",
+  "sender": {
+    "logical_id": "codex-session",
+    "role": "implementer"
+  },
+  "source_checkpoint": {
+    "checkpoint_id": "chk-1f9f455093d8",
+    "sha256": "4c67db7be083c8f7a4b6792d6f854e8af02d422f33d8318bc4a30d0cd1362776"
+  },
+  "task": "Verify post-squash context continuity on main and finalize Sprint 005 closure only if all conditions pass."
+}

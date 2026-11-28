@@ -1,0 +1,162 @@
+{
+  "acceptance_refs": [
+    "AC-005"
+  ],
+  "authorized_scope": [
+    "Verify Context Engine continuity on the merged main branch.",
+    "Finalize administrative closure documentation only if restore, audit, handoff and hashes pass.",
+    "Do not modify Sprint Engine history or plan/start Sprint 006."
+  ],
+  "blockers": [],
+  "changes": [
+    {
+      "path": "README.md",
+      "summary": "Records merged PR and closure validation pending."
+    },
+    {
+      "path": "framework.yaml",
+      "summary": "Records pre-merge acceptance and post-merge validation pending; global readiness remains blocked."
+    },
+    {
+      "path": "docs/planning/roadmap.md",
+      "summary": "Records PR integration and closure validation pending; Sprint 006 remains unplanned."
+    },
+    {
+      "path": "docs/planning/sprints/sprint-005.md",
+      "summary": "Records merge and CA-005-10 pending."
+    },
+    {
+      "path": "docs/operations/sprint-005-delivery-evidence.md",
+      "summary": "Records pre-merge validations, historical staleness and real post-merge G3 BLOCKED."
+    }
+  ],
+  "checkpoint_id": "chk-1f9f455093d8",
+  "constraints": [
+    "Do not modify immutable .specforge/records history.",
+    "Do not claim real G3 READY or create a canonical close event.",
+    "Keep global readiness implementation blocked and real global progress UNKNOWN.",
+    "Do not plan or start Sprint 006.",
+    "Additional spend USD 0; no dependencies, services, workflows or infrastructure."
+  ],
+  "created_at": "2026-11-28T18:51:36Z",
+  "decision_refs": [
+    "DC-022",
+    "DC-023",
+    "DC-024",
+    "DC-025",
+    "DC-026",
+    "DC-027",
+    "DC-028"
+  ],
+  "evidence": [
+    {
+      "kind": "command",
+      "path": null,
+      "result": "passed",
+      "summary": "Authorized PR #6 squash merge verified on main."
+    },
+    {
+      "kind": "test",
+      "path": "tests/test_sprint005_engines.py",
+      "result": "passed",
+      "summary": "Full 214-test suite, compileall, 22-schema meta-validation and synthetic continuity fixture passed before merge."
+    },
+    {
+      "kind": "command",
+      "path": "docs/operations/sprint-005-delivery-evidence.md",
+      "result": "informational",
+      "summary": "Historical candidate checkpoint is STALE after squash; real dogfooding status and G3 remain BLOCKED without altered records."
+    }
+  ],
+  "git": {
+    "branch": "main",
+    "context_commit": "0be767b950c750b9e06a838462b42f69c73c7991",
+    "detached": false,
+    "unpersisted_paths": [],
+    "working_tree": "clean"
+  },
+  "next_action": "Create and commit a post-squash checkpoint/handoff on main, verify restore READY, context-audit READY, handoff VALID and all hashes, then finalize closure docs only if every check passes.",
+  "non_persisted_information": [],
+  "objective": "Verify post-squash context recovery on main before recording final Sprint 005 closure.",
+  "pending": [
+    {
+      "owner": "implementer",
+      "phase": "post-merge closure validation",
+      "summary": "Verify the new main checkpoint, references and handoff; only then mark CA-005-10 satisfied and Sprint 005 administratively closed."
+    }
+  ],
+  "persistence": {
+    "revision": 1,
+    "state": "local"
+  },
+  "project": {
+    "id": "specforge",
+    "repository_identity": "https://github.com/SalvadorAndrade/SpecForge.git"
+  },
+  "references": [
+    {
+      "path": "AGENTS.md",
+      "purpose": "repository agent constraints",
+      "sha256": "3e5980ae896a2b201db968f8ebfbef8a3ae1a7ccb6596b20d4ac273670280ad9"
+    },
+    {
+      "path": "context/protocols/continuity.md",
+      "purpose": "canonical CACCP policy",
+      "sha256": "93949bcdd8f4a723181c55f9701fdf9f09c4828858f663a5320f43310ddd4601"
+    },
+    {
+      "path": "framework.yaml",
+      "purpose": "global readiness and provisional sprint state",
+      "sha256": "90dde56b155da9d1b254130a7c2c2eef6c3781586297282a4173a0676e4bd055"
+    },
+    {
+      "path": "README.md",
+      "purpose": "project status after merge",
+      "sha256": "838587250c49b5c9f9b834cb88e8f75a16fa9ab2498ec1079e548ca08375d596"
+    },
+    {
+      "path": "docs/planning/roadmap.md",
+      "purpose": "sprint sequence and current closure state",
+      "sha256": "3409945e9993ced20d060a84b191b63eeaa06af5a019f9881e2199ef02a76059"
+    },
+    {
+      "path": "docs/planning/sprints/sprint-005.md",
+      "purpose": "approved sprint scope and provisional closure status",
+      "sha256": "36d6690e7760ad91411738d93b39e08ce13a363c82f9191641da1f8883b5b41e"
+    },
+    {
+      "path": "docs/architecture/module-contracts.md",
+      "purpose": "module acceptance scope",
+      "sha256": "c5d4ddbd233f62dd54a268791056bbe36279da0d682e9e238c47184ed70f601e"
+    },
+    {
+      "path": "docs/architecture/spec-engine.md",
+      "purpose": "Spec/Sprint/G3 contract and limitations",
+      "sha256": "788fa946e1044409be2f39f929adde37823075fb73329abde4438b1fde6e141e"
+    },
+    {
+      "path": "docs/specifications/acceptance.md",
+      "purpose": "global AC-005 limitation",
+      "sha256": "8706d52652321472f44581e839e1887ae2e03ef1c922c89bb9e1b451f965291e"
+    },
+    {
+      "path": "docs/specifications/traceability.md",
+      "purpose": "global AC-005 evidence and state",
+      "sha256": "5ac3ada935bee0f1337fd52639e5b239a1550789c78d05a947a4bb0c9674b42e"
+    },
+    {
+      "path": "docs/operations/readiness-sprint-005.md",
+      "purpose": "manual Sprint 005 readiness record",
+      "sha256": "ad9562e4f6d14b9b55081e92b82e7666f5eb7a6b72131c476a40bf81fea2ed69"
+    }
+  ],
+  "schema_version": "1.0",
+  "session": {
+    "actor_role": "implementer",
+    "session_id": "sprint-005-post-merge-validation"
+  },
+  "sprint": {
+    "id": "S005",
+    "task_id": "S005-10"
+  }
+}
