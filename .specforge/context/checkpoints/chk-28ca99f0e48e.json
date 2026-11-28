@@ -1,0 +1,270 @@
+{
+  "acceptance_refs": [
+    "AC-002",
+    "AC-003",
+    "AC-008"
+  ],
+  "authorized_scope": [
+    "Documentation and portable evidence consolidation on feature/sprint-006-agent-adapters-skills and PR #7 only.",
+    "Inspect the existing local synthetic Test D repository read-only; do not alter its files or history.",
+    "Generate and verify current Context Engine checkpoint and handoff, publish this authorized feature branch, and update the existing Draft PR."
+  ],
+  "blockers": [],
+  "changes": [
+    {
+      "path": "README.md",
+      "summary": "Updated Sprint 006 decision and empirical summary."
+    },
+    {
+      "path": "docs/architecture/adr/0001-approved-baseline.md",
+      "summary": "Registered approved DC-036 without changing prior decisions."
+    },
+    {
+      "path": "docs/architecture/agent-adapters-and-skills.md",
+      "summary": "Updated provider compatibility evidence limits."
+    },
+    {
+      "path": "docs/architecture/proposals/dc-036-empirical-validation-availability.md",
+      "summary": "Recorded formal approval and amended CA-006-03/08."
+    },
+    {
+      "path": "docs/operations/authorizations/sprint-006-product-owner-approval.md",
+      "summary": "Recorded PO approval addendum."
+    },
+    {
+      "path": "docs/operations/sprint-006-delivery-evidence.md",
+      "summary": "Consolidated Test C/D status and validation."
+    },
+    {
+      "path": "docs/operations/sprint-006-empirical-tests.md",
+      "summary": "Recorded final empirical matrix and Test D artifact inspection."
+    },
+    {
+      "path": "docs/operations/evidence/sprint-006-test-d-codex-to-codex.json",
+      "summary": "Added portable, schema-validated receiver evidence summary."
+    },
+    {
+      "path": "docs/planning/roadmap.md",
+      "summary": "Kept Sprint 006 active and recorded DC-036 status."
+    },
+    {
+      "path": "docs/planning/sprints/sprint-006.md",
+      "summary": "Updated only CA-006-03/08 wording; retained original weights."
+    },
+    {
+      "path": "docs/specifications/acceptance.md",
+      "summary": "Updated approved criteria adjustment status."
+    },
+    {
+      "path": "docs/specifications/traceability.md",
+      "summary": "Recorded AC-002 acceptance limits and AC-003 partial status."
+    }
+  ],
+  "checkpoint_id": "chk-28ca99f0e48e",
+  "constraints": [
+    "DC-001..DC-036 and CACCP-001..CACCP-012 remain in force.",
+    "Only CA-006-03 and CA-006-08 changed; both retain their original 10% weights.",
+    "AC-003 remains partially satisfied; Test D does not establish Codex/Claude parity.",
+    "No additional spend, subscriptions, dependencies, agents, MCP, services, APIs, workflows or infrastructure.",
+    "Do not modify main, merge, close Sprint 006 or plan/start Sprint 007.",
+    "Do not modify original Test A evidence or historical Test D checkpoint/handoff.",
+    "No checkpoint or handoff grants permissions; global implementation readiness remains blocked."
+  ],
+  "created_at": "2026-11-28T23:44:45Z",
+  "decision_refs": [
+    "DC-001",
+    "DC-002",
+    "DC-003",
+    "DC-004",
+    "DC-005",
+    "DC-006",
+    "DC-007",
+    "DC-008",
+    "DC-009",
+    "DC-010",
+    "DC-011",
+    "DC-012",
+    "DC-013",
+    "DC-014",
+    "DC-015",
+    "DC-016",
+    "DC-017",
+    "DC-018",
+    "DC-019",
+    "DC-020",
+    "DC-021",
+    "DC-022",
+    "DC-023",
+    "DC-024",
+    "DC-025",
+    "DC-026",
+    "DC-027",
+    "DC-028",
+    "DC-029",
+    "DC-030",
+    "DC-031",
+    "DC-032",
+    "DC-033",
+    "DC-034",
+    "DC-035",
+    "DC-036"
+  ],
+  "evidence": [
+    {
+      "kind": "artifact",
+      "path": "docs/operations/evidence/sprint-006-test-d-codex-to-codex.json",
+      "result": "informational",
+      "summary": "Test D receiver result is reported PASS; the local bytes, hashes, Git state and historical context digests were inspected. Native catalog discovery and receiver session remain reported, not firsthand observations."
+    },
+    {
+      "kind": "review",
+      "path": "docs/specifications/traceability.md",
+      "result": "informational",
+      "summary": "Test C is Product Owner reported EXECUTED_WITH_LIMITATIONS and architect accepted for AC-002 functional scope."
+    },
+    {
+      "kind": "decision",
+      "path": "docs/architecture/adr/0001-approved-baseline.md",
+      "result": "informational",
+      "summary": "DC-036 and CA-006-03/08 amendments were explicitly approved by the Product Owner; other criteria and original weights remain unchanged."
+    },
+    {
+      "kind": "artifact",
+      "path": "docs/operations/sprint-006-empirical-tests.md",
+      "result": "pending",
+      "summary": "Claude-dependent phases A receiver and B remain DEFERRED_UNAVAILABLE, not PASS; AC-003 remains partial."
+    },
+    {
+      "kind": "command",
+      "path": "docs/operations/sprint-006-delivery-evidence.md",
+      "result": "informational",
+      "summary": "The previously executed 235-test suite was not rerun because this consolidation changes only documentation and evidence; functional code and tests are unchanged."
+    }
+  ],
+  "git": {
+    "branch": "feature/sprint-006-agent-adapters-skills",
+    "context_commit": "80a2dbd573e677e004c277f6d9e422bbfe9fe406",
+    "detached": false,
+    "unpersisted_paths": [],
+    "working_tree": "clean"
+  },
+  "next_action": "Perform the final independent architectural review of the published Draft PR #7, including DC-036, amended CA-006-03/08, Test C limitations and the portable Test D evidence. Keep the PR Draft; do not merge, close Sprint 006 or plan/start Sprint 007.",
+  "non_persisted_information": [],
+  "objective": "Persist the PO-approved DC-036 and revised acceptance criteria, consolidate reported Test C and Test D evidence, and leave Sprint 006 ready for final independent architectural review.",
+  "pending": [
+    {
+      "owner": "Architect / independent reviewer",
+      "phase": "Sprint 006 final review",
+      "summary": "Final independent architectural review of PR #7 and remaining Sprint 006 criteria."
+    },
+    {
+      "owner": "Product Owner",
+      "phase": "Sprint 006 empirical availability",
+      "summary": "Claude empirical phases A receiver and B remain deferred; reopen only if authorized access becomes available within the approved budget."
+    }
+  ],
+  "persistence": {
+    "revision": 1,
+    "state": "local"
+  },
+  "project": {
+    "id": "specforge",
+    "repository_identity": "https://github.com/SalvadorAndrade/SpecForge.git"
+  },
+  "references": [
+    {
+      "path": "AGENTS.md",
+      "purpose": "session recovery instructions",
+      "sha256": "5188ea178d0ea6e061b2d590b5e58a6185499f52e97782aebea2c7842fc5e2e0"
+    },
+    {
+      "path": "context/protocols/continuity.md",
+      "purpose": "canonical CACCP rules",
+      "sha256": "93949bcdd8f4a723181c55f9701fdf9f09c4828858f663a5320f43310ddd4601"
+    },
+    {
+      "path": "README.md",
+      "purpose": "project status and empirical summary",
+      "sha256": "9e8bfe30ad70be68be3fabaae2fc2048fea87702c6728484e113f506cafc4ff5"
+    },
+    {
+      "path": "core/constitution.md",
+      "purpose": "approved project boundaries",
+      "sha256": "bd86aae790883b9ae271f9a0057b9511f35a33f0043132524780c21d8cdfb825"
+    },
+    {
+      "path": "framework.yaml",
+      "purpose": "active sprint and blocked global readiness",
+      "sha256": "564d322fd769e5e407adfd75c99bb73399565c7d0bf2f5652a50408cd29d8996"
+    },
+    {
+      "path": "docs/architecture/adr/0001-approved-baseline.md",
+      "purpose": "approved DC-001..036",
+      "sha256": "faeee2ddd9f95250d8dabe5e922a8c91490295291dc787ec88a0ab849dcd1d6b"
+    },
+    {
+      "path": "docs/architecture/proposals/dc-036-empirical-validation-availability.md",
+      "purpose": "approved DC-036 and revised CA wording",
+      "sha256": "c2f894a67593399391e94987d596089757f4d714f52ec5844b0ecb213f133994"
+    },
+    {
+      "path": "docs/architecture/agent-adapters-and-skills.md",
+      "purpose": "adapter limits and empirical status",
+      "sha256": "ce62cddcd81f4a26b77581285fcd2306f883b6e3170745e729f7d1ba1854f59c"
+    },
+    {
+      "path": "docs/operations/authorizations/sprint-006-product-owner-approval.md",
+      "purpose": "PO approval addendum",
+      "sha256": "4767c2783a2553743923788f3cb6107eedcf5bf582a71fc4043cec8a79e869ed"
+    },
+    {
+      "path": "docs/operations/readiness-sprint-006.md",
+      "purpose": "scoped sprint readiness",
+      "sha256": "da6137c19e5237b834db81f0d2ea35810b1b500d4c4e4855c45053796c36ab98"
+    },
+    {
+      "path": "docs/planning/sprints/sprint-006.md",
+      "purpose": "task weights and revised criteria",
+      "sha256": "1556dc5170c515056861fae7e64d138b9fb6b2bdf93f0e59faebfc44df296d2d"
+    },
+    {
+      "path": "docs/operations/sprint-006-empirical-tests.md",
+      "purpose": "Test A-D procedure and evidence classification",
+      "sha256": "6e87847b1f1fa447a0a52363b3557bd768301c4ba8d36716d96d42248046f383"
+    },
+    {
+      "path": "docs/operations/sprint-006-delivery-evidence.md",
+      "purpose": "delivery matrix and validation results",
+      "sha256": "b3e74ad94d0689ccb0305c04e3727f71a925f7ec960ad15723dcccf6546562e4"
+    },
+    {
+      "path": "docs/operations/evidence/sprint-006-test-d-codex-to-codex.json",
+      "purpose": "portable structured Test D evidence",
+      "sha256": "bc45898365790fabf2dacc274455482ae91d6a841070f6795ed6c42ef39b35ee"
+    },
+    {
+      "path": "docs/specifications/acceptance.md",
+      "purpose": "global acceptance summary",
+      "sha256": "1355d02aacab4a57cb36c6b291b8c2bb35b2b41d6092ce2b3ddbce3d966bb194"
+    },
+    {
+      "path": "docs/specifications/traceability.md",
+      "purpose": "AC-002 and AC-003 status",
+      "sha256": "b5d86f9d0f4a1dd95f121e28a75b3e1f993d2d1abcc2920bb369ea9312a51ae4"
+    },
+    {
+      "path": "docs/planning/roadmap.md",
+      "purpose": "sprint and roadmap status",
+      "sha256": "5c35e06bca18add1c599a506fbeb9accb0af14270acea695be64c0a915f026d9"
+    }
+  ],
+  "schema_version": "1.0",
+  "session": {
+    "actor_role": "implementer",
+    "session_id": "codex-sprint006-final-empirical-consolidation"
+  },
+  "sprint": {
+    "id": "S006",
+    "task_id": "S006-08"
+  }
+}

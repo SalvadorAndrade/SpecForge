@@ -4,10 +4,10 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 
 ## Identity and Git
 
-- Checkpoint: `chk-c99f9e91c187` (schema 1.0).
-- Created (UTC): `2026-11-28T23:42:18Z`.
+- Checkpoint: `chk-28ca99f0e48e` (schema 1.0).
+- Created (UTC): `2026-11-28T23:44:45Z`.
 - Project: `specforge`; repository: `https://github.com/SalvadorAndrade/SpecForge.git`.
-- Branch: `feature/sprint-006-agent-adapters-skills`; context commit: `870846a178e007b5de6c4a273e948b993a4dd303`.
+- Branch: `feature/sprint-006-agent-adapters-skills`; context commit: `80a2dbd573e677e004c277f6d9e422bbfe9fe406`.
 - Working tree at capture: `clean`.
 - Commit containing this checkpoint is derived from Git after the artifact is committed; it is not embedded here.
 - Persistence: `local`; local revision `1`.
@@ -48,16 +48,12 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 - `docs/planning/sprints/sprint-006.md` — Updated only CA-006-03/08 wording; retained original weights.
 - `docs/specifications/acceptance.md` — Updated approved criteria adjustment status.
 - `docs/specifications/traceability.md` — Recorded AC-002 acceptance limits and AC-003 partial status.
-- Not persisted: The Codex receiver session and native skills catalog observation are reported in the receiver JSON and are not directly observed or authenticated by this implementer.
-- Not persisted: The local synthetic receiver edits remain uncommitted and unpublished; the historical Test D checkpoint and handoff now evaluate stale/blocked after the expected result.txt change.
-- Not persisted: Test C details are reported by the Product Owner and were not repeated in this session.
 
 ## Blockers and pending work
 
 - No active implementation blockers recorded.
 - Final independent architectural review of PR #7 and remaining Sprint 006 criteria. (owner: Architect / independent reviewer; phase: Sprint 006 final review)
 - Claude empirical phases A receiver and B remain deferred; reopen only if authorized access becomes available within the approved budget. (owner: Product Owner; phase: Sprint 006 empirical availability)
-- Current Test D fixture has the receiver edit uncommitted; preserve the historical checkpoint and handoff, and do not publish the fixture. (owner: Product Owner / independent reviewer; phase: Sprint 006 empirical evidence review)
 
 ## Constraints
 
