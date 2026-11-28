@@ -4,10 +4,10 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 
 ## Identity and Git
 
-- Checkpoint: `chk-34a49ef6d8c4` (schema 1.0).
-- Created (UTC): `2026-11-28T02:10:02Z`.
+- Checkpoint: `chk-23b38f2d4c30` (schema 1.0).
+- Created (UTC): `2026-11-28T02:12:30Z`.
 - Project: `specforge`; repository: `https://github.com/SalvadorAndrade/SpecForge.git`.
-- Branch: `feature/sprint-005-specs-sprints-progress`; context commit: `7ec976da050dcaad68edecf17fe16ec8721aaa31`.
+- Branch: `feature/sprint-005-specs-sprints-progress`; context commit: `ee6215b637c6beca0f972c8d824720a4b4bfde62`.
 - Working tree at capture: `clean`.
 - Commit containing this checkpoint is derived from Git after the artifact is committed; it is not embedded here.
 - Persistence: `local`; local revision `1`.
@@ -31,7 +31,7 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 - [passed/test] Complete unittest suite passed: 200 tests, including all 189 baseline methods and 11 additive regressions; zero failures and zero skips. (`tests/test_sprint005_engines.py`)
 - [passed/command] All 21 packaged schemas passed Draft 2020-12 meta-validation; compileall and git diff --check passed. (`src/specforge/schemas`)
 - [informational/artifact] Real dogfooding reports spec NEEDS_REVIEW, sprint VALID, trace BLOCKED, and progress BLOCKED without metrics. (`docs/operations/sprint-005-remediation-dogfooding.md`)
-- [informational/artifact] Remediation commit 7cbfddc was published on the authorized branch; context-artifact commits are being prepared for publication with PR 6 remaining Draft. (`docs/operations/sprint-005-delivery-evidence.md`)
+- [informational/artifact] Delivery matrix records the H005 remediation, execution evidence, real dogfooding limits, and independent-review boundary; query GitHub for the live branch and PR state. (`docs/operations/sprint-005-delivery-evidence.md`)
 
 ## Changes and unpersisted information
 
