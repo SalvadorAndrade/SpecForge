@@ -340,3 +340,11 @@ Sprint 005 is **CLOSED administratively**. The canonical Sprint Engine remains `
 | CA-005-07 | Accepted by the architect for delivered Core scope; real G3 remains `BLOCKED` |
 | CA-005-08..09 | Accepted by the architect for delivered Core scope |
 | CA-005-10 | Satisfied by post-merge restore `READY`, context-audit `READY`, handoff `VALID`, pointer digest and 11 reference hashes |
+
+### Definitive post-closure Context Engine artifacts
+
+- Final checkpoint: `chk-24bcd8e5e94b`; exact-byte SHA-256 `43a095a46c2e35a26387b92526b126e3d4e35c10e53be2804f8ee6561b6af4b2`; context commit `635c64688176a9fc156b278c318252be4c98636f`; artifact-containing commit `d2dec871b2c11802637f86ce3449c2d451b447a8`.
+- Final handoff: `hof-c6be5e032391`; file SHA-256 `13a15e5af6ca89b4e1687b4757da9904cb98238e180adc066498f9839bd55767`; embedded canonical-content SHA-256 `c44133bbdb7b9a1eede3160a838250dd792837c6bb442589cdd79614343dda8e`. It references the exact checkpoint digest; `allowed_operations` is empty and `permission_grant` is false.
+- Final local verification after persistence: `restore READY`, `context-audit READY` with no issues, and `handoff show VALID`; the pointer digest matches and all **12/12** linked reference hashes match. Generated `docs/operations/checkpoint.md` contains the current structured checkpoint, the working tree is clean, and the immutable Sprint 005 record/evidence/reviews/approvals/transitions remain unchanged.
+- The intermediate post-squash pair `chk-1f9f455093d8` / `hof-af9e42666409` records closure-validation-in-progress and remains immutable history; the final pointer now selects the definitive closure checkpoint above.
+- Main publication and remote synchronization of the final canonical documentation and artifacts are being verified after this report commit; the final Git SHA and fetch result will be recorded in the terminal publication addendum.
