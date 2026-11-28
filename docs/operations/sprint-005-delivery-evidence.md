@@ -200,3 +200,27 @@ This section supersedes the prior delivery snapshot for the H005 remediation and
 - The checkpoint has no active operational blockers to transferring the completed remediation for review. It records the real dogfooding `BLOCKED` result and unknown global AC-005 denominator as pending facts. The canonical Sprint 005 evaluation remains blocked; this does not claim otherwise.
 - The full suite executed on the remediation code was **200 passed, 0 failed, 0 skipped**, preserving all 189 baseline test methods and adding 11. Compile, schema, CLI, links, secret/path scan, and `git diff --check` results are recorded above.
 - Sprint 005 remains `ACTIVE`; all CA-005-01..CA-005-10 await independent architectural review. AC-005 remains unsatisfied, real global MVP/release progress remains `UNKNOWN`, global implementation readiness remains `blocked`, and Sprint 006 remains `NOT_STARTED`. No merge or sprint closure was performed.
+
+## R2 publication and current continuity — 2026-11-28
+
+This addendum supersedes the preceding continuity identifiers and the earlier 200-test snapshot for current R2 status. The code and report content were preserved when six unpublished local commits were re-created with the SalvadorAndrade GitHub noreply author/committer address after GitHub rejected the initial push under `GH007`. The rejected push changed no remote refs. The updated branch was pushed as a fast-forward; no force-push was used.
+
+- H005-R09..R14 implementation commit: `61ddbd3ac0de303f8ad513009e6e71ea2c6a5bba`.
+- Branch `feature/sprint-005-specs-sprints-progress` was published through `6b15355cb6063687498809a0ddfc63d0fa30ab70`; the checkpoint context commit is that same published commit.
+- Current checkpoint: `chk-119e3173d0b3`; SHA-256 `5b493baa46586eb35ca6521ac1717a2a72f8a4b06b6cacde688c830fa456c8d6`; it records 14 linked document/test reference hashes.
+- Current handoff: `hof-e2a8b22a8c0c`; file SHA-256 `96e795bc81594b7bf1fe854cb926bb54f90c3ff75b949c78f2e29e615593db6f`; embedded integrity SHA-256 `224af507dd3fb5d38a4d14e600a08474bcf57457b45db3b9e15283f6c935178e`. `allowed_operations` is empty.
+- The Context Engine artifacts were committed in `9cf4b93b0cacc7c4857a71b429e046a9c7d6edba`. At that local commit, restore returned `READY`, context audit returned `READY` with no issues, and `handoff show` returned `VALID`; pointer and artifact digests matched. The handoff names the checkpoint and its exact SHA-256. Remote verification for this context commit is to be confirmed after publication of this final report update.
+- The final report commit is derived from Git and is not embedded in the checkpoint. The delivery report is deliberately not one of the checkpoint's hashed references, avoiding a circular digest; its canonical evidence is available in the same branch and PR.
+- PR #6 remains the only PR for this work. It remains Draft; no merge, Sprint 005 closure, or Sprint 006 planning or implementation was performed. The third independent review is pending.
+- The final suite is **211 passed, 0 failed, 0 skipped**. The 200 test methods present at the R2 starting HEAD remain; 11 additive regressions were retained. Real dogfooding is still `NEEDS_REVIEW`/`BLOCKED` and emits no progress metrics; AC-005/global MVP progress remains `UNKNOWN` without a real approved denominator.
+
+The metadata correction follows GitHub's documented [push protection for private email addresses](https://docs.github.com/en/account-and-profile/how-tos/email-preferences/blocking-command-line-pushes-that-expose-your-personal-email-address). It changed commit metadata for unpublished objects only; it did not alter source trees or historical Context Engine artifacts.
+
+### Final local revalidation after the metadata correction
+
+- `.venv/bin/python -m unittest discover -s tests -q`: **211 passed, 0 failed, 0 skipped**. The committed R2 starting test-method count remains 200; 11 regressions are additive.
+- `.venv/bin/python -m compileall -q src`: passed.
+- All 22 JSON schemas passed Draft 2020-12 meta-validation.
+- Real read-only CLI dogfooding was executed again from the existing bundle. `spec validate` returned `NEEDS_REVIEW` (exit 3); `sprint validate` returned `VALID` (exit 0); `trace audit` returned `BLOCKED` with 30 issues (exit 5); `sprint status` returned `BLOCKED` with 39 combined issue entries (exit 5); `sprint next` returned `BLOCKED` with `READINESS_EVIDENCE_MISSING` (exit 5); and `progress` returned `BLOCKED` with no metrics (exit 5). The temporary spec projection was outside the repository; canonical records were not modified.
+- `readiness evaluate --gate G4` and `--gate G5` each returned `BLOCKED`; the existing suite continues to cover the implemented G0–G2 contracts.
+- At checkpoint-containing commit `9cf4b93b0cacc7c4857a71b429e046a9c7d6edba`, `restore` was `READY`, `context-audit` was `READY` with no issues, and the current handoff was `VALID`. The local tree was clean. The checkpoint's `remote_verified` field remains false until this containing commit is pushed and fetched.
