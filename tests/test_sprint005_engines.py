@@ -177,6 +177,65 @@ def accepted_bundle(root: Path, commit: str, sprint: dict, transitions: list[dic
 
 
 class Sprint005EngineTests(unittest.TestCase):
+    def test_state_replay_ignores_events_after_as_of(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root, commit = prepared_root(Path(temporary) / "repo")
+            sprint = plan(root, [task()])
+            RecordStore(root).save("sprints", sprint)
+            future = event(commit, event_id="EVT-FUTURE-READY", old="proposed", new="ready", role="product_owner")
+            future.update({"project": sprint["project"], "occurred_at": "2026-11-27T00:05:00Z"})
+
+            replay = derive_states(
+                sprint, [future], root=root, as_of="2026-11-27T00:04:00Z",
+                semantic={"baseline_plan": sprint, "scope_revision_chain": ["SCOPE-r1"]},
+            )
+
+            self.assertEqual("proposed", replay["states"]["task:TASK-ONE"])
+            self.assertEqual("VALID", replay["status"], replay)
+            self.assertEqual([], replay["issues"])
+
+    def test_future_scope_revision_does_not_make_added_task_exist_early(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root, commit = prepared_root(Path(temporary) / "repo")
+            sprint = plan(root, [task(weight=100)])
+            bundle = accepted_bundle(root, commit, sprint)
+            (root / ".specforge/records/approvals/scope.json").write_text(json.dumps({
+                "schema_version": "1.0.0", "approval_id": "scope-r2",
+                "declared_by": {"actor": "Owner", "role": "product_owner"},
+                "action": "sprint.scope.revise", "scope": ["project:specforge", "sprint:S005", "scope:SCOPE-r2"],
+                "destination": "synthetic-local-repository", "source_reference": "approval.md",
+                "valid_from": "2026-01-01T00:00:00Z", "authenticity": "not_verified",
+                "effective_permission": "not_verified",
+            }), encoding="utf-8")
+            added = {
+                "schema_version": "1.0.0", "revision_id": "SCOPE-r2", "sprint_id": "S005",
+                "base_plan_revision": 1, "previous_revision": "SCOPE-r1",
+                "approval_reference": ".specforge/records/approvals/scope.json",
+                "reason": "Add a synthetic task after the evaluated event",
+                "created_at": "2026-11-27T00:01:00Z", "changes": [
+                    {"task_id": "TASK-ONE", "action": "reweight", "previous_weight": 100,
+                     "new_weight": 60, "rationale": "Redistribute approved effort"},
+                    {"task_id": "TASK-TWO", "action": "add", "previous_weight": None,
+                     "new_weight": 40, "new_task": task("TASK-TWO", 40), "rationale": "Approved later work"},
+                ],
+            }
+            RecordStore(root).save("scope_revisions", added)
+            bundle["scope_revisions"] = [added]
+            premature = event(commit, event_id="EVT-TASK-TWO-EARLY", old="proposed", new="ready", role="product_owner")
+            premature.update({
+                "entity_id": "TASK-TWO", "project": sprint["project"], "scope_revision": "SCOPE-r1",
+                "occurred_at": "2026-11-27T00:00:30Z",
+            })
+            bundle["transition_events"] = [premature]
+
+            before_approval = audit_traceability(root, bundle, as_of="2026-11-27T00:00:45Z")
+            after_approval = audit_traceability(root, bundle, as_of="2026-11-27T00:02:00Z")
+
+            self.assertNotIn("TASK-TWO", {item["id"] for item in before_approval["effective_plan"]["tasks"]})
+            self.assertNotIn("task:TASK-TWO", before_approval["transition_history"]["states"])
+            self.assertEqual("proposed", after_approval["transition_history"]["states"]["task:TASK-TWO"])
+            self.assertIn("TRANSITION_ENTITY_UNKNOWN", {item["code"] for item in after_approval["transition_history"]["issues"]})
+
     def test_new_schemas_pass_draft_2020_12_meta_validation(self):
         for name in ("requirements-specifications.schema.json", "sprint-plan.schema.json", "scope-revision.schema.json", "transition-event.schema.json", "evidence-record.schema.json", "review-record.schema.json", "resource-execution-record.schema.json", "validation-definition.schema.json", "evaluation-bundle.schema.json", "acceptance-catalog.schema.json", "global-scope.schema.json", "approval-evidence.schema.json"):
             with self.subTest(schema=name):
@@ -862,6 +921,74 @@ class Sprint005EngineTests(unittest.TestCase):
             self.assertEqual("READY", final["status"], final)
             self.assertFalse(final["merge_authorized"])
 
+    def test_synthetic_local_sprint_lifecycle_can_close_after_g3_without_external_integration(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root, commit = prepared_root(Path(temporary) / "repo")
+            sprint = plan(root, [task()])
+            close_path = root / ".specforge/records/approvals/close.json"
+            close_path.write_text(json.dumps({
+                "schema_version": "1.0.0", "approval_id": "synthetic-close",
+                "declared_by": {"actor": "Owner", "role": "product_owner"},
+                "action": "sprint.close", "scope": [f"project:{local_project_id(root)}", "sprint:S005"],
+                "destination": "sprint:S005", "source_reference": "approval.md",
+                "valid_from": "2026-01-01T00:00:00Z", "authenticity": "not_verified",
+                "effective_permission": "not_verified",
+            }), encoding="utf-8")
+            sprint_events = sprint_lifecycle(commit)
+            for row, stamp in zip(sprint_events, (
+                "2026-11-27T00:00:10Z", "2026-11-27T00:00:20Z", "2026-11-27T00:00:30Z",
+                "2026-11-27T00:01:20Z", "2026-11-27T00:01:30Z",
+            )):
+                row["occurred_at"] = stamp
+            task_events = [
+                event(commit, event_id="EVT-TASK-READY", old="proposed", new="ready", role="product_owner", sequence=1),
+                event(commit, event_id="EVT-TASK-START", old="ready", new="in_progress", role="implementer", sequence=2),
+                event(commit, event_id="EVT-TASK-REVIEW", old="in_progress", new="review", role="implementer", sequence=3),
+                event(commit, event_id="EVT-TASK-ACCEPT", old="review", new="accepted", role="architect", sequence=4),
+            ]
+            for row, stamp in zip(task_events, (
+                "2026-11-27T00:00:40Z", "2026-11-27T00:00:50Z",
+                "2026-11-27T00:01:00Z", "2026-11-27T00:01:10Z",
+            )):
+                row.update({"project": sprint["project"], "occurred_at": stamp})
+            task_events[1]["actor"] = task_events[2]["actor"] = {"identity": "Implementer", "role": "implementer"}
+            task_events[1]["approval_reference"] = task_events[2]["approval_reference"] = task_events[3]["approval_reference"] = None
+            events = [sprint_events[0], sprint_events[1], sprint_events[2], *task_events, sprint_events[3], sprint_events[4]]
+            bundle = accepted_bundle(root, commit, sprint, events)
+            store = RecordStore(root)
+            store.save("evidence", bundle["evidence"][0])
+            store.save("reviews", bundle["reviews"][0])
+            for row in events:
+                store.save("transitions", row, evaluation_bundle=bundle)
+            commit_all(root, "test: persist complete synthetic sprint lifecycle")
+            _, handoff_id = persist_test_context(root)
+            bundle["context"] = {"handoff_id": handoff_id}
+
+            close_at = "2026-11-27T00:02:00Z"
+            final_gate = evaluate_readiness(root, "G3", evaluation_bundle=bundle, stage="final_close", as_of=close_at)
+            self.assertEqual("READY", final_gate["status"], final_gate)
+            self.assertFalse(final_gate["close_authorized"])
+            self.assertFalse(final_gate["merge_authorized"])
+            close_event = event(
+                GitInspector(root).inspect().commit, event_id="EVT-SPRINT-CLOSE",
+                old="accepted", new="closed", role="product_owner", sequence=6,
+            )
+            close_event.update({
+                "entity_type": "sprint", "entity_id": "S005", "project": sprint["project"],
+                "occurred_at": close_at, "actor": {"identity": "Owner", "role": "product_owner"},
+                "approval_reference": ".specforge/records/approvals/close.json", "evidence_refs": [],
+            })
+            preview = preview_transition(root, sprint, close_event, events, as_of=close_at, evaluation_bundle=bundle)
+            self.assertEqual("PREVIEW_VALID", preview["status"], preview)
+            self.assertFalse(preview["authorization_granted"])
+            applied = preview_transition(root, sprint, close_event, events, apply=True, as_of=close_at, evaluation_bundle=bundle)
+            self.assertEqual("APPLIED_LOCAL", applied["status"], applied)
+            bundle["transition_events"] = [*events, store.read("transitions", close_event["event_id"])]
+            commit_all(root, "test: persist locally closed synthetic sprint")
+            closed = audit_traceability(root, bundle, as_of="2026-11-27T00:03:00Z")
+            self.assertEqual("closed", closed["transition_history"]["states"]["sprint:S005"], closed)
+            self.assertFalse(closed["authorization_granted"])
+
     def test_g3_final_close_rejects_valid_handoff_from_noncurrent_checkpoint(self):
         with tempfile.TemporaryDirectory() as temporary:
             root, commit = prepared_root(Path(temporary) / "repo")
@@ -1029,6 +1156,32 @@ class Sprint005EngineTests(unittest.TestCase):
             substituted_evidence_review = json.loads(json.dumps(bundle["reviews"][0]))
             substituted_evidence_review["evidence_refs"] = [{"id": "EVD-ONE", "revision": 2}]
             self.assertNotEqual("VALID", historical_review(substituted_evidence_review)["status"])
+
+            valid_historical_replay = audit_traceability(root, bundle, as_of="2026-11-27T12:00:00Z")
+            valid_replay_codes = {item["code"] for item in valid_historical_replay["transition_history"]["issues"]}
+            self.assertNotIn("TASK_ACCEPTANCE_REVIEW_INSUFFICIENT", valid_replay_codes)
+            self.assertNotIn("TASK_ACCEPTANCE_CRITERIA_INCOMPLETE", valid_replay_codes)
+
+            adversarial_replays = [
+                (wrong_implementer, historical_evidence),
+                (bundle["reviews"][0], wrong_evidence_actor),
+                (unassigned_reviewer, historical_evidence),
+                (bundle["reviews"][0], modified_evidence),
+                (substituted_evidence_review, historical_evidence),
+            ]
+            for candidate_review, candidate_evidence in adversarial_replays:
+                candidate_bundle = json.loads(json.dumps(bundle))
+                candidate_bundle["reviews"][0] = candidate_review
+                candidate_bundle["evidence"][0] = candidate_evidence
+                replay = audit_traceability(root, candidate_bundle, as_of="2026-11-27T12:00:00Z")
+                replay_codes = {item["code"] for item in replay["transition_history"]["issues"]}
+                self.assertTrue(
+                    replay_codes & {
+                        "TASK_REVIEW_EVIDENCE_INSUFFICIENT", "TASK_ACCEPTANCE_REVIEW_INSUFFICIENT",
+                        "TASK_ACCEPTANCE_CRITERIA_INCOMPLETE", "TASK_REVIEWER_MISMATCH",
+                    },
+                    {"codes": replay_codes, "review": candidate_review, "evidence": candidate_evidence},
+                )
 
             new_main_commit = GitInspector(root).inspect().commit
             refreshed_evidence = json.loads(json.dumps(bundle["evidence"][0]))

@@ -228,3 +228,54 @@ The metadata correction follows GitHub's documented [push protection for private
 ### Remote verification after publication
 
 After `git fetch origin`, local and remote feature refs both resolved to `6d025c16a21e3b7331ed423a8b2b4a1d81965198`, and `git branch -r --contains 9cf4b93b0cacc7c4857a71b429e046a9c7d6edba` listed `origin/feature/sprint-005-specs-sprints-progress`. This independently confirms the checkpoint-containing commit is present on the authorized remote branch. Context Engine deliberately keeps its `remote_verified` report field false because it only evaluates locally known refs and does not perform a remote query. The PR API reports PR #6 open and Draft; mergeability is currently `UNKNOWN`, and no merge was attempted.
+
+## Sprint 005 closure candidate — R09/R12 verification
+
+This addendum records the narrowly scoped closure-candidate work against audited HEAD `ab267f25b2436fa776ee5d9bb81901a56ee25189`. It addresses only the reproducible temporal replay defect in R09 and adds adversarial verification of R12's post-squash historical recovery. The existing dogfooding and historical records were not rewritten. Sprint 005 remains active and independent acceptance is pending.
+
+### R09 — temporal validation
+
+`derive_states()` now excludes events later than the requested `as_of` from the evaluated state and causal-tie set. `resolve_effective_scope()` resolves only canonical revisions created by that cutoff, while accepting either the complete immutable chain or its exact as-of projection. During replay each event is checked against the scope effective at its own timestamp, so a future revision cannot retroactively make a task exist or alter an earlier event's preconditions. Historical evidence and reviews continue to be time-sliced by `_semantic_at_event()`. Historical G3 remains based only on events and records preceding that close; the later-acceptance regression confirms a future task acceptance is not passed into the earlier close evaluation.
+
+The defect was reproduced before the fix: an event at `2026-11-27T00:05:00Z` changed the replayed task to `ready` under `as_of=2026-11-27T00:04:00Z` with status `VALID`; a task from `SCOPE-r2` created at `00:01` appeared in the plan at `00:00:45`. The new regressions `test_state_replay_ignores_events_after_as_of` and `test_future_scope_revision_does_not_make_added_task_exist_early` now pass. `test_later_task_acceptance_cannot_retroactively_satisfy_historical_close_gate` verifies the close evaluation excludes later acceptance events. Current effective state remains separately derived from the events and scope existing at the requested evaluation time.
+
+### R12 — post-squash historical recovery
+
+The synthetic squash fixture continues to create a feature-only commit before its evidence and checkpoint, squash into synthetic `main`, verify lost ancestry, and preserve historical artifact bytes. It now exercises the historical replay path after squash with the valid historical review and adversarial variants: different implementer, different evidence actor, undesignated reviewer, altered artifact digest, and substituted evidence revision. Only the original assignment, independent reviewer, exact evidence and matching source bytes pass historical review validation; a `STALE` label does not bypass those checks. The old context yields zero effective accepted progress until new-context evidence and review are registered; the new context then validates without rewriting historical records.
+
+### Synthetic lifecycle and closure evidence
+
+`test_synthetic_local_sprint_lifecycle_can_close_after_g3_without_external_integration` constructs a separate temporary repository, validates a complete sprint and task lifecycle, reaches G3 `READY`, verifies G3 grants neither closure nor merge authority, previews the separately approved local close, applies the transition locally, persists its event, and confirms replay derives the sprint as `closed`. The fixture uses `integration_policy: none`; it does not contact GitHub, merge, or modify this repository's sprint records. The G3 result is re-used inside the apply lock only after rechecking the canonical plan, Git snapshot, transition history, transition event and evaluation-bundle fingerprint; the temporary lock is not mistaken for unpersisted project work.
+
+### Validation executed by the implementer
+
+- `.venv/bin/python -m unittest discover -s tests -q`: **214 passed, 0 failed, 0 skipped**. The 211-test suite present at the audited candidate HEAD is preserved; three additive test methods cover post-`as_of` events, future scope additions, and a complete synthetic local close. R12 adversarial replay assertions extend the existing squash test.
+- `.venv/bin/python -m compileall -q src tests`: passed.
+- All 22 packaged JSON schemas passed Draft 2020-12 meta-validation using the existing `.venv`.
+- CLI version command returned `specforge 0.0.1.dev0`; command-level behavior remains covered by the full suite.
+- No dependencies were added. Additional budget remains USD 0.
+- Real SpecForge dogfooding remains exactly as recorded in the linked [R2 dogfooding report](sprint-005-remediation-dogfooding.md): blocked/needs-review inputs yield no progress metrics, and global MVP/release progress remains `UNKNOWN` because no approved real denominator exists. No synthetic fixture result is substituted for that project result.
+- `git diff --check`, link validation, secret/path scans, and final Git/PR synchronization results are recorded after publication below.
+
+### CA-005 candidate evidence matrix
+
+This is an evidence index for independent review, not an acceptance record. All ten criteria remain pending architectural acceptance. CA-005-06 is explicitly incomplete for the real project while the approved global baseline is absent.
+
+| Criterion | Candidate evidence and limitation | Acceptance |
+|---|---|---|
+| CA-005-01 | Existing versioned contracts and immutable canonical records are preserved; as-of scope resolution uses the exact canonical revision chain. | Pending independent review |
+| CA-005-02 | Existing Spec Engine validation remains in the 211-test baseline; no requirement or specification records were changed for this remediation. | Pending independent review |
+| CA-005-03 | Existing trace/dependency audit is retained; historical task existence and event relations now use time-sliced canonical scope. | Pending independent review |
+| CA-005-04 | Existing shared transition rules remain; future events are omitted from historical state, and the synthetic local G3 close is previewed/applied with revalidation. | Pending independent review |
+| CA-005-05 | Existing exact evidence/review validation remains; post-squash adversarial replay checks assignment, independence, revision and source bytes. Historical records remain intact. | Pending independent review |
+| CA-005-06 | Sprint and synthetic progress behavior remains covered by prior fixtures; real dogfooding emits no metrics and global MVP/release remains `UNKNOWN` without an approved baseline. AC-005 is not claimed complete. | Pending; criterion incomplete for real global progress |
+| CA-005-07 | Historical close uses only prior records; synthetic G3 final-close is `READY` for a local-policy sprint, while close and merge authority remain false until the separate local transition approval. | Pending independent review |
+| CA-005-08 | Existing AI/CI/context records and limits remain untouched and covered by the retained suite. No second governance or checkpoint system was introduced. | Pending independent review |
+| CA-005-09 | All 211 candidate-baseline tests are retained; the final suite has 214 passing tests with three additive lifecycle/temporal regressions. | Pending independent review |
+| CA-005-10 | Existing CLI/docs and real dogfooding evidence are preserved; the full synthetic lifecycle and continuity checks are reported separately from real acceptance. No records or approvals were fabricated. | Pending independent review |
+
+### Project state and backlog
+
+The real sprint remains `ACTIVE`; no acceptance or closure event was created. Global implementation readiness remains `blocked`; Sprint 006 remains `NOT_STARTED`, unplanned and unauthorized. `DC-001..DC-028`, `CACCP-001..CACCP-012`, historical checkpoints, handoffs and canonical Sprint 005 dogfooding records are unchanged. The roadmap records non-blocking Advanced candidates without assigning them to Sprint 006: host-authenticated actor attestation, richer inspection of long transition/closure histories, and semantic drift analysis beyond exact references and digests.
+
+Checkpoint, handoff, branch and PR publication evidence follows after Context Engine persistence and remote verification. The final PR remains Draft for a third independent architectural review; no merge or sprint closure is authorized by this candidate.

@@ -21,6 +21,8 @@ Hito posterior al Sprint 007: SpecForge Core v0.1.0 e inicialización de Numera 
 
 Actualizaciones no destructivas; automatización de CI/CD; auditoría avanzada de drift; hooks automatizados; status line personalizada; orquestación multiagente; loops autónomos; memoria vectorial opcional; MCP propio opcional; dashboard web opcional. Sin fechas ni sprints asignados hasta contar con evidencia del piloto.
 
+Backlog Advanced no bloqueante identificado durante la revisión de continuidad de Sprint 005: evaluar atestación de identidad independiente basada en capacidades efectivas del host; mejores herramientas de inspección de historiales largos de transiciones y cierres; y detección semántica de drift más allá de referencias y digests exactos. No se asignan a Sprint 006 ni se consideran requisitos de este candidato de cierre.
+
 ## Trazabilidad del roadmap original
 
 Baseline original conservada por Git en 98dff577299c6d34232bd6abc15814a1ed44e7c9: docs/planning/roadmap.md.
