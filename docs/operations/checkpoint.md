@@ -4,58 +4,62 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 
 ## Identity and Git
 
-- Checkpoint: `chk-1f9f455093d8` (schema 1.0).
-- Created (UTC): `2026-11-28T18:51:36Z`.
+- Checkpoint: `chk-24bcd8e5e94b` (schema 1.0).
+- Created (UTC): `2026-11-28T18:58:03Z`.
 - Project: `specforge`; repository: `https://github.com/SalvadorAndrade/SpecForge.git`.
-- Branch: `main`; context commit: `0be767b950c750b9e06a838462b42f69c73c7991`.
+- Branch: `main`; context commit: `635c64688176a9fc156b278c318252be4c98636f`.
 - Working tree at capture: `clean`.
 - Commit containing this checkpoint is derived from Git after the artifact is committed; it is not embedded here.
 - Persistence: `local`; local revision `1`.
 
 ## Session and goal
 
-- Session: `sprint-005-post-merge-validation`; role: `implementer`.
+- Session: `sprint-005-final-closure`; role: `implementer`.
 - Sprint/task: `S005` / `S005-10`.
-- Objective: Verify post-squash context recovery on main before recording final Sprint 005 closure.
+- Objective: Persist the verified administrative closure of Sprint 005 and the actual post-squash project state on main.
 
 ## Authorized scope and references
 
-- Verify Context Engine continuity on the merged main branch.
-- Finalize administrative closure documentation only if restore, audit, handoff and hashes pass.
-- Do not modify Sprint Engine history or plan/start Sprint 006.
+- Record Sprint 005 closed administratively after authorized PR #6 merge and successful post-merge continuity.
+- Preserve the separate real Sprint Engine stale and G3 BLOCKED results and AC-005 partial global status.
+- Do not plan or start Sprint 006.
 - Decisions: DC-022, DC-023, DC-024, DC-025, DC-026, DC-027, DC-028.
 - Acceptance: AC-005.
 
 ## Evidence
 
-- [passed/command] Authorized PR #6 squash merge verified on main.
-- [passed/test] Full 214-test suite, compileall, 22-schema meta-validation and synthetic continuity fixture passed before merge. (`tests/test_sprint005_engines.py`)
-- [informational/command] Historical candidate checkpoint is STALE after squash; real dogfooding status and G3 remain BLOCKED without altered records. (`docs/operations/sprint-005-delivery-evidence.md`)
+- [passed/command] PR #6 was authorized and squash-merged as 6ffe2f2dd58c0a3009d5af6207588db1efb72c0c; main was fast-forwarded.
+- [passed/test] Pre-merge full unittest suite: 214 passed, 0 failed, 0 skipped; compileall and all 22 Draft 2020-12 schema checks passed. (`tests/test_sprint005_engines.py`)
+- [passed/command] Post-squash main continuity checkpoint/handoff passed restore READY, audit READY, 11/11 digests, and handoff VALID. (`.specforge/context/checkpoints/chk-1f9f455093d8.json`)
+- [informational/command] Real dogfooding remains blocked; derived Sprint Engine state stale, G3 final-close BLOCKED, real global progress UNKNOWN. (`docs/operations/sprint-005-delivery-evidence.md`)
 
 ## Changes and unpersisted information
 
-- `README.md` — Records merged PR and closure validation pending.
-- `framework.yaml` — Records pre-merge acceptance and post-merge validation pending; global readiness remains blocked.
-- `docs/planning/roadmap.md` — Records PR integration and closure validation pending; Sprint 006 remains unplanned.
-- `docs/planning/sprints/sprint-005.md` — Records merge and CA-005-10 pending.
-- `docs/operations/sprint-005-delivery-evidence.md` — Records pre-merge validations, historical staleness and real post-merge G3 BLOCKED.
+- `framework.yaml` — Sprint 005 closed administratively at 100% Core acceptance after CA-005-10; global readiness remains blocked.
+- `README.md` — Records merge, acceptance and actual project limitations.
+- `docs/planning/roadmap.md` — Records S005 closure and S006 not started/planned/authorized.
+- `docs/planning/sprints/sprint-005.md` — Final CA-005 matrix and distinct administrative/derived state.
+- `docs/operations/sprint-005-delivery-evidence.md` — Pre/post merge evidence, final acceptance and preserved dogfooding limitations.
 
 ## Blockers and pending work
 
 - No active implementation blockers recorded.
-- Verify the new main checkpoint, references and handoff; only then mark CA-005-10 satisfied and Sprint 005 administratively closed. (owner: implementer; phase: post-merge closure validation)
+- Approve a real MVP/release effort denominator and evaluate global progress; real global progress remains UNKNOWN. (owner: Product Owner and architect; phase: AC-005 global validation)
+- Cross-conversation ChatGPT recovery and empirical Codex/Claude parity remain pending. (owner: Independent validator; phase: existing AC-002/AC-003 assignments)
+- Sprint 006 remains NOT_STARTED and unplanned; wait for separate authorization before planning it. (owner: Product Owner; phase: future sprint authorization)
 
 ## Constraints
 
-- Do not modify immutable .specforge/records history.
-- Do not claim real G3 READY or create a canonical close event.
-- Keep global readiness implementation blocked and real global progress UNKNOWN.
-- Do not plan or start Sprint 006.
-- Additional spend USD 0; no dependencies, services, workflows or infrastructure.
+- Administrative closure does not imply a valid automated Sprint Engine close event; derived state after squash is stale.
+- Real G3 final-close and dogfooding remain BLOCKED; no synthetic result is substituted.
+- Do not modify immutable Sprint 005 record, evidence, reviews, approvals or transitions.
+- Keep global readiness implementation blocked and real global MVP/release progress UNKNOWN.
+- No Sprint 006 planning or implementation.
+- Additional spend USD 0; no new dependencies, services, workflows or infrastructure.
 
 ## Next action
 
-Create and commit a post-squash checkpoint/handoff on main, verify restore READY, context-audit READY, handoff VALID and all hashes, then finalize closure docs only if every check passes.
+Wait for a separate Product Owner authorization before planning or starting Sprint 006.
 
 ## Integrity and recovery
 

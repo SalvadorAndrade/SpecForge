@@ -1,0 +1,68 @@
+{
+  "allowed_operations": [],
+  "authorized_scope": [
+    "Record Sprint 005 closed administratively after authorized PR #6 merge and successful post-merge continuity.",
+    "Preserve the separate real Sprint Engine stale and G3 BLOCKED results and AC-005 partial global status.",
+    "Do not plan or start Sprint 006."
+  ],
+  "blockers": [],
+  "completed": [
+    "PR #6 was squash-merged as 6ffe2f2dd58c0a3009d5af6207588db1efb72c0c.",
+    "CA-005-01..09 were accepted by the architect at 95% pre-merge; CA-005-10 passed post-merge continuity; final Core-scope acceptance is 100%.",
+    "New main checkpoint/handoff context persisted; real Sprint Engine remains stale and real G3 final-close remains BLOCKED.",
+    "Global readiness remains blocked and real AC-005 progress remains UNKNOWN."
+  ],
+  "constraints": [
+    "No permission is granted by this handoff; allowed_operations is empty.",
+    "Do not claim the real Sprint Engine has a valid closed transition or that real G3 is READY.",
+    "Do not alter historical Sprint 005 records.",
+    "Keep readiness implementation blocked and global real progress UNKNOWN.",
+    "Do not plan or start Sprint 006.",
+    "Additional spend USD 0."
+  ],
+  "created_at": "2026-11-28T18:59:13Z",
+  "evidence": [
+    {
+      "reference": "docs/operations/sprint-005-delivery-evidence.md",
+      "summary": "Final closure evidence, acceptance matrix and validation results."
+    },
+    {
+      "reference": "docs/planning/sprints/sprint-005.md",
+      "summary": "Canonical Sprint 005 plan and administrative/derived state distinction."
+    }
+  ],
+  "expires_at": null,
+  "git": {
+    "branch": "main",
+    "context_commit": "635c64688176a9fc156b278c318252be4c98636f"
+  },
+  "handoff_id": "hof-c6be5e032391",
+  "integrity": {
+    "algorithm": "sha256",
+    "digest": "c44133bbdb7b9a1eede3160a838250dd792837c6bb442589cdd79614343dda8e"
+  },
+  "next_action": "Wait for separate Product Owner authorization before planning or starting Sprint 006.",
+  "pending": [
+    "AC-005 global evaluation awaits a real approved denominator.",
+    "AC-002 cross-conversation ChatGPT recovery and AC-003 Codex/Claude parity remain pending.",
+    "Sprint 006 remains NOT_STARTED and unplanned; separate Product Owner authorization is required before planning."
+  ],
+  "project": {
+    "id": "specforge",
+    "repository_identity": "https://github.com/SalvadorAndrade/SpecForge.git"
+  },
+  "recipient": {
+    "logical_id": "SalvadorAndrade",
+    "role": "product_owner"
+  },
+  "schema_version": "1.1",
+  "sender": {
+    "logical_id": "codex-session",
+    "role": "implementer"
+  },
+  "source_checkpoint": {
+    "checkpoint_id": "chk-24bcd8e5e94b",
+    "sha256": "43a095a46c2e35a26387b92526b126e3d4e35c10e53be2804f8ee6561b6af4b2"
+  },
+  "task": "Recover the closed Sprint 005 record from main; wait for a separate Product Owner authorization before any Sprint 006 planning."
+}
