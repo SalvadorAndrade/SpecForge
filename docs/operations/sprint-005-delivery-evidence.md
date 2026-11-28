@@ -34,6 +34,15 @@ This addendum records implementer changes for H005-R09..R14 on the existing auth
 
 Real dogfooding remains blocked and emits no progress metrics; AC-005/global MVP progress remains pending an approved real denominator. The third independent review is pending. The implementation report is not an acceptance record.
 
+### R2 Context Engine artifacts
+
+- Current checkpoint: `chk-7a4c3a62216f`; SHA-256 `498a6d04a6a0c2560a2f02d97e58269ceab9380233bb792401c1be6a89ceaa7d`.
+- Current handoff: `hof-364273be046e`; file SHA-256 `c5331e56b4426014f80d37df595d9e402c3491e34d034ce904191c390c0acd1f`; embedded integrity digest `78a3e7feaf6cbecb2261f763fd7607ad468b3589673f2e8167e1cbde39578afd`.
+- Context commit recorded in both artifacts: `8a96336b70c2140630dbd546d604c4e7f592ddb3`. The containing commit is derived from Git after these artifacts are committed and is not embedded in the checkpoint.
+- `allowed_operations` is empty. The next activity is review of the published existing Draft PR #6; this handoff grants no permissions.
+- The previous pointer checkpoint `chk-e7cc56d976c4` verified its own pointer digest but was `STALE` because its linked spec-engine, dogfooding and test references changed during this remediation. It has not been edited; the new checkpoint is the current pointer.
+- Restore, context-audit, handoff validation, clean-tree state, and remote HEAD are recorded only after the Context Engine artifacts are committed and published.
+
 ## H005 architecture-remediation addendum — 2026-11-27
 
 This addendum supersedes only the effective evaluation and validation snapshot below. The earlier report is retained as historical evidence; its `100.00%` implementation/verified and `0.00%` accepted values were produced before the shared semantic replay rules. No historical transition, evidence, review or checkpoint was rewritten. Sprint 005 remains `ACTIVE`; independent architectural acceptance is pending.
