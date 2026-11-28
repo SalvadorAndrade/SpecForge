@@ -1,0 +1,66 @@
+{
+  "allowed_operations": [],
+  "authorized_scope": [
+    "Validate only Sprint 005 R09 and R12 on feature/sprint-005-specs-sprints-progress.",
+    "Apply only reproducible corrections and proportional regressions to the existing implementation.",
+    "Update the existing Draft PR #6 and publish continuity evidence on the authorized branch.",
+    "Do not merge, close Sprint 005, or plan or start Sprint 006."
+  ],
+  "blockers": [],
+  "completed": [
+    "R09 temporal replay and future scope revision regressions pass.",
+    "R12 post-squash adversarial replay preserves independent review, assignment and artifact provenance checks.",
+    "The complete 214-test suite and synthetic local G3 close pass."
+  ],
+  "constraints": [
+    "No merge or Sprint 005 closure.",
+    "Do not plan or start Sprint 006; do not modify main.",
+    "No new dependencies, infrastructure or additional spend.",
+    "The handoff grants no permissions."
+  ],
+  "created_at": "2026-11-28T06:05:08Z",
+  "evidence": [
+    {
+      "reference": "tests/test_sprint005_engines.py",
+      "summary": "Complete suite: 214 passed, 0 failed, 0 skipped."
+    },
+    {
+      "reference": "docs/operations/sprint-005-delivery-evidence.md",
+      "summary": "R09/R12 closure-candidate evidence and CA-005 matrix."
+    }
+  ],
+  "expires_at": null,
+  "git": {
+    "branch": "feature/sprint-005-specs-sprints-progress",
+    "context_commit": "0c4818b204beb10f8dee5719aacd4a66b42ffd86"
+  },
+  "handoff_id": "hof-081313687db6",
+  "integrity": {
+    "algorithm": "sha256",
+    "digest": "5544d92f1e4d8e8852ef33d6790bf3e72a85af14bcc02b5bb3b1c2e0b10c48cf"
+  },
+  "next_action": "Review Draft PR #6 independently and record the architectural verdict without merging or closing Sprint 005.",
+  "pending": [
+    "Independent architectural acceptance of CA-005-01 through CA-005-10.",
+    "Real global progress remains UNKNOWN without an approved denominator; AC-005 remains incomplete.",
+    "Sprint 005 remains active and Sprint 006 is not started."
+  ],
+  "project": {
+    "id": "specforge",
+    "repository_identity": "https://github.com/SalvadorAndrade/SpecForge.git"
+  },
+  "recipient": {
+    "logical_id": "independent-reviewer",
+    "role": "architect"
+  },
+  "schema_version": "1.1",
+  "sender": {
+    "logical_id": "Codex",
+    "role": "implementer"
+  },
+  "source_checkpoint": {
+    "checkpoint_id": "chk-7dff5be3b987",
+    "sha256": "ac24c62f029b14a12080e17160ec543ddf1803377979a9ab264dd07b7296e799"
+  },
+  "task": "Provide independent acceptance review of the Sprint 005 R09/R12 closure candidate in PR #6."
+}
