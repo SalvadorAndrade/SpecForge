@@ -140,9 +140,9 @@ All fixtures are synthetic and are not project acceptance evidence.
 | Fixtures A–C | A returned `RECOMMENDED`; B returned `NOT_NEEDED`; C returned `NEEDS_REVIEW` as expected. |
 | G4/G5 compatibility | Existing engine reports `BLOCKED` / `NOT_IMPLEMENTED`; Sprint 006 did not change readiness engines. |
 | Wheel build | Existing setuptools backend built a wheel without installing anything. It contained package code, entry point, all 33 schemas and 5 catalogs, including the canonical Project Manifest schema. 38 schema/catalog resources matched their sources byte-for-byte. No clean environment install was performed; that remains assigned to Sprint 007. |
-| Relative Markdown links | All 62 changed Markdown files were checked; 0 broken relative links. |
+| Relative Markdown links | Before Context Engine artifacts: all 62 implementation/evidence Markdown files checked, 0 broken relative links. The complete branch diff was rechecked after context persistence; final counts are in the Draft PR summary. |
 | `git diff --check` | Passed for the staged implementation and evidence; rechecked after Context Engine artifacts before publication. |
-| Secret and personal-path scan | Final changed text-file scan: 92 files; 0 secret-pattern or personal-path matches. |
+| Secret and personal-path scan | Before Context Engine artifacts: 92 implementation/evidence text files scanned, 0 secret-pattern or personal-path matches. The complete branch diff was rechecked after context persistence; final counts are in the Draft PR summary. |
 
 No dependencies were added or installed. The existing environment used Python 3.12.13 and `jsonschema 4.26.0`. No services, APIs, MCP, agent inference, workflow, OAuth, infrastructure or additional spending were used.
 
