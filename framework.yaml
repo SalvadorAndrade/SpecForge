@@ -47,15 +47,18 @@ runtime:
     additional_services: false
 
 sprint:
-  previous: "003"
+  previous: "004"
   previous_state: closed
-  previous_completion: "100_percent_after_CA-003-10_post_merge_continuity"
+  previous_completion: "100_percent_after_CA-004-10_post_merge_continuity"
   previous_independent_architectural_acceptance: "95_percent_pre_merge_on_audited_scope"
-  current: "004"
-  state: closed
-  implementation: complete
-  acceptance: "100_percent_after_CA-004-10_post_merge_continuity"
-  pre_merge_architectural_acceptance: "95_percent_on_audited_scope_CA-004-01_through_CA-004-09"
-  merge_commit: "47de961f034197e91595b2b67491979d80b3185a"
-  next: "005"
+  previous_merge_commit: "47de961f034197e91595b2b67491979d80b3185a"
+  current: "005"
+  current_branch: "feature/sprint-005-specs-sprints-progress"
+  state: active
+  implementation: in_progress
+  acceptance: pending_independent_review
+  scoped_readiness: passed_manual
+  authorization_reference: "docs/operations/authorizations/sprint-005-product-owner-approval.md"
+  additional_budget_usd: 0
+  next: "006"
   next_state: not_started

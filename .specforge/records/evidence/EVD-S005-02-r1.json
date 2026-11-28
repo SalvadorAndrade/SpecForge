@@ -1,0 +1,60 @@
+{
+  "actor": {
+    "identity": "Codex",
+    "role": "implementer"
+  },
+  "artifacts": [
+    {
+      "path": "src/specforge/spec_engine.py",
+      "purpose": "Spec validation checks exact requirement/specification/acceptance references.",
+      "sha256": "8a37b2a25cbb478863f3e05fb35e1f972ca5828cadb280f2eaa97ea597094f45",
+      "source_commit": "14a86c2376afa48cccaf72e9fbe2a82b5b2c8f05"
+    }
+  ],
+  "criteria": [
+    {
+      "id": "CA-005-02",
+      "namespace": "sprint:S005",
+      "revision": 1
+    }
+  ],
+  "evidence_class": "execution_recorded",
+  "id": "EVD-S005-02",
+  "limitations": [
+    "Implementer-recorded execution; source and artifact bytes are Git-verified, but human identity, host authenticity and independent acceptance are not verified."
+  ],
+  "outcome": "passed",
+  "project": {
+    "id": "specforge",
+    "repository_identity": "https://github.com/SalvadorAndrade/SpecForge.git"
+  },
+  "recorded_at": "2026-11-27T23:38:47Z",
+  "requirement_refs": [
+    {
+      "id": "REQ-S005-02",
+      "revision": 1
+    }
+  ],
+  "revision": 1,
+  "schema_version": "1.0.0",
+  "source_commit": "14a86c2376afa48cccaf72e9fbe2a82b5b2c8f05",
+  "specification_refs": [
+    {
+      "id": "SPEC-S005-02",
+      "revision": 1
+    }
+  ],
+  "task_ref": {
+    "id": "TASK-S005-02",
+    "revision": 1
+  },
+  "test_refs": [
+    {
+      "id": "TEST-S005-02",
+      "revision": 1
+    }
+  ],
+  "tool": "Python unittest and local validators",
+  "tool_version": "3.12.13",
+  "validation_method": "automated"
+}

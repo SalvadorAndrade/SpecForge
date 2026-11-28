@@ -1,0 +1,22 @@
+{
+  "artifacts": [
+    "src/specforge/schemas/evaluation-bundle.schema.json"
+  ],
+  "command": ".venv/bin/python -m unittest discover -s tests -q",
+  "criterion_refs": [
+    {
+      "id": "CA-005-01",
+      "revision": 1
+    }
+  ],
+  "id": "TEST-S005-01",
+  "method": "automated",
+  "project": {
+    "id": "specforge",
+    "repository_identity": "https://github.com/SalvadorAndrade/SpecForge.git"
+  },
+  "required": true,
+  "revision": 1,
+  "schema_version": "1.0.0",
+  "statement": "Draft 2020-12 schema meta-validation and immutable record-store regressions."
+}

@@ -1,0 +1,60 @@
+{
+  "actor": {
+    "identity": "Codex",
+    "role": "implementer"
+  },
+  "artifacts": [
+    {
+      "path": "tests/test_sprint005_engines.py",
+      "purpose": "Complete unittest suite: 189 passed, including 159 baseline tests; 0 failures, 0 skipped.",
+      "sha256": "59ba4de70a0a348dfcd73ce34ea8114a7ca901897fc128cc441a844220ff01e2",
+      "source_commit": "852f4eaca7be498a5af5293a33ca8d25f0bf1ad3"
+    }
+  ],
+  "criteria": [
+    {
+      "id": "CA-005-09",
+      "namespace": "sprint:S005",
+      "revision": 1
+    }
+  ],
+  "evidence_class": "execution_recorded",
+  "id": "EVD-S005-09",
+  "limitations": [
+    "Implementer-recorded execution; source and artifact bytes are Git-verified, but human identity, host authenticity and independent acceptance are not verified."
+  ],
+  "outcome": "passed",
+  "project": {
+    "id": "specforge",
+    "repository_identity": "https://github.com/SalvadorAndrade/SpecForge.git"
+  },
+  "recorded_at": "2026-11-28T00:00:50Z",
+  "requirement_refs": [
+    {
+      "id": "REQ-S005-09",
+      "revision": 1
+    }
+  ],
+  "revision": 2,
+  "schema_version": "1.0.0",
+  "source_commit": "852f4eaca7be498a5af5293a33ca8d25f0bf1ad3",
+  "specification_refs": [
+    {
+      "id": "SPEC-S005-09",
+      "revision": 1
+    }
+  ],
+  "task_ref": {
+    "id": "TASK-S005-09",
+    "revision": 1
+  },
+  "test_refs": [
+    {
+      "id": "TEST-S005-09",
+      "revision": 1
+    }
+  ],
+  "tool": "Python unittest and local validators",
+  "tool_version": "3.12.13",
+  "validation_method": "automated"
+}

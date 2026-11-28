@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:specforge:schema:validation-definition:1.0.0",
+  "title": "Explicit automated or manual criterion validation definition",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "id", "revision", "project", "criterion_refs", "method", "statement", "required"],
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "id": {"type": "string", "pattern": "^TEST-[A-Z0-9][A-Z0-9._-]*$"},
+    "revision": {"type": "integer", "minimum": 1},
+    "project": {"type": "object", "additionalProperties": false, "required": ["id", "repository_identity"], "properties": {"id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{0,63}$"}, "repository_identity": {"type": "string", "minLength": 8, "pattern": "^(https?://|ssh://|git-local:)[^\\s]+$"}}},
+    "criterion_refs": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/criterion"}, "uniqueItems": true},
+    "method": {"enum": ["automated", "manual", "documentary", "static", "functional", "integration", "security", "inspection", "other"]},
+    "statement": {"type": "string", "minLength": 1, "pattern": "\\S"},
+    "command": {"type": ["string", "null"]},
+    "required": {"type": "boolean"},
+    "artifacts": {"type": "array", "items": {"type": "string", "minLength": 1, "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.?/)(?!.*\\\\)[^\\u0000]+$"}, "uniqueItems": true}
+  },
+  "$defs": {"criterion": {"type": "object", "additionalProperties": false, "required": ["id", "revision"], "properties": {"id": {"type": "string", "minLength": 1, "pattern": "\\S"}, "revision": {"type": "integer", "minimum": 1}}}}
+}

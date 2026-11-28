@@ -1,0 +1,70 @@
+{
+  "allowed_operations": [],
+  "authorized_scope": [
+    "Implement and validate the Product Owner-approved Sprint 005 scope on feature/sprint-005-specs-sprints-progress.",
+    "Commit and publish only this authorized branch and create or update its Draft PR toward main."
+  ],
+  "blockers": [
+    "Independent architectural acceptance is pending; G3 cannot authorize close."
+  ],
+  "completed": [
+    "Implemented and committed the Sprint 005 engines, contracts, CLI, tests and dogfooding records.",
+    "Ran 188 local tests and the four required synthetic fixture tests.",
+    "Recorded progress as implementation 100.00%, verified 100.00%, accepted 0.00%; global MVP/release progress is UNKNOWN."
+  ],
+  "constraints": [
+    "No merge or Sprint 005 closure.",
+    "Do not plan or start Sprint 006.",
+    "Keep global implementation readiness blocked.",
+    "USD 0 additional budget.",
+    "This handoff grants no permission."
+  ],
+  "created_at": "2026-11-27T23:48:49Z",
+  "evidence": [
+    {
+      "reference": "docs/operations/sprint-005-dogfooding-bundle.json",
+      "summary": "Current Sprint 005 structured dogfooding bundle; it does not assert independent acceptance."
+    },
+    {
+      "reference": "docs/planning/sprints/sprint-005.md",
+      "summary": "Sprint plan, acceptance criteria, task weights and restrictions."
+    },
+    {
+      "reference": "docs/operations/sprint-005-delivery-evidence.md",
+      "summary": "Sprint 005 implementation, test, fixture and continuity evidence."
+    }
+  ],
+  "expires_at": null,
+  "git": {
+    "branch": "feature/sprint-005-specs-sprints-progress",
+    "context_commit": "e5d47e4f4946481057b8666d31d35cab0bddd542"
+  },
+  "handoff_id": "hof-d4f64c3f55c2",
+  "integrity": {
+    "algorithm": "sha256",
+    "digest": "d787bfdd72082069ee49aff5aead7a18109a6b0fd95082d6ba79ae88d1b84d22"
+  },
+  "next_action": "Inspect the remote Draft PR and this branch directly, verify the current checkpoint, run restore/context-audit/handoff show locally if available, then perform independent architecture review.",
+  "pending": [
+    "Verify the final pushed branch, current checkpoint, handoff and Draft PR.",
+    "Perform independent architectural review and record criterion-specific decisions."
+  ],
+  "project": {
+    "id": "specforge",
+    "repository_identity": "https://github.com/SalvadorAndrade/SpecForge.git"
+  },
+  "recipient": {
+    "logical_id": "ChatGPT independent reviewer",
+    "role": "architect"
+  },
+  "schema_version": "1.1",
+  "sender": {
+    "logical_id": "Codex",
+    "role": "implementer"
+  },
+  "source_checkpoint": {
+    "checkpoint_id": "chk-dc43b5a4d38c",
+    "sha256": "ea65e64f2278f919e0d02e826476f7f36058769bff31f7e37d9150318ba61f5f"
+  },
+  "task": "Review the published Sprint 005 Spec Engine, Sprint Management and Verified Progress delivery."
+}

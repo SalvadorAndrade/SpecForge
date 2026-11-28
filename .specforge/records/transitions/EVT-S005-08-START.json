@@ -1,0 +1,24 @@
+{
+  "actor": {
+    "identity": "Codex",
+    "role": "implementer"
+  },
+  "approval_reference": null,
+  "entity_id": "TASK-S005-08",
+  "entity_type": "task",
+  "event_id": "EVT-S005-08-START",
+  "evidence_refs": [],
+  "from_state": "ready",
+  "occurred_at": "2026-11-27T23:38:47Z",
+  "plan_revision": 1,
+  "reason": "Record the current Sprint 005 authorized work state for dogfooding; independent acceptance is pending.",
+  "recorded_by": {
+    "identity": "Codex",
+    "role": "implementer"
+  },
+  "schema_version": "1.0.0",
+  "scope_revision": "SCOPE-r1",
+  "sequence": 2,
+  "source_commit": "14a86c2376afa48cccaf72e9fbe2a82b5b2c8f05",
+  "to_state": "in_progress"
+}

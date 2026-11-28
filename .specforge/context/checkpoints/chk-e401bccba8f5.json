@@ -1,0 +1,178 @@
+{
+  "acceptance_refs": [
+    "AC-005"
+  ],
+  "authorized_scope": [
+    "Validate only Sprint 005 R09 and R12 on feature/sprint-005-specs-sprints-progress.",
+    "Apply only reproducible corrections and proportional regressions to the existing implementation.",
+    "Update the existing Draft PR #6 and publish continuity evidence on the authorized branch.",
+    "Do not merge, close Sprint 005, or plan or start Sprint 006."
+  ],
+  "blockers": [
+    {
+      "id": "S005-INDEPENDENT-REVIEW",
+      "owner": "Architect / independent reviewer",
+      "recovery": "Review the published Draft PR #6 and candidate evidence; no merge or closure is authorized.",
+      "summary": "Third independent architectural acceptance is pending."
+    }
+  ],
+  "changes": [
+    {
+      "path": "src/specforge/sprint_engine.py",
+      "summary": "Evaluate replay, scope and transition preconditions at the requested and event-specific times; revalidate apply inputs under the local lock."
+    },
+    {
+      "path": "tests/test_sprint005_engines.py",
+      "summary": "Add temporal, historical-squash adversarial and full synthetic local G3 close regressions."
+    },
+    {
+      "path": "docs/operations/sprint-005-delivery-evidence.md",
+      "summary": "Record R09/R12 evidence, CA-005 candidate matrix and independent-acceptance boundary."
+    },
+    {
+      "path": "docs/planning/roadmap.md",
+      "summary": "Record non-blocking Advanced backlog candidates without assigning Sprint 006."
+    }
+  ],
+  "checkpoint_id": "chk-e401bccba8f5",
+  "constraints": [
+    "Keep PR #6 Draft; no merge and no Sprint 005 closure.",
+    "Do not plan or start Sprint 006; preserve global readiness implementation blocked.",
+    "Preserve DC-001 through DC-028, CACCP-001 through CACCP-012, and all historical context records.",
+    "No dependencies, services, infrastructure, workflows or additional spend; USD 0.",
+    "A checkpoint or handoff grants no permissions; real dogfooding status remains unchanged."
+  ],
+  "created_at": "2026-11-28T06:02:11Z",
+  "decision_refs": [
+    "DC-022",
+    "DC-023",
+    "DC-024",
+    "DC-025",
+    "DC-026",
+    "DC-027",
+    "DC-028"
+  ],
+  "evidence": [
+    {
+      "kind": "test",
+      "path": "tests/test_sprint005_engines.py",
+      "result": "passed",
+      "summary": "Full unittest suite: 214 passed, 0 failed, 0 skipped; includes the preserved 211-test audited baseline and three additive test methods."
+    },
+    {
+      "kind": "test",
+      "path": "tests/test_sprint005_engines.py",
+      "result": "passed",
+      "summary": "R09 regressions verify future events are ignored at as_of and future scope revisions cannot make tasks exist early; synthetic local G3 final-close and close replay pass."
+    },
+    {
+      "kind": "test",
+      "path": "tests/test_sprint005_engines.py",
+      "result": "passed",
+      "summary": "R12 post-squash replay adversarial cases reject changed implementer, evidence actor, reviewer assignment, artifact digest and evidence revision."
+    },
+    {
+      "kind": "command",
+      "path": "src/specforge/schemas",
+      "result": "passed",
+      "summary": "compileall and Draft 2020-12 meta-validation of all 22 packaged schemas passed using the existing local environment."
+    },
+    {
+      "kind": "artifact",
+      "path": "docs/operations/sprint-005-remediation-dogfooding.md",
+      "result": "informational",
+      "summary": "Real dogfooding results remain those reported from the canonical read-only bundle; no historical event, approval, evidence or global denominator was fabricated or modified."
+    }
+  ],
+  "git": {
+    "branch": "feature/sprint-005-specs-sprints-progress",
+    "context_commit": "d622115233dc249e39e1e246ec0569fbea4d7cf3",
+    "detached": false,
+    "unpersisted_paths": [],
+    "working_tree": "clean"
+  },
+  "next_action": "Publish this candidate and its handoff on the authorized feature branch, verify restore/audit/handoff and remote HEAD, then wait for independent architectural acceptance of Draft PR #6.",
+  "non_persisted_information": [],
+  "objective": "Validate the pending Sprint 005 R09 and R12 points and prepare an evidence-backed closure candidate for independent architectural review; do not close the sprint.",
+  "pending": [
+    {
+      "owner": "Architect / independent reviewer",
+      "phase": "Sprint 005 acceptance",
+      "summary": "Review R09/R12 closure-candidate evidence and decide independent acceptance."
+    },
+    {
+      "owner": "Product Owner and architect",
+      "phase": "AC-005 global progress",
+      "summary": "Real global MVP/release progress remains UNKNOWN until a real approved denominator and evidence exist; AC-005 remains incomplete."
+    },
+    {
+      "owner": "Independent validator",
+      "phase": "Existing AC-002 / AC-003 assignments",
+      "summary": "Cross-conversation ChatGPT recovery and empirical Codex/Claude parity remain unverified."
+    }
+  ],
+  "persistence": {
+    "revision": 1,
+    "state": "local"
+  },
+  "project": {
+    "id": "specforge",
+    "repository_identity": "https://github.com/SalvadorAndrade/SpecForge.git"
+  },
+  "references": [
+    {
+      "path": "AGENTS.md",
+      "purpose": "repository work and CACCP requirements",
+      "sha256": "3e5980ae896a2b201db968f8ebfbef8a3ae1a7ccb6596b20d4ac273670280ad9"
+    },
+    {
+      "path": "context/protocols/continuity.md",
+      "purpose": "canonical CACCP-001 through CACCP-012",
+      "sha256": "93949bcdd8f4a723181c55f9701fdf9f09c4828858f663a5320f43310ddd4601"
+    },
+    {
+      "path": "framework.yaml",
+      "purpose": "global readiness remains blocked",
+      "sha256": "79682c43799f8555ab83ac8d4387f5ac761a2ec84ef51dc3a63a09f9f7c5cbab"
+    },
+    {
+      "path": "docs/planning/roadmap.md",
+      "purpose": "Sprint 005 active and Advanced backlog",
+      "sha256": "c3f9cb4bb218fa48cd6c924ea69036098ecaae020136f0f37f971d1ebf2f7c86"
+    },
+    {
+      "path": "docs/planning/sprints/sprint-005.md",
+      "purpose": "approved Sprint 005 tasks, weights and criteria",
+      "sha256": "afaf54b2c5b2eb8fa9e8ef725a84f2361bd6132b2a070eed40913539257d63f5"
+    },
+    {
+      "path": "docs/architecture/spec-engine.md",
+      "purpose": "spec, progress, evidence and G3 contracts",
+      "sha256": "97a52ef420fd2cfb690671383798aa3105f40f715ffef718b1372eef05efb6ed"
+    },
+    {
+      "path": "docs/architecture/state-and-permissions.md",
+      "purpose": "transition roles, approvals and state rules",
+      "sha256": "e9a6ef056b9c46a0fb362be5f54c670271d1db9919df2cddd0753584ac73af1a"
+    },
+    {
+      "path": "src/specforge/sprint_engine.py",
+      "purpose": "time-sliced replay and local transition implementation",
+      "sha256": "aa22fed63a8fda7b5cf61cf4eb517a0fb9dabd3726e0988450f3b2b3ec9479d9"
+    },
+    {
+      "path": "tests/test_sprint005_engines.py",
+      "purpose": "R09, R12 and synthetic local lifecycle regressions",
+      "sha256": "fa69bf7dc14682e0e5fe0a8720e0eec065821d22ce19d6edec059efafc3f7ca5"
+    }
+  ],
+  "schema_version": "1.0",
+  "session": {
+    "actor_role": "implementer",
+    "session_id": "s005-closure-candidate-r09-r12"
+  },
+  "sprint": {
+    "id": "S005",
+    "task_id": "S005-09"
+  }
+}

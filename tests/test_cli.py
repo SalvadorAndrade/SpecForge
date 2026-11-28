@@ -8,6 +8,7 @@ import tempfile
 import unittest
 
 from tests.helpers import checkpoint_seed, init_repo
+from tests.test_sprint005_engines import accepted_bundle, event, plan, prepared_root, task
 
 
 class CliTests(unittest.TestCase):
@@ -20,6 +21,11 @@ class CliTests(unittest.TestCase):
 
     def run_cli(self, *args: str, input_text: str | None = None):
         return subprocess.run([sys.executable, "-m", "specforge", *args], cwd=self.root, input=input_text, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, check=False, timeout=20)
+
+    def write_payload(self, payload: dict) -> Path:
+        path = self.root / "evaluation-input.json"
+        path.write_text(json.dumps(payload), encoding="utf-8")
+        return path
 
     def test_version_and_help(self):
         version = self.run_cli("--version")
@@ -97,6 +103,89 @@ class CliTests(unittest.TestCase):
             help_result = self.run_cli("advise", command, "--help")
             self.assertEqual(0, help_result.returncode, help_result.stderr)
             self.assertIn("--input", help_result.stdout)
+
+    def test_sprint005_command_families_expose_structured_inputs_and_explicit_apply(self):
+        commands = [
+            ("spec", "validate"), ("trace", "audit"), ("sprint", "validate"),
+            ("sprint", "status"), ("sprint", "next"), ("sprint", "transition"),
+            ("evidence", "validate"), ("progress",), ("readiness", "evaluate"),
+        ]
+        for command in commands:
+            with self.subTest(command=command):
+                result = self.run_cli(*command, "--help")
+                self.assertEqual(0, result.returncode, result.stderr)
+                self.assertIn("--input", result.stdout)
+                if command == ("sprint", "transition"):
+                    self.assertIn("--apply", result.stdout)
+                elif command[0] == "sprint":
+                    self.assertNotIn("--apply", result.stdout)
+
+    def test_sprint_transition_cli_previews_by_default_and_applies_only_explicitly(self):
+        self.root, commit = prepared_root(Path(self.temp.name) / "sprint-transition")
+        sprint = plan(self.root, [task()])
+        bundle = accepted_bundle(self.root, commit, sprint)
+        transition = event(commit, event_id="EVT-CLI-READY", old="proposed", new="ready", role="product_owner")
+        transition["project"] = sprint["project"]
+        payload = {**bundle, "event": transition}
+        path = self.write_payload(payload)
+        preview = self.run_cli("sprint", "transition", "--input", str(path), "--json")
+        self.assertEqual(0, preview.returncode, preview.stderr + preview.stdout)
+        self.assertEqual("PREVIEW_VALID", json.loads(preview.stdout)["status"])
+        self.assertFalse((self.root / ".specforge/records/transitions/EVT-CLI-READY.json").exists())
+
+        applied = self.run_cli("sprint", "transition", "--input", str(path), "--apply", "--json")
+        self.assertEqual(0, applied.returncode, applied.stderr + applied.stdout)
+        self.assertEqual("APPLIED_LOCAL", json.loads(applied.stdout)["status"])
+        self.assertTrue((self.root / ".specforge/records/transitions/EVT-CLI-READY.json").exists())
+
+    def test_sprint_transition_cli_blocks_missing_review_and_unsatisfied_dependencies(self):
+        self.root, commit = prepared_root(Path(self.temp.name) / "sprint-transition-blocked")
+        sprint = plan(self.root, [task("TASK-ONE", 50, ["TASK-TWO"]), task("TASK-TWO", 50)])
+        bundle = accepted_bundle(self.root, commit, sprint)
+        ready = event(commit, event_id="EVT-CLI-READY", old="proposed", new="ready", role="product_owner")
+        ready["project"] = sprint["project"]
+        start = event(commit, event_id="EVT-CLI-START", old="ready", new="in_progress", role="implementer", sequence=2)
+        start.update({"project": sprint["project"], "occurred_at": "2026-11-27T00:01:00Z", "actor": {"identity": "Implementer", "role": "implementer"}, "approval_reference": None})
+        result = self.run_cli("sprint", "transition", "--input", str(self.write_payload({"sprint_plan": sprint, "transition_events": [ready], "event": start})), "--json")
+        self.assertEqual(5, result.returncode, result.stderr + result.stdout)
+        report = json.loads(result.stdout)
+        self.assertEqual("BLOCKED", report["status"])
+        self.assertIn("DEPENDENCIES_UNSATISFIED", {issue.get("code") for issue in report.get("errors", []) if isinstance(issue, dict)})
+
+        review = event(commit, event_id="EVT-CLI-REVIEW", old="in_progress", new="review", role="implementer", sequence=3)
+        review.update({"project": sprint["project"], "occurred_at": "2026-11-27T00:02:00Z", "actor": {"identity": "Implementer", "role": "implementer"}, "approval_reference": None})
+        accepted = event(commit, event_id="EVT-CLI-ACCEPT", old="review", new="accepted", role="architect", sequence=4)
+        accepted.update({"project": sprint["project"], "occurred_at": "2026-11-27T00:03:00Z", "actor": {"identity": "Synthetic reviewer", "role": "architect"}, "approval_reference": None})
+        result = self.run_cli("sprint", "transition", "--input", str(self.write_payload({"sprint_plan": sprint, "transition_events": [ready, review], "event": accepted})), "--json")
+        self.assertEqual(5, result.returncode, result.stderr + result.stdout)
+        self.assertEqual("BLOCKED", json.loads(result.stdout)["status"])
+
+    def test_sprint_next_cli_does_not_accept_a_bare_ready_string(self):
+        self.root, commit = prepared_root(Path(self.temp.name) / "sprint-next")
+        sprint = plan(self.root, [task()])
+        accepted_bundle(self.root, commit, sprint)
+        result = self.run_cli("sprint", "next", "--input", str(self.write_payload({"sprint_plan": sprint, "readiness_status": "READY"})), "--json")
+        self.assertEqual(5, result.returncode, result.stderr + result.stdout)
+        report = json.loads(result.stdout)
+        self.assertEqual("BLOCKED", report["status"])
+        self.assertEqual("READINESS_UNVERIFIED", report["issues"][0]["code"])
+
+    def test_sprint_status_reconstructs_exact_evidence_and_review_lifecycle_revisions(self):
+        self.root, commit = prepared_root(Path(self.temp.name) / "sprint-status")
+        sprint = plan(self.root, [task()])
+        bundle = accepted_bundle(self.root, commit, sprint)
+        evidence_event = event(commit, event_id="EVT-CLI-EVD", old="submitted", new="accepted", role="architect")
+        evidence_event.update({"entity_type": "evidence", "entity_id": "EVD-ONE", "project": sprint["project"], "occurred_at": "2026-11-27T00:01:00Z", "actor": {"identity": "Synthetic reviewer", "role": "architect"}, "evidence_refs": [{"id": "EVD-ONE", "revision": 1}], "approval_reference": None})
+        review_event = event(commit, event_id="EVT-CLI-REV", old="submitted", new="accepted", role="architect")
+        review_event.update({"entity_type": "review", "entity_id": "REV-ONE", "project": sprint["project"], "occurred_at": "2026-11-27T00:02:00Z", "actor": {"identity": "Synthetic reviewer", "role": "architect"}, "evidence_refs": [{"id": "EVD-ONE", "revision": 1}, {"id": "REV-ONE", "revision": 1}], "approval_reference": None})
+        path = self.write_payload({**bundle, "transition_events": [evidence_event, review_event]})
+        result = self.run_cli("sprint", "status", "--input", str(path), "--json")
+        self.assertEqual(0, result.returncode, result.stderr + result.stdout)
+        report = json.loads(result.stdout)
+        self.assertEqual("accepted", report["effective_states"]["evidence:EVD-ONE@r1"])
+        self.assertEqual("accepted", report["effective_states"]["review:REV-ONE@r1"])
+        self.assertEqual("VALID", report["evidence_states"]["EVD-ONE@r1"])
+        self.assertEqual("VALID", report["review_states"]["REV-ONE@r1"])
 
 
 if __name__ == "__main__":

@@ -504,8 +504,12 @@ class DiscoveryReadinessTests(unittest.TestCase):
         self.assertEqual("BLOCKED", malformed_evidence["status"])
         self.assertIn("JSON array", malformed_evidence["errors"][0])
 
-    def test_unimplemented_gates_are_never_ready(self):
-        for gate in ("G3", "G4", "G5"):
+    def test_g3_is_implemented_and_g4_g5_remain_blocked(self):
+        g3 = evaluate_readiness(ROOT, "G3", evaluation_bundle=None)
+        self.assertEqual("BLOCKED", g3["status"])
+        self.assertTrue(g3["implemented"])
+        self.assertFalse(g3["close_authorized"])
+        for gate in ("G4", "G5"):
             with self.subTest(gate=gate):
                 result = evaluate_readiness(ROOT, gate, profile=fixture("examples/readiness/profile.automation-local-read.json"))
                 self.assertEqual("BLOCKED", result["status"])
@@ -515,7 +519,7 @@ class DiscoveryReadinessTests(unittest.TestCase):
         incomplete = self.run_cli("discover", "--input", "examples/discovery/brief.incomplete.json", "--json")
         manifest = self.run_cli("manifest", "validate", "--input", "examples/manifests/project.valid.json", "--json")
         gate = self.run_cli("readiness", "evaluate", "--gate", "G0", "--profile", "examples/readiness/profile.automation-local-read.json", "--discovery", "examples/discovery/brief.sufficient.json", "--json")
-        unimplemented = self.run_cli("readiness", "evaluate", "--gate", "G3", "--profile", "examples/readiness/profile.automation-local-read.json", "--json")
+        unimplemented = self.run_cli("readiness", "evaluate", "--gate", "G3", "--json")
         self.assertEqual(3, incomplete.returncode)
         self.assertEqual("NEEDS_INPUT", json.loads(incomplete.stdout)["status"])
         self.assertEqual(0, manifest.returncode, manifest.stdout + manifest.stderr)
@@ -524,6 +528,7 @@ class DiscoveryReadinessTests(unittest.TestCase):
         self.assertEqual("READY", json.loads(gate.stdout)["status"])
         self.assertEqual(5, unimplemented.returncode)
         self.assertEqual("BLOCKED", json.loads(unimplemented.stdout)["status"])
+        self.assertTrue(json.loads(unimplemented.stdout)["implemented"])
 
     def test_cli_resolves_confined_acceptance_catalog_in_an_independent_project(self):
         with tempfile.TemporaryDirectory() as temporary:

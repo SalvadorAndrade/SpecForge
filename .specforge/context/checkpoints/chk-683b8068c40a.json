@@ -1,0 +1,254 @@
+{
+  "acceptance_refs": [
+    "AC-005"
+  ],
+  "authorized_scope": [
+    "Implement and validate the Product Owner-approved Sprint 005 scope on feature/sprint-005-specs-sprints-progress.",
+    "Commit and publish only this authorized branch and create or update its Draft PR toward main."
+  ],
+  "blockers": [],
+  "changes": [
+    {
+      "path": "src/specforge",
+      "summary": "Versioned Spec Engine, Sprint Engine, Evidence/Review, Progress and G3 implementations with CLI integration."
+    },
+    {
+      "path": "src/specforge/schemas",
+      "summary": "Versioned Sprint 005 contracts and compatible acceptance catalog evolution."
+    },
+    {
+      "path": "tests/test_sprint005_engines.py",
+      "summary": "Regression coverage for engines, adversarial cases and required synthetic fixtures."
+    },
+    {
+      "path": ".specforge/records",
+      "summary": "Canonical dogfooding scope, criteria, specs, tests, evidence and append-only transition records."
+    },
+    {
+      "path": "docs",
+      "summary": "Sprint 005 architecture, operational readiness, traceability and delivery documentation."
+    }
+  ],
+  "checkpoint_id": "chk-683b8068c40a",
+  "constraints": [
+    "Do not merge or close Sprint 005.",
+    "Do not plan or start Sprint 006.",
+    "Keep framework.yaml global implementation readiness blocked.",
+    "Additional budget USD 0; no new dependencies, services, infrastructure, workflows, MCP or external APIs.",
+    "A checkpoint or handoff grants no permission."
+  ],
+  "created_at": "2026-11-27T23:53:21Z",
+  "decision_refs": [
+    "DC-022",
+    "DC-023",
+    "DC-024",
+    "DC-025",
+    "DC-026",
+    "DC-027",
+    "DC-028"
+  ],
+  "evidence": [
+    {
+      "kind": "test",
+      "path": "tests",
+      "result": "passed",
+      "summary": "Full local unittest suite passed: 188 tests, including the 159-test baseline; 0 failures and 0 skips."
+    },
+    {
+      "kind": "test",
+      "path": "tests/test_sprint005_engines.py",
+      "result": "passed",
+      "summary": "The four synthetic acceptance fixtures for success, inconsistency, scope/evidence changes and squash continuity passed."
+    },
+    {
+      "kind": "command",
+      "path": "src/specforge/schemas",
+      "result": "passed",
+      "summary": "All 21 packaged JSON schemas passed Draft 2020-12 meta-schema validation; compileall passed."
+    },
+    {
+      "kind": "artifact",
+      "path": "docs/operations/sprint-005-dogfooding-bundle.json",
+      "result": "informational",
+      "summary": "Dogfooding bundle validates; progress reports 100.00 implementation, 100.00 verified, 0.00 accepted, and UNKNOWN global progress."
+    },
+    {
+      "kind": "decision",
+      "path": "docs/operations/authorizations/sprint-005-product-owner-approval.md",
+      "result": "informational",
+      "summary": "The Product Owner authorized local implementation, commits, branch publication and a Draft PR; the declaration does not prove human authenticity or effective host permission."
+    },
+    {
+      "kind": "command",
+      "path": "docs/operations/sprint-005-dogfooding-bundle.json",
+      "result": "passed",
+      "summary": "After appending acceptance catalog revision 2 with the current Sprint plan hash, spec validate and trace audit return READY and sprint validate returns VALID. G3 is to be re-evaluated against this refreshed checkpoint."
+    }
+  ],
+  "git": {
+    "branch": "feature/sprint-005-specs-sprints-progress",
+    "context_commit": "223cef1fd53519452f03db02aeda63ca4422c403",
+    "detached": false,
+    "unpersisted_paths": [],
+    "working_tree": "clean"
+  },
+  "next_action": "Persist the updated checkpoint and matching handoff, run restore/context-audit/handoff show, re-evaluate G3 and record the final delivery report.",
+  "non_persisted_information": [],
+  "objective": "Persist the implemented Sprint 005 delivery context before publication for independent architectural review.",
+  "pending": [
+    {
+      "owner": "Implementer",
+      "phase": "S005-10 continuity delivery",
+      "summary": "Validate this current checkpoint and create the matching handoff, then persist the delivery report and context artifacts."
+    },
+    {
+      "owner": "Implementer",
+      "phase": "S005-10 delivery",
+      "summary": "Publish the authorized branch and create or update a Draft PR toward main."
+    },
+    {
+      "owner": "Architect / independent reviewer",
+      "phase": "Sprint 005 acceptance",
+      "summary": "Independent architectural review of CA-005-01..CA-005-10; do not self-accept."
+    },
+    {
+      "owner": "Future independent validation",
+      "phase": "Existing AC-002 / AC-003 assignments",
+      "summary": "Cross-conversation ChatGPT recovery and empirical Codex/Claude parity remain unverified per global traceability."
+    }
+  ],
+  "persistence": {
+    "revision": 1,
+    "state": "local"
+  },
+  "project": {
+    "id": "specforge",
+    "repository_identity": "https://github.com/SalvadorAndrade/SpecForge.git"
+  },
+  "references": [
+    {
+      "path": "AGENTS.md",
+      "purpose": "Repository agent instructions and CACCP entry point",
+      "sha256": "3e5980ae896a2b201db968f8ebfbef8a3ae1a7ccb6596b20d4ac273670280ad9"
+    },
+    {
+      "path": "core/constitution.md",
+      "purpose": "Unmodified governing principles",
+      "sha256": "bd86aae790883b9ae271f9a0057b9511f35a33f0043132524780c21d8cdfb825"
+    },
+    {
+      "path": "framework.yaml",
+      "purpose": "Current sprint and global blocked readiness state",
+      "sha256": "79682c43799f8555ab83ac8d4387f5ac761a2ec84ef51dc3a63a09f9f7c5cbab"
+    },
+    {
+      "path": "context/protocols/continuity.md",
+      "purpose": "Canonical CACCP-001..CACCP-012",
+      "sha256": "93949bcdd8f4a723181c55f9701fdf9f09c4828858f663a5320f43310ddd4601"
+    },
+    {
+      "path": "docs/architecture/adr/0001-approved-baseline.md",
+      "purpose": "Canonical DC-001..DC-028",
+      "sha256": "5b60d044c219069fb04509b7db9b3a506e6c46851fd0662f132be620ffbfda1f"
+    },
+    {
+      "path": "docs/architecture/module-contracts.md",
+      "purpose": "Core component contracts and status",
+      "sha256": "b1989ff65dc53ab4127c9c175c7904c788ce41bb6ed54f909827c974fadef5e4"
+    },
+    {
+      "path": "docs/architecture/state-and-permissions.md",
+      "purpose": "State transitions and permission boundaries",
+      "sha256": "e0abe9d4310ecd0617ab8c0dee24c934b22793eecdb422df8c7205e6e5b947fb"
+    },
+    {
+      "path": "docs/architecture/ai-resource-governance.md",
+      "purpose": "Existing AI resource contract reused by Sprint 005",
+      "sha256": "0224259faba4f5b903f1ebae6a59eb520e2b4614a1a0f0da2dfc61a6f374cb37"
+    },
+    {
+      "path": "docs/architecture/spec-engine.md",
+      "purpose": "Implemented Sprint 005 architecture and CLI contract",
+      "sha256": "fa36d8aa8668588f21afc293a6011f11727ff0cef6c3d4ef707994dc8f0bbb8b"
+    },
+    {
+      "path": "docs/planning/roadmap.md",
+      "purpose": "Sprint lifecycle and later phases",
+      "sha256": "b5c4953f0b29f319e48a23f88db4f9ae4969200fca7e0a0ec9b2ec86afc9246b"
+    },
+    {
+      "path": "docs/planning/sprints/sprint-005.md",
+      "purpose": "Approved scope, weights and acceptance",
+      "sha256": "fd7dab845ff581f84cc4b775fd3382b1e01450ef2bba960f798bfacc502194c2"
+    },
+    {
+      "path": "docs/operations/readiness-sprint-005.md",
+      "purpose": "Manual scoped readiness and current status",
+      "sha256": "e8123464d1b9f06f0a18b4d5afdcf0ade46354b83b1ea36b5db1f99f7e73aa0a"
+    },
+    {
+      "path": "docs/operations/authorizations/sprint-005-product-owner-approval.md",
+      "purpose": "Declarative PO authorization record",
+      "sha256": "ee65b6c8c650f5dbb6555454a1f345082f097af2a449b098353fb2de62562a5f"
+    },
+    {
+      "path": "docs/specifications/acceptance.md",
+      "purpose": "Global acceptance criteria",
+      "sha256": "4c80bf706954ec678b1488b2955fefc4d6c95ad8ce916412700aa3947a46f5f2"
+    },
+    {
+      "path": "docs/specifications/traceability.md",
+      "purpose": "AC-005 evidence and global limitations",
+      "sha256": "526b87241bcbc8148849298ad5796261e8a122602d7dd2c825da02f43e964188"
+    },
+    {
+      "path": "docs/operations/sprint-005-dogfooding-bundle.json",
+      "purpose": "Actual Sprint 005 structured dogfooding inputs",
+      "sha256": "89b7c83d82516c5e81c4fd2428751de95788d4bf606776cced7d0e58df76f758"
+    },
+    {
+      "path": ".specforge/records/sprints/S005-r1.json",
+      "purpose": "Canonical Sprint 005 scope and weights",
+      "sha256": "f08b1ff507ea86233aa131e88d39f7b662a5098d348b1609a9e2797ab78a6be7"
+    },
+    {
+      "path": ".specforge/records/specifications/specifications-r1.json",
+      "purpose": "Canonical requirement/specification records",
+      "sha256": "4d4f77da0528a3ac3de1141d34dcf993ff36fb1375e2730e6669afb50a131414"
+    },
+    {
+      "path": ".specforge/records/acceptance/acceptance-r1.json",
+      "purpose": "Canonical project acceptance catalog",
+      "sha256": "7649b335b4c75bc071f6cf1608b44d8b78dca4b264b808e569ecd0d522d3dfe3"
+    },
+    {
+      "path": "tests/test_sprint005_engines.py",
+      "purpose": "Sprint 005 regression and synthetic fixture coverage",
+      "sha256": "a097f18d0ccc9dd2e2902cb0c277170ccc130f6bbf88aee38e72fe3fdfaf9f65"
+    },
+    {
+      "path": "README.md",
+      "purpose": "Current repository state and command entry points",
+      "sha256": "f5346b2da33c5bcfb318ad6e78383d7804b2f7f12eca2471d49395e4065fb3a1"
+    },
+    {
+      "path": "pyproject.toml",
+      "purpose": "Package metadata, resource inclusion and CLI entry point",
+      "sha256": "add1af8db6a57efb44018b1a5045c241ab9600a1615552b166219833f4650031"
+    },
+    {
+      "path": ".specforge/records/acceptance/acceptance-r2.json",
+      "purpose": "Current immutable acceptance catalog revision with refreshed source digest.",
+      "sha256": "eb776ff4e820bc4f1a84fd4a185683b259c00ca6a2808bba022725018679ee9e"
+    }
+  ],
+  "schema_version": "1.0",
+  "session": {
+    "actor_role": "implementer",
+    "session_id": "sprint-005-delivery"
+  },
+  "sprint": {
+    "id": "S005",
+    "task_id": "S005-10"
+  }
+}

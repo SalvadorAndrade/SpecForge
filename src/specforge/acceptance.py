@@ -14,7 +14,11 @@ def _status_for_reference(status: str) -> str:
     return {
         "READY": "PASS",
         "NEEDS_REVIEW": "NEEDS_REVIEW",
-        "STALE": "FAIL",
+        # A stale reference cannot satisfy a criterion, but it is recoverable
+        # and should leave progress measurable at zero until fresh evidence is
+        # supplied. Reserve FAIL for a currently resolvable, explicitly failed
+        # criterion rather than loss of freshness.
+        "STALE": "NEEDS_REVIEW",
         "BLOCKED": "FAIL",
     }.get(status, "NEEDS_REVIEW")
 

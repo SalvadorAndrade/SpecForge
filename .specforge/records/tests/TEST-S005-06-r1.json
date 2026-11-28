@@ -1,0 +1,22 @@
+{
+  "artifacts": [
+    "src/specforge/progress.py"
+  ],
+  "command": ".venv/bin/python -m unittest discover -s tests -q",
+  "criterion_refs": [
+    {
+      "id": "CA-005-06",
+      "revision": 1
+    }
+  ],
+  "id": "TEST-S005-06",
+  "method": "automated",
+  "project": {
+    "id": "specforge",
+    "repository_identity": "https://github.com/SalvadorAndrade/SpecForge.git"
+  },
+  "required": true,
+  "revision": 1,
+  "schema_version": "1.0.0",
+  "statement": "Progress scope-change, evidence freshness and global-baseline regressions run."
+}

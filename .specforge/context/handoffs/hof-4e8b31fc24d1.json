@@ -1,0 +1,69 @@
+{
+  "allowed_operations": [],
+  "authorized_scope": [
+    "Implement and validate the Product Owner-approved Sprint 005 scope on feature/sprint-005-specs-sprints-progress.",
+    "Commit and publish only this authorized branch and create or update its Draft PR toward main."
+  ],
+  "blockers": [],
+  "completed": [
+    "Implemented and published the Sprint 005 Spec, Sprint, Evidence/Review, Progress and G3 engines.",
+    "Ran 189 tests with the 159-test baseline retained; all required synthetic fixtures passed.",
+    "Published open Draft PR #6 against main.",
+    "Real dogfooding reports implementation 100.00%, verified 100.00%, accepted 0.00%; global progress is UNKNOWN."
+  ],
+  "constraints": [
+    "No merge or Sprint 005 closure.",
+    "Do not plan or start Sprint 006.",
+    "Keep global implementation readiness blocked.",
+    "Additional budget USD 0.",
+    "This handoff grants no permission."
+  ],
+  "created_at": "2026-11-28T00:11:02Z",
+  "evidence": [
+    {
+      "reference": "docs/operations/sprint-005-delivery-evidence.md",
+      "summary": "Persisted S005 delivery report with task/criteria matrices, test results, fixtures and limits."
+    },
+    {
+      "reference": "https://github.com/SalvadorAndrade/SpecForge/pull/6",
+      "summary": "Open Draft PR for authorized S005 branch; review context only, no operation is authorized by this handoff."
+    },
+    {
+      "reference": "docs/operations/sprint-005-dogfooding-bundle.json",
+      "summary": "Current real repository evaluation bundle and derived progress inputs."
+    }
+  ],
+  "expires_at": null,
+  "git": {
+    "branch": "feature/sprint-005-specs-sprints-progress",
+    "context_commit": "d58cdd218b82d1274728061e72f81550da896715"
+  },
+  "handoff_id": "hof-4e8b31fc24d1",
+  "integrity": {
+    "algorithm": "sha256",
+    "digest": "5bdc91c1cfe23c13ea2b8d0c747ab7815a6f381f3ea65d75318187afd78a978c"
+  },
+  "next_action": "Independently inspect PR #6 and the report directly from GitHub, verify the current checkpoint and handoff, then review each acceptance criterion.",
+  "pending": [
+    "Independently review CA-005-01..CA-005-10 and record criterion-specific findings or acceptance.",
+    "Do not merge, close Sprint 005 or plan/start Sprint 006."
+  ],
+  "project": {
+    "id": "specforge",
+    "repository_identity": "https://github.com/SalvadorAndrade/SpecForge.git"
+  },
+  "recipient": {
+    "logical_id": "ChatGPT independent reviewer",
+    "role": "architect"
+  },
+  "schema_version": "1.1",
+  "sender": {
+    "logical_id": "Codex",
+    "role": "implementer"
+  },
+  "source_checkpoint": {
+    "checkpoint_id": "chk-ef0be544ec86",
+    "sha256": "eb1b789f871476e7906fba4de4b642df1523514c99299ade6bf328e8a8e120e0"
+  },
+  "task": "Independently review Sprint 005 delivery evidence in Draft PR #6."
+}

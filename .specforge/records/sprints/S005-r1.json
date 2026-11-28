@@ -1,0 +1,414 @@
+{
+  "approval_reference": ".specforge/records/approvals/sprint-005-scope.json",
+  "integration_policy": "pull_request",
+  "project": {
+    "id": "specforge",
+    "repository_identity": "https://github.com/SalvadorAndrade/SpecForge.git"
+  },
+  "schema_version": "1.0.0",
+  "scope_revision": "SCOPE-r1",
+  "sprint": {
+    "id": "S005",
+    "revision": 1,
+    "title": "Spec Engine, Sprint Management & Verified Progress"
+  },
+  "tasks": [
+    {
+      "acceptance_refs": [
+        "CA-005-01"
+      ],
+      "assigned_actor": "Codex",
+      "assigned_role": "implementer",
+      "dependencies": [],
+      "effort_weight": 10,
+      "id": "TASK-S005-01",
+      "required_for_closure": true,
+      "requirement_refs": [
+        {
+          "id": "REQ-S005-01",
+          "revision": 1
+        }
+      ],
+      "revision": 1,
+      "specification_refs": [
+        {
+          "id": "SPEC-S005-01",
+          "revision": 1
+        }
+      ],
+      "test_refs": [
+        {
+          "id": "TEST-S005-01",
+          "revision": 1
+        }
+      ],
+      "title": "Contracts and canonical models",
+      "validation_methods": [
+        "automated",
+        "documentary"
+      ]
+    },
+    {
+      "acceptance_refs": [
+        "CA-005-02"
+      ],
+      "assigned_actor": "Codex",
+      "assigned_role": "implementer",
+      "dependencies": [
+        "TASK-S005-01"
+      ],
+      "effort_weight": 15,
+      "id": "TASK-S005-02",
+      "required_for_closure": true,
+      "requirement_refs": [
+        {
+          "id": "REQ-S005-02",
+          "revision": 1
+        }
+      ],
+      "revision": 1,
+      "specification_refs": [
+        {
+          "id": "SPEC-S005-02",
+          "revision": 1
+        }
+      ],
+      "test_refs": [
+        {
+          "id": "TEST-S005-02",
+          "revision": 1
+        }
+      ],
+      "title": "Spec Engine",
+      "validation_methods": [
+        "automated",
+        "documentary"
+      ]
+    },
+    {
+      "acceptance_refs": [
+        "CA-005-03"
+      ],
+      "assigned_actor": "Codex",
+      "assigned_role": "implementer",
+      "dependencies": [
+        "TASK-S005-01",
+        "TASK-S005-02"
+      ],
+      "effort_weight": 10,
+      "id": "TASK-S005-03",
+      "required_for_closure": true,
+      "requirement_refs": [
+        {
+          "id": "REQ-S005-03",
+          "revision": 1
+        }
+      ],
+      "revision": 1,
+      "specification_refs": [
+        {
+          "id": "SPEC-S005-03",
+          "revision": 1
+        }
+      ],
+      "test_refs": [
+        {
+          "id": "TEST-S005-03",
+          "revision": 1
+        }
+      ],
+      "title": "Traceability and dependencies",
+      "validation_methods": [
+        "automated",
+        "documentary"
+      ]
+    },
+    {
+      "acceptance_refs": [
+        "CA-005-04"
+      ],
+      "assigned_actor": "Codex",
+      "assigned_role": "implementer",
+      "dependencies": [
+        "TASK-S005-01",
+        "TASK-S005-02",
+        "TASK-S005-03"
+      ],
+      "effort_weight": 15,
+      "id": "TASK-S005-04",
+      "required_for_closure": true,
+      "requirement_refs": [
+        {
+          "id": "REQ-S005-04",
+          "revision": 1
+        }
+      ],
+      "revision": 1,
+      "specification_refs": [
+        {
+          "id": "SPEC-S005-04",
+          "revision": 1
+        }
+      ],
+      "test_refs": [
+        {
+          "id": "TEST-S005-04",
+          "revision": 1
+        }
+      ],
+      "title": "Sprint Engine and transitions",
+      "validation_methods": [
+        "automated",
+        "documentary"
+      ]
+    },
+    {
+      "acceptance_refs": [
+        "CA-005-05"
+      ],
+      "assigned_actor": "Codex",
+      "assigned_role": "implementer",
+      "dependencies": [
+        "TASK-S005-01",
+        "TASK-S005-03",
+        "TASK-S005-04"
+      ],
+      "effort_weight": 15,
+      "id": "TASK-S005-05",
+      "required_for_closure": true,
+      "requirement_refs": [
+        {
+          "id": "REQ-S005-05",
+          "revision": 1
+        }
+      ],
+      "revision": 1,
+      "specification_refs": [
+        {
+          "id": "SPEC-S005-05",
+          "revision": 1
+        }
+      ],
+      "test_refs": [
+        {
+          "id": "TEST-S005-05",
+          "revision": 1
+        }
+      ],
+      "title": "Evidence and independent review",
+      "validation_methods": [
+        "automated",
+        "documentary"
+      ]
+    },
+    {
+      "acceptance_refs": [
+        "CA-005-06"
+      ],
+      "assigned_actor": "Codex",
+      "assigned_role": "implementer",
+      "dependencies": [
+        "TASK-S005-02",
+        "TASK-S005-03",
+        "TASK-S005-04",
+        "TASK-S005-05"
+      ],
+      "effort_weight": 15,
+      "id": "TASK-S005-06",
+      "required_for_closure": true,
+      "requirement_refs": [
+        {
+          "id": "REQ-S005-06",
+          "revision": 1
+        }
+      ],
+      "revision": 1,
+      "specification_refs": [
+        {
+          "id": "SPEC-S005-06",
+          "revision": 1
+        }
+      ],
+      "test_refs": [
+        {
+          "id": "TEST-S005-06",
+          "revision": 1
+        }
+      ],
+      "title": "Progress Tracker",
+      "validation_methods": [
+        "automated",
+        "documentary"
+      ]
+    },
+    {
+      "acceptance_refs": [
+        "CA-005-07"
+      ],
+      "assigned_actor": "Codex",
+      "assigned_role": "implementer",
+      "dependencies": [
+        "TASK-S005-03",
+        "TASK-S005-04",
+        "TASK-S005-05",
+        "TASK-S005-06"
+      ],
+      "effort_weight": 5,
+      "id": "TASK-S005-07",
+      "required_for_closure": true,
+      "requirement_refs": [
+        {
+          "id": "REQ-S005-07",
+          "revision": 1
+        }
+      ],
+      "revision": 1,
+      "specification_refs": [
+        {
+          "id": "SPEC-S005-07",
+          "revision": 1
+        }
+      ],
+      "test_refs": [
+        {
+          "id": "TEST-S005-07",
+          "revision": 1
+        }
+      ],
+      "title": "Readiness G3",
+      "validation_methods": [
+        "automated",
+        "documentary"
+      ]
+    },
+    {
+      "acceptance_refs": [
+        "CA-005-08"
+      ],
+      "assigned_actor": "Codex",
+      "assigned_role": "implementer",
+      "dependencies": [
+        "TASK-S005-04",
+        "TASK-S005-05",
+        "TASK-S005-06",
+        "TASK-S005-07"
+      ],
+      "effort_weight": 5,
+      "id": "TASK-S005-08",
+      "required_for_closure": true,
+      "requirement_refs": [
+        {
+          "id": "REQ-S005-08",
+          "revision": 1
+        }
+      ],
+      "revision": 1,
+      "specification_refs": [
+        {
+          "id": "SPEC-S005-08",
+          "revision": 1
+        }
+      ],
+      "test_refs": [
+        {
+          "id": "TEST-S005-08",
+          "revision": 1
+        }
+      ],
+      "title": "AI/CI/context integration",
+      "validation_methods": [
+        "automated",
+        "documentary"
+      ]
+    },
+    {
+      "acceptance_refs": [
+        "CA-005-09"
+      ],
+      "assigned_actor": "Codex",
+      "assigned_role": "implementer",
+      "dependencies": [
+        "TASK-S005-01",
+        "TASK-S005-02",
+        "TASK-S005-03",
+        "TASK-S005-04",
+        "TASK-S005-05",
+        "TASK-S005-06",
+        "TASK-S005-07",
+        "TASK-S005-08"
+      ],
+      "effort_weight": 5,
+      "id": "TASK-S005-09",
+      "required_for_closure": true,
+      "requirement_refs": [
+        {
+          "id": "REQ-S005-09",
+          "revision": 1
+        }
+      ],
+      "revision": 1,
+      "specification_refs": [
+        {
+          "id": "SPEC-S005-09",
+          "revision": 1
+        }
+      ],
+      "test_refs": [
+        {
+          "id": "TEST-S005-09",
+          "revision": 1
+        }
+      ],
+      "title": "Tests and regressions",
+      "validation_methods": [
+        "automated",
+        "documentary"
+      ]
+    },
+    {
+      "acceptance_refs": [
+        "CA-005-10"
+      ],
+      "assigned_actor": "Codex",
+      "assigned_role": "implementer",
+      "dependencies": [
+        "TASK-S005-01",
+        "TASK-S005-02",
+        "TASK-S005-03",
+        "TASK-S005-04",
+        "TASK-S005-05",
+        "TASK-S005-06",
+        "TASK-S005-07",
+        "TASK-S005-08",
+        "TASK-S005-09"
+      ],
+      "effort_weight": 5,
+      "id": "TASK-S005-10",
+      "required_for_closure": true,
+      "requirement_refs": [
+        {
+          "id": "REQ-S005-10",
+          "revision": 1
+        }
+      ],
+      "revision": 1,
+      "specification_refs": [
+        {
+          "id": "SPEC-S005-10",
+          "revision": 1
+        }
+      ],
+      "test_refs": [
+        {
+          "id": "TEST-S005-10",
+          "revision": 1
+        }
+      ],
+      "title": "CLI, documentation and dogfooding",
+      "validation_methods": [
+        "automated",
+        "documentary"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0.0",
+  "approval_id": "po-approval-s005-2026-11-27",
+  "declared_by": {
+    "actor": "Product Owner",
+    "role": "product_owner"
+  },
+  "action": "sprint.approve",
+  "scope": [
+    "project:specforge",
+    "sprint:S005",
+    "branch:feature/sprint-005-specs-sprints-progress",
+    "task:S005-01",
+    "task:S005-02",
+    "task:S005-03",
+    "task:S005-04",
+    "task:S005-05",
+    "task:S005-06",
+    "task:S005-07",
+    "task:S005-08",
+    "task:S005-09",
+    "task:S005-10",
+    "effect:local_write",
+    "effect:commit",
+    "effect:publish_branch",
+    "effect:create_draft_pr"
+  ],
+  "destination": "https://github.com/SalvadorAndrade/SpecForge/tree/feature/sprint-005-specs-sprints-progress",
+  "budget": {
+    "currency": "USD",
+    "amount": 0
+  },
+  "source_reference": "docs/operations/authorizations/sprint-005-product-owner-approval.md",
+  "valid_from": "2026-11-27T00:00:00Z",
+  "authenticity": "not_verified",
+  "effective_permission": "not_verified"
+}

@@ -20,6 +20,11 @@ from specforge.governance import audit_cicd, estimate_cicd, plan_ai
 from specforge.git.inspector import GitInspectionError, GitInspector
 from specforge.manifest import validate_manifest
 from specforge.readiness import _effective_controls, evaluate_readiness
+from specforge.spec_engine import audit_traceability, validate_spec_records
+from specforge.sprint_engine import derive_states, next_available, preview_transition, validate_sprint_plan
+from specforge.evidence import validate_evidence_record, validate_review_record
+from specforge.progress import calculate_progress
+from specforge.record_store import RecordStore
 
 
 EXIT_OK = 0
@@ -76,11 +81,54 @@ def build_parser() -> argparse.ArgumentParser:
     manifest_validate.add_argument("--as-of", help="RFC 3339 timestamp for expiry checks; defaults to current UTC")
     _add_json(manifest_validate)
 
-    readiness = commands.add_parser("readiness", help="evaluate an implemented G0, G1 or G2 gate")
+    spec = commands.add_parser("spec", help="validate requirements and specifications")
+    spec_commands = spec.add_subparsers(dest="spec_command", required=True)
+    spec_validate = spec_commands.add_parser("validate")
+    spec_validate.add_argument("--input", required=True, help="spec records plus canonical acceptance catalog")
+    _add_json(spec_validate)
+
+    trace = commands.add_parser("trace", help="audit explicit requirement-to-review relationships")
+    trace_commands = trace.add_subparsers(dest="trace_command", required=True)
+    trace_audit = trace_commands.add_parser("audit")
+    trace_audit.add_argument("--input", required=True, help="evaluation bundle JSON")
+    _add_json(trace_audit)
+
+    sprint = commands.add_parser("sprint", help="validate and inspect sprint scope and transitions")
+    sprint_commands = sprint.add_subparsers(dest="sprint_command", required=True)
+    for operation in ("validate", "status", "next", "transition"):
+        sub = sprint_commands.add_parser(operation)
+        sub.add_argument("--input", required=True, help="sprint plan or evaluation bundle JSON")
+        if operation == "transition":
+            sub.add_argument("--apply", action="store_true", help="append the validated event locally; default is preview")
+        _add_json(sub)
+
+    evidence = commands.add_parser("evidence", help="validate digest-bound evidence and independent reviews")
+    evidence_commands = evidence.add_subparsers(dest="evidence_command", required=True)
+    evidence_validate = evidence_commands.add_parser("validate")
+    evidence_validate.add_argument("--input", required=True, help="evidence or review JSON")
+    evidence_validate.add_argument("--kind", choices=["evidence", "review"], default="evidence")
+    evidence_validate.add_argument("--acceptance-catalog", help="project-relative canonical acceptance catalog")
+    _add_json(evidence_validate)
+
+    progress = commands.add_parser("progress", help="calculate implementation, verified and accepted effort")
+    progress.add_argument("--input", required=True, help="evaluation bundle JSON")
+    _add_json(progress)
+
+    record = commands.add_parser("record", help="preview or explicitly append an immutable canonical record")
+    record_commands = record.add_subparsers(dest="record_command", required=True)
+    record_save = record_commands.add_parser("save")
+    record_save.add_argument("--kind", required=True, choices=["specifications", "acceptance", "sprints", "scope_revisions", "transitions", "evidence", "reviews", "tests", "resources", "global_scopes"])
+    record_save.add_argument("--input", required=True, help="one canonical JSON record")
+    record_save.add_argument("--apply", action="store_true", help="append after validation; default only previews the destination")
+    _add_json(record_save)
+
+    readiness = commands.add_parser("readiness", help="evaluate G0-G3; G4/G5 remain unimplemented")
     readiness_commands = readiness.add_subparsers(dest="readiness_command", required=True)
     readiness_evaluate = readiness_commands.add_parser("evaluate", help="evaluate a read-only readiness report")
     readiness_evaluate.add_argument("--gate", required=True, choices=["G0", "G1", "G2", "G3", "G4", "G5"])
-    readiness_evaluate.add_argument("--profile", required=True, help="readiness profile JSON file")
+    readiness_evaluate.add_argument("--profile", help="readiness profile JSON file (G0-G2)")
+    readiness_evaluate.add_argument("--input", help="evaluation bundle JSON for G3")
+    readiness_evaluate.add_argument("--stage", choices=["pre_close", "final_close"], default="pre_close")
     readiness_evaluate.add_argument("--discovery", help="Discovery brief JSON file")
     readiness_evaluate.add_argument("--manifest", help="Project Manifest JSON file")
     readiness_evaluate.add_argument("--evidence", help="JSON array of digest-bound evidence references")
@@ -221,6 +269,13 @@ def main(argv: list[str] | None = None) -> int:
             _emit(report, json_mode)
             return 0 if report["status"] == "VALID" else EXIT_OPERATION_FAILED
         if args.command == "readiness" and args.readiness_command == "evaluate":
+            if args.gate == "G3":
+                bundle = _read_json_input(args.input) if args.input else None
+                report = evaluate_readiness(root, args.gate, evaluation_bundle=bundle, stage=args.stage, as_of=args.as_of)
+                _emit(report, json_mode)
+                return _status_exit(report)
+            if not args.profile:
+                raise ContextError("--profile is required for G0, G1 and G2")
             profile = _read_json_input(args.profile)
             discovery = _read_json_input(args.discovery) if args.discovery else None
             manifest = _read_json_input(args.manifest) if args.manifest else None
@@ -234,6 +289,71 @@ def main(argv: list[str] | None = None) -> int:
             report = evaluate_readiness(root, args.gate, profile=profile, discovery=discovery, manifest=manifest, evidence=evidence, acceptance_catalog=acceptance_catalog, acceptance_catalog_path=args.acceptance_catalog, as_of=args.as_of)
             _emit(report, json_mode)
             return _status_exit(report)
+        if args.command == "spec" and args.spec_command == "validate":
+            payload = _read_json_input(args.input)
+            records = payload.get("records", payload)
+            report = validate_spec_records(root, records, acceptance_catalog=payload.get("acceptance_catalog"))
+            _emit(report, json_mode)
+            return _status_exit(report)
+        if args.command == "trace" and args.trace_command == "audit":
+            report = audit_traceability(root, _read_json_value(args.input))
+            _emit(report, json_mode)
+            return _status_exit(report)
+        if args.command == "sprint":
+            payload = _read_json_input(args.input)
+            plan = payload.get("sprint_plan", payload)
+            events = payload.get("transition_events", [])
+            complete_bundle = ({key: value for key, value in payload.items() if key != "event"}
+                               if isinstance(payload, dict) and isinstance(payload.get("spec_records"), dict) and isinstance(payload.get("sprint_plan"), dict)
+                               else None)
+            if args.sprint_command == "validate":
+                report = validate_sprint_plan(root, plan)
+            elif args.sprint_command == "status":
+                validation = validate_sprint_plan(root, plan)
+                if validation["status"] == "VALID" and complete_bundle is not None:
+                    trace = audit_traceability(root, complete_bundle)
+                    history = trace.get("transition_history") or {"status": trace.get("status", "BLOCKED"), "states": {}, "issues": trace.get("issues", [])}
+                    overall = trace.get("status") if trace.get("status") in {"BLOCKED", "NEEDS_REVIEW", "INVALID"} else history.get("status", "BLOCKED")
+                    report = {"status": overall, "history_status": history.get("status"), "plan": validation, "effective_states": history.get("states", {}), "transition_history": history, "traceability": trace, "evidence_states": {f"{item.get('id')}@r{item.get('revision')}": item.get("status") for item in trace.get("evidence", [])}, "review_states": {f"{item.get('id')}@r{item.get('revision')}": item.get("status") for item in trace.get("review_results", [])}, "issues": [*history.get("issues", []), *trace.get("issues", [])], "authorization_granted": False}
+                else:
+                    history = derive_states(plan, events, root=root) if validation["status"] == "VALID" else {"status": "BLOCKED", "issues": validation.get("issues", [])}
+                    report = {"status": history["status"], "plan": validation, "effective_states": history.get("states", {}), "issues": history.get("issues", []), "authorization_granted": False}
+            elif args.sprint_command == "next":
+                report = next_available(plan, events, approved_scope=validate_sprint_plan(root, plan)["status"] == "VALID", readiness_status=payload.get("readiness_status"), readiness_inputs=payload.get("readiness_inputs"), readiness_result=payload.get("readiness_result"), blockers=payload.get("blockers", []), root=root, evaluation_bundle=complete_bundle)
+            else:
+                event = payload.get("event")
+                report = preview_transition(root, plan, event, events, apply=bool(getattr(args, "apply", False)), evaluation_bundle=complete_bundle)
+            _emit(report, json_mode)
+            return _status_exit(report) if report.get("status") in {"READY", "BLOCKED", "NEEDS_REVIEW", "STALE", "INVALID"} else EXIT_OK if report.get("status") in {"VALID", "PREVIEW_VALID", "APPLIED_LOCAL", "AVAILABLE", "NO_AVAILABLE_TASK"} else EXIT_OPERATION_FAILED
+        if args.command == "evidence" and args.evidence_command == "validate":
+            record = _read_json_value(args.input)
+            if args.kind == "evidence":
+                catalog = None
+                if args.acceptance_catalog:
+                    catalog = read_json(safe_repo_path(root, args.acceptance_catalog, must_exist=True))
+                report = validate_evidence_record(root, record, acceptance_catalog=catalog)
+            else:
+                review = record.get("review", record) if isinstance(record, dict) else record
+                linked_evidence = record.get("evidence_records", []) if isinstance(record, dict) else []
+                report = validate_review_record(root, review, linked_evidence, project=review.get("project", {}) if isinstance(review, dict) else {})
+            _emit(report, json_mode)
+            return EXIT_OK if report.get("status") in {"VALID", "READY"} else EXIT_NEEDS_REVIEW if report.get("status") in {"NEEDS_REVIEW", "STALE"} else EXIT_BLOCKED
+        if args.command == "progress":
+            report = calculate_progress(root, _read_json_value(args.input))
+            _emit(report, json_mode)
+            return EXIT_OK if report.get("status") == "CALCULATED" else EXIT_NEEDS_REVIEW if report.get("status") == "NEEDS_REVIEW" else EXIT_BLOCKED
+        if args.command == "record" and args.record_command == "save":
+            value = _read_json_input(args.input)
+            store = RecordStore(root)
+            path = store.path_for(args.kind, value)
+            if args.apply:
+                written = store.save(args.kind, value)
+                report = {"status": "SAVED_LOCAL", "kind": args.kind, "path": written.relative_to(root).as_posix(), "immutable": True, "authorization_granted": False, "external_operations": False}
+            else:
+                errors = store.validate(args.kind, value)
+                report = {"status": "PREVIEW_VALID" if not errors else "INVALID", "kind": args.kind, "path": path.relative_to(root).as_posix(), "errors": errors, "write_performed": False, "authorization_granted": False}
+            _emit(report, json_mode)
+            return EXIT_OK if report["status"] in {"SAVED_LOCAL", "PREVIEW_VALID"} else EXIT_OPERATION_FAILED
         if args.command == "advise":
             report = evaluate_advice(args.advise_command, _read_json_value(args.input))
             _emit(report, json_mode)

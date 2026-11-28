@@ -1,0 +1,230 @@
+{
+  "catalog_revision": 2,
+  "criteria": [
+    {
+      "applicability": "applicable",
+      "evidence": [
+        {
+          "path": "docs/planning/sprints/sprint-005.md",
+          "sha256": "fd7dab845ff581f84cc4b775fd3382b1e01450ef2bba960f798bfacc502194c2",
+          "source_commit": "e5d47e4f4946481057b8666d31d35cab0bddd542"
+        }
+      ],
+      "id": "CA-005-01",
+      "mandatory": true,
+      "namespace": {
+        "kind": "sprint",
+        "scope": "S005"
+      },
+      "revision": 1,
+      "statement": "Versioned contracts, unambiguous IDs, canonical sources and prior-consumer compatibility.",
+      "validation_methods": [
+        "automated",
+        "documentary"
+      ]
+    },
+    {
+      "applicability": "applicable",
+      "evidence": [
+        {
+          "path": "docs/planning/sprints/sprint-005.md",
+          "sha256": "fd7dab845ff581f84cc4b775fd3382b1e01450ef2bba960f798bfacc502194c2",
+          "source_commit": "e5d47e4f4946481057b8666d31d35cab0bddd542"
+        }
+      ],
+      "id": "CA-005-02",
+      "mandatory": true,
+      "namespace": {
+        "kind": "sprint",
+        "scope": "S005"
+      },
+      "revision": 1,
+      "statement": "Requirements, specifications and criteria are coherent, versioned and traceable to approved scope.",
+      "validation_methods": [
+        "automated",
+        "documentary"
+      ]
+    },
+    {
+      "applicability": "applicable",
+      "evidence": [
+        {
+          "path": "docs/planning/sprints/sprint-005.md",
+          "sha256": "fd7dab845ff581f84cc4b775fd3382b1e01450ef2bba960f798bfacc502194c2",
+          "source_commit": "e5d47e4f4946481057b8666d31d35cab0bddd542"
+        }
+      ],
+      "id": "CA-005-03",
+      "mandatory": true,
+      "namespace": {
+        "kind": "sprint",
+        "scope": "S005"
+      },
+      "revision": 1,
+      "statement": "Deterministic trace and dependency audit finds invalid references and cycles without external execution.",
+      "validation_methods": [
+        "automated",
+        "documentary"
+      ]
+    },
+    {
+      "applicability": "applicable",
+      "evidence": [
+        {
+          "path": "docs/planning/sprints/sprint-005.md",
+          "sha256": "fd7dab845ff581f84cc4b775fd3382b1e01450ef2bba960f798bfacc502194c2",
+          "source_commit": "e5d47e4f4946481057b8666d31d35cab0bddd542"
+        }
+      ],
+      "id": "CA-005-04",
+      "mandatory": true,
+      "namespace": {
+        "kind": "sprint",
+        "scope": "S005"
+      },
+      "revision": 1,
+      "statement": "Valid authorized transitions, safe recovery, immutable history and non-executing task selection.",
+      "validation_methods": [
+        "automated",
+        "documentary"
+      ]
+    },
+    {
+      "applicability": "applicable",
+      "evidence": [
+        {
+          "path": "docs/planning/sprints/sprint-005.md",
+          "sha256": "fd7dab845ff581f84cc4b775fd3382b1e01450ef2bba960f798bfacc502194c2",
+          "source_commit": "e5d47e4f4946481057b8666d31d35cab0bddd542"
+        }
+      ],
+      "id": "CA-005-05",
+      "mandatory": true,
+      "namespace": {
+        "kind": "sprint",
+        "scope": "S005"
+      },
+      "revision": 1,
+      "statement": "Git-linked evidence and independent reviews with selective, reproducible invalidation.",
+      "validation_methods": [
+        "automated",
+        "documentary"
+      ]
+    },
+    {
+      "applicability": "applicable",
+      "evidence": [
+        {
+          "path": "docs/planning/sprints/sprint-005.md",
+          "sha256": "fd7dab845ff581f84cc4b775fd3382b1e01450ef2bba960f798bfacc502194c2",
+          "source_commit": "e5d47e4f4946481057b8666d31d35cab0bddd542"
+        }
+      ],
+      "id": "CA-005-06",
+      "mandatory": true,
+      "namespace": {
+        "kind": "sprint",
+        "scope": "S005"
+      },
+      "revision": 1,
+      "statement": "Reproducible weighted progress with scope revisions, no double counting and no invented global denominator.",
+      "validation_methods": [
+        "automated",
+        "documentary"
+      ]
+    },
+    {
+      "applicability": "applicable",
+      "evidence": [
+        {
+          "path": "docs/planning/sprints/sprint-005.md",
+          "sha256": "fd7dab845ff581f84cc4b775fd3382b1e01450ef2bba960f798bfacc502194c2",
+          "source_commit": "e5d47e4f4946481057b8666d31d35cab0bddd542"
+        }
+      ],
+      "id": "CA-005-07",
+      "mandatory": true,
+      "namespace": {
+        "kind": "sprint",
+        "scope": "S005"
+      },
+      "revision": 1,
+      "statement": "G3 pre-close/final-close conditions work without granting merge/close authority; G0-G2 remain compatible.",
+      "validation_methods": [
+        "automated",
+        "documentary"
+      ]
+    },
+    {
+      "applicability": "applicable",
+      "evidence": [
+        {
+          "path": "docs/planning/sprints/sprint-005.md",
+          "sha256": "fd7dab845ff581f84cc4b775fd3382b1e01450ef2bba960f798bfacc502194c2",
+          "source_commit": "e5d47e4f4946481057b8666d31d35cab0bddd542"
+        }
+      ],
+      "id": "CA-005-08",
+      "mandatory": true,
+      "namespace": {
+        "kind": "sprint",
+        "scope": "S005"
+      },
+      "revision": 1,
+      "statement": "Existing AI/CI/context contracts are linked without duplicate catalogs, budgets or memory.",
+      "validation_methods": [
+        "automated",
+        "documentary"
+      ]
+    },
+    {
+      "applicability": "applicable",
+      "evidence": [
+        {
+          "path": "docs/planning/sprints/sprint-005.md",
+          "sha256": "fd7dab845ff581f84cc4b775fd3382b1e01450ef2bba960f798bfacc502194c2",
+          "source_commit": "e5d47e4f4946481057b8666d31d35cab0bddd542"
+        }
+      ],
+      "id": "CA-005-09",
+      "mandatory": true,
+      "namespace": {
+        "kind": "sprint",
+        "scope": "S005"
+      },
+      "revision": 1,
+      "statement": "Prior tests remain passing and adversarial regressions cover the authorized scope.",
+      "validation_methods": [
+        "automated",
+        "documentary"
+      ]
+    },
+    {
+      "applicability": "applicable",
+      "evidence": [
+        {
+          "path": "docs/planning/sprints/sprint-005.md",
+          "sha256": "fd7dab845ff581f84cc4b775fd3382b1e01450ef2bba960f798bfacc502194c2",
+          "source_commit": "e5d47e4f4946481057b8666d31d35cab0bddd542"
+        }
+      ],
+      "id": "CA-005-10",
+      "mandatory": true,
+      "namespace": {
+        "kind": "sprint",
+        "scope": "S005"
+      },
+      "revision": 1,
+      "statement": "CLI, documentation and verifiable dogfooding reflect real implementation, evidence and pending reviews.",
+      "validation_methods": [
+        "automated",
+        "documentary"
+      ]
+    }
+  ],
+  "project": {
+    "id": "specforge",
+    "repository_identity": "https://github.com/SalvadorAndrade/SpecForge.git"
+  },
+  "schema_version": "1.1.0"
+}

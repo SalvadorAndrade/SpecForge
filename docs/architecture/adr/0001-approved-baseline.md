@@ -55,3 +55,19 @@ El Product Owner aprobó expresamente este diseño arquitectónico y su implemen
 | DC-021 | Comparar reutilización y construcción propia por costo total, compatibilidad, seguridad, licencia y mantenimiento. |
 
 Aplicación: [plan Sprint 004](../../planning/sprints/sprint-004.md), [readiness manual](../../operations/readiness-sprint-004.md), contratos JSON y operación local. Los catálogos no habilitan instalaciones, conexiones, gastos, aprobaciones ni acciones externas.
+
+## Decisiones aprobadas para Sprint 005
+
+El Product Owner aprobó expresamente el diseño arquitectónico, DC-022..DC-028, los criterios CA-005-01..CA-005-10 y la implementación local del Sprint 005 en su instrucción del 2026-11-27. La autorización cubre la rama `feature/sprint-005-specs-sprints-progress`, commits locales, su publicación y un Draft PR hacia `main`. No autoriza merge, cierre del sprint, planificación o inicio de Sprint 006, gastos adicionales, dependencias permanentes, servicios, infraestructura, workflows, APIs externas, MCP ni ejecución externa. La evidencia declarativa de alcance está en [registro de autorización](../../operations/authorizations/sprint-005-product-owner-approval.md); no autentica identidad ni sustituye permisos efectivos.
+
+| Decisión | Contenido aprobado |
+|---|---|
+| DC-022 | Mantener trazabilidad explícita REQ → SPEC → AC → TASK → TEST → EVD → REVIEW. |
+| DC-023 | Derivar estados efectivos desde transiciones versionadas y preservar el historial canónico. |
+| DC-024 | Vincular evidencia y aceptación independiente a revisiones, artefactos y commits; invalidar de forma selectiva. |
+| DC-025 | Calcular progreso ponderado y mostrar implementación, verificación, aceptación, cobertura, readiness y bloqueos por separado. |
+| DC-026 | Declarar dependencias explícitas y seleccionar de forma determinista la siguiente actividad disponible, sin ejecutarla. |
+| DC-027 | Integrar G3 como evaluación de preparación/cierre, separada de autorización y merge. |
+| DC-028 | Referenciar los contratos existentes de recursos de IA, CI/CD y Context Engine, sin duplicarlos. |
+
+La implementación permanece local-first, de solo lectura por defecto, sin efectos externos y con presupuesto adicional USD 0. Las evaluaciones y roles declarados no autentican personas ni conceden permisos.

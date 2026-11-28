@@ -1,0 +1,60 @@
+{
+  "actor": {
+    "identity": "Codex",
+    "role": "implementer"
+  },
+  "artifacts": [
+    {
+      "path": "docs/architecture/spec-engine.md",
+      "purpose": "Updated G3 contract and CLI, dogfooding and continuity documentation.",
+      "sha256": "f0dccca3416abf0cdcdd31ecdc53119bdd407f8bf744e61ad68873ca0b3603bb",
+      "source_commit": "852f4eaca7be498a5af5293a33ca8d25f0bf1ad3"
+    }
+  ],
+  "criteria": [
+    {
+      "id": "CA-005-10",
+      "namespace": "sprint:S005",
+      "revision": 1
+    }
+  ],
+  "evidence_class": "execution_recorded",
+  "id": "EVD-S005-10",
+  "limitations": [
+    "Implementer-recorded execution; source and artifact bytes are Git-verified, but human identity, host authenticity and independent acceptance are not verified."
+  ],
+  "outcome": "passed",
+  "project": {
+    "id": "specforge",
+    "repository_identity": "https://github.com/SalvadorAndrade/SpecForge.git"
+  },
+  "recorded_at": "2026-11-28T00:00:50Z",
+  "requirement_refs": [
+    {
+      "id": "REQ-S005-10",
+      "revision": 1
+    }
+  ],
+  "revision": 2,
+  "schema_version": "1.0.0",
+  "source_commit": "852f4eaca7be498a5af5293a33ca8d25f0bf1ad3",
+  "specification_refs": [
+    {
+      "id": "SPEC-S005-10",
+      "revision": 1
+    }
+  ],
+  "task_ref": {
+    "id": "TASK-S005-10",
+    "revision": 1
+  },
+  "test_refs": [
+    {
+      "id": "TEST-S005-10",
+      "revision": 1
+    }
+  ],
+  "tool": "Python unittest and local validators",
+  "tool_version": "3.12.13",
+  "validation_method": "automated"
+}

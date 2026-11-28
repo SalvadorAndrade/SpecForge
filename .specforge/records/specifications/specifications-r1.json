@@ -1,0 +1,572 @@
+{
+  "project": {
+    "id": "specforge",
+    "repository_identity": "https://github.com/SalvadorAndrade/SpecForge.git"
+  },
+  "record_revision": 1,
+  "requirements": [
+    {
+      "constraints": [
+        "local-first",
+        "no additional spend",
+        "no external side effects"
+      ],
+      "decision_refs": [
+        "DC-022",
+        "DC-023",
+        "DC-024",
+        "DC-025",
+        "DC-026",
+        "DC-027",
+        "DC-028"
+      ],
+      "description": "Deliver Sprint 005 task S005-01: Contracts and canonical models.",
+      "id": "REQ-S005-01",
+      "origin": {
+        "kind": "product_owner",
+        "reference": "docs/operations/authorizations/sprint-005-product-owner-approval.md"
+      },
+      "priority": "must",
+      "revision": 1,
+      "scope": [
+        "S005"
+      ],
+      "status": "approved"
+    },
+    {
+      "constraints": [
+        "local-first",
+        "no additional spend",
+        "no external side effects"
+      ],
+      "decision_refs": [
+        "DC-022",
+        "DC-023",
+        "DC-024",
+        "DC-025",
+        "DC-026",
+        "DC-027",
+        "DC-028"
+      ],
+      "description": "Deliver Sprint 005 task S005-02: Spec Engine.",
+      "id": "REQ-S005-02",
+      "origin": {
+        "kind": "product_owner",
+        "reference": "docs/operations/authorizations/sprint-005-product-owner-approval.md"
+      },
+      "priority": "must",
+      "revision": 1,
+      "scope": [
+        "S005"
+      ],
+      "status": "approved"
+    },
+    {
+      "constraints": [
+        "local-first",
+        "no additional spend",
+        "no external side effects"
+      ],
+      "decision_refs": [
+        "DC-022",
+        "DC-023",
+        "DC-024",
+        "DC-025",
+        "DC-026",
+        "DC-027",
+        "DC-028"
+      ],
+      "description": "Deliver Sprint 005 task S005-03: Traceability and dependencies.",
+      "id": "REQ-S005-03",
+      "origin": {
+        "kind": "product_owner",
+        "reference": "docs/operations/authorizations/sprint-005-product-owner-approval.md"
+      },
+      "priority": "must",
+      "revision": 1,
+      "scope": [
+        "S005"
+      ],
+      "status": "approved"
+    },
+    {
+      "constraints": [
+        "local-first",
+        "no additional spend",
+        "no external side effects"
+      ],
+      "decision_refs": [
+        "DC-022",
+        "DC-023",
+        "DC-024",
+        "DC-025",
+        "DC-026",
+        "DC-027",
+        "DC-028"
+      ],
+      "description": "Deliver Sprint 005 task S005-04: Sprint Engine and transitions.",
+      "id": "REQ-S005-04",
+      "origin": {
+        "kind": "product_owner",
+        "reference": "docs/operations/authorizations/sprint-005-product-owner-approval.md"
+      },
+      "priority": "must",
+      "revision": 1,
+      "scope": [
+        "S005"
+      ],
+      "status": "approved"
+    },
+    {
+      "constraints": [
+        "local-first",
+        "no additional spend",
+        "no external side effects"
+      ],
+      "decision_refs": [
+        "DC-022",
+        "DC-023",
+        "DC-024",
+        "DC-025",
+        "DC-026",
+        "DC-027",
+        "DC-028"
+      ],
+      "description": "Deliver Sprint 005 task S005-05: Evidence and independent review.",
+      "id": "REQ-S005-05",
+      "origin": {
+        "kind": "product_owner",
+        "reference": "docs/operations/authorizations/sprint-005-product-owner-approval.md"
+      },
+      "priority": "must",
+      "revision": 1,
+      "scope": [
+        "S005"
+      ],
+      "status": "approved"
+    },
+    {
+      "constraints": [
+        "local-first",
+        "no additional spend",
+        "no external side effects"
+      ],
+      "decision_refs": [
+        "DC-022",
+        "DC-023",
+        "DC-024",
+        "DC-025",
+        "DC-026",
+        "DC-027",
+        "DC-028"
+      ],
+      "description": "Deliver Sprint 005 task S005-06: Progress Tracker.",
+      "id": "REQ-S005-06",
+      "origin": {
+        "kind": "product_owner",
+        "reference": "docs/operations/authorizations/sprint-005-product-owner-approval.md"
+      },
+      "priority": "must",
+      "revision": 1,
+      "scope": [
+        "S005"
+      ],
+      "status": "approved"
+    },
+    {
+      "constraints": [
+        "local-first",
+        "no additional spend",
+        "no external side effects"
+      ],
+      "decision_refs": [
+        "DC-022",
+        "DC-023",
+        "DC-024",
+        "DC-025",
+        "DC-026",
+        "DC-027",
+        "DC-028"
+      ],
+      "description": "Deliver Sprint 005 task S005-07: Readiness G3.",
+      "id": "REQ-S005-07",
+      "origin": {
+        "kind": "product_owner",
+        "reference": "docs/operations/authorizations/sprint-005-product-owner-approval.md"
+      },
+      "priority": "must",
+      "revision": 1,
+      "scope": [
+        "S005"
+      ],
+      "status": "approved"
+    },
+    {
+      "constraints": [
+        "local-first",
+        "no additional spend",
+        "no external side effects"
+      ],
+      "decision_refs": [
+        "DC-022",
+        "DC-023",
+        "DC-024",
+        "DC-025",
+        "DC-026",
+        "DC-027",
+        "DC-028"
+      ],
+      "description": "Deliver Sprint 005 task S005-08: AI/CI/context integration.",
+      "id": "REQ-S005-08",
+      "origin": {
+        "kind": "product_owner",
+        "reference": "docs/operations/authorizations/sprint-005-product-owner-approval.md"
+      },
+      "priority": "must",
+      "revision": 1,
+      "scope": [
+        "S005"
+      ],
+      "status": "approved"
+    },
+    {
+      "constraints": [
+        "local-first",
+        "no additional spend",
+        "no external side effects"
+      ],
+      "decision_refs": [
+        "DC-022",
+        "DC-023",
+        "DC-024",
+        "DC-025",
+        "DC-026",
+        "DC-027",
+        "DC-028"
+      ],
+      "description": "Deliver Sprint 005 task S005-09: Tests and regressions.",
+      "id": "REQ-S005-09",
+      "origin": {
+        "kind": "product_owner",
+        "reference": "docs/operations/authorizations/sprint-005-product-owner-approval.md"
+      },
+      "priority": "must",
+      "revision": 1,
+      "scope": [
+        "S005"
+      ],
+      "status": "approved"
+    },
+    {
+      "constraints": [
+        "local-first",
+        "no additional spend",
+        "no external side effects"
+      ],
+      "decision_refs": [
+        "DC-022",
+        "DC-023",
+        "DC-024",
+        "DC-025",
+        "DC-026",
+        "DC-027",
+        "DC-028"
+      ],
+      "description": "Deliver Sprint 005 task S005-10: CLI, documentation and dogfooding.",
+      "id": "REQ-S005-10",
+      "origin": {
+        "kind": "product_owner",
+        "reference": "docs/operations/authorizations/sprint-005-product-owner-approval.md"
+      },
+      "priority": "must",
+      "revision": 1,
+      "scope": [
+        "S005"
+      ],
+      "status": "approved"
+    }
+  ],
+  "schema_version": "1.0.0",
+  "specifications": [
+    {
+      "acceptance_refs": [
+        "CA-005-01"
+      ],
+      "cases": [
+        "valid input",
+        "malformed or stale input",
+        "no implicit authorization"
+      ],
+      "expected_behavior": [
+        "Versioned contracts, unambiguous IDs, canonical sources and prior-consumer compatibility."
+      ],
+      "functional_constraints": [
+        "Use canonical versioned JSON records and existing validation contracts."
+      ],
+      "id": "SPEC-S005-01",
+      "nonfunctional_constraints": [
+        "Deterministic local behavior; no new permanent dependency or service."
+      ],
+      "requirement_refs": [
+        {
+          "id": "REQ-S005-01",
+          "revision": 1
+        }
+      ],
+      "revision": 1,
+      "status": "approved"
+    },
+    {
+      "acceptance_refs": [
+        "CA-005-02"
+      ],
+      "cases": [
+        "valid input",
+        "malformed or stale input",
+        "no implicit authorization"
+      ],
+      "expected_behavior": [
+        "Requirements, specifications and criteria are coherent, versioned and traceable to approved scope."
+      ],
+      "functional_constraints": [
+        "Use canonical versioned JSON records and existing validation contracts."
+      ],
+      "id": "SPEC-S005-02",
+      "nonfunctional_constraints": [
+        "Deterministic local behavior; no new permanent dependency or service."
+      ],
+      "requirement_refs": [
+        {
+          "id": "REQ-S005-02",
+          "revision": 1
+        }
+      ],
+      "revision": 1,
+      "status": "approved"
+    },
+    {
+      "acceptance_refs": [
+        "CA-005-03"
+      ],
+      "cases": [
+        "valid input",
+        "malformed or stale input",
+        "no implicit authorization"
+      ],
+      "expected_behavior": [
+        "Deterministic trace and dependency audit finds invalid references and cycles without external execution."
+      ],
+      "functional_constraints": [
+        "Use canonical versioned JSON records and existing validation contracts."
+      ],
+      "id": "SPEC-S005-03",
+      "nonfunctional_constraints": [
+        "Deterministic local behavior; no new permanent dependency or service."
+      ],
+      "requirement_refs": [
+        {
+          "id": "REQ-S005-03",
+          "revision": 1
+        }
+      ],
+      "revision": 1,
+      "status": "approved"
+    },
+    {
+      "acceptance_refs": [
+        "CA-005-04"
+      ],
+      "cases": [
+        "valid input",
+        "malformed or stale input",
+        "no implicit authorization"
+      ],
+      "expected_behavior": [
+        "Valid authorized transitions, safe recovery, immutable history and non-executing task selection."
+      ],
+      "functional_constraints": [
+        "Use canonical versioned JSON records and existing validation contracts."
+      ],
+      "id": "SPEC-S005-04",
+      "nonfunctional_constraints": [
+        "Deterministic local behavior; no new permanent dependency or service."
+      ],
+      "requirement_refs": [
+        {
+          "id": "REQ-S005-04",
+          "revision": 1
+        }
+      ],
+      "revision": 1,
+      "status": "approved"
+    },
+    {
+      "acceptance_refs": [
+        "CA-005-05"
+      ],
+      "cases": [
+        "valid input",
+        "malformed or stale input",
+        "no implicit authorization"
+      ],
+      "expected_behavior": [
+        "Git-linked evidence and independent reviews with selective, reproducible invalidation."
+      ],
+      "functional_constraints": [
+        "Use canonical versioned JSON records and existing validation contracts."
+      ],
+      "id": "SPEC-S005-05",
+      "nonfunctional_constraints": [
+        "Deterministic local behavior; no new permanent dependency or service."
+      ],
+      "requirement_refs": [
+        {
+          "id": "REQ-S005-05",
+          "revision": 1
+        }
+      ],
+      "revision": 1,
+      "status": "approved"
+    },
+    {
+      "acceptance_refs": [
+        "CA-005-06"
+      ],
+      "cases": [
+        "valid input",
+        "malformed or stale input",
+        "no implicit authorization"
+      ],
+      "expected_behavior": [
+        "Reproducible weighted progress with scope revisions, no double counting and no invented global denominator."
+      ],
+      "functional_constraints": [
+        "Use canonical versioned JSON records and existing validation contracts."
+      ],
+      "id": "SPEC-S005-06",
+      "nonfunctional_constraints": [
+        "Deterministic local behavior; no new permanent dependency or service."
+      ],
+      "requirement_refs": [
+        {
+          "id": "REQ-S005-06",
+          "revision": 1
+        }
+      ],
+      "revision": 1,
+      "status": "approved"
+    },
+    {
+      "acceptance_refs": [
+        "CA-005-07"
+      ],
+      "cases": [
+        "valid input",
+        "malformed or stale input",
+        "no implicit authorization"
+      ],
+      "expected_behavior": [
+        "G3 pre-close/final-close conditions work without granting merge/close authority; G0-G2 remain compatible."
+      ],
+      "functional_constraints": [
+        "Use canonical versioned JSON records and existing validation contracts."
+      ],
+      "id": "SPEC-S005-07",
+      "nonfunctional_constraints": [
+        "Deterministic local behavior; no new permanent dependency or service."
+      ],
+      "requirement_refs": [
+        {
+          "id": "REQ-S005-07",
+          "revision": 1
+        }
+      ],
+      "revision": 1,
+      "status": "approved"
+    },
+    {
+      "acceptance_refs": [
+        "CA-005-08"
+      ],
+      "cases": [
+        "valid input",
+        "malformed or stale input",
+        "no implicit authorization"
+      ],
+      "expected_behavior": [
+        "Existing AI/CI/context contracts are linked without duplicate catalogs, budgets or memory."
+      ],
+      "functional_constraints": [
+        "Use canonical versioned JSON records and existing validation contracts."
+      ],
+      "id": "SPEC-S005-08",
+      "nonfunctional_constraints": [
+        "Deterministic local behavior; no new permanent dependency or service."
+      ],
+      "requirement_refs": [
+        {
+          "id": "REQ-S005-08",
+          "revision": 1
+        }
+      ],
+      "revision": 1,
+      "status": "approved"
+    },
+    {
+      "acceptance_refs": [
+        "CA-005-09"
+      ],
+      "cases": [
+        "valid input",
+        "malformed or stale input",
+        "no implicit authorization"
+      ],
+      "expected_behavior": [
+        "Prior tests remain passing and adversarial regressions cover the authorized scope."
+      ],
+      "functional_constraints": [
+        "Use canonical versioned JSON records and existing validation contracts."
+      ],
+      "id": "SPEC-S005-09",
+      "nonfunctional_constraints": [
+        "Deterministic local behavior; no new permanent dependency or service."
+      ],
+      "requirement_refs": [
+        {
+          "id": "REQ-S005-09",
+          "revision": 1
+        }
+      ],
+      "revision": 1,
+      "status": "approved"
+    },
+    {
+      "acceptance_refs": [
+        "CA-005-10"
+      ],
+      "cases": [
+        "valid input",
+        "malformed or stale input",
+        "no implicit authorization"
+      ],
+      "expected_behavior": [
+        "CLI, documentation and verifiable dogfooding reflect real implementation, evidence and pending reviews."
+      ],
+      "functional_constraints": [
+        "Use canonical versioned JSON records and existing validation contracts."
+      ],
+      "id": "SPEC-S005-10",
+      "nonfunctional_constraints": [
+        "Deterministic local behavior; no new permanent dependency or service."
+      ],
+      "requirement_refs": [
+        {
+          "id": "REQ-S005-10",
+          "revision": 1
+        }
+      ],
+      "revision": 1,
+      "status": "approved"
+    }
+  ]
+}

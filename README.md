@@ -2,7 +2,7 @@
 
 AI-native, spec-driven software engineering framework for reusable project initialization with Claude Code and Codex.
 
-**Status:** private, pre-alpha. Sprint 002 is closed after the authorized squash merge of PR #3 and successful post-merge context recovery on `main`. Sprint 003 Discovery and G0/G1/G2 Readiness is closed after the authorized squash merge of PR #4 (`287f31a50fa88c4528dbc979af2bfb292fa062e1`) and successful post-merge continuity verification. Sprint 004 is closed after the Product Owner-authorized squash merge of PR #5 (`47de961f034197e91595b2b67491979d80b3185a`) and successful post-merge continuity recovery. The architect accepted H004-01..H004-07 and CA-004-01..09 with 95% weighted acceptance before merge; after CA-004-10 continuity verification, final acceptance is 100%. The architectural review was static and read-only; the implementer ran the 159-test suite and verified checkpoint hashes separately. Global implementation readiness remains blocked. Sprint 005 has not started and is not authorized by this closure.
+**Status:** private, pre-alpha. Sprint 002 is closed after the authorized squash merge of PR #3 and successful post-merge context recovery on `main`. Sprint 003 Discovery and G0/G1/G2 Readiness is closed after the authorized squash merge of PR #4 (`287f31a50fa88c4528dbc979af2bfb292fa062e1`) and successful post-merge continuity verification. Sprint 004 is closed after the Product Owner-authorized squash merge of PR #5 (`47de961f034197e91595b2b67491979d80b3185a`) and successful post-merge continuity recovery. The architect accepted H004-01..H004-07 and CA-004-01..09 with 95% weighted acceptance before merge; after CA-004-10 continuity verification, final acceptance is 100%. The architectural review was static and read-only; the implementer ran the 159-test suite and verified checkpoint hashes separately. Sprint 005 remains active on `feature/sprint-005-specs-sprints-progress` and PR #6 Draft. The local Spec, Sprint, Evidence/Review, Progress and G3 engines are under H005-01..H005-08 remediation; the 200-test suite passes, while current real-record dogfooding is blocked and emits no progress metrics. Independent architectural acceptance remains pending. Global implementation readiness remains blocked. Sprint 006 is `NOT_STARTED` and unauthorized.
 
 ## Purpose and audience
 For solo developers, founders, architects and small teams who want repeatable, cost-aware development without rebuilding authentication, deployment, documentation or agent workflows for every product. Supports SaaS, internal systems, websites, APIs, mobile apps and libraries; no mandatory language or cloud provider.
@@ -52,6 +52,24 @@ specforge ai plan --input ai-task.json --json
 
 See [advisor and cost governance contracts](docs/architecture/advisors-and-cost-governance.md) and the [Sprint 004 fixtures](tests/fixtures/sprint-004/).
 
+## Local specifications and progress (Sprint 005)
+
+The Sprint 005 branch adds local validation and audit commands. They read versioned JSON contracts; preview is the default for transitions and immutable record writes require `--apply`. Reports do not authenticate people, grant readiness, authorize work, or perform external operations.
+
+```sh
+specforge spec validate --input spec-records.json --json
+specforge trace audit --input evaluation-bundle.json --json
+specforge sprint validate --input sprint-plan.json --json
+specforge sprint status --input evaluation-bundle.json --json
+specforge sprint next --input evaluation-bundle.json --json
+specforge sprint transition --input transition-payload.json --json
+specforge evidence validate --kind evidence --input evidence-record.json --json
+specforge progress --input evaluation-bundle.json --json
+specforge readiness evaluate --gate G3 --input evaluation-bundle.json --stage pre_close --json
+```
+
+See [Spec Engine, Sprint and Progress contract](docs/architecture/spec-engine.md) for record paths, acceptance semantics, G3 and limitations. These capabilities remain pending independent architectural review.
+
 ## Planned framework commands (not implemented)
 | Command | Purpose |
 |---|---|
@@ -77,10 +95,10 @@ See [advisor and cost governance contracts](docs/architecture/advisors-and-cost-
 | /drift-audit | Compare specs, code and evidence |
 | /release | Prepare controlled release |
 
-The slash-prefixed framework commands above remain documentary candidates. The Sprint 004 local CLI equivalents listed earlier are implemented on the authorized feature branch. Empirical cross-agent adapter compatibility is scheduled for Sprint 006. The context/advisor CLI is not an agent adapter and does not launch another agent.
+The slash-prefixed framework commands above remain documentary candidates. Local Context and advisor CLI operations are implemented; the Spec/Sprint/Progress family shown above is implemented on the authorized Sprint 005 branch and remains pending independent review. Empirical cross-agent adapter compatibility is still pending; this sprint does not launch another agent.
 
 ## Design principles
 Git is authoritative; session memory is replaceable. No coding before applicable gates pass. Progress is weighted and evidence-based. Agent roles are configurable. CI/CD complexity and cost must match risk and maturity. Reuse before build. Local-first capability; remote memory and vector search are optional. No secrets in Git. No paid services or production changes without approval.
 
 ## Roadmap and continuity
-See [official roadmap](docs/planning/roadmap.md), [approved decisions](docs/architecture/adr/0001-approved-baseline.md), [Sprint 002 plan](docs/planning/sprints/sprint-002.md), [Sprint 003 plan](docs/planning/sprints/sprint-003.md), [Sprint 003 closure evidence](docs/operations/sprint-003-delivery-evidence.md), the [Sprint 004 plan](docs/planning/sprints/sprint-004.md), [scoped readiness](docs/operations/readiness-sprint-004.md) and [delivery evidence](docs/operations/sprint-004-delivery-evidence.md), the [Discovery and Readiness contract](docs/architecture/discovery-readiness.md), its [local CLI guide](docs/operations/discovery-readiness.md), and the generated [checkpoint](docs/operations/checkpoint.md). Sprint 002 closed with 95% weighted architectural acceptance and its post-merge continuity condition satisfied. For Sprint 003, 95% is the architect-reported pre-merge weighted acceptance of CA-003-01..09; the remaining CA-003-10 continuity condition was subsequently verified, completing the sprint's defined criteria. Public distribution is not authorized.
+See [official roadmap](docs/planning/roadmap.md), [approved decisions](docs/architecture/adr/0001-approved-baseline.md), [Sprint 002 plan](docs/planning/sprints/sprint-002.md), [Sprint 003 plan](docs/planning/sprints/sprint-003.md), [Sprint 003 closure evidence](docs/operations/sprint-003-delivery-evidence.md), the [Sprint 004 plan](docs/planning/sprints/sprint-004.md), [scoped readiness](docs/operations/readiness-sprint-004.md) and [delivery evidence](docs/operations/sprint-004-delivery-evidence.md), the [Sprint 005 plan](docs/planning/sprints/sprint-005.md), [Spec Engine contract](docs/architecture/spec-engine.md), and the generated [checkpoint](docs/operations/checkpoint.md). Sprint 002 closed with 95% weighted architectural acceptance and its post-merge continuity condition satisfied. For Sprint 003, 95% is the architect-reported pre-merge weighted acceptance of CA-003-01..09; the remaining CA-003-10 continuity condition was subsequently verified, completing the sprint's defined criteria. Public distribution is not authorized.
