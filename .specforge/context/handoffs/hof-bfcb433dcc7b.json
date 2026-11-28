@@ -1,0 +1,67 @@
+{
+  "allowed_operations": [],
+  "authorized_scope": [
+    "Validate only Sprint 005 R09 and R12 on feature/sprint-005-specs-sprints-progress.",
+    "Apply only reproducible corrections and proportional regressions to the existing implementation.",
+    "Update the existing Draft PR #6 and publish continuity evidence on the authorized branch.",
+    "Do not merge, close Sprint 005, or plan or start Sprint 006."
+  ],
+  "blockers": [
+    "Independent architectural acceptance is pending; no merge or closure is authorized."
+  ],
+  "completed": [
+    "Fixed and tested event-time filtering and time-sliced scope resolution.",
+    "Verified adversarial post-squash historical review and evidence checks.",
+    "Ran 214 tests and validated a complete synthetic local G3 close."
+  ],
+  "constraints": [
+    "No merge, Sprint 005 closure or Sprint 006 planning/implementation.",
+    "No changes to main; no new dependencies or additional spend.",
+    "Checkpoint and handoff do not grant permissions."
+  ],
+  "created_at": "2026-11-28T06:03:18Z",
+  "evidence": [
+    {
+      "reference": "tests/test_sprint005_engines.py",
+      "summary": "Full local unittest suite: 214 passed, 0 failed, 0 skipped."
+    },
+    {
+      "reference": "docs/operations/sprint-005-delivery-evidence.md",
+      "summary": "R09/R12 implementation and candidate evidence are recorded in the delivery report."
+    }
+  ],
+  "expires_at": null,
+  "git": {
+    "branch": "feature/sprint-005-specs-sprints-progress",
+    "context_commit": "d622115233dc249e39e1e246ec0569fbea4d7cf3"
+  },
+  "handoff_id": "hof-bfcb433dcc7b",
+  "integrity": {
+    "algorithm": "sha256",
+    "digest": "cda037e79180004f7fec59d1f32900d5e5d527376fbb40733edf8e30c6c631d5"
+  },
+  "next_action": "Review the published Draft PR #6 for R09/R12 and provide an independent architectural decision.",
+  "pending": [
+    "Independent architectural acceptance of CA-005-01 through CA-005-10 remains pending.",
+    "Real global progress remains UNKNOWN without an approved denominator; AC-005 is incomplete.",
+    "Keep Sprint 005 active and Sprint 006 not started."
+  ],
+  "project": {
+    "id": "specforge",
+    "repository_identity": "https://github.com/SalvadorAndrade/SpecForge.git"
+  },
+  "recipient": {
+    "logical_id": "independent-reviewer",
+    "role": "architect"
+  },
+  "schema_version": "1.1",
+  "sender": {
+    "logical_id": "Codex",
+    "role": "implementer"
+  },
+  "source_checkpoint": {
+    "checkpoint_id": "chk-e401bccba8f5",
+    "sha256": "cfbc365a12fd78ec747259d3cf217f5333295145d937655d0dfa5667d27890be"
+  },
+  "task": "Review the published Sprint 005 closure candidate for R09 and R12 on PR #6."
+}
