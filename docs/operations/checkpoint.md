@@ -4,10 +4,10 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 
 ## Identity and Git
 
-- Checkpoint: `chk-d4269baf3d68` (schema 1.0).
-- Created (UTC): `2026-11-28T02:05:28Z`.
+- Checkpoint: `chk-34a49ef6d8c4` (schema 1.0).
+- Created (UTC): `2026-11-28T02:10:02Z`.
 - Project: `specforge`; repository: `https://github.com/SalvadorAndrade/SpecForge.git`.
-- Branch: `feature/sprint-005-specs-sprints-progress`; context commit: `927b77de9ea5a538c142c7630c31be1c25db85c9`.
+- Branch: `feature/sprint-005-specs-sprints-progress`; context commit: `7ec976da050dcaad68edecf17fe16ec8721aaa31`.
 - Working tree at capture: `clean`.
 - Commit containing this checkpoint is derived from Git after the artifact is committed; it is not embedded here.
 - Persistence: `local`; local revision `1`.
@@ -44,12 +44,13 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 
 ## Blockers and pending work
 
-- REAL-DOGFOOD-TRACE-BLOCKED — The historical real bundle is blocked because nine task starts lack effective accepted dependencies and linked evidence is stale or incomplete. (owner: Implementer and independent architect; recovery: Preserve existing records; review the findings and create only independently reviewed, authorized new evidence or transitions. Do not infer progress from the superseded snapshot.)
-- AC-005-GLOBAL-BASELINE-UNKNOWN — No approved global MVP/release effort denominator is available; real global progress remains UNKNOWN and AC-005 is not satisfied. (owner: Product Owner and architect; recovery: Keep AC-005 pending until a comparable global baseline and independent evidence are approved.)
+- No active implementation blockers recorded.
 - Independent architectural review of H005-01 through H005-08 and CA-005-01 through CA-005-10 on Draft PR 6. (owner: Architect / independent reviewer; phase: Sprint 005 acceptance)
 - Cross-conversation ChatGPT recovery remains unverified. (owner: Independent validator; phase: existing AC-002 assignment)
 - Empirical Codex/Claude parity remains unverified; Sprint 006 is not authorized. (owner: Independent validator; phase: existing AC-003 assignment)
 - Clean-environment package installation remains pending. (owner: Independent validator; phase: Sprint 007)
+- Real Sprint 005 dogfooding remains BLOCKED: the canonical historical bundle has nine task dependency failures and stale or incomplete linked evidence. This is an evaluation result to review; historical records remain unchanged. (owner: Implementer and independent architect; phase: Sprint 005 acceptance review)
+- AC-005 remains unsatisfied and real global MVP/release progress remains UNKNOWN until an approved comparable global effort denominator and independent evidence exist. (owner: Product Owner and architect; phase: AC-005 scope baseline)
 
 ## Constraints
 
