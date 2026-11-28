@@ -55,10 +55,10 @@ sprint:
   current: "005"
   current_branch: "main"
   merged_branch: "feature/sprint-005-specs-sprints-progress"
-  state: review
-  closure_mode: post_merge_validation_pending
-  implementation: delivered_for_approved_core_scope
-  acceptance: "95_percent_pre_merge; CA-005-10_pending"
+  state: closed
+  closure_mode: administrative_manual
+  implementation: complete_for_approved_core_scope
+  acceptance: "100_percent_after_CA-005-10_post_merge_continuity"
   pre_merge_architectural_acceptance: "95_percent_on_CA-005-01_through_CA-005-09"
   merge_commit: "6ffe2f2dd58c0a3009d5af6207588db1efb72c0c"
   derived_sprint_engine_state_after_squash: stale

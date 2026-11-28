@@ -307,7 +307,7 @@ This section records the closure instructions received from the Product Owner fo
 
 At the pre-merge snapshot, final 100% acceptance, administrative `CLOSED` state, and CA-005-10 satisfaction were conditional on successful merge and post-merge recovery. The pre-merge acceptance was 95%.
 
-## Authorized closure — post-merge validation in progress
+## Authorized closure — final post-merge evidence
 
 PR [#6](https://github.com/SalvadorAndrade/SpecForge/pull/6) was squash-merged under the Product Owner's explicit authorization. The squash commit is `6ffe2f2dd58c0a3009d5af6207588db1efb72c0c`, merged 2026-11-28. Local `main` was synchronized with `origin/main` by fast-forward. The GitHub account used was `SalvadorAndrade`; the account had effective admin/push permissions, and GitHub reported the PR `MERGEABLE` immediately before the operation.
 
@@ -325,10 +325,18 @@ PR [#6](https://github.com/SalvadorAndrade/SpecForge/pull/6) was squash-merged u
 
 The historical checkpoint `chk-7dff5be3b987` remains byte-for-byte intact (SHA-256 `ac24c62f029b14a12080e17160ec543ddf1803377979a9ab264dd07b7296e799`); its feature `context_commit` `0c4818b204beb10f8dee5719aacd4a66b42ffd86` is not an ancestor of squash `main`. Historical restore/audit returned `STALE` including `COMMIT_NOT_ANCESTOR`, as required. Historical handoff `hof-081313687db6` remains byte-for-byte intact (file SHA-256 `7e7a93717c1a4cce59801dc38304fe2e5a3201d79773e1d3155507b9e5872fd3`; embedded integrity SHA-256 `5544d92f1e4d8e8852ef33d6790bf3e72a85af14bcc02b5bb3b1c2e0b10c48cf`) and does not gain authority or silently become current.
 
-The real dogfooding bundle was evaluated read-only on post-merge `main` before refreshing Context Engine continuity. `sprint status` returned `BLOCKED` with derived sprint state `stale` and 61 issues; `trace audit` returned `BLOCKED` with 41 issues; `progress` returned `BLOCKED` without metrics; G3 `final_close` returned `BLOCKED` with `close_authorized: false` and `merge_authorized: false`. This reflects ancestry loss and existing historical/traceability gaps, not a failure of the synthetic continuity fixture. The authorized closure, if continuity passes, will be recorded under the PO's manual procedure. It does not claim real dogfooding G3 READY or a valid canonical Sprint Engine close transition. The immutable record `.specforge/records/sprints/S005-r1.json`, evidence, reviews, approvals and transition history were not rewritten.
+The real dogfooding bundle was evaluated read-only on post-merge `main` before and after refreshing Context Engine continuity. `sprint status` returned `BLOCKED` with derived sprint state `stale` and 61 issues; `trace audit` returned `BLOCKED` with 41 issues; `progress` returned `BLOCKED` without metrics; G3 `final_close` returned `BLOCKED` with `close_authorized: false` and `merge_authorized: false`. This reflects ancestry loss and existing historical/traceability gaps, not a failure of the synthetic continuity fixture. Sprint 005 was closed administratively under the PO's manual procedure. This does not claim real dogfooding G3 READY or a valid canonical Sprint Engine close transition. The immutable record `.specforge/records/sprints/S005-r1.json`, evidence, reviews, approvals and transition history were not rewritten.
 
-### Acceptance and project state before continuity completion
+### Final acceptance and project state
 
-The architect's supplied static opinion accepted CA-005-01..09 at 95% before merge. CA-005-10 remains pending until post-merge continuity is verified, so current acceptance remains **95%**. The architect did not independently rerun the 214 tests, recalculate hashes, or replay all adversarial fixtures; those are implementer-executed results above. CA-005-06 is accepted as the Core capability based on synthetic weighted progress and multi-sprint aggregation. AC-005 remains **partially satisfied** until real global scope is approved and evaluated; real global MVP/release progress remains `UNKNOWN`.
+The architect's supplied static opinion accepted CA-005-01..09 at 95% before merge. Post-merge continuity passed, satisfying CA-005-10 and bringing final acceptance to **100%** for the delivered Core scope. The architect did not independently rerun the 214 tests, recalculate hashes, or replay all adversarial fixtures; those are implementer-executed results above. CA-005-06 is accepted as the Core capability based on synthetic weighted progress and multi-sprint aggregation. AC-005 remains **partially satisfied** until real global scope is approved and evaluated; real global MVP/release progress remains `UNKNOWN`.
 
-Sprint 005 closure is not yet recorded. The canonical Sprint Engine remains `stale` after squash and real G3 remains `BLOCKED`; these results are recorded without fabricating events, acceptance records, evidence, approvals, baselines, or percentages. Global `framework.yaml` implementation readiness remains `blocked`; additional spend is USD 0. Sprint 006 is `NOT_STARTED`, unplanned and unauthorized.
+Sprint 005 is **CLOSED administratively**. The canonical Sprint Engine remains `stale` after squash and real G3 remains `BLOCKED`; these results are recorded without fabricating events, acceptance records, evidence, approvals, baselines, or percentages. Global `framework.yaml` implementation readiness remains `blocked`; additional spend is USD 0. Six of eight roadmap sprints (000–005) are closed, **75% by sprint count only**. Sprint 006 is `NOT_STARTED`, unplanned and unauthorized. The next activity is to wait for a separate Product Owner authorization.
+
+| Criterion | Final closure status |
+|---|---|
+| CA-005-01..05 | Accepted by the architect for delivered Core scope |
+| CA-005-06 | Accepted as a Core capability based on synthetic weighted and multi-sprint fixtures; real AC-005 remains partial |
+| CA-005-07 | Accepted by the architect for delivered Core scope; real G3 remains `BLOCKED` |
+| CA-005-08..09 | Accepted by the architect for delivered Core scope |
+| CA-005-10 | Satisfied by post-merge restore `READY`, context-audit `READY`, handoff `VALID`, pointer digest and 11 reference hashes |

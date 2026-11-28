@@ -1,6 +1,6 @@
 # Spec Engine, Sprint Engine and Progress Tracker
 
-Status: implementation integrated by the authorized Sprint 005 PR #6 squash merge `6ffe2f2dd58c0a3009d5af6207588db1efb72c0c`; CA-005-01..09 have 95% pre-merge architectural acceptance and CA-005-10 post-merge continuity remains pending. The runtime uses local Git/filesystem records and packaged JSON Schema Draft 2020-12 contracts. No service or new dependency is involved. Real Sprint Engine state after squash is `stale` and real G3 final-close is `BLOCKED`; AC-005 remains partial until an approved real global denominator exists. The sprint scope, weights and authorization are in [the sprint plan](../planning/sprints/sprint-005.md).
+Status: implementation integrated and accepted for the delivered Sprint 005 Core scope by authorized PR #6 squash merge `6ffe2f2dd58c0a3009d5af6207588db1efb72c0c`; the architect accepted CA-005-01..09 at 95% before merge, and verified CA-005-10 post-merge continuity completes final acceptance at 100%. The runtime uses local Git/filesystem records and packaged JSON Schema Draft 2020-12 contracts. No service or new dependency is involved. Administrative closure does not claim a successful real Sprint Engine close: derived state after squash is `stale`, real G3 final-close is `BLOCKED`, and AC-005 remains partial until an approved real global denominator exists. The sprint scope, weights and authorization are in [the sprint plan](../planning/sprints/sprint-005.md).
 
 ## Canonical records and identity
 
