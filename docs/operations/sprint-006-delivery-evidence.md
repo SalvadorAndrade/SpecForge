@@ -3,8 +3,8 @@
 **State:** `ACTIVE`, implementation submitted for independent architectural review. Sprint closure and merge are not authorized.
 **Branch:** `feature/sprint-006-agent-adapters-skills`
 **Initial synchronized `main` HEAD:** `1c54ffb91b535fdc20585d9f4877242aba0d4b6e`
-**Final branch HEAD:** recorded after publication in this report and the Draft PR.
-**Draft PR:** URL and number recorded here after it is created.
+**Final branch HEAD:** recorded in the Draft PR summary after the final continuity commit.
+**Draft PR:** [#7 — Sprint 006 adapters and skills](https://github.com/SalvadorAndrade/SpecForge/pull/7).
 **Global implementation readiness:** `blocked`.
 **Additional budget:** USD 0.
 
@@ -167,7 +167,7 @@ Procedures and result fields are in [empirical continuity tests](sprint-006-empi
 
 ## Final publication and continuity record
 
-* Final local/remote branch HEAD and Draft PR URL are recorded in the published PR summary after publication.
+* Draft PR: [#7](https://github.com/SalvadorAndrade/SpecForge/pull/7), open in Draft state. The final local/remote branch HEAD is recorded in its summary after the final continuity commit.
 * The canonical checkpoint pointer is `.specforge/context/current.json`; final restore/audit evidence and handoff identity are recorded in the PR summary to avoid a self-referential checkpoint digest.
 * Final `restore`, `context-audit`, and `handoff show` are verified after publication. Handoff allowed operations remain empty; no permission grant.
 
