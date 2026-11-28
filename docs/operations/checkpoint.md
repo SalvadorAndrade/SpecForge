@@ -4,10 +4,10 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 
 ## Identity and Git
 
-- Checkpoint: `chk-8a198a34c175` (schema 1.0).
-- Created (UTC): `2026-11-28T22:57:58Z`.
+- Checkpoint: `chk-fd88ecb2bdbd` (schema 1.0).
+- Created (UTC): `2026-11-28T23:01:35Z`.
 - Project: `specforge`; repository: `https://github.com/SalvadorAndrade/SpecForge.git`.
-- Branch: `feature/sprint-006-agent-adapters-skills`; context commit: `f0f58c43f0082ffd940f754e615731870a166db0`.
+- Branch: `feature/sprint-006-agent-adapters-skills`; context commit: `2e4a308f2e3eefa4b3330836cd8ace244bdcabd8`.
 - Working tree at capture: `clean`.
 - Commit containing this checkpoint is derived from Git after the artifact is committed; it is not embedded here.
 - Persistence: `local`; local revision `1`.
@@ -16,7 +16,7 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 
 - Session: `codex-sprint006-availability-adjustment`; role: `implementer`.
 - Sprint/task: `S006` / `S006-08`.
-- Objective: Record the reported Claude Code unavailability and limited AC-002 acceptance, document a pending DC-036/CA adjustment proposal, and prepare a local independent Codex receiver fixture without claiming cross-provider acceptance.
+- Objective: Record the reported Claude Code unavailability as deferred pending work, without blocking recovery of the authorized local Codex fallback, while retaining the unapproved DC-036 and CA adjustment proposal.
 
 ## Authorized scope and references
 
@@ -42,13 +42,16 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 - `docs/specifications/traceability.md` — Recorded AC-002 functional-scope acceptance and AC-003 partial status with evidence provenance.
 - `README.md` — Aligned current acceptance and availability summary.
 - `docs/architecture/agent-adapters-and-skills.md` — Aligned the host evidence table with reported unavailability and Test C limits.
+- `.specforge/context/checkpoints/chk-8a198a34c175.json` — Preserved the initial adjustment checkpoint whose active external-availability blocker correctly yielded BLOCKED; this new checkpoint records the same limitation as pending for recovery.
+- `.specforge/context/handoffs/hof-72cf56ee832d.json` — Preserved the initial handoff; a replacement will reference the new current checkpoint.
 
 ## Blockers and pending work
 
-- S006-08-CLAUDE-UNAVAILABLE — The Product Owner reports no authorized Claude Code session is available; no new subscription or prior-employer account may be used, leaving the Claude-dependent empirical phases unexecuted. (owner: Product Owner; recovery: Resume only if authorized access becomes available or the Product Owner formally approves a criterion adjustment; keep affected phases DEFERRED_UNAVAILABLE until then.)
+- No active implementation blockers recorded.
 - Open /tmp/specforge-ac003-codex-to-codex manually in a distinct Codex session, test native discovery of specforge-restore before manually reading it, recover through the fixture-specific checkpoint/handoff, and perform only the receiver action if all checks pass. (owner: Product Owner with independent Codex receiver session; phase: Sprint 006 Test D; same-agent fallback only)
 - Formally approve, reject, or revise proposed DC-036 and CA-006-03/CA-006-08 changes; do not treat this proposal as approved. (owner: Product Owner; phase: Sprint 006 scope and acceptance change control)
 - Review the updated Draft PR #7 and distinguish implemented adapters from pending empirical acceptance. (owner: Architect / independent reviewer; phase: Sprint 006 acceptance)
+- Resume Claude-dependent Test A receiver, Test B and empirical CA-006-03 only if authorized access becomes available or the Product Owner formally approves revised criteria; until then keep them DEFERRED_UNAVAILABLE. (owner: Product Owner; phase: Sprint 006 empirical availability / formal acceptance change control)
 
 ## Constraints
 
