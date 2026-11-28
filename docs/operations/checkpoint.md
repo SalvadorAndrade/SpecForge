@@ -4,24 +4,25 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 
 ## Identity and Git
 
-- Checkpoint: `chk-fac36eeb7de0` (schema 1.0).
-- Created (UTC): `2026-11-28T02:03:53Z`.
+- Checkpoint: `chk-d4269baf3d68` (schema 1.0).
+- Created (UTC): `2026-11-28T02:05:28Z`.
 - Project: `specforge`; repository: `https://github.com/SalvadorAndrade/SpecForge.git`.
-- Branch: `feature/sprint-005-specs-sprints-progress`; context commit: `97bd35156237676c418c81495d459010ff14021e`.
+- Branch: `feature/sprint-005-specs-sprints-progress`; context commit: `927b77de9ea5a538c142c7630c31be1c25db85c9`.
 - Working tree at capture: `clean`.
 - Commit containing this checkpoint is derived from Git after the artifact is committed; it is not embedded here.
 - Persistence: `local`; local revision `1`.
 
 ## Session and goal
 
-- Session: `sprint-005-h005-remediation-delivery-final`; role: `implementer`.
+- Session: `sprint-005-h005-final-continuity`; role: `implementer`.
 - Sprint/task: `S005` / `S005-09`.
-- Objective: Persist the published H005-01 through H005-08 remediation and its independent review handoff.
+- Objective: Persist the published H005-01 through H005-08 remediation and prepare verified continuity for independent review.
 
 ## Authorized scope and references
 
-- Remediate H005-01 through H005-08 on feature/sprint-005-specs-sprints-progress and update existing Draft PR 6.
-- Do not merge, close Sprint 005, or plan or start Sprint 006.
+- Resolve H005-01 through H005-08 on feature/sprint-005-specs-sprints-progress and update existing Draft PR 6.
+- Independent architect reviews the Sprint 005 remediation on PR 6 and returns criterion-specific findings.
+- No merge or Sprint 005 closure; do not plan or start Sprint 006.
 - Decisions: DC-022, DC-023, DC-024, DC-025, DC-026, DC-027, DC-028.
 - Acceptance: AC-002, AC-003, AC-005, AC-007.
 
@@ -30,11 +31,11 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 - [passed/test] Complete unittest suite passed: 200 tests, including all 189 baseline methods and 11 additive regressions; zero failures and zero skips. (`tests/test_sprint005_engines.py`)
 - [passed/command] All 21 packaged schemas passed Draft 2020-12 meta-validation; compileall and git diff --check passed. (`src/specforge/schemas`)
 - [informational/artifact] Real dogfooding reports spec NEEDS_REVIEW, sprint VALID, trace BLOCKED, and progress BLOCKED without metrics. (`docs/operations/sprint-005-remediation-dogfooding.md`)
-- [informational/artifact] Remediation commit 7cbfddc is published on the authorized branch and PR 6 is open in Draft. (`docs/operations/sprint-005-delivery-evidence.md`)
+- [informational/artifact] Remediation commit 7cbfddc was published on the authorized branch; context-artifact commits are being prepared for publication with PR 6 remaining Draft. (`docs/operations/sprint-005-delivery-evidence.md`)
 
 ## Changes and unpersisted information
 
-- `src/specforge/sprint_engine.py` — Shared transition replay/preview/apply rules, canonical scope, Git concurrency checks and effective task selection.
+- `src/specforge/sprint_engine.py` — Shared transition replay/preview/apply rules, canonical scope, Git concurrency checks and deterministic task selection.
 - `src/specforge/spec_engine.py` — Exact task, criterion, test, evidence and review revision relationships.
 - `src/specforge/progress.py` — Evidence-derived implementation, verification, acceptance and approved global effort metrics.
 - `src/specforge/readiness.py` — Exact G3 close checks, post-integration evidence identity and current Context Engine handoff.
