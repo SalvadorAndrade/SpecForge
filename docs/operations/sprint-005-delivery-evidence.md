@@ -2,7 +2,7 @@
 
 ## H005 final-remediation R2 — 2026-11-27
 
-This addendum records implementer changes for H005-R09..R14 on the existing authorized branch. It supplements the earlier remediation evidence without rewriting prior checkpoints, transitions, evidence or reviews. The starting local HEAD was `84c4c0f372d465b1ac36065735c1c1eb1cbf1479` (R2 authorization checkpoint); the fetched PR branch HEAD was `6cd7609bf9c359bfb54552c2af0efaf1cb8eedb2`; the implementation commit is `e0453bffdfa3a89b5ececeb2de5f7a4f1b2698fe`. The implementation and third independent review remain pending; this report does not close Sprint 005 or authorize merge or Sprint 006.
+This addendum records implementer changes for H005-R09..R14 on the existing authorized branch. It supplements the earlier remediation evidence without rewriting prior checkpoints, transitions, evidence or reviews. The starting local HEAD was `84c4c0f372d465b1ac36065735c1c1eb1cbf1479` (R2 authorization checkpoint); the fetched PR branch HEAD was `6cd7609bf9c359bfb54552c2af0efaf1cb8eedb2`; the implementation is in commit `61ddbd3ac0de303f8ad513009e6e71ea2c6a5bba`. Subsequent local delivery and continuity commits were assigned new object IDs after GitHub rejected the initial push under its private-email protection. Those six unpublished commits were rewritten with the account's GitHub noreply author/committer address; their trees and messages were preserved, and no commit reached the remote during the rejected attempt. The implementation and third independent review remain pending; this report does not close Sprint 005 or authorize merge or Sprint 006.
 
 | Finding | Root cause and correction | Regression evidence |
 |---|---|---|
@@ -36,12 +36,12 @@ Real dogfooding remains blocked and emits no progress metrics; AC-005/global MVP
 
 ### R2 Context Engine artifacts
 
-- Current checkpoint: `chk-cb91e47e9de4`; SHA-256 `5d797e7127ee80885e1247ea797a8cf4dcca887d0e0fd95b7bae63014346ba68`.
-- Current handoff: `hof-fda82db71cf2`; file SHA-256 `5e9778c70ba4ca7107bafeb1ac552bd01f0c1fa77b006de520e920472576242b`; embedded integrity digest `1dbfdf4cb63e9f9351c7762022c6e72900819d92862a1f4f77096b23d0f7f4ad`.
-- Context commit recorded in both artifacts: `39ec897d5f58a3dd21e7839f3ad06dc29a62bad2`. The containing commit is derived from Git after these artifacts are committed and is not embedded in the checkpoint.
+- Historical checkpoint: `chk-cb91e47e9de4`; SHA-256 `5d797e7127ee80885e1247ea797a8cf4dcca887d0e0fd95b7bae63014346ba68`.
+- Historical handoff: `hof-fda82db71cf2`; file SHA-256 `5e9778c70ba4ca7107bafeb1ac552bd01f0c1fa77b006de520e920472576242b`; embedded integrity digest `1dbfdf4cb63e9f9351c7762022c6e72900819d92862a1f4f77096b23d0f7f4ad`.
+- These artifacts describe the pre-publication local history. After GitHub rejected the push for private-email exposure, unpublished commit metadata was rewritten without changing any trees; the old artifacts remain immutable history and are superseded by a newly generated checkpoint and handoff below.
 - `allowed_operations` is empty. The next activity is review of the published existing Draft PR #6; this handoff grants no permissions.
 - The earlier R2 checkpoint `chk-7a4c3a62216f` and handoff `hof-364273be046e` remain historical and unchanged; the checkpoint treated pending independent review as an active blocker and was replaced at the current pointer. The original pre-R2 pointer checkpoint `chk-e7cc56d976c4` separately remains stale because its linked spec-engine, dogfooding and test references changed during remediation.
-- After committing these Context Engine artifacts, local `specforge restore --json` returned `READY`, `specforge context-audit --json` returned `READY`, and `specforge handoff show hof-fda82db71cf2 --json` returned `VALID`. The pointer digest and checkpoint SHA-256 matched; the handoff file and embedded integrity digests were verified. The containing commit derived by Git is `6a6de30b6b84763c97d5f80efa6016479a2d2a2e`; the local tree is clean. Remote HEAD and PR state remain pending publication verification.
+- Their earlier READY/VALID results were observed before metadata rewriting and apply only to the earlier local commit graph. Current continuity verification is recorded in the publication addendum below. Remote HEAD and PR state remain pending publication verification.
 
 ## H005 architecture-remediation addendum — 2026-11-27
 
