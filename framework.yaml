@@ -53,12 +53,20 @@ sprint:
   previous_independent_architectural_acceptance: "95_percent_pre_merge_on_audited_scope"
   previous_merge_commit: "47de961f034197e91595b2b67491979d80b3185a"
   current: "005"
-  current_branch: "feature/sprint-005-specs-sprints-progress"
-  state: active
-  implementation: in_progress
-  acceptance: pending_independent_review
+  current_branch: "main"
+  merged_branch: "feature/sprint-005-specs-sprints-progress"
+  state: review
+  closure_mode: post_merge_validation_pending
+  implementation: delivered_for_approved_core_scope
+  acceptance: "95_percent_pre_merge; CA-005-10_pending"
+  pre_merge_architectural_acceptance: "95_percent_on_CA-005-01_through_CA-005-09"
+  merge_commit: "6ffe2f2dd58c0a3009d5af6207588db1efb72c0c"
+  derived_sprint_engine_state_after_squash: stale
+  real_dogfooding_g3_final_close: blocked
   scoped_readiness: passed_manual
   authorization_reference: "docs/operations/authorizations/sprint-005-product-owner-approval.md"
   additional_budget_usd: 0
   next: "006"
   next_state: not_started
+  next_planned: false
+  next_authorized: false
