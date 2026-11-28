@@ -4,19 +4,19 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 
 ## Identity and Git
 
-- Checkpoint: `chk-683b8068c40a` (schema 1.0).
-- Created (UTC): `2026-11-27T23:53:21Z`.
+- Checkpoint: `chk-ef0be544ec86` (schema 1.0).
+- Created (UTC): `2026-11-28T00:10:39Z`.
 - Project: `specforge`; repository: `https://github.com/SalvadorAndrade/SpecForge.git`.
-- Branch: `feature/sprint-005-specs-sprints-progress`; context commit: `223cef1fd53519452f03db02aeda63ca4422c403`.
+- Branch: `feature/sprint-005-specs-sprints-progress`; context commit: `d58cdd218b82d1274728061e72f81550da896715`.
 - Working tree at capture: `clean`.
 - Commit containing this checkpoint is derived from Git after the artifact is committed; it is not embedded here.
 - Persistence: `local`; local revision `1`.
 
 ## Session and goal
 
-- Session: `sprint-005-delivery`; role: `implementer`.
+- Session: `sprint-005-independent-review-delivery`; role: `implementer`.
 - Sprint/task: `S005` / `S005-10`.
-- Objective: Persist the implemented Sprint 005 delivery context before publication for independent architectural review.
+- Objective: Persist the published Sprint 005 implementation and evidence for independent architectural review.
 
 ## Authorized scope and references
 
@@ -27,40 +27,40 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 
 ## Evidence
 
-- [passed/test] Full local unittest suite passed: 188 tests, including the 159-test baseline; 0 failures and 0 skips. (`tests`)
-- [passed/test] The four synthetic acceptance fixtures for success, inconsistency, scope/evidence changes and squash continuity passed. (`tests/test_sprint005_engines.py`)
-- [passed/command] All 21 packaged JSON schemas passed Draft 2020-12 meta-schema validation; compileall passed. (`src/specforge/schemas`)
-- [informational/artifact] Dogfooding bundle validates; progress reports 100.00 implementation, 100.00 verified, 0.00 accepted, and UNKNOWN global progress. (`docs/operations/sprint-005-dogfooding-bundle.json`)
-- [informational/decision] The Product Owner authorized local implementation, commits, branch publication and a Draft PR; the declaration does not prove human authenticity or effective host permission. (`docs/operations/authorizations/sprint-005-product-owner-approval.md`)
-- [passed/command] After appending acceptance catalog revision 2 with the current Sprint plan hash, spec validate and trace audit return READY and sprint validate returns VALID. G3 is to be re-evaluated against this refreshed checkpoint. (`docs/operations/sprint-005-dogfooding-bundle.json`)
+- [passed/test] Full local unittest suite passed: 189 tests, including the 159-test baseline; zero failures and zero skips. (`tests/test_sprint005_engines.py`)
+- [passed/test] Synthetic fixtures A-D and the regression requiring a final-close handoff to match current.json passed within the full suite. (`tests/test_sprint005_engines.py`)
+- [passed/command] All 21 packaged schemas passed Draft 2020-12 meta-validation; compileall passed. (`src/specforge/schemas`)
+- [informational/artifact] Real CLI dogfooding returns spec READY, sprint VALID, trace READY and progress implementation 100.00%, verified 100.00%, accepted 0.00%, global UNKNOWN. (`docs/operations/sprint-005-dogfooding-bundle.json`)
+- [informational/artifact] The authorized repository branch is published with open Draft PR #6 against main; this is not merge authorization. (`docs/operations/sprint-005-delivery-evidence.md`)
+- [informational/decision] Product Owner authorization covers implementation, commits, branch publication and Draft PR; authenticity and effective platform permissions remain unverified. (`docs/operations/authorizations/sprint-005-product-owner-approval.md`)
 
 ## Changes and unpersisted information
 
-- `src/specforge` — Versioned Spec Engine, Sprint Engine, Evidence/Review, Progress and G3 implementations with CLI integration.
-- `src/specforge/schemas` — Versioned Sprint 005 contracts and compatible acceptance catalog evolution.
-- `tests/test_sprint005_engines.py` — Regression coverage for engines, adversarial cases and required synthetic fixtures.
-- `.specforge/records` — Canonical dogfooding scope, criteria, specs, tests, evidence and append-only transition records.
-- `docs` — Sprint 005 architecture, operational readiness, traceability and delivery documentation.
+- `src/specforge` — Local deterministic spec, sprint, evidence/review, progress and G3 engines plus CLI integration.
+- `src/specforge/schemas` — Versioned S005 contracts and compatible existing catalog extension.
+- `tests/test_sprint005_engines.py` — Positive, negative, adversarial and isolated Git/squash regressions.
+- `.specforge/records` — Immutable S005 scope, criteria, spec, evidence, tests and transition records.
+- `docs` — Architecture, sprint, readiness, traceability and delivery evidence.
 
 ## Blockers and pending work
 
 - No active implementation blockers recorded.
-- Validate this current checkpoint and create the matching handoff, then persist the delivery report and context artifacts. (owner: Implementer; phase: S005-10 continuity delivery)
-- Publish the authorized branch and create or update a Draft PR toward main. (owner: Implementer; phase: S005-10 delivery)
-- Independent architectural review of CA-005-01..CA-005-10; do not self-accept. (owner: Architect / independent reviewer; phase: Sprint 005 acceptance)
-- Cross-conversation ChatGPT recovery and empirical Codex/Claude parity remain unverified per global traceability. (owner: Future independent validation; phase: Existing AC-002 / AC-003 assignments)
+- Independent architecture review of CA-005-01..CA-005-10; no task may be self-accepted. (owner: Architect / independent reviewer; phase: Sprint 005 acceptance)
+- Cross-conversation ChatGPT recovery remains unverified. (owner: Independent validation; phase: Existing AC-002 assignment)
+- Empirical Codex/Claude parity remains pending its existing assignment; Sprint 006 is not authorized here. (owner: Independent validation; phase: Existing AC-003 assignment)
+- Complete clean-environment package installation remains unverified because pip is absent from the existing environment. (owner: Future validation; phase: Sprint 007)
 
 ## Constraints
 
 - Do not merge or close Sprint 005.
 - Do not plan or start Sprint 006.
 - Keep framework.yaml global implementation readiness blocked.
-- Additional budget USD 0; no new dependencies, services, infrastructure, workflows, MCP or external APIs.
+- Additional budget USD 0; no new dependencies, services, workflows, infrastructure, MCP or external APIs.
 - A checkpoint or handoff grants no permission.
 
 ## Next action
 
-Persist the updated checkpoint and matching handoff, run restore/context-audit/handoff show, re-evaluate G3 and record the final delivery report.
+Wait for independent architectural review of open Draft PR #6; record criterion-specific findings or acceptance, without merging or closing the sprint.
 
 ## Integrity and recovery
 
