@@ -142,3 +142,18 @@ All fixtures use temporary independent Git repositories and synthetic records; n
 - Current handoff: `hof-4e8b31fc24d1`; canonical-content SHA-256 `5bdc91c1cfe23c13ea2b8d0c747ab7815a6f381f3ea65d75318187afd78a978c`; source checkpoint matches `chk-ef0be544ec86` and its digest. `allowed_operations` is empty and `permission_grant` is false.
 - Post-persistence local verification: `restore READY`, `context-audit READY`, `handoff show VALID`; checkpoint pointer digest valid and all 34/34 linked reference hashes match. The working tree was clean at this check. The Context Engine records local verification; remote recovery is not claimed until the final branch tip is queried from GitHub.
 - The next activity is independent architectural review of this Draft PR. No merge, Sprint 005 closure or Sprint 006 planning is authorized.
+
+
+## Final remediation and continuity snapshot — 2026-11-28
+
+This section supersedes the prior delivery snapshot for the H005 remediation and current continuity artifacts. The earlier snapshot is retained as history.
+
+- H005 implementation commit: `7cbfddcbb8e93843d51b0d4db13b850b2473d0cd`.
+- Current Context Engine source commit: `ee6215b637c6beca0f972c8d824720a4b4bfde62`; commit containing the final checkpoint and handoff: `6a8cb2d4f2666615571b7bbc3d53a597385cecec`.
+- Current checkpoint: `chk-23b38f2d4c30`, exact-byte SHA-256 `2e20a2091fce149ada04ec7b702e35cfca3734643a4347981333722c301363e2`. The current pointer contains the same digest. It links 13 document references.
+- Current handoff: `hof-5185470e5088`, canonical-content SHA-256 `20a8428f0d5d73ae46be7a6e6817a0e5bc7b5b5ca0270aa40bb6a210ccba5ca6`; it names the current checkpoint and digest. `allowed_operations` is empty and the Context Engine reports `permission_grant: false`.
+- Post-persistence local verification at `6a8cb2d`: `restore READY`, `context-audit READY`, and `handoff show VALID`; pointer SHA-256 matched the checkpoint bytes; all 13 linked reference digests matched; Git working tree was clean. These statuses establish recoverability of the review context, not Sprint readiness, acceptance, or permission.
+- The old user-known checkpoint `chk-ef0be544ec86` and handoff `hof-4e8b31fc24d1` remain unchanged as historical artifacts. Their linked content no longer matches the remediation revision, so they are not the current recovery source. New artifacts were generated through Context Engine; no history was rewritten.
+- The checkpoint has no active operational blockers to transferring the completed remediation for review. It records the real dogfooding `BLOCKED` result and unknown global AC-005 denominator as pending facts. The canonical Sprint 005 evaluation remains blocked; this does not claim otherwise.
+- The full suite executed on the remediation code was **200 passed, 0 failed, 0 skipped**, preserving all 189 baseline test methods and adding 11. Compile, schema, CLI, links, secret/path scan, and `git diff --check` results are recorded above.
+- Sprint 005 remains `ACTIVE`; all CA-005-01..CA-005-10 await independent architectural review. AC-005 remains unsatisfied, real global MVP/release progress remains `UNKNOWN`, global implementation readiness remains `blocked`, and Sprint 006 remains `NOT_STARTED`. No merge or sprint closure was performed.
