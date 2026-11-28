@@ -58,7 +58,7 @@ Observed CLI results:
 - `specforge trace audit`: `READY`, zero issues; structural coverage does not declare criteria satisfied.
 - `specforge progress`: implementation `100.00%`, verified `100.00%`, accepted `0.00%`; acceptance coverage `0/10`; global MVP/release `UNKNOWN`.
 - Effective sprint state: `active`. The sprint has no real review records. The Product Owner authorization is a valid declaration for scope, while human authenticity and effective platform permission remain unverified.
-- Real Sprint 005 G3 is not a closure pass. Pre-close is blocked until the required independent reviews exist. Final-close also requires applicable post-integration evidence. Neither result grants authorization.
+- Real Sprint 005 G3 pre-close returns `BLOCKED` only on 0.00% independently accepted effort; approved scope, traceability and Context Engine continuity pass. A final-close evaluation supplied the current handoff ID to a temporary copy of the canonical bundle: current context and handoff checks pass, while independent acceptance and post-integration evidence remain blocking. Neither stage grants authorization.
 
 ## Synthetic fixtures
 
@@ -98,5 +98,7 @@ All fixtures use temporary independent Git repositories and synthetic records; n
 ## Draft PR and continuity
 
 - Draft PR URL: [PR #6](https://github.com/SalvadorAndrade/SpecForge/pull/6), open and in Draft state.
-- Current delivery checkpoint and handoff IDs, their exact-byte SHA-256 values and final local/remote restore results: will be recorded here after Context Engine persistence and verification.
-- The final handoff lists no allowed operations and grants no permissions. The next activity after publication is independent architectural review of this Draft PR.
+- Current checkpoint: `chk-ef0be544ec86`; exact-byte SHA-256 `eb1b789f871476e7906fba4de4b642df1523514c99299ade6bf328e8a8e120e0`; context commit `d58cdd218b82d1274728061e72f81550da896715`; containing commit `3f0b5a676ba97a4f4244331267adbfd6659f0a8b`.
+- Current handoff: `hof-4e8b31fc24d1`; canonical-content SHA-256 `5bdc91c1cfe23c13ea2b8d0c747ab7815a6f381f3ea65d75318187afd78a978c`; source checkpoint matches `chk-ef0be544ec86` and its digest. `allowed_operations` is empty and `permission_grant` is false.
+- Post-persistence local verification: `restore READY`, `context-audit READY`, `handoff show VALID`; checkpoint pointer digest valid and all 34/34 linked reference hashes match. The working tree was clean at this check. The Context Engine records local verification; remote recovery is not claimed until the final branch tip is queried from GitHub.
+- The next activity is independent architectural review of this Draft PR. No merge, Sprint 005 closure or Sprint 006 planning is authorized.
