@@ -41,8 +41,7 @@ Real dogfooding remains blocked and emits no progress metrics; AC-005/global MVP
 - Context commit recorded in both artifacts: `39ec897d5f58a3dd21e7839f3ad06dc29a62bad2`. The containing commit is derived from Git after these artifacts are committed and is not embedded in the checkpoint.
 - `allowed_operations` is empty. The next activity is review of the published existing Draft PR #6; this handoff grants no permissions.
 - The earlier R2 checkpoint `chk-7a4c3a62216f` and handoff `hof-364273be046e` remain historical and unchanged; the checkpoint treated pending independent review as an active blocker and was replaced at the current pointer. The original pre-R2 pointer checkpoint `chk-e7cc56d976c4` separately remains stale because its linked spec-engine, dogfooding and test references changed during remediation.
-- The previous pointer checkpoint `chk-e7cc56d976c4` verified its own pointer digest but was `STALE` because its linked spec-engine, dogfooding and test references changed during this remediation. It has not been edited; the new checkpoint is the current pointer.
-- Restore, context-audit, handoff validation, clean-tree state, and remote HEAD are recorded only after the Context Engine artifacts are committed and published.
+- After committing these Context Engine artifacts, local `specforge restore --json` returned `READY`, `specforge context-audit --json` returned `READY`, and `specforge handoff show hof-fda82db71cf2 --json` returned `VALID`. The pointer digest and checkpoint SHA-256 matched; the handoff file and embedded integrity digests were verified. The containing commit derived by Git is `6a6de30b6b84763c97d5f80efa6016479a2d2a2e`; the local tree is clean. Remote HEAD and PR state remain pending publication verification.
 
 ## H005 architecture-remediation addendum — 2026-11-27
 
