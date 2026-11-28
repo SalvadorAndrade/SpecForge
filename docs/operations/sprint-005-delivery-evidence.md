@@ -97,6 +97,6 @@ All fixtures use temporary independent Git repositories and synthetic records; n
 
 ## Draft PR and continuity
 
-- Draft PR URL: will be recorded here after branch publication.
+- Draft PR URL: [PR #6](https://github.com/SalvadorAndrade/SpecForge/pull/6), open and in Draft state.
 - Current delivery checkpoint and handoff IDs, their exact-byte SHA-256 values and final local/remote restore results: will be recorded here after Context Engine persistence and verification.
 - The final handoff lists no allowed operations and grants no permissions. The next activity after publication is independent architectural review of this Draft PR.
