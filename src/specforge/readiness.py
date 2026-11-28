@@ -591,15 +591,29 @@ def _g3_close_gate(root: Path, bundle: Any, stage: str, as_of: str) -> dict[str,
     checks.append(_check("G3-TRACEABILITY", "G3", "PASS" if trace_ok else ("NEEDS_REVIEW" if trace.get("status") == "NEEDS_REVIEW" else "FAIL"), f"traceability audit reports {trace.get('status')}", evidence=["REQ→SPEC→AC→TASK→TEST→EVD→REVIEW"]))
     accepted = progress.get("progress", {}).get("accepted", {}) if isinstance(progress, dict) else {}
     accepted_pct = accepted.get("percent")
-    acceptance_ok = accepted_pct == "100.00"
-    checks.append(_check("G3-INDEPENDENT-ACCEPTANCE", "G3", "PASS" if acceptance_ok else "FAIL", f"current accepted effort is {accepted_pct if accepted_pct is not None else 'unknown'}%; all required scope must be independently accepted", evidence=["verified reviews", "task states"]))
+    task_rows = progress.get("tasks", []) if isinstance(progress, dict) else []
+    required_tasks = [row for row in task_rows if row.get("required_for_closure", True)]
+    unaccepted = [row.get("task_id") for row in required_tasks if row.get("accepted") is not True]
+    acceptance_ok = progress.get("status") == "CALCULATED" and not unaccepted
+    checks.append(_check("G3-INDEPENDENT-ACCEPTANCE", "G3", "PASS" if acceptance_ok else "FAIL", f"{len(unaccepted)} closure-required task(s) lack exact current criterion/evidence/review acceptance; displayed effort is {accepted_pct if accepted_pct is not None else 'unknown'}%", evidence=unaccepted or ["exact task, criterion, evidence and review revisions"]))
+    history = trace.get("transition_history", {}) if isinstance(trace, dict) else {}
+    sprint_state = history.get("states", {}).get(f"sprint:{plan['sprint']['id']}")
+    allowed_states = {"active", "review", "accepted"} if stage == "pre_close" else {"accepted"}
+    state_ok = trace.get("status") == "READY" and sprint_state in allowed_states
+    checks.append(_check("G3-SPRINT-STATE", "G3", "PASS" if state_ok else "FAIL", f"effective sprint state is {sprint_state or 'unknown'}; {stage} requires one of {sorted(allowed_states)}", evidence=["canonical transition history"]))
+    scope_ok = trace.get("scope_resolution", {}).get("status") == "VALID" and plan_report.get("status") == "VALID"
+    checks.append(_check("G3-EFFECTIVE-SCOPE", "G3", "PASS" if scope_ok else "FAIL", "one approved, ordered effective scope revision is in force" if scope_ok else "effective scope chain is not verified", evidence=[plan.get("scope_revision", "scope revision")]))
+    resources = trace.get("resource_results", []) if isinstance(trace, dict) else []
+    resources_ok = all(item.get("status") == "VALID" for item in resources if isinstance(item, dict))
+    checks.append(_check("G3-RESOURCE-LIMITS", "G3", "PASS" if resources_ok else "NEEDS_REVIEW", "applicable resource records satisfy their linked plans and limits" if resources_ok else "one or more applicable resource limits or consumptions require review", evidence=[item.get("id", "resource") for item in resources if isinstance(item, dict)] or ["no resource execution records declared"]))
     canceled_required = [
         task["task_id"] for task in progress.get("tasks", [])
         if task.get("required_for_closure") and task.get("canceled_in_current_scope")
     ]
     checks.append(_check("G3-CLOSURE-SCOPE", "G3", "PASS" if not canceled_required else "FAIL", "no closure-required task is excluded by an approved scope revision" if not canceled_required else "closure-required tasks were cancelled and remain in the denominator", evidence=canceled_required or [plan["scope_revision"]]))
     try:
-        context = restore_context(root)
+        from specforge.context.audit import audit_context
+        context = audit_context(root)
         context_status = context.get("status")
     except (ContextError, GitInspectionError, OSError, ValueError, TypeError):
         context_status = "BLOCKED"
@@ -612,26 +626,29 @@ def _g3_close_gate(root: Path, bundle: Any, stage: str, as_of: str) -> dict[str,
             reference = integration["evidence_reference"]
             evidence_path = reference.get("path")
             observed = validate_references(root, [{**reference, "purpose": "post-integration evidence"}])
-            verified = bool(integration.get("commit")) and observed.get("status") == "READY" and reference.get("source_commit") == integration.get("commit")
-        checks.append(_check("G3-POST-INTEGRATION", "G3", "PASS" if verified else "FAIL", "post-integration evidence digest and commit are verified" if verified else "post-integration evidence digest, source commit and integration policy must be verified", evidence=[evidence_path] if evidence_path else ["integration evidence"], owner="implementer/reviewer"))
+            try:
+                target = safe_repo_path(root, evidence_path, must_exist=True)
+                import json
+                content = json.loads(target.read_text(encoding="utf-8"))
+                verified = bool(integration.get("commit")) and observed.get("status") == "READY" and content.get("project") == bundle.get("project") and content.get("sprint_id") == plan.get("sprint", {}).get("id") and content.get("policy") == plan.get("integration_policy") and content.get("integrated_commit") == integration.get("commit") and GitInspector(root).is_ancestor(integration.get("commit"), GitInspector(root).inspect().commit) is True
+            except (ContextError, OSError, ValueError, AttributeError, TypeError):
+                verified = False
+        checks.append(_check("G3-POST-INTEGRATION", "G3", "PASS" if verified else "FAIL", "post-integration evidence matches project, sprint, policy, integrated commit and current ancestry" if verified else "post-integration evidence must identify this project, sprint, policy and integrated commit with verified hashes", evidence=[evidence_path] if evidence_path else ["integration evidence"], owner="implementer/reviewer"))
     if stage == "final_close":
         handoff_id = bundle.get("context", {}).get("handoff_id") if isinstance(bundle.get("context"), dict) else None
         handoff_status = "BLOCKED"
         if isinstance(handoff_id, str):
             try:
                 from specforge.context.store import ContextStore
-                store = ContextStore(root)
-                handoff = store.read_handoff(handoff_id)
-                pointer_pair = store.read_pointer()
-                current_checkpoint_id = pointer_pair[0]["checkpoint_id"] if pointer_pair else None
-                if handoff["source_checkpoint"]["checkpoint_id"] == current_checkpoint_id:
-                    handoff_status = "VALID"
-                else:
-                    handoff_status = "STALE"
+                audit = audit_context(root)
+                active = [item for item in audit.get("handoffs", {}).get("active", []) if item.get("id") == handoff_id and item.get("status") == "VALID"]
+                handoff = ContextStore(root).read_handoff(handoff_id)
+                no_implicit_grant = "permission_grant" not in handoff or handoff.get("permission_grant") is False
+                handoff_status = "VALID" if audit.get("status") == "READY" and active and no_implicit_grant else "STALE"
             except (ContextError, OSError, ValueError):
                 pass
         handoff_reason = (
-            "handoff is valid and references the checkpoint selected by the current pointer"
+            "full Context Engine audit verifies handoff integrity, active checkpoint relation, branch/commit context and no permission grant"
             if handoff_status == "VALID"
             else "handoff is missing, invalid or does not reference the checkpoint selected by the current pointer"
         )

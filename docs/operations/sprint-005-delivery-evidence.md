@@ -1,5 +1,43 @@
 # Sprint 005 — Delivery Evidence
 
+## H005 architecture-remediation addendum — 2026-11-27
+
+This addendum supersedes only the effective evaluation and validation snapshot below. The earlier report is retained as historical evidence; its `100.00%` implementation/verified and `0.00%` accepted values were produced before the shared semantic replay rules. No historical transition, evidence, review or checkpoint was rewritten. Sprint 005 remains `ACTIVE`; independent architectural acceptance is pending.
+
+| Finding | Corrected behavior and regression evidence | State |
+|---|---|---|
+| H005-01 — Transition rules | Shared semantic validation across replay, preview and explicit apply; canonical immutable plan/scope, event time, actor, role, assignment, approval, evidence, dependencies, G3 close and concurrency recheck. `test_preview_rejection_cannot_become_favorable_state_during_replay`, `test_transition_defaults_to_preview_and_writes_only_when_explicit`, `test_transition_apply_rejects_git_context_change_while_lock_is_held`, and invalid/self-acceptance fixtures. | Remediation implemented; independent review pending |
+| H005-02 — Review identity/scope | Exact task, criterion, evidence and review revisions; reviewer assignment and implementer/evidence-actor identity checks; rejected or superseded reviews cannot contribute. `test_reviewer_cannot_self_certify_by_rewriting_the_implementer_field` and exact acceptance regressions. | Remediation implemented; independent review pending |
+| H005-03 — Evidence traceability | Exact task, requirement, specification, criterion and test relationships are checked; invalid evidence cannot contribute to verified/accepted progress; unrelated commits remain non-invalidating. `test_evidence_linked_to_wrong_test_criterion_cannot_verify_or_accept` and Fixture C. | Remediation implemented; independent review pending |
+| H005-04 — Progress | Implementation requires a valid submitted/reviewed record; verification and acceptance use current exact-scope evidence and reviews; blocked/started work contributes no completed weight. `test_started_and_blocked_tasks_do_not_count_as_implemented`, `test_progress_acceptance_requires_current_evidence_and_independent_review`. | Remediation implemented; independent review pending |
+| H005-05 — G3 close | Exact closure-required task/criterion checks include zero-weight obligations; final-close verifies full current Context Engine handoff and post-integration report identity/hash/ancestry. `test_g3_checks_required_zero_weight_task_even_if_displayed_progress_is_100`, current-handoff rejection and post-integration report committed after the integrated commit. G3 grants no authority. | Remediation implemented; independent review pending |
+| H005-06 — Task selection | Rejects bare readiness strings; re-evaluates current readiness and scope, active sprint, effective dependencies, cancellations, context blockers and resource status. `test_next_task_is_deterministic_and_does_not_authorize_execution` and `test_next_task_rechecks_active_sprint_dependencies_cancellations_and_resource_limits`. | Remediation implemented; independent review pending |
+| H005-07 — Scope/global progress | One complete ordered scope-chain resolution feeds trace, progress, transition and G3; global progress uses approved cross-sprint effort units and rejects duplicate or missing scope. `test_global_progress_uses_two_independent_accepted_sprint_records`, scope-chain and duplicate-contribution regressions. | Remediation implemented; independent review pending |
+| H005-08 — Resource records | Reuses canonical AI/CI plans and approvals; record cannot raise plan limits, change task/project, exceed budget, omit a required plan or claim execution permission. `test_resource_record_cannot_raise_canonical_ai_plan_limits` and `test_resource_record_rejects_foreign_task_missing_plan_insufficient_budget_and_reached_limit`. | Remediation implemented; independent review pending |
+
+### Current dogfooding and acceptance boundary
+
+The [remediation dogfooding report](sprint-005-remediation-dogfooding.md) records the corrected real-repository result: spec records `NEEDS_REVIEW`, sprint plan `VALID`, trace audit `BLOCKED` (30 issues including nine dependency failures and stale/missing criterion evidence), and progress `BLOCKED` with no metrics. The old report's percentages are not current and are not used to claim progress. Canonical historical records remain intact. A synthetic two-sprint fixture computes a weighted result, but the real approved MVP/release denominator is absent, so real global progress remains `UNKNOWN` and AC-005 remains pending independent acceptance.
+
+All ten original criterion weights remain unchanged. The full validation result for this addendum is recorded after the final suite and repository checks below. No task or criterion is independently accepted by this implementer. DC-001..DC-028, CACCP-001..CACCP-012, global readiness `blocked`, Sprint 005 `ACTIVE`, and Sprint 006 `NOT_STARTED` are unchanged.
+
+**Executed validation on the remediated worktree:** `.venv/bin/python -m unittest discover -s tests -q` — **200 passed, 0 failed, 0 skipped**. This retains the reported 189-test baseline and adds 11 remediation regressions. `compileall` passed; all 21 packaged JSON Schemas passed Draft 2020-12 meta-validation; CLI plan validation returned `VALID` for 10 tasks and total weight 100; `git diff --check` passed; all 40 changed-Markdown relative links resolved; the changed-file scan found no credential patterns or personal filesystem paths. Real dogfooding CLI results are in the linked report above and remain `BLOCKED`/`NEEDS_REVIEW` as specified there.
+
+| Criterion | Current remediation evidence | Independent acceptance |
+|---|---|---|
+| CA-005-01 | Canonical versioned schemas and immutable record store; full schema suite retained | Pending |
+| CA-005-02 | Exact requirement/specification/criterion scope checks; malformed and incomplete spec regressions | Pending |
+| CA-005-03 | Full relationship audit, O(V+E) dependencies and effective scope resolver; independent two-sprint fixture | Pending |
+| CA-005-04 | Shared replay/preview/apply preconditions; stale Git-context write rejection and exact actor/approval checks | Pending |
+| CA-005-05 | Evidence/test/task/review revisions and exact acceptance matrix; squash and selective-invalidation fixtures | Pending |
+| CA-005-06 | Decimal task metrics and approved two-sprint effort fixture; real bundle currently BLOCKED, so no real percentage is claimed | Pending; AC-005 remains unsatisfied pending a real approved MVP/release baseline and review |
+| CA-005-07 | G3 exact required-task checks, current handoff and post-integration identity regression; reports never grant authority | Pending |
+| CA-005-08 | Linked canonical AI/CI plans, task/project/budget/limit validation; unknowns and effective permissions remain explicit | Pending |
+| CA-005-09 | Full suite below; the original 189 tests are preserved and remediation regressions are additive | Pending |
+| CA-005-10 | CLI and documentation updated; real dogfooding output is recorded as BLOCKED without historical edits or fabricated acceptance | Pending |
+
+The prior tables beginning with “Sprint task evidence” are the pre-remediation delivery snapshot and remain only as historical evidence. Their 189-test count and old dogfooding percentages do not describe the final remediation run.
+
 **State:** implementation and local execution evidence prepared for independent architectural review. Sprint 005 remains `ACTIVE`; no task has independent acceptance recorded. This report is part of the authorized feature branch. It does not authorize merge or sprint closure.
 
 ## Delivery identity and authorization
@@ -12,7 +50,9 @@
 - Additional budget: **USD 0**. No new dependency, service, infrastructure, workflow, MCP, external API, merge, Sprint 005 closure or Sprint 006 work was authorized or performed.
 - Decisions DC-001..DC-021 are preserved; DC-022..DC-028 are recorded in the canonical ADR. CF-001..CF-019 remain unchanged.
 
-## Sprint task evidence
+## Previous delivery snapshot — superseded by this addendum
+
+### Sprint task evidence
 
 The approved task weights total exactly 100%. Implementation and verification are derived from the canonical scope, state transitions and current evidence; independent acceptance is a separate measure.
 
@@ -30,7 +70,7 @@ The approved task weights total exactly 100%. Implementation and verification ar
 | S005-10 — CLI, documentation and dogfooding | 5% | CLI commands, architecture/operational docs and real repository record bundle | Implemented; final review package recorded below |
 | **Total** | **100%** | | |
 
-## Acceptance criteria evidence
+### Acceptance criteria evidence
 
 Evidence is implementer-executed or structurally verified as identified here. Every criterion remains **pending independent architectural acceptance**.
 
@@ -47,7 +87,7 @@ Evidence is implementer-executed or structurally verified as identified here. Ev
 | CA-005-09 | Full `.venv/bin/python -m unittest discover -s tests -q`: **189 passed**, including the 159-test baseline; 0 failed and 0 skipped | Pending |
 | CA-005-10 | CLI, docs, canonical dogfooding records, local checkpoint/restore/audit/handoff and extracted wheel checks; independent cross-conversation ChatGPT recovery is not claimed | Pending |
 
-## Real-repository dogfooding
+### Real-repository dogfooding (previous snapshot)
 
 The read-only bundle is [sprint-005-dogfooding-bundle.json](sprint-005-dogfooding-bundle.json). Canonical source records are versioned under `.specforge/records/`; revision 1 records remain intact. Acceptance Catalog revision 2 refreshes the digest-bound evidence for the Sprint plan after its documented status update. Evidence revisions 2 refresh the affected G3, test-suite and architecture artifact hashes; earlier evidence revisions are retained and marked superseded by the auditor.
 
@@ -60,7 +100,7 @@ Observed CLI results:
 - Effective sprint state: `active`. The sprint has no real review records. The Product Owner authorization is a valid declaration for scope, while human authenticity and effective platform permission remain unverified.
 - Real Sprint 005 G3 pre-close returns `BLOCKED` only on 0.00% independently accepted effort; approved scope, traceability and Context Engine continuity pass. A final-close evaluation supplied the current handoff ID to a temporary copy of the canonical bundle: current context and handoff checks pass, while independent acceptance and post-integration evidence remain blocking. Neither stage grants authorization.
 
-## Synthetic fixtures
+### Synthetic fixtures (previous snapshot)
 
 All fixtures use temporary independent Git repositories and synthetic records; none are real acceptance evidence.
 
@@ -72,7 +112,7 @@ All fixtures use temporary independent Git repositories and synthetic records; n
 | D — Feature squash continuity | `test_synthetic_squash_fixture_preserves_history_and_requires_new_context` | Feature-only context becomes stale after squash; history remains byte-identical; revalidation from main restores synthetic accepted progress |
 | G3 current-handoff regression | `test_g3_final_close_rejects_valid_handoff_from_noncurrent_checkpoint` | Integrity-valid historical handoff is rejected when it does not name the current pointer's checkpoint |
 
-## Validation, dependencies and packaging
+### Validation, dependencies and packaging (previous snapshot)
 
 - Python: 3.12.13. Existing environment: `jsonschema==4.26.0`, setuptools 84.2.1. No dependency was installed; additional spend is USD 0.
 - `unittest`: 189 passed, 0 failed, 0 skipped; the pre-existing 159 tests remain included.
@@ -84,7 +124,7 @@ All fixtures use temporary independent Git repositories and synthetic records; n
 - Complete new-environment installation remains **unverified**: the existing virtual environment does not contain `pip`. No tool was installed to force this check; clean-install validation remains assigned to Sprint 007.
 - No live GitHub Actions, service, provider API, external AI call, starter download or remote billing/quota lookup was run.
 
-## Global traceability and limitations
+### Global traceability and limitations (previous snapshot)
 
 - AC-001 remains partially validated; real initialization remains assigned to Sprint 007.
 - AC-002 cross-conversation ChatGPT recovery remains pending.
@@ -95,7 +135,7 @@ All fixtures use temporary independent Git repositories and synthetic records; n
 - Hashes prove content correspondence, not human identity, evidence authenticity or effective GitHub/filesystem permissions. `READY` is not authorization. No agent can self-accept this work.
 - Global `framework.yaml` readiness stays `blocked`. Sprint 005 remains active and awaits independent review. Sprint 006 remains `NOT_STARTED` and unauthorized.
 
-## Draft PR and continuity
+### Draft PR and continuity (previous snapshot)
 
 - Draft PR URL: [PR #6](https://github.com/SalvadorAndrade/SpecForge/pull/6), open and in Draft state.
 - Current checkpoint: `chk-ef0be544ec86`; exact-byte SHA-256 `eb1b789f871476e7906fba4de4b642df1523514c99299ade6bf328e8a8e120e0`; context commit `d58cdd218b82d1274728061e72f81550da896715`; containing commit `3f0b5a676ba97a4f4244331267adbfd6659f0a8b`.

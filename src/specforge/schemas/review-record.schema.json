@@ -12,6 +12,7 @@
     "project": {"type": "object", "additionalProperties": false, "required": ["id", "repository_identity"], "properties": {"id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{0,63}$"}, "repository_identity": {"type": "string", "minLength": 8, "pattern": "^(https?://|ssh://|git-local:)[^\\s]+$"}}},
     "reviewer": {"$ref": "#/$defs/party"},
     "implementer": {"$ref": "#/$defs/party"},
+    "task_ref": {"$ref": "#/$defs/reference"},
     "decision": {"enum": ["accepted", "rejected"]},
     "criteria": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/criterion"}, "uniqueItems": true},
     "evidence_refs": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/reference"}, "uniqueItems": true},

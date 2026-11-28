@@ -2,6 +2,8 @@
 
 Status: declarative policy after H001-03/H001-04, now implemented for versioned Sprint 005 project records. The local engine validates and appends immutable transition events, derives effective state from history, and rejects invalid chains; declared actor roles and approval evidence remain untrusted declarations, not authentication or platform permission. Git artifacts record each transition as an append-only event with entity ID, old/new state, actor identity, timestamp, reason, decision/evidence references, affected artifact versions and commit. Chat text alone is not canonical evidence.
 
+Sprint 005 remediation uses the same semantic transition preconditions during historical replay, preview and explicit application. The resolver binds events to the immutable sprint plan and complete approved scope chain, checks entity/task assignment, dependencies, exact evidence/review tuples, event time and current authorization for new operations. Application rechecks the current plan, Git snapshot, canonical event list and evaluation bundle under the local store lock. A replayed historical event is evaluated against authorization valid at its recorded time; this does not grant permission for a new operation.
+
 ## Entity state contracts
 
 Every transition not listed below is rejected without mutating canonical state. Rejection preserves the prior event and records the reason; it never deletes history. A blocked/rejected/stale entity always has a documented return path.

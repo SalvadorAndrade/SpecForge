@@ -10,6 +10,7 @@
     "event_id": {"type": "string", "pattern": "^EVT-[A-Za-z0-9][A-Za-z0-9._-]*$"},
     "entity_type": {"enum": ["sprint", "task", "evidence", "review", "scope_revision"]},
     "entity_id": {"type": "string", "minLength": 1, "pattern": "\\S"},
+    "sprint_id": {"type": "string", "pattern": "^S[0-9]{3}$"},
     "sequence": {"type": "integer", "minimum": 1},
     "from_state": {"type": "string", "minLength": 1, "pattern": "\\S"},
     "to_state": {"type": "string", "minLength": 1, "pattern": "\\S"},
@@ -19,6 +20,7 @@
     "reason": {"type": "string", "minLength": 1, "pattern": "\\S"},
     "plan_revision": {"type": "integer", "minimum": 1},
     "scope_revision": {"type": "string", "pattern": "^SCOPE-r[1-9][0-9]*$"},
+    "project": {"type": "object", "additionalProperties": false, "required": ["id", "repository_identity"], "properties": {"id": {"type": "string", "minLength": 1, "pattern": "\\S"}, "repository_identity": {"type": "string", "minLength": 8, "pattern": "^(https?://|ssh://|git-local:)[^\\s]+$"}}},
     "source_commit": {"type": "string", "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64})$"},
     "evidence_refs": {"type": "array", "items": {"$ref": "#/$defs/reference"}, "uniqueItems": true},
     "approval_reference": {"oneOf": [{"type": "string", "minLength": 1, "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.?/)(?!.*\\\\)[^\\u0000]+$"}, {"type": "null"}]}

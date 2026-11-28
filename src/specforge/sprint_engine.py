@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 from collections import defaultdict
+from datetime import datetime, timezone
 from decimal import Decimal, InvalidOperation
+import hashlib
 from pathlib import Path
 from typing import Any
 
@@ -40,6 +42,52 @@ def _issue(code: str, message: str, severity: str = "blocking", **context: Any) 
     return {"code": code, "message": message, "severity": severity, **context}
 
 
+def _git_context_signature(snapshot: Any) -> tuple[Any, ...]:
+    """Capture repository, branch, commit, refs and user changes for apply rechecks."""
+    lock_path = ".specforge/records/transitions/.lock"
+    changes = tuple(sorted(
+        (item.path, item.original_path, item.staged, item.unstaged, item.untracked, item.conflicted)
+        for item in snapshot.changes
+        if item.path != lock_path and item.original_path != lock_path
+    ))
+    return (
+        str(snapshot.root), snapshot.repository_identity, snapshot.branch, snapshot.commit,
+        snapshot.detached, tuple(sorted(snapshot.remote_tracking_refs.items())), changes,
+    )
+
+
+def _historical_artifact_bytes_match(root: Path | None, evidence: dict[str, Any], at_commit: str) -> bool:
+    """Check the immutable evidence bytes at their recorded Git revisions."""
+    if root is None or not isinstance(evidence, dict):
+        return False
+    inspector = GitInspector(root)
+    source_commit = evidence.get("source_commit")
+    if not isinstance(source_commit, str) or not inspector.commit_exists(source_commit) or inspector.is_ancestor(source_commit, at_commit) is not True:
+        return False
+    artifacts = evidence.get("artifacts")
+    if not isinstance(artifacts, list) or not artifacts:
+        return False
+    for artifact in artifacts:
+        if not isinstance(artifact, dict):
+            return False
+        artifact_commit = artifact.get("source_commit") or source_commit
+        if not inspector.commit_exists(artifact_commit) or inspector.is_ancestor(artifact_commit, source_commit) is not True:
+            return False
+        # The current observation may expose its live digest as ``sha256``;
+        # historical replay must compare the immutable digest declared for
+        # the source revision when that value is available.
+        digest = artifact.get("source_sha256") or artifact.get("sha256")
+        if not isinstance(digest, str):
+            return False
+        try:
+            content = inspector.read_blob_at_commit(artifact_commit, artifact["path"])
+        except (GitInspectionError, KeyError, OSError):
+            return False
+        if hashlib.sha256(content).hexdigest() != digest:
+            return False
+    return True
+
+
 def _decimal(value: Any) -> Decimal | None:
     if isinstance(value, bool) or not isinstance(value, (int, float, str)):
         return None
@@ -65,6 +113,9 @@ def _approval_request(plan: dict[str, Any], event: dict[str, Any]) -> dict[str, 
             "action": "sprint.scope.reopen", "role": "product_owner",
             "scope": (f"sprint:{sprint_id}",), "destination": f"sprint:{sprint_id}",
         }
+    if event.get("entity_type") == "sprint" and event.get("to_state") == "closed":
+        sprint_id = plan["sprint"]["id"]
+        return {"action": "sprint.close", "role": "product_owner", "scope": (f"sprint:{sprint_id}",), "destination": f"sprint:{sprint_id}"}
     if event.get("to_state") in {"approved", "closed", "cancelled", "ready"}:
         return {
             "action": "sprint.approve", "role": "product_owner",
@@ -152,18 +203,312 @@ def validate_sprint_plan(root: Path, plan: Any, *, approval_check: bool = True, 
     }
 
 
-def derive_states(plan: dict[str, Any], events: list[dict[str, Any]], *, root: Path | None = None, as_of: str | None = None) -> dict[str, Any]:
-    """Derive effective states from an append-only, sequence-checked event list."""
+def _canonical_plan_check(root: Path, plan: Any) -> dict[str, Any]:
+    """Require a caller's plan projection to equal the immutable canonical plan."""
+    if not isinstance(plan, dict) or not isinstance(plan.get("sprint"), dict):
+        return {"status": "INVALID", "errors": ["sprint plan is malformed"]}
+    try:
+        from specforge.record_store import RecordStore
+        identifier = f"{plan['sprint']['id']}-r{plan['sprint']['revision']}"
+        canonical = RecordStore(root).read("sprints", identifier)
+    except (ContextError, OSError, KeyError, TypeError) as exc:
+        return {"status": "BLOCKED", "errors": ["canonical approved sprint plan is unavailable", type(exc).__name__]}
+    if canonical_json(canonical) != canonical_json(plan):
+        return {"status": "BLOCKED", "errors": ["caller plan differs from the immutable canonical sprint plan"]}
+    return {"status": "VALID", "plan": canonical}
+
+
+def resolve_effective_scope(
+    root: Path,
+    plan: Any,
+    revisions: Any,
+    *,
+    as_of: str | None = None,
+    require_canonical: bool = True,
+) -> dict[str, Any]:
+    """Resolve one ordered, approved scope chain for all Sprint 005 consumers."""
+    if not isinstance(revisions, list):
+        return {"status": "INVALID", "issues": [_issue("SCOPE_REVISIONS_INVALID", "scope revisions must be an ordered array")], "authorization_granted": False}
+    plan_report = validate_sprint_plan(root, plan, approval_check=True, as_of=as_of)
+    if plan_report["status"] != "VALID":
+        return {"status": "BLOCKED", "issues": [_issue("SCOPE_BASELINE_INVALID", "approved sprint baseline is invalid", detail=plan_report)], "authorization_granted": False}
+    canonical_check = _canonical_plan_check(root, plan) if require_canonical else {"status": "VALID", "plan": plan}
+    if canonical_check["status"] != "VALID":
+        return {"status": "BLOCKED", "issues": [_issue("SCOPE_BASELINE_NOT_CANONICAL", "scope must derive from the immutable canonical sprint plan", detail=canonical_check)], "authorization_granted": False}
+
+    current_plan = {**plan, "tasks": [dict(item) for item in plan["tasks"]]}
+    current_scope = plan["scope_revision"]
+    try:
+        current_number = int(current_scope.rsplit("-r", 1)[1])
+    except (AttributeError, ValueError, IndexError):
+        return {"status": "INVALID", "issues": [_issue("SCOPE_BASELINE_REVISION_INVALID", "baseline scope revision is malformed")], "authorization_granted": False}
+    seen: set[str] = set()
+    canceled: set[str] = set()
+    reports: list[dict[str, Any]] = []
+    from specforge.record_store import RecordStore
+    store = RecordStore(root)
+    canonical_revisions = [
+        item for item in store.list("scope_revisions")
+        if isinstance(item, dict) and item.get("sprint_id") == plan.get("sprint", {}).get("id")
+    ]
+    canonical_revisions.sort(key=lambda item: int(item["revision_id"].rsplit("-r", 1)[1]) if isinstance(item.get("revision_id"), str) and item["revision_id"].rsplit("-r", 1)[-1].isdigit() else -1)
+    if canonical_json(canonical_revisions) != canonical_json(revisions):
+        return {"status": "BLOCKED", "issues": [_issue("SCOPE_REVISION_SET_MISMATCH", "caller scope revisions must equal the complete immutable revision chain for this sprint")], "authorization_granted": False}
+    for revision in revisions:
+        if not isinstance(revision, dict):
+            return {"status": "INVALID", "issues": [_issue("SCOPE_REVISION_MALFORMED", "scope revision must be an object")], "authorization_granted": False}
+        revision_id = revision.get("revision_id")
+        expected_id = f"SCOPE-r{current_number + 1}"
+        if revision_id in seen or revision_id != expected_id or revision.get("previous_revision") != current_scope:
+            return {"status": "INVALID", "issues": [_issue("SCOPE_REVISION_CHAIN_INVALID", "scope revisions must be unique, sequential and name the exact preceding revision", revision_id=revision_id, expected_revision=expected_id, expected_previous=current_scope)], "authorization_granted": False}
+        if revision.get("base_plan_revision") != plan["sprint"]["revision"]:
+            return {"status": "STALE", "issues": [_issue("SCOPE_REVISION_BASELINE_STALE", "scope revision targets a different sprint plan baseline", revision_id=revision_id)], "authorization_granted": False}
+        try:
+            canonical_revision = store.read("scope_revisions", revision_id)
+        except (ContextError, OSError):
+            return {"status": "BLOCKED", "issues": [_issue("SCOPE_REVISION_NOT_CANONICAL", "approved scope revision is absent from immutable record storage", revision_id=revision_id)], "authorization_granted": False}
+        if canonical_json(canonical_revision) != canonical_json(revision):
+            return {"status": "BLOCKED", "issues": [_issue("SCOPE_REVISION_CANONICAL_MISMATCH", "caller revision differs from the immutable scope revision", revision_id=revision_id)], "authorization_granted": False}
+        report = validate_scope_revision(root, current_plan, revision, as_of=as_of)
+        reports.append(report)
+        if report["status"] != "VALID":
+            return {"status": report["status"], "issues": [_issue("SCOPE_REVISION_REJECTED", f"scope revision {revision_id} is not applicable", detail=report)], "reports": reports, "authorization_granted": False}
+        tasks = {item["id"]: {**item, "effort_weight": float(report["weights"][item["id"]])} for item in current_plan["tasks"] if item["id"] in report["weights"]}
+        tasks.update({item["id"]: item for item in report.get("added_tasks", [])})
+        if canceled & {change.get("task_id") for change in revision.get("changes", [])}:
+            return {"status": "INVALID", "issues": [_issue("CANCELLED_TASK_REVISED", "a cancelled task cannot be silently reweighted, re-added or cancelled again")], "reports": reports, "authorization_granted": False}
+        canceled.update(report["cancelled_task_ids"])
+        current_plan = {**current_plan, "scope_revision": revision_id, "tasks": list(tasks.values())}
+        current_scope = revision_id
+        current_number += 1
+        seen.add(revision_id)
+    return {
+        "status": "VALID", "baseline_revision": plan["scope_revision"], "revision": current_scope,
+        "revision_chain": [plan["scope_revision"], *[item.get("revision_id") for item in revisions]],
+        "effective_plan": current_plan, "cancelled_task_ids": sorted(canceled),
+        "denominator": str(sum((_decimal(item.get("effort_weight")) or Decimal(0) for item in current_plan["tasks"]), Decimal(0))),
+        "reports": reports, "authorization_granted": False,
+    }
+
+
+def _transition_semantic_errors(
+    plan: dict[str, Any], event: dict[str, Any], states: dict[str, str], *, root: Path | None,
+    semantic: dict[str, Any] | None, evaluated_at: str, preview: bool = False,
+) -> list[dict[str, Any]]:
+    """Shared transition preconditions used by replay and prospective preview."""
+    errors: list[dict[str, Any]] = []
+    event_id = event.get("event_id")
+    def reject(code: str, message: str) -> None:
+        errors.append(_issue(code, message, event_id=event_id))
+
+    allowed_scope_revisions = set((semantic or {}).get("scope_revision_chain", [plan.get("scope_revision")]))
+    scope_matches = event.get("scope_revision") == plan.get("scope_revision") if preview else event.get("scope_revision") in allowed_scope_revisions
+    if event.get("plan_revision") != plan.get("sprint", {}).get("revision") or not scope_matches:
+        reject("TRANSITION_SCOPE_MISMATCH", "transition does not target the evaluated plan and effective scope revision")
+    project = event.get("project")
+    if project is not None and project != plan.get("project"):
+        reject("TRANSITION_PROJECT_MISMATCH", "transition project/repository identity differs from the canonical sprint plan")
+    if preview and project != plan.get("project"):
+        reject("TRANSITION_PROJECT_REQUIRED", "new transitions must bind the project and repository identity")
+    if preview and event.get("sprint_id") != plan.get("sprint", {}).get("id"):
+        reject("TRANSITION_SPRINT_REQUIRED", "new transitions must bind the canonical sprint identity")
+    kind, identifier = event.get("entity_type"), event.get("entity_id")
+    if kind == "sprint" and identifier != plan.get("sprint", {}).get("id"):
+        reject("TRANSITION_ENTITY_UNKNOWN", "sprint transition targets an entity outside the approved plan")
+    elif kind == "task" and identifier not in {item.get("id") for item in plan.get("tasks", []) if isinstance(item, dict)}:
+        reject("TRANSITION_ENTITY_UNKNOWN", "task transition targets an entity outside the effective approved scope")
+    elif kind in {"evidence", "review"}:
+        records = (semantic or {}).get("evidence_by_id" if kind == "evidence" else "reviews", {})
+        if not any(key[0] == identifier for key in records if isinstance(key, tuple) and len(key) == 2):
+            reject("TRANSITION_ENTITY_UNKNOWN", f"{kind} transition has no exact record in the evaluated project")
+    elif kind == "scope_revision":
+        revisions = (semantic or {}).get("scope_revisions", [])
+        if not any(item.get("revision_id") == identifier for item in revisions if isinstance(item, dict)):
+            reject("TRANSITION_ENTITY_UNKNOWN", "scope transition has no revision in the evaluated canonical scope chain")
+
+    try:
+        occurred = datetime.fromisoformat(event["occurred_at"].replace("Z", "+00:00"))
+        evaluated = datetime.fromisoformat(evaluated_at.replace("Z", "+00:00"))
+        if occurred > evaluated:
+            reject("TRANSITION_FROM_FUTURE", "event timestamp is later than the evaluation time")
+    except (KeyError, ValueError, TypeError):
+        reject("TRANSITION_TIME_INVALID", "event or evaluation timestamp is invalid")
+
+    event_type = kind
+    target = event.get("to_state")
+    approval_request = _approval_request(plan, event)
+    task_for_event = next((item for item in plan.get("tasks", []) if item.get("id") == identifier), None) if event_type == "task" else None
+    required_roles = {"product_owner"} if approval_request else {"architect", "reviewer"} if target in {"accepted", "rejected"} else {"implementer", "product_owner"} if target == "active" else {task_for_event.get("assigned_role")} if task_for_event is not None and target in {"in_progress", "review"} else set()
+    if required_roles and event.get("actor", {}).get("role") not in required_roles:
+        reject("TRANSITION_ROLE_MISMATCH", f"{target} requires a declared role in {sorted(required_roles)}")
+    if target in {"accepted", "rejected"} and event.get("actor", {}).get("identity", "").casefold() == event.get("recorded_by", {}).get("identity", "").casefold():
+        reject("SELF_ACCEPTANCE", "recorded_by identity cannot independently accept or reject the same transition")
+    if task_for_event is not None and target in {"accepted", "rejected"}:
+        reviewer_identity = event.get("actor", {}).get("identity", "").casefold()
+        if reviewer_identity == task_for_event.get("assigned_actor", "").casefold():
+            reject("SELF_REVIEW", "the task implementer cannot accept or reject their own task")
+        if reviewer_identity not in {str(item).casefold() for item in task_for_event.get("reviewer_actors", [])}:
+            reject("TASK_REVIEWER_UNASSIGNED", "the reviewer must be explicitly designated for this task scope")
+    if event_type == "task":
+        task = next((item for item in plan.get("tasks", []) if item.get("id") == identifier), None)
+        if task is not None:
+            if target in {"in_progress", "review"} and (event.get("actor", {}).get("identity", "").casefold() != task.get("assigned_actor", "").casefold() or event.get("actor", {}).get("role") != task.get("assigned_role")):
+                reject("TRANSITION_ACTOR_MISMATCH", "task execution transition actor/role differs from the assigned actor")
+            if target == "in_progress":
+                unmet = [dep for dep in task.get("dependencies", []) if states.get(f"task:{dep}") != "accepted"]
+                if unmet:
+                    reject("DEPENDENCIES_UNSATISFIED", f"task dependencies are not effectively accepted: {', '.join(unmet)}")
+                if task.get("resource_plan_refs"):
+                    reports = (semantic or {}).get("resource_reports", [])
+                    if not any(item.get("status") == "VALID" and item.get("task_id") == identifier for item in reports if isinstance(item, dict)):
+                        reject("RESOURCE_PLAN_UNVERIFIED", "task requires a current valid resource execution/plan record")
+            if target == "review":
+                ctx = semantic or {}
+                evidence = ctx.get("evidence_by_id", {})
+                catalog = ctx.get("catalog", {})
+                refs = {(item.get("id"), item.get("revision")) for item in event.get("evidence_refs", []) if isinstance(item, dict)}
+                required = {(cid, catalog[cid].get("revision", 1)) for cid in task.get("acceptance_refs", []) if cid in catalog and catalog[cid].get("mandatory", True) and catalog[cid].get("applicability") == "applicable"}
+                covered: set[tuple[str, int]] = set()
+                for key in refs:
+                    row = evidence.get(key)
+                    valid_status = row and row.get("status") == "VALID"
+                    historical_status = row and (semantic or {}).get("historical_event") and row.get("status") == "STALE" and _historical_artifact_bytes_match(root, row, event.get("source_commit", ""))
+                    if (valid_status or historical_status) and row.get("outcome") == "passed" and row.get("evidence_class") in {"structurally_verified", "execution_recorded"} and row.get("task_ref") == {"id": identifier, "revision": task.get("revision")}:
+                        covered.update((ref.get("id"), ref.get("revision")) for ref in row.get("criteria", []) if isinstance(ref, dict))
+                if not required or not required.issubset(covered):
+                    reject("TASK_REVIEW_EVIDENCE_INSUFFICIENT", "review transition lacks current passing evidence for every required task criterion")
+            if target == "accepted":
+                refs = {(item.get("id"), item.get("revision")) for item in event.get("evidence_refs", []) if isinstance(item, dict)}
+                matrix = (semantic or {}).get("accepted_evidence_matrix", [])
+                catalog = (semantic or {}).get("catalog", {})
+                required_criteria = {
+                    (criterion_id, catalog[criterion_id].get("revision", 1))
+                    for criterion_id in task.get("acceptance_refs", [])
+                    if criterion_id in catalog and catalog[criterion_id].get("mandatory", True) and catalog[criterion_id].get("applicability") == "applicable"
+                }
+                invalid_lifecycle = {"rejected", "stale", "invalidated", "withdrawn"}
+                matches = [
+                    item for item in matrix
+                    if item.get("task_ref") == {"id": identifier, "revision": task.get("revision")}
+                    and (item.get("evidence_ref", {}).get("id"), item.get("evidence_ref", {}).get("revision")) in refs
+                    and states.get(f"evidence:{item.get('evidence_ref', {}).get('id')}", "submitted") not in invalid_lifecycle
+                    and all(states.get(f"review:{ref.get('id')}", "submitted") not in invalid_lifecycle for ref in item.get("review_refs", []))
+                ]
+                if not matches and (semantic or {}).get("historical_event"):
+                    review_index = (semantic or {}).get("reviews", {})
+                    evidence_refs = {ref for ref in refs if ref[0].startswith("EVD-")}
+                    historical_valid_refs = {key for key in evidence_refs if _historical_artifact_bytes_match(root, (semantic or {}).get("evidence_by_id", {}).get(key), event.get("source_commit", ""))}
+                    for ref in refs:
+                        if not ref[0].startswith("REV-"):
+                            continue
+                        review = review_index.get(ref, {})
+                        review_errors = review.get("errors", [])
+                        stale_review_errors_only = all(
+                            error == "review source commit is not a verified ancestor of the evaluated context"
+                            or error.startswith("review evidence is failed, stale, reported or unverified:")
+                            or error.startswith("accepted review criterion is not covered by its exact evidence:")
+                            for error in review_errors
+                        )
+                        historical_review_shape_valid = (
+                            review.get("status") in {"VALID", "STALE", "NEEDS_REVIEW"}
+                            and review.get("decision") == "accepted"
+                            and review.get("task_ref") == {"id": identifier, "revision": task.get("revision")}
+                            and review.get("implementer", {}).get("identity", "").casefold() != review.get("reviewer", {}).get("identity", "").casefold()
+                            and review.get("reviewer", {}).get("identity", "").casefold() in {actor.casefold() for actor in task.get("reviewer_actors", [])}
+                            and stale_review_errors_only
+                            and (bool(review_errors) or review.get("status") == "VALID")
+                        )
+                        if not historical_review_shape_valid:
+                            continue
+                        review_commit = review.get("source_commit")
+                        if not isinstance(review_commit, str) or root is None or GitInspector(root).is_ancestor(review_commit, event.get("source_commit", "")) is not True:
+                            continue
+                        review_evidence_keys = {(item.get("id"), item.get("revision")) for item in review.get("evidence_refs", []) if isinstance(item, dict)}
+                        if not review_evidence_keys.issubset(historical_valid_refs):
+                            continue
+                        for criterion in review.get("criteria", []):
+                            if criterion.get("decision") == "accepted":
+                                for evidence_ref in review.get("evidence_refs", []):
+                                    evidence_key = (evidence_ref.get("id"), evidence_ref.get("revision"))
+                                    evidence_record = (semantic or {}).get("evidence_by_id", {}).get(evidence_key, {})
+                                    evidence_covers = any(item.get("id") == criterion.get("id") and item.get("revision") == criterion.get("revision") for item in evidence_record.get("criteria", []) if isinstance(item, dict))
+                                    if evidence_key in historical_valid_refs and evidence_covers:
+                                        matches.append({"task_ref": {"id": identifier, "revision": task.get("revision")}, "criterion": {"id": criterion.get("id"), "revision": criterion.get("revision")}, "evidence_ref": {"id": evidence_key[0], "revision": evidence_key[1]}, "review_refs": [{"id": ref[0], "revision": ref[1]}]})
+                review_refs = {ref for item in matches for ref in ((row.get("id"), row.get("revision")) for row in item.get("review_refs", []))}
+                matched_criteria = {
+                    (item.get("criterion", {}).get("id"), item.get("criterion", {}).get("revision"))
+                    for item in matches if isinstance(item.get("criterion"), dict)
+                }
+                if not required_criteria.issubset(matched_criteria):
+                    reject("TASK_ACCEPTANCE_CRITERIA_INCOMPLETE", "acceptance transition does not include exact independent reviews for every mandatory applicable criterion")
+                if not matches or not review_refs.issubset(refs):
+                    reject("TASK_ACCEPTANCE_REVIEW_INSUFFICIENT", "acceptance transition lacks exact current independent reviews and evidence for this task")
+                review_index = (semantic or {}).get("reviews", {})
+                reviewers = {review_index.get(ref, {}).get("reviewer", {}).get("identity", "").casefold() for ref in review_refs}
+                if not reviewers or event.get("actor", {}).get("identity", "").casefold() not in reviewers:
+                    reject("TASK_REVIEWER_MISMATCH", "accepting actor must be the reviewer recorded for the exact accepted evidence")
+    elif event_type in {"evidence", "review"}:
+        records = (semantic or {}).get("evidence_by_id" if event_type == "evidence" else "reviews", {})
+        record = next((value for ref, value in records.items() if isinstance(ref, tuple) and ref[0] == identifier), None)
+        exact = (record or {}).get("id"), (record or {}).get("revision")
+        refs = {(item.get("id"), item.get("revision")) for item in event.get("evidence_refs", []) if isinstance(item, dict)}
+        if record is None or exact not in refs:
+            reject("TRANSITION_RECORD_REFERENCE", f"{event_type} lifecycle event must reference its exact immutable record revision")
+        elif event_type == "evidence":
+            if target == "accepted" and (record.get("status") != "VALID" or record.get("outcome") != "passed" or record.get("evidence_class") == "reported"):
+                reject("EVIDENCE_LIFECYCLE_INVALID", "only current passing non-reported evidence may enter accepted lifecycle state")
+        else:
+            if target == "accepted" and (record.get("decision") != "accepted" or record.get("status") not in {"VALID", "STALE"}):
+                reject("REVIEW_LIFECYCLE_INVALID", "only an accepted review record with valid structure may enter accepted lifecycle state")
+            if target == "accepted" and record.get("reviewer", {}).get("identity", "").casefold() != event.get("actor", {}).get("identity", "").casefold():
+                reject("REVIEW_ACTOR_MISMATCH", "review lifecycle event actor differs from the declared reviewer")
+    if event_type == "sprint" and target == "closed":
+        close_report = (semantic or {}).get("closure_reports", {}).get(event_id)
+        if not isinstance(close_report, dict) or close_report.get("status") != "READY":
+            reject("G3_FINAL_CLOSE_NOT_READY", "sprint closure requires a current satisfactory G3 final-close evaluation")
+
+    if approval_request:
+        approval_ref = event.get("approval_reference")
+        if not approval_ref:
+            reject("TRANSITION_APPROVAL_MISSING", f"{target} requires a separate approval reference")
+        elif root is not None:
+            # Historical validity is evaluated at event time; a later expiry does
+            # not rewrite the validity of a transition already performed.
+            approval = validate_approval(root, approval_ref, expected_action=approval_request["action"], project_id=plan["project"]["id"], required_role=approval_request["role"], required_scope=approval_request["scope"], expected_destination=approval_request["destination"], as_of=event["occurred_at"])
+            if approval.get("status") != "DECLARATION_VALID":
+                reject("TRANSITION_APPROVAL_INVALID", "approval was not applicable to this transition at its recorded event time")
+    return errors
+
+
+def derive_states(plan: dict[str, Any], events: list[dict[str, Any]], *, root: Path | None = None, as_of: str | None = None, semantic: dict[str, Any] | None = None) -> dict[str, Any]:
+    """Replay history through the same semantic preconditions used by preview."""
+    if root is not None:
+        baseline_plan = (semantic or {}).get("baseline_plan", plan)
+        canonical = _canonical_plan_check(root, baseline_plan)
+        baseline_validation = validate_sprint_plan(root, baseline_plan, approval_check=False, as_of=as_of) if canonical.get("status") == "VALID" else {"status": "BLOCKED"}
+        if canonical.get("status") != "VALID" or baseline_validation.get("status") != "VALID":
+            return {"states": {}, "implementation_recorded": {}, "issues": [_issue("TRANSITION_PLAN_NOT_CANONICAL", "state replay requires the immutable canonical sprint plan and a structurally valid baseline", detail=canonical)], "status": "BLOCKED", "stale_event_ids": [], "recovered_entities": []}
     states = {"sprint:" + plan["sprint"]["id"]: "proposed"}
     states.update({"task:" + task["id"]: "proposed" for task in plan["tasks"]})
+    for key in (semantic or {}).get("evidence_by_id", {}):
+        states.setdefault(f"evidence:{key[0]}", "submitted")
+    for key in (semantic or {}).get("reviews", {}):
+        states.setdefault(f"review:{key[0]}", "submitted")
+    for revision in (semantic or {}).get("scope_revisions", []):
+        if isinstance(revision, dict) and isinstance(revision.get("revision_id"), str):
+            states.setdefault(f"scope_revision:{revision['revision_id']}", "proposed")
     issues: list[dict[str, Any]] = []
+    if root is None:
+        issues.append(_issue("TRANSITION_GIT_CONTEXT_UNAVAILABLE", "replay without a repository root cannot verify canonical plan, approvals or commit provenance", "review"))
     seen_ids: set[str] = set()
     last_sequence: dict[str, int] = defaultdict(int)
     stale_history: set[str] = set()
     recovered_history: set[str] = set()
     stale_event_ids: list[str] = []
+    implementation_recorded = {task["id"]: False for task in plan.get("tasks", [])}
     inspector = GitInspector(root) if root is not None else None
     snapshot = inspector.inspect() if inspector is not None else None
+    evaluated_at = as_of or datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
     for event in sorted(events, key=lambda item: (item.get("entity_type", ""), item.get("entity_id", ""), item.get("sequence", 0))):
         errs = validate(packaged_schema("transition-event.schema.json"), event)
         if errs:
@@ -174,140 +519,153 @@ def derive_states(plan: dict[str, Any], events: list[dict[str, Any]], *, root: P
             issues.append(_issue("DUPLICATE_EVENT", f"duplicate transition event ID: {event['event_id']}"))
             continue
         seen_ids.add(event["event_id"])
+        entity_exists = key in states
+        if event["entity_type"] in {"evidence", "review"}:
+            records = (semantic or {}).get("evidence_by_id" if event["entity_type"] == "evidence" else "reviews", {})
+            entity_exists = any(ref[0] == event["entity_id"] for ref in records if isinstance(ref, tuple) and len(ref) == 2)
+        if event["entity_type"] == "scope_revision":
+            entity_exists = any(item.get("revision_id") == event["entity_id"] for item in (semantic or {}).get("scope_revisions", []) if isinstance(item, dict))
+        if not entity_exists:
+            issues.append(_issue("TRANSITION_ENTITY_UNKNOWN", f"transition entity does not exist in evaluated project/scope: {key}"))
+            continue
+        if key not in states:
+            initial = "submitted" if event["entity_type"] in {"evidence", "review"} else "proposed"
+            states[key] = initial
         expected_sequence = last_sequence[key] + 1
-        current = states.get(key, "proposed" if event["entity_type"] != "sprint" else None)
+        current = states[key]
         source_current = True
         if inspector is not None and snapshot is not None:
             source_current = inspector.commit_exists(event["source_commit"]) and inspector.is_ancestor(event["source_commit"], snapshot.commit) is True
+            if not inspector.commit_exists(event["source_commit"]):
+                issues.append(_issue("TRANSITION_SOURCE_MISSING", "transition source commit does not exist", event_id=event["event_id"]))
+                continue
         if not source_current:
             stale_history.add(key)
             stale_event_ids.append(event["event_id"])
         elif key in stale_history and event["from_state"] == "stale":
-            # A fresh, versioned event can revalidate a stale effective state
-            # without rewriting the original historical transition chain.
             current = "stale"
             states[key] = "stale"
             recovered_history.add(key)
-        if event["sequence"] != expected_sequence or current is None or event["from_state"] != current:
+        if event["sequence"] != expected_sequence or event["from_state"] != current:
             issues.append(_issue("TRANSITION_CHAIN_MISMATCH", f"transition sequence or prior state mismatch for {key}"))
             continue
         if event["to_state"] not in TRANSITIONS.get(event["entity_type"], {}).get(current, set()):
             issues.append(_issue("TRANSITION_NOT_ALLOWED", f"transition {current} -> {event['to_state']} is not authorized for {event['entity_type']}"))
             continue
-        target = event["to_state"]
-        approval_request = _approval_request(plan, event)
-        required_roles = {"product_owner"} if approval_request else {"architect", "reviewer"} if target in {"accepted", "rejected"} else {"implementer", "product_owner"} if target == "active" else {"implementer"} if target in {"in_progress", "review"} else set()
-        if required_roles and event["actor"]["role"] not in required_roles:
-            issues.append(_issue("TRANSITION_ROLE_MISMATCH", f"{target} requires a declared role in {sorted(required_roles)}", event_id=event["event_id"]))
+        # Replay asks whether the event was valid at its source commit. Preview
+        # separately applies current eligibility rules before offering a write.
+        event_semantic = {**(semantic or {}), "historical_event": True}
+        semantic_errors = _transition_semantic_errors(plan, event, states, root=root, semantic=event_semantic, evaluated_at=evaluated_at)
+        if semantic_errors:
+            issues.extend(semantic_errors)
             continue
-        if event["entity_type"] == "task" and target in {"in_progress", "review"}:
-            assigned = next((item.get("assigned_actor") for item in plan.get("tasks", []) if item.get("id") == event["entity_id"]), None)
-            if assigned and event["actor"]["identity"].casefold() != assigned.casefold():
-                issues.append(_issue("TRANSITION_ACTOR_MISMATCH", "declared task actor differs from the task assignment", event_id=event["event_id"]))
-                continue
-        if target == "accepted" and event["actor"]["identity"].casefold() == event["recorded_by"]["identity"].casefold():
-            issues.append(_issue("SELF_ACCEPTANCE", "recorded_by identity cannot independently accept the same transition", event_id=event["event_id"]))
-            continue
-        if approval_request:
-            if not event.get("approval_reference"):
-                issues.append(_issue("TRANSITION_APPROVAL_MISSING", f"{target} requires an approval reference", event_id=event["event_id"]))
-                continue
-            if root is not None:
-                approval = validate_approval(root, event["approval_reference"], expected_action=approval_request["action"], project_id=plan["project"]["id"], required_role=approval_request["role"], required_scope=approval_request["scope"], expected_destination=approval_request["destination"], as_of=as_of or event["occurred_at"])
-                if approval["status"] != "DECLARATION_VALID":
-                    issues.append(_issue("TRANSITION_APPROVAL_INVALID", "declared approval is invalid, expired, revoked or out of scope", event_id=event["event_id"]))
-                    continue
         states[key] = event["to_state"]
         last_sequence[key] = event["sequence"]
+        if event["entity_type"] == "task":
+            if event["to_state"] == "review":
+                implementation_recorded[event["entity_id"]] = True
+            elif event["to_state"] in {"in_progress", "proposed", "ready"}:
+                implementation_recorded[event["entity_id"]] = False
     for key in stale_history - recovered_history:
         states[key] = "stale"
         issues.append(_issue("TRANSITION_CONTEXT_STALE", f"latest transition context for {key} is not an ancestor of the evaluated commit; append a current revalidation transition", "review", entity=key))
     blocking = any(item["severity"] == "blocking" for item in issues)
     status = "BLOCKED" if blocking else "NEEDS_REVIEW" if issues else "VALID"
-    return {"states": states, "issues": issues, "status": status, "stale_event_ids": sorted(stale_event_ids), "recovered_entities": sorted(recovered_history)}
+    return {"states": states, "implementation_recorded": implementation_recorded, "issues": issues, "status": status, "stale_event_ids": sorted(stale_event_ids), "recovered_entities": sorted(recovered_history)}
 
 
-def preview_transition(root: Path, plan: dict[str, Any], event: Any, events: list[dict[str, Any]], *, apply: bool = False, as_of: str | None = None) -> dict[str, Any]:
-    """Validate a proposed transition; write an immutable event only on explicit apply."""
+def preview_transition(
+    root: Path, plan: dict[str, Any], event: Any, events: list[dict[str, Any]], *, apply: bool = False,
+    as_of: str | None = None, evaluation_bundle: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Replay and preview share semantic rules; applying rechecks under StoreLock."""
     errors = validate(packaged_schema("transition-event.schema.json"), event)
     if errors:
         return {"status": "INVALID", "errors": errors, "authorization_granted": False, "event_written": False}
     plan_report = validate_sprint_plan(root, plan, approval_check=True, as_of=as_of)
-    if plan_report["status"] != "VALID":
-        return {"status": "BLOCKED", "errors": ["sprint plan or scope approval is not valid"], "plan": plan_report, "authorization_granted": False, "event_written": False}
-    snapshot = GitInspector(root).inspect()
-    if event["project"] if "project" in event else False:
-        pass
-    if event["plan_revision"] != plan["sprint"]["revision"] or event["scope_revision"] != plan["scope_revision"]:
-        return {"status": "STALE", "errors": ["event targets a different plan or scope revision"], "authorization_granted": False, "event_written": False}
+    canonical_plan = _canonical_plan_check(root, plan)
+    if plan_report["status"] != "VALID" or canonical_plan["status"] != "VALID":
+        return {"status": "BLOCKED", "errors": ["sprint plan or scope is not the immutable approved canonical plan"], "plan": plan_report, "canonical_plan": canonical_plan, "authorization_granted": False, "event_written": False}
+    inspector = GitInspector(root)
+    snapshot = inspector.inspect()
+    if event.get("project") != plan.get("project"):
+        return {"status": "BLOCKED", "errors": ["new transition must identify the canonical project and repository"], "authorization_granted": False, "event_written": False}
     if event["source_commit"] != snapshot.commit:
         return {"status": "STALE", "errors": ["event source commit differs from the current context commit"], "authorization_granted": False, "event_written": False}
-    derived = derive_states(plan, events, root=root, as_of=as_of)
-    if derived["status"] not in {"VALID", "NEEDS_REVIEW"} or (derived["status"] == "NEEDS_REVIEW" and any(item["code"] != "TRANSITION_CONTEXT_STALE" for item in derived["issues"])):
-        return {"status": "BLOCKED", "errors": ["canonical transition history is inconsistent"], "history": derived, "authorization_granted": False, "event_written": False}
+    if not isinstance(events, list):
+        return {"status": "INVALID", "errors": ["transition history must be an array"], "authorization_granted": False, "event_written": False}
+    now = as_of or datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
+    semantic: dict[str, Any] = {"scope_revisions": (evaluation_bundle or {}).get("scope_revisions", []), "scope_revision_chain": [plan.get("scope_revision")], "baseline_plan": canonical_plan.get("plan", plan)}
+    if evaluation_bundle is not None:
+        from specforge.spec_engine import audit_traceability
+        evaluation_bundle = {**evaluation_bundle, "sprint_plan": canonical_plan["plan"], "transition_events": events}
+        trace = audit_traceability(root, evaluation_bundle, as_of=as_of)
+        evidence_reports = {(item.get("id"), item.get("revision")): item for item in trace.get("evidence", []) if isinstance(item, dict)}
+        evidence_by_id = {
+            (item.get("id"), item.get("revision")): {**item, **evidence_reports.get((item.get("id"), item.get("revision")), {})}
+            for item in evaluation_bundle.get("evidence", []) if isinstance(item, dict)
+        }
+        review_reports = {(item.get("id"), item.get("revision")): item for item in trace.get("review_results", []) if isinstance(item, dict)}
+        review_index = {
+            (item.get("id"), item.get("revision")): {**item, **review_reports.get((item.get("id"), item.get("revision")), {})}
+            for item in evaluation_bundle.get("reviews", []) if isinstance(item, dict)
+        }
+        semantic.update({
+            "evidence_by_id": evidence_by_id,
+            "reviews": review_index,
+            "accepted_evidence_matrix": trace.get("accepted_evidence_matrix", []),
+            "catalog": {item.get("id"): item for item in (evaluation_bundle.get("acceptance_catalog") or {}).get("criteria", []) if isinstance(item, dict)},
+            "resource_reports": trace.get("resource_results", []),
+            "scope_revision_chain": trace.get("scope_resolution", {}).get("revision_chain", [plan.get("scope_revision")]),
+        })
+        recovery_preview = event.get("entity_type") == "task" and event.get("from_state") == "stale" and event.get("to_state") == "review"
+        if trace.get("status") != "READY" and not (recovery_preview and trace.get("status") == "NEEDS_REVIEW" and not any(item.get("severity") == "blocking" for item in trace.get("issues", []))):
+            return {"status": "BLOCKED", "errors": ["evaluation bundle is not semantically valid for transition preview"], "traceability": trace, "authorization_granted": False, "event_written": False}
+        if isinstance(trace.get("effective_plan"), dict):
+            plan = trace["effective_plan"]
+    if event.get("entity_type") == "sprint" and event.get("to_state") == "closed":
+        if evaluation_bundle is None:
+            return {"status": "BLOCKED", "errors": ["G3 final-close requires the complete evaluation bundle"], "authorization_granted": False, "event_written": False}
+        from specforge.readiness import evaluate_readiness
+        preclose_bundle = {**evaluation_bundle, "transition_events": events}
+        close_report = evaluate_readiness(root, "G3", evaluation_bundle=preclose_bundle, stage="final_close", as_of=now)
+        semantic["closure_reports"] = {event.get("event_id"): close_report}
+    history = derive_states(plan, events, root=root, as_of=now, semantic=semantic)
+    recovering_stale_task = event.get("entity_type") == "task" and event.get("from_state") == "stale" and event.get("to_state") == "review"
+    history_recoverable = history.get("status") == "NEEDS_REVIEW" and recovering_stale_task and all(item.get("code") == "TRANSITION_CONTEXT_STALE" for item in history.get("issues", []))
+    if history["status"] != "VALID" and not history_recoverable:
+        return {"status": "BLOCKED", "errors": ["transition history does not satisfy the shared semantic preconditions"], "history": history, "authorization_granted": False, "event_written": False}
     key = f"{event['entity_type']}:{event['entity_id']}"
-    current = derived["states"].get(key, "proposed" if event["entity_type"] != "sprint" else None)
+    current = history["states"].get(key)
     if current != event["from_state"]:
         return {"status": "STALE", "errors": ["expected prior state changed since preview"], "current_state": current, "authorization_granted": False, "event_written": False}
     expected_sequence = max((item.get("sequence", 0) for item in events if item.get("entity_type") == event["entity_type"] and item.get("entity_id") == event["entity_id"]), default=0) + 1
     if event["sequence"] != expected_sequence:
         return {"status": "STALE", "errors": ["event sequence changed since preview"], "expected_sequence": expected_sequence, "authorization_granted": False, "event_written": False}
-    allowed = TRANSITIONS.get(event["entity_type"], {}).get(current, set())
-    if event["to_state"] not in allowed:
+    if event["to_state"] not in TRANSITIONS.get(event["entity_type"], {}).get(current, set()):
         return {"status": "INVALID", "errors": ["state transition is not in the authorized transition table"], "authorization_granted": False, "event_written": False}
-    if event["entity_type"] == "task" and event["entity_id"] not in {task["id"] for task in plan["tasks"]}:
-        return {"status": "BLOCKED", "errors": ["task is not part of the approved sprint scope"], "authorization_granted": False, "event_written": False}
+    current_preconditions = _transition_semantic_errors(plan, event, history["states"], root=root, semantic=semantic, evaluated_at=now, preview=True)
+    if current_preconditions:
+        return {"status": "BLOCKED", "errors": current_preconditions, "authorization_granted": False, "event_written": False}
     approval_request = _approval_request(plan, event)
-    required_roles = {"product_owner"} if approval_request else {"architect", "reviewer"} if event["to_state"] in {"accepted", "rejected"} else {"implementer"} if event["to_state"] in {"in_progress", "review", "active"} else set()
-    if event["to_state"] == "planned":
-        required_roles = {"implementer"} if event["from_state"] == "proposed" else {"product_owner"}
-    if required_roles and event["actor"]["role"] not in required_roles:
-        return {"status": "BLOCKED", "errors": [f"transition requires declared role in {sorted(required_roles)}"], "authorization_granted": False, "event_written": False}
-    if event["entity_type"] == "task":
-        task = next(item for item in plan["tasks"] if item["id"] == event["entity_id"])
-        if event["to_state"] in {"in_progress", "review"} and event["actor"]["identity"].casefold() != task["assigned_actor"].casefold():
-            return {"status": "BLOCKED", "errors": ["declared task actor does not match the assigned actor"], "authorization_granted": False, "event_written": False}
-        if event["to_state"] == "in_progress":
-            unmet = [dependency for dependency in task["dependencies"] if derived["states"].get("task:" + dependency, "proposed") != "accepted"]
-            if unmet:
-                return {"status": "BLOCKED", "errors": ["task dependencies are not effectively accepted"], "unmet_dependencies": unmet, "authorization_granted": False, "event_written": False}
-        if event["to_state"] in {"review", "accepted"} and not event["evidence_refs"]:
-            return {"status": "BLOCKED", "errors": ["review/acceptance transition must identify evidence records"], "authorization_granted": False, "event_written": False}
-        if event["to_state"] in {"review", "accepted"}:
-            from specforge.record_store import RecordStore
-            store = RecordStore(root)
-            resolved_refs = []
-            for ref in event["evidence_refs"]:
-                found = False
-                for kind, prefix in (("evidence", "EVD-"), ("reviews", "REV-")):
-                    if ref["id"].startswith(prefix):
-                        try:
-                            store.read(kind, f"{ref['id']}-r{ref['revision']}")
-                            found = True
-                        except ContextError:
-                            pass
-                resolved_refs.append(found)
-            if not all(resolved_refs):
-                return {"status": "BLOCKED", "errors": ["transition evidence records are absent, malformed or not stored at their canonical paths"], "authorization_granted": False, "event_written": False}
-    if event["to_state"] == "accepted":
-        if event["actor"]["role"] not in {"architect", "reviewer"} or event["actor"]["identity"].casefold() == event["recorded_by"]["identity"].casefold():
-            return {"status": "BLOCKED", "errors": ["acceptance requires a distinct declared independent reviewer"], "authorization_granted": False, "event_written": False}
-    if approval_request and event["actor"]["role"] != approval_request["role"]:
-        return {"status": "BLOCKED", "errors": [f"transition requires declared {approval_request['role']} role"], "authorization_granted": False, "event_written": False}
-    approval_report = None
+    approval = None
     if approval_request:
-        if not event.get("approval_reference"):
-            return {"status": "BLOCKED", "errors": ["transition requires explicit approval evidence"], "authorization_granted": False, "event_written": False}
-        approval_report = validate_approval(root, event["approval_reference"], expected_action=approval_request["action"], project_id=plan["project"]["id"], required_role=approval_request["role"], required_scope=approval_request["scope"], expected_destination=approval_request["destination"], as_of=as_of or event["occurred_at"])
-        if approval_report["status"] != "DECLARATION_VALID":
-            return {"status": "BLOCKED", "errors": ["transition approval declaration is invalid or out of scope"], "approval": approval_report, "authorization_granted": False, "event_written": False}
+        approval = validate_approval(root, event["approval_reference"], expected_action=approval_request["action"], project_id=plan["project"]["id"], required_role=approval_request["role"], required_scope=approval_request["scope"], expected_destination=approval_request["destination"], as_of=now)
+        if approval.get("status") != "DECLARATION_VALID":
+            return {"status": "BLOCKED", "errors": ["approval is not applicable at the time of this new operation"], "approval": approval, "authorization_granted": False, "event_written": False}
+    candidate = derive_states(plan, [*events, event], root=root, as_of=now, semantic=semantic)
+    if candidate["status"] != "VALID" or candidate["states"].get(key) != event["to_state"]:
+        return {"status": "BLOCKED", "errors": ["replay rejected this event under the same transition rules"], "history": candidate, "authorization_granted": False, "event_written": False}
     if not apply:
-        return {"status": "PREVIEW_VALID", "event": event, "current_state": current, "approval": approval_report, "authorization_granted": False, "effective_permissions": "not_checked", "event_written": False}
+        return {"status": "PREVIEW_VALID", "event": event, "current_state": current, "approval": approval, "authorization_granted": False, "effective_permissions": "not_checked", "event_written": False}
 
-    # Re-read canonical history before writing to detect stale preview input.
     try:
         directory = ensure_directory(root.resolve(strict=True), ".specforge/records/transitions")
         with StoreLock(directory / ".lock"):
+            canonical_plan = _canonical_plan_check(root, plan)
+            current_snapshot = GitInspector(root).inspect()
+            if canonical_plan["status"] != "VALID" or _git_context_signature(current_snapshot) != _git_context_signature(snapshot):
+                return {"status": "STALE", "errors": ["canonical plan or Git context changed while applying the transition"], "authorization_granted": False, "event_written": False}
             canonical_events: list[dict[str, Any]] = []
             for path in sorted(directory.glob("*.json")):
                 try:
@@ -315,44 +673,114 @@ def preview_transition(root: Path, plan: dict[str, Any], event: Any, events: lis
                     canonical_events.append(json.loads(path.read_text(encoding="utf-8")))
                 except (OSError, ValueError):
                     return {"status": "BLOCKED", "errors": ["canonical transition history is unreadable"], "authorization_granted": False, "event_written": False}
-            canonical_by_id = {item.get("event_id"): item for item in canonical_events}
-            proposed_by_id = {item.get("event_id"): item for item in events}
-            if canonical_by_id != proposed_by_id:
+            if {item.get("event_id"): item for item in canonical_events} != {item.get("event_id"): item for item in events}:
                 return {"status": "STALE", "errors": ["canonical transition history changed since preview"], "authorization_granted": False, "event_written": False}
-            target = directory / f"{event['event_id']}.json"
-            write_immutable(target, canonical_json(event))
+            current_bundle = None if evaluation_bundle is None else {
+                **evaluation_bundle,
+                "sprint_plan": canonical_plan["plan"],
+                "transition_events": canonical_events,
+            }
+            current_preview = preview_transition(root, canonical_plan["plan"], event, canonical_events, apply=False, as_of=now, evaluation_bundle=current_bundle)
+            if current_preview.get("status") != "PREVIEW_VALID":
+                return {"status": "STALE" if current_preview.get("status") == "STALE" else "BLOCKED", "errors": ["transition preconditions or linked evidence changed while applying"], "revalidation": current_preview, "authorization_granted": False, "event_written": False}
+            latest = derive_states(plan, canonical_events, root=root, as_of=now, semantic=semantic)
+            latest_recoverable = latest.get("status") == "NEEDS_REVIEW" and recovering_stale_task and all(item.get("code") == "TRANSITION_CONTEXT_STALE" for item in latest.get("issues", []))
+            if (latest["status"] != "VALID" and not latest_recoverable) or latest["states"].get(key) != event["from_state"]:
+                return {"status": "STALE", "errors": ["canonical effective state changed while applying the transition"], "history": latest, "authorization_granted": False, "event_written": False}
+            application_errors = _transition_semantic_errors(plan, event, latest["states"], root=root, semantic=semantic, evaluated_at=now, preview=True)
+            if application_errors:
+                return {"status": "STALE", "errors": ["transition preconditions changed before the write", *application_errors], "authorization_granted": False, "event_written": False}
+            if approval_request:
+                approval = validate_approval(root, event["approval_reference"], expected_action=approval_request["action"], project_id=plan["project"]["id"], required_role=approval_request["role"], required_scope=approval_request["scope"], expected_destination=approval_request["destination"], as_of=now)
+                if approval.get("status") != "DECLARATION_VALID":
+                    return {"status": "STALE", "errors": ["approval expired or changed before write"], "approval": approval, "authorization_granted": False, "event_written": False}
+            write_immutable(directory / f"{event['event_id']}.json", canonical_json(event))
     except (ContextError, OSError) as exc:
         return {"status": "BLOCKED", "errors": [str(exc)], "authorization_granted": False, "event_written": False}
-    return {"status": "APPLIED_LOCAL", "event_id": event["event_id"], "event_written": True, "authorization_granted": False, "effective_permissions": "not_checked", "approval": approval_report}
+    return {"status": "APPLIED_LOCAL", "event_id": event["event_id"], "event_written": True, "authorization_granted": False, "effective_permissions": "not_checked", "approval": approval}
 
 
-def next_available(plan: dict[str, Any], events: list[dict[str, Any]], *, approved_scope: bool, readiness_status: str | None = None, blockers: list[str] | None = None, root: Path | None = None) -> dict[str, Any]:
-    derived = derive_states(plan, events, root=root)
-    if derived["status"] != "VALID":
-        return {"status": "BLOCKED", "issues": derived["issues"], "next_task": None, "execution_authorized": False}
+def next_available(
+    plan: dict[str, Any], events: list[dict[str, Any]], *, approved_scope: bool,
+    readiness_result: Any = None, readiness_inputs: dict[str, Any] | None = None,
+    readiness_status: str | None = None, blockers: list[str] | None = None,
+    root: Path | None = None, evaluation_bundle: dict[str, Any] | None = None,
+    as_of: str | None = None,
+) -> dict[str, Any]:
+    """Select deterministically from current canonical scope and recomputed readiness."""
+    def blocked(code: str, message: str, **extra: Any) -> dict[str, Any]:
+        return {"status": "BLOCKED", "issues": [_issue(code, message, **extra)], "next_task": None, "execution_authorized": False}
+    if root is None:
+        return blocked("REPOSITORY_REQUIRED", "task selection requires a repository root")
+    canonical = _canonical_plan_check(root, plan)
+    validation = validate_sprint_plan(root, plan, approval_check=True, as_of=as_of)
+    if canonical["status"] != "VALID" or validation["status"] != "VALID":
+        return blocked("SCOPE_NOT_CANONICAL", "approved sprint scope and its current approval must be verified")
     if not approved_scope:
-        return {"status": "BLOCKED", "issues": [_issue("SCOPE_NOT_APPROVED", "approved scope is required before selecting an available task")], "next_task": None, "execution_authorized": False}
-    if readiness_status != "READY":
-        return {"status": "BLOCKED", "issues": [_issue("READINESS_NOT_READY", "a current applicable readiness result of READY is required before selecting a task", observed_status=readiness_status)], "next_task": None, "execution_authorized": False}
+        return blocked("SCOPE_NOT_APPROVED", "approved scope is required before selecting an available task")
+    if readiness_status is not None:
+        return blocked("READINESS_UNVERIFIED", "a bare readiness status string is not acceptable evidence")
+    if not isinstance(readiness_inputs, dict) or not isinstance(readiness_result, dict):
+        return blocked("READINESS_EVIDENCE_MISSING", "selection requires a readiness result and its inputs for current re-evaluation")
+    from specforge.readiness import evaluate_readiness
+    try:
+        current_readiness = evaluate_readiness(
+            root, "G2", profile=readiness_inputs.get("profile"),
+            discovery=readiness_inputs.get("discovery"), manifest=readiness_inputs.get("manifest"),
+            evidence=readiness_inputs.get("evidence"), acceptance_catalog=readiness_inputs.get("acceptance_catalog"),
+            acceptance_catalog_path=readiness_inputs.get("acceptance_catalog_path"), as_of=as_of,
+        )
+    except (ContextError, GitInspectionError, OSError, ValueError, TypeError) as exc:
+        return blocked("READINESS_REEVALUATION_FAILED", "readiness inputs could not be re-evaluated", error=type(exc).__name__)
+    expected_identity = current_readiness.get("evaluation_identity", {})
+    observed_identity = readiness_result.get("evaluation_identity", {})
+    if current_readiness.get("status") != "READY" or readiness_result.get("status") != "READY" or observed_identity != expected_identity:
+        return blocked("READINESS_NOT_CURRENT", "readiness is not READY for the exact current inputs, project, context and activity", current_status=current_readiness.get("status"))
+    if expected_identity.get("gate") != "G2" or expected_identity.get("context_commit") != GitInspector(root).inspect().commit:
+        return blocked("READINESS_CONTEXT_MISMATCH", "readiness gate or context commit does not match the current repository")
     if blockers:
         return {"status": "BLOCKED", "issues": [_issue("ACTIVE_BLOCKER", item) for item in blockers], "next_task": None, "execution_authorized": False}
-    by_id = {task["id"]: task for task in plan["tasks"]}
+    if not isinstance(evaluation_bundle, dict) or evaluation_bundle.get("sprint_plan") != plan:
+        return blocked("EVALUATION_BUNDLE_MISSING", "selection requires the complete current evaluation bundle for dependencies, evidence and resources")
+    from specforge.spec_engine import audit_traceability
+    trace = audit_traceability(root, evaluation_bundle, as_of=as_of)
+    if trace.get("status") != "READY":
+        return blocked("TRACEABILITY_NOT_READY", "dependency evidence or resource limits are not currently verifiable", traceability_status=trace.get("status"))
+    try:
+        from specforge.context.audit import restore_context
+        recovered_context = restore_context(root)
+    except (ContextError, GitInspectionError, OSError, ValueError, TypeError) as exc:
+        return blocked("CONTEXT_UNVERIFIED", "task selection requires a current recoverable checkpoint", error=type(exc).__name__)
+    if recovered_context.get("status") != "READY" or recovered_context.get("recovered_context") is None:
+        return blocked("CONTEXT_UNVERIFIED", "Context Engine could not verify a current checkpoint and its references", context_status=recovered_context.get("status"))
+    recorded_blockers = recovered_context["recovered_context"].get("blockers", [])
+    if recorded_blockers:
+        return {"status": "BLOCKED", "issues": [_issue("CONTEXT_BLOCKER", str(item)) for item in recorded_blockers], "next_task": None, "execution_authorized": False}
+    derived = trace.get("transition_history", {})
+    if derived.get("status") != "VALID" or derived.get("states", {}).get(f"sprint:{plan['sprint']['id']}") != "active":
+        return blocked("SPRINT_NOT_ACTIVE", "the sprint must be effectively active before selecting a task")
+    from specforge.progress import calculate_progress
+    effective_progress = calculate_progress(root, evaluation_bundle, as_of=as_of)
+    if effective_progress.get("status") != "CALCULATED":
+        return blocked("DEPENDENCY_ACCEPTANCE_UNVERIFIED", "task dependencies must have exact current acceptance records", progress_status=effective_progress.get("status"))
+    accepted_tasks = {item.get("task_id") for item in effective_progress.get("tasks", []) if item.get("accepted") is True}
+    canceled = set(trace.get("scope_resolution", {}).get("cancelled_task_ids", []))
     candidates = []
-    for task in plan["tasks"]:
-        state = derived["states"].get("task:" + task["id"], "proposed")
-        deps_ready = all(derived["states"].get("task:" + dep, "proposed") == "accepted" for dep in task["dependencies"])
+    for task in trace.get("effective_plan", {}).get("tasks", []):
+        state = derived.get("states", {}).get("task:" + task["id"])
+        deps_ready = all(dep in accepted_tasks and dep not in canceled for dep in task["dependencies"])
         role_ok = task["assigned_role"] in {"implementer", "product_owner"} and bool(task["assigned_actor"].strip())
-        if state == "ready" and deps_ready and role_ok:
+        if task["id"] not in canceled and state == "ready" and deps_ready and role_ok:
             candidates.append(task)
     candidates.sort(key=lambda item: (-Decimal(str(item["effort_weight"])), item["id"]))
-    return {"status": "AVAILABLE" if candidates else "NO_AVAILABLE_TASK", "next_task": candidates[0] if candidates else None, "candidates": [item["id"] for item in candidates], "execution_authorized": False}
+    return {"status": "AVAILABLE" if candidates else "NO_AVAILABLE_TASK", "next_task": candidates[0] if candidates else None, "candidates": [item["id"] for item in candidates], "readiness_evaluation_id": expected_identity.get("evaluation_id"), "execution_authorized": False}
 
 
 def validate_scope_revision(root: Path, plan: dict[str, Any], revision: Any, *, as_of: str | None = None) -> dict[str, Any]:
     errors = validate(packaged_schema("scope-revision.schema.json"), revision)
     if errors:
         return {"status": "INVALID", "errors": errors, "authorization_granted": False}
-    if revision["sprint_id"] != plan["sprint"]["id"] or revision["base_plan_revision"] != plan["sprint"]["revision"]:
+    if revision["sprint_id"] != plan["sprint"]["id"] or revision["base_plan_revision"] != plan["sprint"]["revision"] or revision.get("previous_revision") != plan.get("scope_revision"):
         return {"status": "STALE", "errors": ["scope revision does not target the current sprint plan revision"], "authorization_granted": False}
     approval = validate_approval(root, revision["approval_reference"], expected_action="sprint.scope.revise", project_id=plan["project"]["id"], required_role="product_owner", required_scope=(f"sprint:{plan['sprint']['id']}", f"scope:{revision['revision_id']}"), as_of=as_of or revision["created_at"])
     if approval["status"] != "DECLARATION_VALID":

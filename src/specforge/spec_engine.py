@@ -10,7 +10,7 @@ from specforge.contracts import packaged_schema, validate
 from specforge.context.store import local_project_id
 from specforge.evidence import validate_evidence_record, validate_resource_record, validate_review_record
 from specforge.git.inspector import GitInspectionError, GitInspector
-from specforge.sprint_engine import derive_states, validate_scope_revision, validate_sprint_plan
+from specforge.sprint_engine import derive_states, resolve_effective_scope, validate_scope_revision, validate_sprint_plan
 
 
 def _issue(code: str, message: str, severity: str = "blocking", **context: Any) -> dict[str, Any]:
@@ -158,29 +158,19 @@ def audit_traceability(root: Path, bundle: Any, *, as_of: str | None = None) -> 
     transition_report = None
     scope_reports: list[dict[str, Any]] = []
     tasks: dict[str, dict[str, Any]] = {}
+    scope_resolution: dict[str, Any] | None = None
+    effective_plan: dict[str, Any] | None = None
     if plan is not None:
-        plan_report = validate_sprint_plan(root, plan, approval_check=False)
+        plan_report = validate_sprint_plan(root, plan, approval_check=True, as_of=as_of)
         if plan_report["status"] != "VALID":
             issues.extend(plan_report.get("issues", []))
             issues.append(_issue("SPRINT_PLAN", "sprint plan has invalid structure, weights or dependencies", detail=plan_report))
-        effective_plan = {**plan, "tasks": [dict(task) for task in plan.get("tasks", []) if isinstance(task, dict)]}
-        for revision in bundle.get("scope_revisions", []):
-            scope_report = validate_scope_revision(root, effective_plan, revision, as_of=as_of)
-            scope_reports.append(scope_report)
-            if scope_report["status"] != "VALID":
-                issues.append(_issue("SCOPE_REVISION_INVALID", f"scope revision {revision.get('revision_id')} is {scope_report['status']}", detail=scope_report))
-                continue
-            revised_tasks = {task["id"]: {**task, "effort_weight": float(scope_report["weights"][task["id"]])} for task in effective_plan["tasks"] if task["id"] in scope_report["weights"]}
-            revised_tasks.update({task["id"]: task for task in scope_report.get("added_tasks", [])})
-            effective_plan = {**effective_plan, "scope_revision": revision["revision_id"], "tasks": list(revised_tasks.values())}
+        scope_resolution = resolve_effective_scope(root, plan, bundle.get("scope_revisions", []), as_of=as_of, require_canonical=True)
+        scope_reports = scope_resolution.get("reports", [])
+        if scope_resolution["status"] != "VALID":
+            issues.extend(scope_resolution.get("issues", []))
+        effective_plan = scope_resolution.get("effective_plan", {**plan, "tasks": [dict(task) for task in plan.get("tasks", []) if isinstance(task, dict)]})
         tasks = _unique_index(effective_plan.get("tasks", []), "task", issues)
-        transitions = bundle.get("transition_events", [])
-        if not isinstance(transitions, list):
-            issues.append(_issue("TRANSITION_EVENTS_INVALID", "transition_events must be an array"))
-        else:
-            transition_report = derive_states(effective_plan, transitions, root=root, as_of=as_of)
-            if transition_report["status"] != "VALID":
-                issues.extend(transition_report["issues"])
     else:
         issues.append(_issue("SPRINT_PLAN_MISSING", "sprint tasks are not available for task/test/evidence trace links", "review"))
 
@@ -226,28 +216,60 @@ def audit_traceability(root: Path, bundle: Any, *, as_of: str | None = None) -> 
             issues.append(_issue("TASK_REFERENCE_MISSING", f"evidence has no task in this sprint: {evidence.get('id')}"))
         elif isinstance(evidence, dict):
             task = tasks[task_ref["id"]]
+            relation_errors: list[str] = []
             if task_ref.get("revision") != task.get("revision"):
-                issues.append(_issue("TASK_REVISION_MISMATCH", f"evidence task revision is stale: {evidence.get('id')}"))
+                relation_errors.append("evidence task revision is stale")
             for ref in evidence.get("requirement_refs", []):
                 target, error = _same_ref(ref, reqs)
-                if error or ref.get("id") not in {item.get("id") for item in task.get("requirement_refs", [])}:
-                    issues.append(_issue("EVIDENCE_REQUIREMENT_REFERENCE", f"evidence is not scoped to the task's exact requirement revision: {evidence.get('id')}"))
+                if error or ref not in task.get("requirement_refs", []):
+                    relation_errors.append("evidence is not scoped to the task's exact requirement revision")
             for ref in evidence.get("specification_refs", []):
                 target, error = _same_ref(ref, specs)
-                if error or ref.get("id") not in {item.get("id") for item in task.get("specification_refs", [])}:
-                    issues.append(_issue("EVIDENCE_SPECIFICATION_REFERENCE", f"evidence is not scoped to the task's exact specification revision: {evidence.get('id')}"))
-            if not {item.get("id") for item in evidence.get("criteria", [])}.issubset(set(task.get("acceptance_refs", []))):
-                issues.append(_issue("EVIDENCE_CRITERION_SCOPE", f"evidence criterion is outside the task scope: {evidence.get('id')}"))
+                if error or ref not in task.get("specification_refs", []):
+                    relation_errors.append("evidence is not scoped to the task's exact specification revision")
+            evidence_criteria: set[tuple[str, int]] = set()
+            for ref in evidence.get("criteria", []):
+                criterion = catalog.get(ref.get("id")) if isinstance(ref, dict) else None
+                if not isinstance(ref, dict) or ref.get("id") not in task.get("acceptance_refs", []) or not criterion or ref.get("revision") != criterion.get("revision", 1):
+                    relation_errors.append("evidence criterion is outside task scope or has a stale revision")
+                else:
+                    evidence_criteria.add((ref["id"], ref["revision"]))
+                    allowed_methods = set(criterion.get("validation_methods", [])) & set(task.get("validation_methods", []))
+                    if evidence.get("validation_method") not in allowed_methods:
+                        relation_errors.append("evidence validation method is not permitted by the task and criterion")
+            if not evidence_criteria:
+                relation_errors.append("evidence has no criterion in the task's exact acceptance scope")
+            actor = evidence.get("actor") if isinstance(evidence.get("actor"), dict) else {}
+            if actor.get("identity", "").casefold() != task.get("assigned_actor", "").casefold() or actor.get("role") != task.get("assigned_role"):
+                relation_errors.append("evidence actor differs from the task's declared implementer")
             if evidence.get("validation_method") == "automated" and not evidence.get("test_refs"):
-                issues.append(_issue("AUTOMATED_EVIDENCE_WITHOUT_TEST", f"automated evidence must identify its test definition: {evidence.get('id')}"))
+                relation_errors.append("automated evidence must identify its test definition")
+            covered_criteria: set[tuple[str, int]] = set()
             for test_ref in evidence.get("test_refs", []):
                 target, error = _same_ref(test_ref, tests)
-                if error or target is None or target.get("project") != project:
-                    issues.append(_issue("EVIDENCE_TEST_REFERENCE", f"evidence references an absent, stale or foreign test: {evidence.get('id')}"))
+                if error or target is None or target.get("project") != project or test_ref not in task.get("test_refs", []):
+                    relation_errors.append("evidence references a test absent from the task's exact test scope")
+                    continue
+                test_criteria = {(ref.get("id"), ref.get("revision")) for ref in target.get("criterion_refs", []) if isinstance(ref, dict)}
+                if not evidence_criteria.issubset(test_criteria):
+                    relation_errors.append("referenced test definitions do not cover every criterion claimed by evidence")
+                if target.get("method") != evidence.get("validation_method"):
+                    relation_errors.append("evidence validation method differs from its referenced test definition")
+                covered_criteria.update(test_criteria)
+            if evidence.get("validation_method") == "automated" and not evidence_criteria.issubset(covered_criteria):
+                relation_errors.append("automated evidence criteria are not covered by assigned tests")
+            if relation_errors:
+                report["relation_status"] = "INVALID"
+                report["status"] = "BLOCKED"
+                report["satisfaction"] = "not_assessed"
+                report.setdefault("errors", []).extend(sorted(set(relation_errors)))
+                issues.extend(_issue("EVIDENCE_RELATION_INVALID", f"evidence relations are incoherent: {evidence.get('id')}: {message}") for message in sorted(set(relation_errors)))
+            evidence_by_id[evidence_key] = {**evidence, **report, "superseded": not is_latest_evidence}
         if not evidence.get("criteria"):
             issues.append(_issue("EVIDENCE_WITHOUT_CRITERION", f"evidence is not linked to an acceptance criterion: {evidence.get('id')}"))
         if report["status"] not in {"VALID"}:
-            issues.append(_issue("EVIDENCE_NOT_CURRENT", f"evidence is {report['status']}: {evidence.get('id')}", "review" if report["status"] == "NEEDS_REVIEW" else "blocking", detail=report))
+            severity = "review" if report["status"] in {"NEEDS_REVIEW", "STALE"} else "blocking"
+            issues.append(_issue("EVIDENCE_NOT_CURRENT", f"evidence is {report['status']}: {evidence.get('id')}", severity, detail=report))
 
     reviews: dict[tuple[str, int], dict[str, Any]] = {}
     review_reports: list[dict[str, Any]] = []
@@ -258,7 +280,7 @@ def audit_traceability(root: Path, bundle: Any, *, as_of: str | None = None) -> 
             latest_review_revision[item["id"]] = max(latest_review_revision.get(item["id"], 0), item["revision"])
     seen_reviews: set[tuple[Any, Any]] = set()
     for review in review_records:
-        report = validate_review_record(root, review, list(evidence_by_id.values()), project=project, inspector=inspector, snapshot=snapshot, as_of=as_of)
+        report = validate_review_record(root, review, list(evidence_by_id.values()), project=project, sprint_plan=effective_plan, acceptance_catalog=bundle.get("acceptance_catalog"), inspector=inspector, snapshot=snapshot, as_of=as_of)
         review_reports.append(report)
         review_key = (review.get("id"), review.get("revision"))
         is_latest_review = review.get("revision") == latest_review_revision.get(review.get("id"))
@@ -270,7 +292,7 @@ def audit_traceability(root: Path, bundle: Any, *, as_of: str | None = None) -> 
         if not is_latest_review:
             continue
         if report["status"] != "VALID":
-            issues.append(_issue("REVIEW_NOT_CURRENT", f"review is {report['status']}: {review.get('id')}", "review" if report["status"] == "NEEDS_REVIEW" else "blocking", detail=report))
+            issues.append(_issue("REVIEW_NOT_CURRENT", f"review is {report['status']}: {review.get('id')}", "review" if report["status"] in {"NEEDS_REVIEW", "STALE"} else "blocking", detail=report))
 
     criterion_tasks: dict[str, set[str]] = {}
     for task in tasks.values():
@@ -278,10 +300,21 @@ def audit_traceability(root: Path, bundle: Any, *, as_of: str | None = None) -> 
             target, error = _same_ref(ref, reqs)
             if error:
                 issues.append(_issue("TASK_REQUIREMENT_REFERENCE", f"{task['id']}: {error}"))
+        linked_specs: list[dict[str, Any]] = []
         for ref in task.get("specification_refs", []):
             target, error = _same_ref(ref, specs)
             if error:
                 issues.append(_issue("TASK_SPEC_REFERENCE", f"{task['id']}: {error}"))
+            elif target is not None:
+                linked_specs.append(target)
+        task_requirements = {(ref.get("id"), ref.get("revision")) for ref in task.get("requirement_refs", []) if isinstance(ref, dict)}
+        task_criteria = set(task.get("acceptance_refs", []))
+        for spec in linked_specs:
+            spec_requirements = {(ref.get("id"), ref.get("revision")) for ref in spec.get("requirement_refs", []) if isinstance(ref, dict)}
+            if not task_requirements.issubset(spec_requirements):
+                issues.append(_issue("TASK_SPEC_REQUIREMENT_MISMATCH", f"task {task['id']} requirements are not covered by its exact specification revisions"))
+            if not task_criteria.issubset(set(spec.get("acceptance_refs", []))):
+                issues.append(_issue("TASK_SPEC_CRITERION_MISMATCH", f"task {task['id']} criteria are not covered by its exact specification"))
         for criterion_id in task.get("acceptance_refs", []):
             if criterion_id not in catalog:
                 issues.append(_issue("TASK_CRITERION_REFERENCE", f"{task['id']} references unknown criterion {criterion_id}"))
@@ -292,7 +325,7 @@ def audit_traceability(root: Path, bundle: Any, *, as_of: str | None = None) -> 
             target, error = _same_ref(test_ref, tests)
             if error:
                 issues.append(_issue("TASK_TEST_REFERENCE", f"{task['id']}: {error}"))
-            elif not {ref["id"] for ref in target.get("criterion_refs", [])}.intersection(task.get("acceptance_refs", [])):
+            elif not {(ref.get("id"), ref.get("revision")) for ref in target.get("criterion_refs", []) if isinstance(ref, dict)}.intersection((criterion_id, catalog.get(criterion_id, {}).get("revision", 1)) for criterion_id in task.get("acceptance_refs", [])):
                 issues.append(_issue("TEST_TASK_CRITERION_MISMATCH", f"test {target['id']} does not validate a criterion assigned to {task['id']}"))
 
     for spec in spec_records.get("specifications", []):
@@ -315,7 +348,7 @@ def audit_traceability(root: Path, bundle: Any, *, as_of: str | None = None) -> 
                 and any(ref.get("id") == criterion_id for ref in evidence.get("criterion_refs", []) if isinstance(ref, dict))
             ]
             if not current_evidence:
-                issues.append(_issue("CRITERION_EVIDENCE_MISSING", f"mandatory applicable criterion has no current passing evidence for task {task_id}: {criterion_id}"))
+                issues.append(_issue("CRITERION_EVIDENCE_MISSING", f"mandatory applicable criterion has no current passing evidence for task {task_id}: {criterion_id}", "review"))
 
     for test in tests.values():
         for criterion in test.get("criterion_refs", []):
@@ -347,16 +380,30 @@ def audit_traceability(root: Path, bundle: Any, *, as_of: str | None = None) -> 
                     issues.append(_issue("TASK_TRANSITION_EVIDENCE", f"task transition {transition.get('event_id')} lacks a valid evidence or review record reference"))
 
     resource_records = bundle.get("resource_records", [])
-    resource_reports = [validate_resource_record(root, item) for item in resource_records]
+    resource_reports = [
+        validate_resource_record(
+            root, item, project_id=project.get("id"), sprint_plan=effective_plan,
+            task=tasks.get(item.get("task_id")) if isinstance(item, dict) else None, as_of=as_of,
+        ) for item in resource_records
+    ]
     for record, report in zip(resource_records, resource_reports):
         if report["status"] != "VALID":
-            issues.append(_issue("RESOURCE_RECORD", f"resource record needs review: {report.get('id')}", "review", detail=report))
+            severity = "blocking" if report["status"] in {"BLOCKED", "INVALID"} else "review"
+            issues.append(_issue("RESOURCE_RECORD", f"resource record is {report['status']}: {report.get('id')}", severity, detail=report))
         if isinstance(record, dict) and plan is not None:
             task = tasks.get(record.get("task_id"))
             if record.get("project_id") != project.get("id") or record.get("sprint_id") != plan.get("sprint", {}).get("id") or task is None:
                 issues.append(_issue("RESOURCE_SCOPE_MISMATCH", f"resource record is outside the evaluated project, sprint or task: {record.get('id')}"))
             elif not isinstance(record.get("plan_reference"), dict) or record["plan_reference"].get("path") not in task.get("resource_plan_refs", []):
                 issues.append(_issue("RESOURCE_PLAN_UNLINKED", f"resource plan is not linked from task {task['id']}: {record.get('id')}"))
+    for task_id, task in tasks.items():
+        if task.get("resource_plan_refs") and not any(
+            isinstance(record, dict) and record.get("task_id") == task_id
+            and isinstance(record.get("plan_reference"), dict)
+            and record["plan_reference"].get("path") in task.get("resource_plan_refs", [])
+            for record in resource_records
+        ):
+            issues.append(_issue("RESOURCE_RECORD_MISSING", f"task {task_id} declares required resource plans but has no linked execution record", "review"))
 
     if any(item["severity"] == "blocking" for item in issues):
         status = "BLOCKED"
@@ -364,21 +411,92 @@ def audit_traceability(root: Path, bundle: Any, *, as_of: str | None = None) -> 
         status = "NEEDS_REVIEW"
     else:
         status = "READY"
-    accepted_review_ids = {(result["id"], result.get("revision")) for result in review_reports if result.get("status") == "VALID" and result.get("decision") == "accepted" and not result.get("superseded")}
-    review_decisions = {
-        criterion["id"]: criterion["decision"]
-        for review in review_records
-        if isinstance(review, dict) and (review.get("id"), review.get("revision")) in accepted_review_ids
-        for criterion in review.get("criteria", [])
-        if isinstance(criterion, dict) and criterion.get("decision") == "accepted"
-    }
-    accepted_criteria = sorted(review_decisions)
+    review_report_index = {(item.get("id"), item.get("revision")): item for item in review_reports if isinstance(item, dict)}
+    decisions_by_evidence: dict[tuple[str, int, str, int, str, int], list[dict[str, Any]]] = {}
+    for review in review_records:
+        if not isinstance(review, dict):
+            continue
+        review_report = review_report_index.get((review.get("id"), review.get("revision")), {})
+        if review_report.get("status") != "VALID" or review_report.get("superseded"):
+            continue
+        task_ref = review.get("task_ref") if isinstance(review.get("task_ref"), dict) else {}
+        for criterion in review.get("criteria", []):
+            if not isinstance(criterion, dict):
+                continue
+            for evidence_ref in review.get("evidence_refs", []):
+                evidence = evidence_by_id.get((evidence_ref.get("id"), evidence_ref.get("revision")), {}) if isinstance(evidence_ref, dict) else {}
+                if not any(ref.get("id") == criterion.get("id") and ref.get("revision") == criterion.get("revision") for ref in evidence.get("criteria", []) if isinstance(ref, dict)):
+                    continue
+                key = (task_ref.get("id"), task_ref.get("revision"), criterion.get("id"), criterion.get("revision"), evidence_ref.get("id"), evidence_ref.get("revision"))
+                decisions_by_evidence.setdefault(key, []).append({"decision": criterion.get("decision"), "review_id": review["id"], "review_revision": review["revision"]})
+    accepted_matrix: list[dict[str, Any]] = []
+    conflicting_reviews: list[tuple[str, int, str, int, str, int]] = []
+    for key, decisions in decisions_by_evidence.items():
+        decision_set = {item["decision"] for item in decisions}
+        if len(decision_set) > 1:
+            conflicting_reviews.append(key)
+            issues.append(_issue("CONFLICTING_INDEPENDENT_REVIEWS", "current independent reviews disagree for the same task, criterion and evidence revision", task_id=key[0], criterion_id=key[2], evidence_id=key[4]))
+            continue
+        if decision_set == {"accepted"}:
+            accepted_matrix.append({"task_ref": {"id": key[0], "revision": key[1]}, "criterion": {"id": key[2], "revision": key[3]}, "evidence_ref": {"id": key[4], "revision": key[5]}, "review_refs": [{"id": item["review_id"], "revision": item["review_revision"]} for item in decisions]})
+    accepted_criteria = sorted({item["criterion"]["id"] for item in accepted_matrix})
+
+    transitions = bundle.get("transition_events", [])
+    if plan is not None:
+        if not isinstance(transitions, list):
+            issues.append(_issue("TRANSITION_EVENTS_INVALID", "transition_events must be an array"))
+        elif effective_plan is not None:
+            semantic = {
+                "evidence_by_id": evidence_by_id,
+                "reviews": reviews,
+                "accepted_evidence_matrix": accepted_matrix,
+                "catalog": catalog,
+                "scope_revisions": bundle.get("scope_revisions", []),
+                "scope_revision_chain": scope_resolution.get("revision_chain", [effective_plan.get("scope_revision")]),
+                "baseline_plan": plan,
+                "resource_reports": resource_reports,
+                "closure_reports": {},
+            }
+            closed_events = [item for item in transitions if isinstance(item, dict) and item.get("entity_type") == "sprint" and item.get("to_state") == "closed"]
+            if closed_events:
+                from specforge.readiness import evaluate_readiness
+                preclose_bundle = {**bundle, "transition_events": [item for item in transitions if item not in closed_events]}
+                close_report = evaluate_readiness(root, "G3", evaluation_bundle=preclose_bundle, stage="final_close", as_of=as_of)
+                semantic["closure_reports"] = {item.get("event_id"): close_report for item in closed_events}
+            transition_report = derive_states(effective_plan, transitions, root=root, as_of=as_of, semantic=semantic)
+            lifecycle_states = transition_report.get("states", {})
+            invalid_lifecycle = {"rejected", "stale", "invalidated", "withdrawn"}
+            for key, item in evidence_by_id.items():
+                item["lifecycle_state"] = lifecycle_states.get(f"evidence:{item.get('id')}", "submitted")
+            for key, item in reviews.items():
+                item["lifecycle_state"] = lifecycle_states.get(f"review:{item.get('id')}", "submitted")
+            effective_accepted = []
+            for item in accepted_matrix:
+                evidence_id = item["evidence_ref"]["id"]
+                review_ids = [ref["id"] for ref in item.get("review_refs", [])]
+                if evidence_by_id.get((evidence_id, item["evidence_ref"]["revision"]), {}).get("lifecycle_state") in invalid_lifecycle:
+                    continue
+                if any(lifecycle_states.get(f"review:{identifier}", "submitted") in invalid_lifecycle for identifier in review_ids):
+                    continue
+                effective_accepted.append(item)
+            accepted_matrix = effective_accepted
+            accepted_criteria = sorted({item["criterion"]["id"] for item in accepted_matrix})
+            if transition_report["status"] != "VALID":
+                issues.extend(transition_report["issues"])
+    if any(item["severity"] == "blocking" for item in issues):
+        status = "BLOCKED"
+    elif issues:
+        status = "NEEDS_REVIEW"
+    else:
+        status = "READY"
     return {
         "status": status,
         "project": project,
         "sprint_plan": plan_report,
         "transition_history": transition_report,
         "scope_revisions": scope_reports,
+        "scope_resolution": scope_resolution,
+        "effective_plan": effective_plan if plan is not None else None,
         "chain": ["REQ", "SPEC", "AC", "TASK", "TEST", "EVD", "REVIEW"],
         "counts": {"requirements": len(reqs), "specifications": len(specs), "criteria": len(catalog), "tasks": len(tasks), "tests": len(tests), "evidence": len(evidence_reports), "reviews": len(review_reports)},
         "evidence": evidence_reports,
@@ -386,6 +504,8 @@ def audit_traceability(root: Path, bundle: Any, *, as_of: str | None = None) -> 
         "resource_results": resource_reports,
         "structural_coverage": {"specification_criterion_ids": sorted({cid for spec in spec_records.get("specifications", []) for cid in spec.get("acceptance_refs", [])}), "task_criterion_ids": sorted(criterion_tasks), "satisfaction": "not_assessed_by_structural_trace"},
         "accepted_criterion_ids_from_reviews": accepted_criteria,
+        "accepted_evidence_matrix": accepted_matrix,
+        "conflicting_review_scopes": [list(item) for item in conflicting_reviews],
         "issues": issues,
         "authorization_granted": False,
         "authenticity": "not_verified",

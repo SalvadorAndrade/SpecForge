@@ -19,6 +19,7 @@
     "scope_revisions": {"type": "array", "items": {"type": "object"}},
     "resource_records": {"type": "array", "items": {"type": "object"}},
     "global_scope": {"oneOf": [{"$ref": "#/$defs/globalScope"}, {"type": "null"}]},
+    "sprint_evaluations": {"type": "array", "items": {"type": "object"}},
     "context": {"type": ["object", "null"]},
     "evaluated_at": {"type": "string", "format": "date-time"}
   },

@@ -63,7 +63,7 @@ class RecordStore:
         relative = f".specforge/records/{directory}/{_identity(kind, record)}.json"
         return safe_repo_path(self.root, relative, allow_final_missing=True)
 
-    def save(self, kind: str, record: Any) -> Path:
+    def save(self, kind: str, record: Any, *, evaluation_bundle: dict[str, Any] | None = None) -> Path:
         """Validate and append one record. Existing revisions are immutable."""
         if kind not in _KINDS:
             raise ContextError("unknown record kind")
@@ -71,6 +71,25 @@ class RecordStore:
         errors = self.validate(kind, record)
         if errors:
             raise ContextError(f"{kind} record does not satisfy its canonical schema: " + "; ".join(errors[:5]))
+        if kind == "transitions":
+            # Transition writes must pass the same preview/replay rules as the
+            # CLI path. Review and acceptance transitions additionally need the
+            # complete current bundle; a bare event is never enough.
+            if not isinstance(evaluation_bundle, dict) or not isinstance(record.get("sprint_id"), str):
+                raise ContextError("transition writes require a sprint identity and complete evaluation bundle")
+            plan_id = f"{record['sprint_id']}-r{record['plan_revision']}"
+            plan = self.read("sprints", plan_id)
+            events = self.list("transitions")
+            from specforge.sprint_engine import preview_transition
+            bundle = {**evaluation_bundle, "sprint_plan": plan, "transition_events": events}
+            report = preview_transition(self.root, plan, record, events, apply=True, evaluation_bundle=bundle)
+            if report.get("status") != "APPLIED_LOCAL":
+                details = [item.get("code", "transition_precondition_failed") if isinstance(item, dict) else str(item) for item in report.get("errors", [])]
+                history_issues = (report.get("history") or {}).get("issues", [])
+                trace_issues = (report.get("traceability") or {}).get("issues", [])
+                detail = [item.get("code", "unknown") for item in [*history_issues, *trace_issues] if isinstance(item, dict)]
+                raise ContextError("transition failed shared semantic preconditions: " + "; ".join([*details, *detail]))
+            return self.path_for(kind, record)
         identity = _identity(kind, record)
         path = ensure_directory(self.root, f".specforge/records/{directory}") / f"{identity}.json"
         write_immutable(path, canonical_json(record))
