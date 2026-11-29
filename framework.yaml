@@ -47,33 +47,37 @@ runtime:
     additional_services: false
 
 sprint:
-  previous: "005"
+  previous: "006"
   previous_state: closed_administratively
-  previous_completion: "100_percent_core_scope_after_CA-005-10_continuity"
-  previous_independent_architectural_acceptance: "95_percent_pre_merge_on_CA-005-01_through_CA-005-09"
-  previous_merge_commit: "6ffe2f2dd58c0a3009d5af6207588db1efb72c0c"
-  previous_derived_state_after_squash: stale
-  previous_real_g3_final_close: blocked
-  previous_real_dogfooding: blocked
-  previous_final_architectural_acceptance: "Product Owner reports architect accepted CA-006-10 after final artifact verification; current implementer recalculated checkpoint and handoff hashes; GitHub PR review timeline has no formal submission"
+  previous_completion: "100_percent_adjusted_core_scope_after_CA-006-10_continuity"
+  previous_merge_commit: "4851cc50d8a28075fe9e24aa1de5ad6ef629ece8"
+  previous_closure_date: "2026-11-29"
+  history:
+    "005":
+      state: closed_administratively
+      completion: "100_percent_core_scope_after_CA-005-10_continuity"
+      independent_architectural_acceptance: "95_percent_pre_merge_on_CA-005-01_through_CA-005-09"
+      merge_commit: "6ffe2f2dd58c0a3009d5af6207588db1efb72c0c"
+      derived_state_after_squash: stale
+      real_g3_final_close: blocked
+      real_dogfooding: blocked
+    "006":
+      state: closed_administratively
+      completion: "100_percent_adjusted_core_scope_after_CA-006-10_continuity"
+      final_architectural_acceptance: "Product Owner reports architect accepted CA-006-10 after final artifact verification; current implementer recalculated checkpoint and handoff hashes; GitHub PR review timeline has no formal submission"
+      merge_commit: "4851cc50d8a28075fe9e24aa1de5ad6ef629ece8"
+      squash_feature_head: "7de7252828d187bb443b261d3609ad31b8f153ec"
+      closure_date: "2026-11-29"
   current: "007"
   current_branch: "feature/sprint-007-bootstrap-engine"
   state: active
-  implementation: planning_complete_preimplementation
+  implementation: implementation_candidate_prepared_for_independent_review
   acceptance: pending_independent_architectural_review
-  closure_mode: "administrative; real_G3_not_claimed_READY"
-  merge_commit: "4851cc50d8a28075fe9e24aa1de5ad6ef629ece8"
-  squash_feature_head: "7de7252828d187bb443b261d3609ad31b8f153ec"
-  closure_date: "2026-11-29"
-  scoped_readiness: ready_with_limitations_manual
-  readiness_reference: "docs/operations/readiness-sprint-006.md"
-  authorization_reference: "docs/operations/authorizations/sprint-006-product-owner-approval.md"
-  closure_evidence_reference: "docs/operations/sprint-006-closure-evidence.md"
-  additional_budget_usd: 0
   scoped_readiness: ready_with_limitations_manual
   readiness_reference: "docs/operations/readiness-sprint-007.md"
   authorization_reference: "docs/operations/authorizations/sprint-007-product-owner-approval.md"
   plan_reference: "docs/planning/sprints/sprint-007.md"
+  delivery_evidence_reference: "docs/operations/sprint-007-delivery-evidence.md"
   additional_budget_usd: 0
   next: "008"
   next_state: not_started

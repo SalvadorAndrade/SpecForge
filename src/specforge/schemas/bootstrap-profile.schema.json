@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:specforge:schema:bootstrap-profile:1.0.0",
+  "title": "SpecForge Bootstrap Profile",
+  "type": "object", "additionalProperties": false,
+  "required": ["schema_version", "profile_id", "evaluated_on", "destination", "discovery", "selections", "budget", "simulation", "generation_profile_id", "agents", "selected_skills", "initial_git_baseline", "git_author"],
+  "properties": {
+    "schema_version": {"const": "1.0.0"}, "profile_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{1,63}$"},
+    "evaluated_on": {"type": "string", "format": "date"}, "destination": {"type": "string", "minLength": 1, "pattern": "\\S"},
+    "discovery": {"type": "object", "required": ["schema_version", "project"], "properties": {"schema_version": {"const": "1.0.0"}, "project": {"type": "object"}}},
+    "manifest": {"type": ["object", "null"]},
+    "selections": {"type": "object", "additionalProperties": false, "required": ["stack", "starter", "ui", "features", "deployment"], "properties": {
+      "stack": {"$ref": "#/$defs/selection"}, "starter": {"$ref": "#/$defs/selection"}, "ui": {"$ref": "#/$defs/selection"},
+      "features": {"type": "array", "items": {"$ref": "#/$defs/featureSelection"}}, "deployment": {"$ref": "#/$defs/selection"}
+    }},
+    "readiness_profile": {"type": ["object", "null"]},
+    "source_profile_path": {"type": ["string", "null"]},
+    "existing_project": {"type": "boolean"},
+    "budget": {"type": "object", "additionalProperties": false, "required": ["additional_usd"], "properties": {
+      "additional_usd": {"type": ["number", "null"], "minimum": 0}, "approval_reference": {"type": ["string", "null"]}, "state": {"enum": ["known", "unknown"]}
+    }},
+    "simulation": {"type": "boolean"},
+    "generation_profile_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{1,63}$"},
+    "agents": {"type": "array", "items": {"enum": ["codex", "claude-code", "chatgpt"]}, "uniqueItems": true},
+    "selected_skills": {"type": "array", "items": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{1,79}$"}, "uniqueItems": true},
+    "initial_git_baseline": {"type": "boolean"},
+    "git_author": {"type": ["object", "null"], "additionalProperties": false, "required": ["name", "email"], "properties": {"name": {"type": "string", "minLength": 1, "pattern": "\\S"}, "email": {"type": "string", "format": "email"}}},
+    "source_starter": {"type": ["object", "null"], "additionalProperties": false, "required": ["candidate_id", "path", "expected_commit", "inventory_sha256", "license_evidence", "license_evidence_sha256", "approval_reference"], "properties": {
+      "candidate_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{1,79}$"},
+      "path": {"type": "string", "minLength": 1, "pattern": "\\S"}, "expected_commit": {"type": "string", "pattern": "^[a-f0-9]{40}$"},
+      "inventory_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}, "license_evidence": {"type": "string", "minLength": 1, "pattern": "\\S"}, "license_evidence_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}, "approval_reference": {"type": "string", "minLength": 1, "pattern": "\\S"}
+    }}
+  },
+  "$defs": {
+    "selection": {"type": "object", "additionalProperties": false, "required": ["state", "candidate_id"], "properties": {
+      "state": {"enum": ["selected", "proposed", "approved", "deferred", "not_applicable", "build_own", "undecided"]},
+      "candidate_id": {"type": ["string", "null"]}, "approval_reference": {"type": ["string", "null"]}, "rationale": {"type": ["string", "null"]}, "category": {"type": ["string", "null"]}
+    }},
+    "featureSelection": {"type": "object", "additionalProperties": false, "required": ["state", "candidate_id", "category"], "properties": {
+      "state": {"enum": ["INCLUDED", "REUSE", "INSTALL_PLANNED", "BUILD_PLANNED", "DEFERRED", "NOT_APPLICABLE"]},
+      "candidate_id": {"type": ["string", "null"]}, "category": {"type": "string", "minLength": 1, "pattern": "\\S"}, "rationale": {"type": ["string", "null"]}
+    }}
+  }
+}

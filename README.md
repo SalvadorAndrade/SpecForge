@@ -14,7 +14,7 @@ Requires Git, Python 3.12+ and authorized access to this private repository. The
 git clone https://github.com/SalvadorAndrade/SpecForge.git
 cd SpecForge
 ```
-Open your chosen agent in this directory and ask it to read AGENTS.md and run `specforge restore --json`. The context engine reads local Git/filesystem state only; it does not fetch remote state or restore files. This is not an installable project generator.
+Open your chosen agent in this directory and ask it to read AGENTS.md and run `specforge restore --json`. The context engine reads local Git/filesystem state only; it does not fetch remote state or restore files. A local Bootstrap Engine implementation is under independent review on the authorized Sprint 007 feature branch; it is not yet accepted or released.
 
 ## Intended usage
 Clone once; initialize independent projects in separate directories and repositories. Choose name, slug, objective, audience, MVP scope, maturity, budget, visibility, implementer/reviewer, deployment and starter. Evaluate stack and reusable features before approval. Run readiness gate before coding; plan sprint, implement, validate, record evidence, checkpoint and repeat. Upgrade generated projects explicitly using a versioned manifest; never overwrite customizations silently.
@@ -89,6 +89,22 @@ specforge mcp plan --input mcp-needs.json --json
 
 `adapter plan`, `adapter audit` and diagnostics are read-only. The repository-only projection helper requires explicit `--apply`, writes only missing project-scope skill files, and never edits global settings. See [adapter, skills and MCP contract](docs/architecture/agent-adapters-and-skills.md), the [empirical continuity procedures](docs/operations/sprint-006-empirical-tests.md), and [Sprint 006 fixtures](tests/fixtures/sprint-006/). The architect accepted AC-002 for its functional recovery scope after the Product Owner-reported favorable new-ChatGPT recovery on 2026-11-28, with limitations in independent cryptographic verification. DC-036 and revised CA-006-03/08 are PO-approved. Test D's Codex receiver evidence supports same-agent session continuity; Claude-dependent phases A/B remain `DEFERRED_UNAVAILABLE`, and AC-003 remains partial. The architect accepted CA-006-01..09 at 95% before merge; the authorized post-squash continuity condition CA-006-10 was satisfied, completing 100% acceptance for the adjusted Sprint 006 Core scope. Claude Code empirical phases A-receiver and B remain `DEFERRED_UNAVAILABLE`; AC-003 remains partial and no provider parity is claimed. See [Sprint 006 closure evidence](docs/operations/sprint-006-closure-evidence.md).
 
+## Local project bootstrap (Sprint 007 candidate)
+
+The authorized feature branch adds read-only project planning and an explicit, approval-bound local apply. Implemented generators cover Python local automation and React/Vite/TypeScript; a third path archives, but does not integrate or execute, a pinned Next.js SaaS source that is already present locally. Catalog-only stacks and providers do not have generation adapters. The React fixtures are structurally validated only; no Node packages were installed, no build or browser startup was run, and no external starter was available for the empirical fixture. Sprint 007 remains active and acceptance is pending independent architectural review.
+
+```sh
+specforge bootstrap catalog validate --json
+specforge bootstrap catalog list --json
+specforge init --json
+specforge init --profile .specforge/bootstrap/profiles/example.json --json
+specforge bootstrap plan --input .specforge/bootstrap/profiles/example.json --json
+specforge bootstrap validate --input .specforge/bootstrap/plans/example.json --json
+specforge bootstrap apply --input .specforge/bootstrap/plans/example.json --approval .specforge/approvals/bootstrap-apply.json --json
+```
+
+The wizard, catalogs, plan and validation are read-only; `apply` is a separate local write requiring an approval declaration tied to the exact plan, project and destination plus effective filesystem permission. Bootstrap does not download, install, execute starter code, configure or activate MCP, create remotes, deploy, or publish. See the [operator guide](docs/operations/bootstrap-guide.md), [generated-project guide](docs/operations/generated-project-guide.md), [architecture and limitations](docs/architecture/bootstrap-engine.md), [catalog research](docs/research/sprint-007-catalog-research.md), and [delivery evidence](docs/operations/sprint-007-delivery-evidence.md).
+
 ## Planned framework commands (not implemented)
 | Command | Purpose |
 |---|---|
@@ -114,7 +130,7 @@ specforge mcp plan --input mcp-needs.json --json
 | /drift-audit | Compare specs, code and evidence |
 | /release | Prepare controlled release |
 
-The slash-prefixed framework commands above remain documentary candidates. Local Context, advisor, Spec, Sprint, Evidence/Review, Progress and G3 operations are delivered on `main` for the Sprint 005 Core scope, with real-project G3 limits documented. Sprint 006 adapter, skills and inactive MCP-selection capabilities are delivered on `main` for the adjusted accepted Core scope. Clean-environment installation and Bootstrap are in progress on the authorized Sprint 007 feature branch; neither is accepted or released. Cross-agent Claude compatibility is not claimed.
+The slash-prefixed framework commands above remain documentary candidates. Local Context, advisor, Spec, Sprint, Evidence/Review, Progress and G3 operations are delivered on `main` for the Sprint 005 Core scope, with real-project G3 limits documented. Sprint 006 adapter, skills and inactive MCP-selection capabilities are delivered on `main` for the adjusted accepted Core scope. The Sprint 007 Bootstrap implementation is prepared on the authorized feature branch as a candidate for independent review; it is not accepted or released. Its wheel smoke used a fresh venv but reused local dependency packages, the real external-starter fixture remains unavailable, and React projects were inspected structurally without installing or building Node packages. Cross-agent Claude compatibility is not claimed.
 
 ## Design principles
 Git is authoritative; session memory is replaceable. No coding before applicable gates pass. Progress is weighted and evidence-based. Agent roles are configurable. CI/CD complexity and cost must match risk and maturity. Reuse before build. Local-first capability; remote memory and vector search are optional. No secrets in Git. No paid services or production changes without approval.

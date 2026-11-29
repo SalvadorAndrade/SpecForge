@@ -3,7 +3,7 @@
 **State:** ACTIVE; implementation and independent acceptance pending.
 **Authorized branch:** `feature/sprint-007-bootstrap-engine`
 **Starting `main`:** `6b75f56b8f0cca4a0c417c8eb9646142a58cb176`
-**Initial Draft PR:** not created yet; create only after sufficient implementation evidence.
+**Draft PR:** to be created from the authorized branch after this delivery evidence and checkpoint are committed.
 **Additional budget:** USD 0.
 
 This file is an append/updateable delivery ledger, not acceptance. It distinguishes this implementer's executed/verified evidence from Product-Owner-reported history and pending independent checks. No sprint closure, merge, release, public distribution or real-pilot initialization is authorized.
@@ -34,7 +34,7 @@ This file is an append/updateable delivery ledger, not acceptance. It distinguis
 
 DC-037..DC-044, the 12 tasks and weights, and CA-007-01..12 were recorded from the Product Owner's explicit authorization. Total weight is 100%. See the [canonical ADR](../architecture/adr/0001-approved-baseline.md), [sprint plan](../planning/sprints/sprint-007.md) and [authorization](authorizations/sprint-007-product-owner-approval.md). No criterion is accepted at this planning stage.
 
-## External candidate research — initial source discovery
+## External candidate research — source identity review
 
 Observation date: 2026-11-28. These are candidate-source observations only, not adoption, exhaustive review, current security verification, compatibility proof or license counsel. No repository was cloned/downloaded and no candidate code was run.
 
@@ -45,16 +45,78 @@ Observation date: 2026-11-28. These are candidate-source observations only, not 
 | Shadcn Admin | [satnaing/shadcn-admin](https://github.com/satnaing/shadcn-admin) | Authoritative public template source identified; the initial page inspection did not establish all rights/revision metadata. | CATALOGED; license/revision/maintenance review pending. |
 | Mantis Free | [codedthemes/mantis-free-react-admin-template](https://github.com/codedthemes/mantis-free-react-admin-template) | Repository source identified; README and MUI Store describe the free dashboard and list MIT. The product-store listing reports release `2.0.0` dated 2025-10-29; no immutable repository commit is pinned here. | CATALOGED; exact source revision, inventory, runtime compatibility and security remain `UNKNOWN`. |
 | Berry Free | [codedthemes/berry-free-react-admin-template](https://github.com/codedthemes/berry-free-react-admin-template) | GitHub repository's `LICENSE` page was inspected and contains MIT terms; exact commit, source inventory and compatibility remain unverified. | CATALOGED; not import-approved. |
-| OpenStarterKit | [openstarterkit.dev](https://openstarterkit.dev/) | Product site is identifiable and describes a Next.js/React/TypeScript SaaS kit. The exact authoritative source repository/revision and redistribution conditions have not been tied to the candidate record. | NEEDS_REVIEW; do not mark verified or import. |
-| Materialize CSS | [Dogfalo/materialize](https://github.com/Dogfalo/materialize) | Upstream repository source is identifiable; current maintenance/release status and version suitability still require first-party review. | CATALOGED; maintenance/compatibility `UNKNOWN`. |
+| OpenStarterKit | [openstarterkit.dev](https://openstarterkit.dev/) and [openstarterkit/nextjs-saas-starter-kit](https://github.com/openstarterkit/nextjs-saas-starter-kit) | Authoritative repository identity was matched to the publisher site. Publisher-reported technologies/license remain unpinned metadata; no commit or dependency inventory was reviewed. | NEEDS_REVIEW; metadata-only; do not import. |
+| Materialize CSS | [materializecss/materialize](https://github.com/materializecss/materialize) | Maintained repository identity is `materializecss/materialize`; the page lists MIT and `main`. No exact commit/package revision or project compatibility was verified. | NEEDS_REVIEW; source and license are reported, maintenance/compatibility remain unknown. |
 | React Bits | [reactbits.dev](https://reactbits.dev/) and [official Pro license](https://pro.reactbits.dev/license) | Pro assets have a separate commercial, seat-bound license with redistribution restrictions. Those terms must not be generalized to the public/free component set; individual assets require their own license review. | NEEDS_REVIEW per asset; not assumed unrestricted MIT and not imported. |
 
 Further official source review is required before candidate metadata is promoted from cataloged/review to verified. No external starter is available in the authorized local fixture at this stage; the real-starter empirical criterion remains pending until a suitable already-available, license-reviewed local copy is established.
 
-## Task and acceptance status
+## Implementation evidence — candidate for independent review
 
-All S007-01..S007-12 and CA-007-01..CA-007-12 are **pending implementation evidence and independent acceptance**. Detailed results will be added as work proceeds; no catalog entry, schema, fixture or passing unit test alone is acceptance.
+The authorized branch now contains the local Bootstrap implementation and supporting catalogs. This ledger records implementation evidence only; it is not independent architectural acceptance. Sprint 007 remains ACTIVE, global readiness remains `blocked`, global progress remains `UNKNOWN`, and the Product Owner has not authorized merge, closure, release, real pilot initialization or Sprint 008 work.
+
+### Task matrix
+
+| Task | Weight | Implementation evidence and limitations |
+|---|---:|---|
+| S007-01 | 8% | Versioned profile, plan, lock, catalog and generation contracts; architecture and compatibility map reuse existing engines. New schemas are Draft 2020-12 validated in the focused and final suite. |
+| S007-02 | 10% | Starter Registry has 21 classified records and links to advisor candidates where they already exist. Unknown revisions, rights, security, maintenance and cost remain explicit. A real approved local external starter was unavailable; the synthetic import test is structural only. |
+| S007-03 | 7% | UI/UX registry has 12 resources and four declarative visual profiles. Candidate license and revision claims remain conservative; generated React fixtures are structural only. |
+| S007-04 | 8% | Feature registry has 33 providers in 18 categories; transitive dependency checks, incompatibility and unresolved evidence are covered by regression cases. No providers are installed. |
+| S007-05 | 12% | Deterministic composition checks are integrated with existing advisors and hard constraints for the two owned generation profiles and restricted external passthrough. This is a bounded selection evaluator, not an arbitrary semver solver. |
+| S007-06 | 10% | `init` supports a bounded interactive wizard, profile input, missing/conflicting inputs and cancellation without writes. CLI/catalog/plan/validate paths have functional regressions. |
+| S007-07 | 10% | Plan is deterministic/read-only and binds relevant profile, Discovery, manifest, catalog, policy, source, destination and code inputs. Approval is checked separately; stale input and destination conflict are rejected. |
+| S007-08 | 12% | Local apply stages new projects, confines paths, uses no-clobber/exclusive writes, detects symlinks and preserves user files. Interruption rollback is tested; multi-file atomicity is not claimed. |
+| S007-09 | 8% | Generated projects receive independent identity, manifest, lock, selected skills/adapter, local Git and Context Engine artifacts. Python and both React fixtures verify local restore/audit/handoff; no remote is created and no master-project approvals/history are copied. |
+| S007-10 | 5% | Setuptools 84.2.1 built the wheel. A fresh venv outside the checkout installed that local wheel; all 116 packaged resources and the Project Manifest schema matched source bytes, and version/catalog/plan/apply/restore/audit/handoff ran. `jsonschema` and its transitive dependencies were reused from the existing local site-packages path; no dependency wheels were installed into the fresh venv. |
+| S007-11 | 5% | Three independent synthetic repositories were generated. The Python CLI fixture and tests ran; SaaS and Web Tool React fixtures were inspected structurally only. No real external starter source was available, and no React packages/build/browser were run. |
+| S007-12 | 5% | Architecture, operator, generated-project, packaging, research, plan, readiness and traceability documents are updated. Delivery remains a candidate; independent review and separately authorized closure/post-merge continuity are pending. |
+| **Total** | **100%** | Original task weights preserved. No derived sprint progress or acceptance is asserted by this table. |
+
+### Acceptance criteria evidence matrix
+
+| Criterion | Implementation evidence | Limitations / acceptance state |
+|---|---|---|
+| CA-007-01 | Versioned contracts, packaged schemas/catalogs and compatibility integration are exercised. | Independent review pending. |
+| CA-007-02 | 21 stable starter records, provenance fields and conservative states pass catalog validation. | Real external source import was not exercised; independent review pending. |
+| CA-007-03 | 12 UI/UX resources and four declarative profiles validate. | Catalog metadata is not a security/legal assessment; React fixtures were not built. |
+| CA-007-04 | 33 feature providers, explicit selection states and transitive dependency rejection are exercised. | No automatic installation; independent review pending. |
+| CA-007-05 | Deterministic composition rejects incompatible/unverified transitive providers; package and source runs return structured plans. | Does not resolve arbitrary package graphs; independent review pending. |
+| CA-007-06 | Wizard, JSON profile flow, CLI output and side-effect-free cancellation are tested. | Interactive host-specific behavior is bounded to the implemented prompts. |
+| CA-007-07 | Read-only plan, exact digest, approval binding, stale-plan and destination-conflict rejection are tested. | Declarative approvals do not authenticate identity or host permissions. |
+| CA-007-08 | No-clobber generation, existing-user-file preservation, symlink rejection and interruption rollback are tested. | No universal multi-file transaction guarantee; platform-specific behavior remains limited to this host. |
+| CA-007-09 | Generated project manifest/lock/skills/adapter/Context Engine are locally verified; restore/audit/handoff and G1/G2 pass in fixtures. | Local synthetic projects only; no remote recovery or real pilot. |
+| CA-007-10 | Wheel was installed and executed in a fresh venv outside the source checkout; packaged resources matched byte-for-byte. | Runtime dependencies were reused from the existing local environment rather than installed from an offline wheel set. Evidence distinguishes this from a fully self-contained dependency install. |
+| CA-007-11 | Separate SaaS, Web Tool and Python automation repositories were generated with distinct identities and context. | React is structural only; the real external-starter source was unavailable. No operational claim for React or external starter. |
+| CA-007-12 | Delivery and continuity documentation are prepared on the authorized feature branch. | Independent review, PR review, any later merge and post-merge continuity remain pending and unauthorized here. |
+
+## Validation record
+
+- Baseline before Sprint 007 implementation: **249 passed, 0 failed, 0 skipped** on the starting commit; this is historical baseline evidence.
+- Sprint 007 focused tests: **19 passed** as included in the final suite.
+- Final command: `.venv/bin/python -m unittest discover -s tests -v`.
+- Final result after the generated-project link regression: **268 passed, 0 failed, 0 skipped** in 358.460 seconds. The 249-test starting baseline is preserved; Sprint 007 adds 19 tests.
+- `compileall`: `.venv/bin/python -m compileall -q src/specforge tests`; passed.
+- Draft 2020-12 meta-validation: 44 schemas, including packaged and root canonical schemas; all valid.
+- Wheel smoke: executed with local setuptools 84.2.1, `wheel` 0.46.3 and already available `uv`, with no network. A `--without-pip` venv outside the checkout received the local wheel with `--no-deps --no-index`; import resolved inside that venv. All 116 schema/catalog/template/asset/policy package resources and the Project Manifest schema matched source bytes. Installed `specforge --version`, catalog validation, plan, apply, generated restore `READY`, audit `READY`, handoff `VALID`, and the generated Python unittest passed. `jsonschema` and transitives came from the existing local site-packages path, not new environment wheels.
+- Catalog validation: 21 starters, 12 UI/UX resources, 33 feature providers, three generation profiles; status `VALID`, errors empty, network access false.
+- Core Skills validation: 14 owned skills, status `VALID`, no issues; updated `specforge-project-init` source and existing projections have matching digests.
+- Full unittest and all-schema meta-validation: passed as recorded above.
+- Generated-project Markdown regression: 16 local links checked in the Python fixture, none broken. Canonical source links are checked at their repository paths; packaged policy and skill resources are checked in their materialized project paths rather than their internal wheel paths.
+- Markdown links: 113 relative links in changed canonical repository Markdown were checked at their repository paths, with zero broken links; a generated-project regression separately checked 16 projected links with zero broken links.
+- Scoped scan across 79 changed files: zero secret-pattern or personal absolute-path findings.
+- Staged `git diff --cached --check`: passed.
+- Final Context Engine hashes and published PR/remote HEAD verification: pending final publication pass.
+
+## Known limitations and blockers
+
+- There is no already-available approved external starter checkout. The test uses a clearly synthetic local source and does not satisfy real-starter empirical validation.
+- React/Vite projects were generated and structurally inspected only. No Node package installation, compilation, browser startup or user-level behavior was run.
+- The wheel used the already installed setuptools backend. Its fresh virtual environment reused `jsonschema` and transitive packages through the existing local dependency path because no offline dependency-wheel set was used; no packages were downloaded or installed for this check.
+- External candidate records remain `NEEDS_REVIEW` where revision, license scope, security, maintenance, cost or compatibility are unresolved. No candidate was automatically adopted.
+- No generated real project, customer data, payment, service, infrastructure, remote, workflow, MCP server, external agent or public package was used.
+- Independent architectural acceptance, CA-007-12 completion and any Sprint 007 closure remain pending. Sprint 008 is neither planned nor authorized.
 
 ## Final validation and continuity
 
-Pending until implementation is complete: full unittest suite preserving the 249 baseline, compileall, schema meta-validation, CLI/catalog/compatibility/path-safety/fault-injection tests, packaging and isolated install checks, three independent project fixtures, context restore/audit/handoff, reference and link validation, `git diff --check`, scoped secret/personal-path scan, remote HEAD and Draft PR verification.
+The final Draft PR URL, published branch HEAD, checkpoint and handoff identifiers and digests will be recorded in the PR description after publication. No merge or sprint closure is permitted by this authorization.

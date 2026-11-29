@@ -1,0 +1,257 @@
+{
+  "schema_version": "1.0.0",
+  "catalog_id": "specforge.uiux",
+  "observed_on": "2026-11-28",
+  "resources": [
+    {
+      "id": "shadcn-ui",
+      "kind": "component_library",
+      "source": "https://ui.shadcn.com/",
+      "license_state": "reported",
+      "license_identifier": "MIT",
+      "evidence_state": "reported",
+      "revision": null,
+      "project_types": [],
+      "compatibility": [],
+      "status": "needs_review",
+      "limitations": [
+        "React and Tailwind oriented; each copied component has its own provenance."
+      ]
+    },
+    {
+      "id": "material-ui",
+      "kind": "component_library",
+      "source": "https://mui.com/material-ui/",
+      "license_state": "reported",
+      "license_identifier": "MIT",
+      "evidence_state": "reported",
+      "revision": null,
+      "project_types": [],
+      "compatibility": [],
+      "status": "needs_review",
+      "limitations": [
+        "React component library; project compatibility remains input-specific."
+      ]
+    },
+    {
+      "id": "ant-design",
+      "kind": "component_library",
+      "source": "https://ant.design/",
+      "license_state": "unknown",
+      "license_identifier": null,
+      "evidence_state": "unknown",
+      "revision": null,
+      "project_types": [],
+      "compatibility": [],
+      "status": "needs_review",
+      "limitations": [
+        "License and exact package revision not pinned in this catalog."
+      ]
+    },
+    {
+      "id": "mantine",
+      "kind": "component_library",
+      "source": "https://mantine.dev/",
+      "license_state": "unknown",
+      "license_identifier": null,
+      "evidence_state": "unknown",
+      "revision": null,
+      "project_types": [],
+      "compatibility": [],
+      "status": "needs_review",
+      "limitations": [
+        "Package revision and license evidence not pinned."
+      ]
+    },
+    {
+      "id": "materialize-css",
+      "kind": "css_framework",
+      "source": "https://github.com/materializecss/materialize",
+      "license_state": "reported",
+      "license_identifier": "MIT",
+      "evidence_state": "reported",
+      "revision": null,
+      "project_types": [],
+      "compatibility": [],
+      "status": "needs_review",
+      "limitations": [
+        "The official repository page identifies materializecss/materialize and lists MIT; default branch main was observed. Exact commit, package version, recent maintenance fitness and project compatibility were not pinned."
+      ]
+    },
+    {
+      "id": "lucide",
+      "kind": "component_library",
+      "source": "https://lucide.dev/",
+      "license_state": "reported",
+      "license_identifier": "MIT",
+      "evidence_state": "reported",
+      "revision": null,
+      "project_types": [],
+      "compatibility": [],
+      "status": "needs_review",
+      "limitations": [
+        "Review icon package license and pinned version before use."
+      ]
+    },
+    {
+      "id": "react-bits",
+      "kind": "visual_resource",
+      "source": "https://reactbits.dev/",
+      "license_state": "restricted",
+      "license_identifier": null,
+      "evidence_state": "unknown",
+      "revision": null,
+      "project_types": [],
+      "compatibility": [],
+      "status": "needs_review",
+      "limitations": [
+        "React Bits Pro has separate seat-bound terms; review each asset and license."
+      ]
+    },
+    {
+      "id": "aceternity-ui",
+      "kind": "visual_resource",
+      "source": "https://ui.aceternity.com/components",
+      "license_state": "unknown",
+      "license_identifier": null,
+      "evidence_state": "unknown",
+      "revision": null,
+      "project_types": [],
+      "compatibility": [],
+      "status": "needs_review",
+      "limitations": [
+        "Exact component/template license and dependencies are per asset."
+      ]
+    },
+    {
+      "id": "amicro",
+      "kind": "visual_resource",
+      "source": "https://amicro.dev/",
+      "license_state": "unknown",
+      "license_identifier": null,
+      "evidence_state": "unknown",
+      "revision": null,
+      "project_types": [],
+      "compatibility": [],
+      "status": "needs_review",
+      "limitations": [
+        "Authoritative source, terms and revision need review."
+      ]
+    },
+    {
+      "id": "impeccable",
+      "kind": "agent_skill",
+      "source": "https://github.com/pbakaus/impeccable",
+      "license_state": "reported",
+      "license_identifier": "MIT",
+      "evidence_state": "reported",
+      "revision": null,
+      "project_types": [],
+      "compatibility": [],
+      "status": "needs_review",
+      "limitations": [
+        "References the existing Sprint 006 skill identity; no duplicate skill record."
+      ]
+    },
+    {
+      "id": "mantis-admin",
+      "kind": "admin_template",
+      "source": "https://github.com/codedthemes/mantis-free-react-admin-template",
+      "license_state": "reported",
+      "license_identifier": "MIT",
+      "evidence_state": "reported",
+      "revision": null,
+      "project_types": [],
+      "compatibility": [],
+      "status": "needs_review",
+      "limitations": [
+        "Template, not a universal component system; exact revision not pinned."
+      ]
+    },
+    {
+      "id": "berry-admin",
+      "kind": "admin_template",
+      "source": "https://github.com/codedthemes/berry-free-react-admin-template",
+      "license_state": "reported",
+      "license_identifier": "MIT",
+      "evidence_state": "reported",
+      "revision": null,
+      "project_types": [],
+      "compatibility": [],
+      "status": "needs_review",
+      "limitations": [
+        "Template, not a universal component system; third-party assets require review."
+      ]
+    }
+  ],
+  "profiles": [
+    {
+      "id": "enterprise",
+      "label": "Enterprise",
+      "colors": [],
+      "typography": [],
+      "spacing": "balanced",
+      "border_radius": "subtle",
+      "accessibility": [
+        "keyboard_navigation",
+        "visible_focus",
+        "semantic_structure"
+      ],
+      "responsive": true,
+      "dark_mode": "preferred",
+      "animation_level": "none",
+      "visual_references": []
+    },
+    {
+      "id": "modern-minimal",
+      "label": "Modern Minimal",
+      "colors": [],
+      "typography": [],
+      "spacing": "spacious",
+      "border_radius": "subtle",
+      "accessibility": [
+        "keyboard_navigation",
+        "visible_focus",
+        "semantic_structure"
+      ],
+      "responsive": true,
+      "dark_mode": "preferred",
+      "animation_level": "subtle",
+      "visual_references": []
+    },
+    {
+      "id": "creative-studio",
+      "label": "Creative Studio",
+      "colors": [],
+      "typography": [],
+      "spacing": "spacious",
+      "border_radius": "rounded",
+      "accessibility": [
+        "keyboard_navigation",
+        "visible_focus",
+        "semantic_structure"
+      ],
+      "responsive": true,
+      "dark_mode": "preferred",
+      "animation_level": "expressive",
+      "visual_references": []
+    },
+    {
+      "id": "dark-tech",
+      "label": "Dark Tech",
+      "colors": [],
+      "typography": [],
+      "spacing": "compact",
+      "border_radius": "sharp",
+      "accessibility": [
+        "keyboard_navigation",
+        "visible_focus",
+        "semantic_structure"
+      ],
+      "responsive": true,
+      "dark_mode": "required",
+      "animation_level": "subtle",
+      "visual_references": []
+    }
+  ]
+}

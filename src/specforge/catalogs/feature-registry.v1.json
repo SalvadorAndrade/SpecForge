@@ -1,0 +1,708 @@
+{
+  "schema_version": "1.0.0",
+  "catalog_id": "specforge.features",
+  "observed_on": "2026-11-28",
+  "categories": [
+    {
+      "id": "authentication",
+      "label": "Authentication"
+    },
+    {
+      "id": "authorization-rbac",
+      "label": "Authorization and RBAC"
+    },
+    {
+      "id": "multi-tenancy",
+      "label": "Multi-tenancy"
+    },
+    {
+      "id": "database",
+      "label": "Database"
+    },
+    {
+      "id": "orm",
+      "label": "ORM"
+    },
+    {
+      "id": "forms-validation",
+      "label": "Forms and validation"
+    },
+    {
+      "id": "data-tables",
+      "label": "Data tables"
+    },
+    {
+      "id": "charts",
+      "label": "Charts"
+    },
+    {
+      "id": "state-management",
+      "label": "State management"
+    },
+    {
+      "id": "data-fetching",
+      "label": "Data fetching"
+    },
+    {
+      "id": "payments",
+      "label": "Payments and subscriptions"
+    },
+    {
+      "id": "queues",
+      "label": "Queues and background jobs"
+    },
+    {
+      "id": "internationalization",
+      "label": "Internationalization"
+    },
+    {
+      "id": "storage",
+      "label": "Storage"
+    },
+    {
+      "id": "observability",
+      "label": "Observability"
+    },
+    {
+      "id": "testing",
+      "label": "Testing"
+    },
+    {
+      "id": "api-documentation",
+      "label": "API documentation"
+    },
+    {
+      "id": "transactional-email",
+      "label": "Transactional email"
+    }
+  ],
+  "providers": [
+    {
+      "id": "better-auth",
+      "category": "authentication",
+      "kind": "library",
+      "source": "https://www.better-auth.com/",
+      "license_state": "unknown",
+      "license_identifier": null,
+      "version": null,
+      "evidence_state": "unknown",
+      "cost_state": "unknown",
+      "security_state": "not_assessed",
+      "compatible_stacks": [],
+      "requires": [],
+      "conflicts": [],
+      "status": "needs_review",
+      "limitations": [
+        "Candidate identity/source recorded; exact version, license, compatibility, security and cost were not independently pinned for this catalog."
+      ]
+    },
+    {
+      "id": "auth-js",
+      "category": "authentication",
+      "kind": "library",
+      "source": "https://authjs.dev/",
+      "license_state": "unknown",
+      "license_identifier": null,
+      "version": null,
+      "evidence_state": "unknown",
+      "cost_state": "unknown",
+      "security_state": "not_assessed",
+      "compatible_stacks": [],
+      "requires": [],
+      "conflicts": [],
+      "status": "needs_review",
+      "limitations": [
+        "Candidate identity/source recorded; exact version, license, compatibility, security and cost were not independently pinned for this catalog."
+      ]
+    },
+    {
+      "id": "supabase-auth",
+      "category": "authentication",
+      "kind": "managed_service",
+      "source": "https://supabase.com/auth",
+      "license_state": "commercial_terms",
+      "license_identifier": null,
+      "version": null,
+      "evidence_state": "unknown",
+      "cost_state": "unknown",
+      "security_state": "not_assessed",
+      "compatible_stacks": [],
+      "requires": [],
+      "conflicts": [],
+      "status": "needs_review",
+      "limitations": [
+        "Candidate identity/source recorded; exact version, license, compatibility, security and cost were not independently pinned for this catalog."
+      ]
+    },
+    {
+      "id": "casl",
+      "category": "authorization-rbac",
+      "kind": "library",
+      "source": "https://casl.js.org/",
+      "license_state": "unknown",
+      "license_identifier": null,
+      "version": null,
+      "evidence_state": "unknown",
+      "cost_state": "unknown",
+      "security_state": "not_assessed",
+      "compatible_stacks": [],
+      "requires": [],
+      "conflicts": [],
+      "status": "needs_review",
+      "limitations": [
+        "Candidate identity/source recorded; exact version, license, compatibility, security and cost were not independently pinned for this catalog."
+      ]
+    },
+    {
+      "id": "drizzle",
+      "category": "orm",
+      "kind": "library",
+      "source": "https://orm.drizzle.team/",
+      "license_state": "unknown",
+      "license_identifier": null,
+      "version": null,
+      "evidence_state": "unknown",
+      "cost_state": "unknown",
+      "security_state": "not_assessed",
+      "compatible_stacks": [],
+      "requires": [],
+      "conflicts": [],
+      "status": "needs_review",
+      "limitations": [
+        "Candidate identity/source recorded; exact version, license, compatibility, security and cost were not independently pinned for this catalog."
+      ]
+    },
+    {
+      "id": "prisma",
+      "category": "orm",
+      "kind": "library",
+      "source": "https://www.prisma.io/",
+      "license_state": "unknown",
+      "license_identifier": null,
+      "version": null,
+      "evidence_state": "unknown",
+      "cost_state": "unknown",
+      "security_state": "not_assessed",
+      "compatible_stacks": [],
+      "requires": [],
+      "conflicts": [],
+      "status": "needs_review",
+      "limitations": [
+        "Candidate identity/source recorded; exact version, license, compatibility, security and cost were not independently pinned for this catalog."
+      ]
+    },
+    {
+      "id": "postgresql",
+      "category": "database",
+      "kind": "local_tool",
+      "source": "https://www.postgresql.org/",
+      "license_state": "unknown",
+      "license_identifier": null,
+      "version": null,
+      "evidence_state": "unknown",
+      "cost_state": "unknown",
+      "security_state": "not_assessed",
+      "compatible_stacks": [],
+      "requires": [],
+      "conflicts": [],
+      "status": "needs_review",
+      "limitations": [
+        "Candidate identity/source recorded; exact version, license, compatibility, security and cost were not independently pinned for this catalog."
+      ]
+    },
+    {
+      "id": "sqlite",
+      "category": "database",
+      "kind": "local_tool",
+      "source": "https://sqlite.org/",
+      "license_state": "unknown",
+      "license_identifier": null,
+      "version": null,
+      "evidence_state": "unknown",
+      "cost_state": "unknown",
+      "security_state": "not_assessed",
+      "compatible_stacks": [],
+      "requires": [],
+      "conflicts": [],
+      "status": "needs_review",
+      "limitations": [
+        "Candidate identity/source recorded; exact version, license, compatibility, security and cost were not independently pinned for this catalog."
+      ]
+    },
+    {
+      "id": "mysql",
+      "category": "database",
+      "kind": "local_tool",
+      "source": "https://www.mysql.com/",
+      "license_state": "unknown",
+      "license_identifier": null,
+      "version": null,
+      "evidence_state": "unknown",
+      "cost_state": "unknown",
+      "security_state": "not_assessed",
+      "compatible_stacks": [],
+      "requires": [],
+      "conflicts": [],
+      "status": "needs_review",
+      "limitations": [
+        "Candidate identity/source recorded; exact version, license, compatibility, security and cost were not independently pinned for this catalog."
+      ]
+    },
+    {
+      "id": "react-hook-form",
+      "category": "forms-validation",
+      "kind": "library",
+      "source": "https://react-hook-form.com/",
+      "license_state": "unknown",
+      "license_identifier": null,
+      "version": null,
+      "evidence_state": "unknown",
+      "cost_state": "unknown",
+      "security_state": "not_assessed",
+      "compatible_stacks": [],
+      "requires": [],
+      "conflicts": [],
+      "status": "needs_review",
+      "limitations": [
+        "Candidate identity/source recorded; exact version, license, compatibility, security and cost were not independently pinned for this catalog."
+      ]
+    },
+    {
+      "id": "zod",
+      "category": "forms-validation",
+      "kind": "library",
+      "source": "https://zod.dev/",
+      "license_state": "unknown",
+      "license_identifier": null,
+      "version": null,
+      "evidence_state": "unknown",
+      "cost_state": "unknown",
+      "security_state": "not_assessed",
+      "compatible_stacks": [],
+      "requires": [],
+      "conflicts": [],
+      "status": "needs_review",
+      "limitations": [
+        "Candidate identity/source recorded; exact version, license, compatibility, security and cost were not independently pinned for this catalog."
+      ]
+    },
+    {
+      "id": "tanstack-table",
+      "category": "data-tables",
+      "kind": "library",
+      "source": "https://tanstack.com/table",
+      "license_state": "unknown",
+      "license_identifier": null,
+      "version": null,
+      "evidence_state": "unknown",
+      "cost_state": "unknown",
+      "security_state": "not_assessed",
+      "compatible_stacks": [],
+      "requires": [],
+      "conflicts": [],
+      "status": "needs_review",
+      "limitations": [
+        "Candidate identity/source recorded; exact version, license, compatibility, security and cost were not independently pinned for this catalog."
+      ]
+    },
+    {
+      "id": "mui-data-grid",
+      "category": "data-tables",
+      "kind": "library",
+      "source": "https://mui.com/x/react-data-grid/",
+      "license_state": "unknown",
+      "license_identifier": null,
+      "version": null,
+      "evidence_state": "unknown",
+      "cost_state": "unknown",
+      "security_state": "not_assessed",
+      "compatible_stacks": [],
+      "requires": [],
+      "conflicts": [],
+      "status": "needs_review",
+      "limitations": [
+        "Candidate identity/source recorded; exact version, license, compatibility, security and cost were not independently pinned for this catalog."
+      ]
+    },
+    {
+      "id": "recharts",
+      "category": "charts",
+      "kind": "library",
+      "source": "https://recharts.org/",
+      "license_state": "unknown",
+      "license_identifier": null,
+      "version": null,
+      "evidence_state": "unknown",
+      "cost_state": "unknown",
+      "security_state": "not_assessed",
+      "compatible_stacks": [],
+      "requires": [],
+      "conflicts": [],
+      "status": "needs_review",
+      "limitations": [
+        "Candidate identity/source recorded; exact version, license, compatibility, security and cost were not independently pinned for this catalog."
+      ]
+    },
+    {
+      "id": "apache-echarts",
+      "category": "charts",
+      "kind": "library",
+      "source": "https://echarts.apache.org/",
+      "license_state": "unknown",
+      "license_identifier": null,
+      "version": null,
+      "evidence_state": "unknown",
+      "cost_state": "unknown",
+      "security_state": "not_assessed",
+      "compatible_stacks": [],
+      "requires": [],
+      "conflicts": [],
+      "status": "needs_review",
+      "limitations": [
+        "Candidate identity/source recorded; exact version, license, compatibility, security and cost were not independently pinned for this catalog."
+      ]
+    },
+    {
+      "id": "tanstack-query",
+      "category": "data-fetching",
+      "kind": "library",
+      "source": "https://tanstack.com/query",
+      "license_state": "unknown",
+      "license_identifier": null,
+      "version": null,
+      "evidence_state": "unknown",
+      "cost_state": "unknown",
+      "security_state": "not_assessed",
+      "compatible_stacks": [],
+      "requires": [],
+      "conflicts": [],
+      "status": "needs_review",
+      "limitations": [
+        "Candidate identity/source recorded; exact version, license, compatibility, security and cost were not independently pinned for this catalog."
+      ]
+    },
+    {
+      "id": "zustand",
+      "category": "state-management",
+      "kind": "library",
+      "source": "https://zustand.docs.pmnd.rs/",
+      "license_state": "unknown",
+      "license_identifier": null,
+      "version": null,
+      "evidence_state": "unknown",
+      "cost_state": "unknown",
+      "security_state": "not_assessed",
+      "compatible_stacks": [],
+      "requires": [],
+      "conflicts": [],
+      "status": "needs_review",
+      "limitations": [
+        "Candidate identity/source recorded; exact version, license, compatibility, security and cost were not independently pinned for this catalog."
+      ]
+    },
+    {
+      "id": "stripe",
+      "category": "payments",
+      "kind": "commercial_service",
+      "source": "https://stripe.com/",
+      "license_state": "commercial_terms",
+      "license_identifier": null,
+      "version": null,
+      "evidence_state": "unknown",
+      "cost_state": "unknown",
+      "security_state": "not_assessed",
+      "compatible_stacks": [],
+      "requires": [],
+      "conflicts": [],
+      "status": "needs_review",
+      "limitations": [
+        "Candidate identity/source recorded; exact version, license, compatibility, security and cost were not independently pinned for this catalog."
+      ]
+    },
+    {
+      "id": "paypal",
+      "category": "payments",
+      "kind": "commercial_service",
+      "source": "https://developer.paypal.com/",
+      "license_state": "commercial_terms",
+      "license_identifier": null,
+      "version": null,
+      "evidence_state": "unknown",
+      "cost_state": "unknown",
+      "security_state": "not_assessed",
+      "compatible_stacks": [],
+      "requires": [],
+      "conflicts": [],
+      "status": "needs_review",
+      "limitations": [
+        "Candidate identity/source recorded; exact version, license, compatibility, security and cost were not independently pinned for this catalog."
+      ]
+    },
+    {
+      "id": "mercado-pago",
+      "category": "payments",
+      "kind": "commercial_service",
+      "source": "https://www.mercadopago.com/developers/",
+      "license_state": "commercial_terms",
+      "license_identifier": null,
+      "version": null,
+      "evidence_state": "unknown",
+      "cost_state": "unknown",
+      "security_state": "not_assessed",
+      "compatible_stacks": [],
+      "requires": [],
+      "conflicts": [],
+      "status": "needs_review",
+      "limitations": [
+        "Candidate identity/source recorded; exact version, license, compatibility, security and cost were not independently pinned for this catalog."
+      ]
+    },
+    {
+      "id": "bullmq",
+      "category": "queues",
+      "kind": "library",
+      "source": "https://bullmq.io/",
+      "license_state": "unknown",
+      "license_identifier": null,
+      "version": null,
+      "evidence_state": "unknown",
+      "cost_state": "unknown",
+      "security_state": "not_assessed",
+      "compatible_stacks": [],
+      "requires": [],
+      "conflicts": [],
+      "status": "needs_review",
+      "limitations": [
+        "Candidate identity/source recorded; exact version, license, compatibility, security and cost were not independently pinned for this catalog."
+      ]
+    },
+    {
+      "id": "rabbitmq",
+      "category": "queues",
+      "kind": "local_tool",
+      "source": "https://www.rabbitmq.com/",
+      "license_state": "unknown",
+      "license_identifier": null,
+      "version": null,
+      "evidence_state": "unknown",
+      "cost_state": "unknown",
+      "security_state": "not_assessed",
+      "compatible_stacks": [],
+      "requires": [],
+      "conflicts": [],
+      "status": "needs_review",
+      "limitations": [
+        "Candidate identity/source recorded; exact version, license, compatibility, security and cost were not independently pinned for this catalog."
+      ]
+    },
+    {
+      "id": "next-intl",
+      "category": "internationalization",
+      "kind": "library",
+      "source": "https://next-intl.dev/",
+      "license_state": "unknown",
+      "license_identifier": null,
+      "version": null,
+      "evidence_state": "unknown",
+      "cost_state": "unknown",
+      "security_state": "not_assessed",
+      "compatible_stacks": [],
+      "requires": [],
+      "conflicts": [],
+      "status": "needs_review",
+      "limitations": [
+        "Candidate identity/source recorded; exact version, license, compatibility, security and cost were not independently pinned for this catalog."
+      ]
+    },
+    {
+      "id": "i18next",
+      "category": "internationalization",
+      "kind": "library",
+      "source": "https://www.i18next.com/",
+      "license_state": "unknown",
+      "license_identifier": null,
+      "version": null,
+      "evidence_state": "unknown",
+      "cost_state": "unknown",
+      "security_state": "not_assessed",
+      "compatible_stacks": [],
+      "requires": [],
+      "conflicts": [],
+      "status": "needs_review",
+      "limitations": [
+        "Candidate identity/source recorded; exact version, license, compatibility, security and cost were not independently pinned for this catalog."
+      ]
+    },
+    {
+      "id": "s3-compatible-storage",
+      "category": "storage",
+      "kind": "managed_service",
+      "source": "https://aws.amazon.com/s3/",
+      "license_state": "commercial_terms",
+      "license_identifier": null,
+      "version": null,
+      "evidence_state": "unknown",
+      "cost_state": "unknown",
+      "security_state": "not_assessed",
+      "compatible_stacks": [],
+      "requires": [],
+      "conflicts": [],
+      "status": "needs_review",
+      "limitations": [
+        "Candidate identity/source recorded; exact version, license, compatibility, security and cost were not independently pinned for this catalog."
+      ]
+    },
+    {
+      "id": "supabase-storage",
+      "category": "storage",
+      "kind": "managed_service",
+      "source": "https://supabase.com/storage",
+      "license_state": "commercial_terms",
+      "license_identifier": null,
+      "version": null,
+      "evidence_state": "unknown",
+      "cost_state": "unknown",
+      "security_state": "not_assessed",
+      "compatible_stacks": [],
+      "requires": [],
+      "conflicts": [],
+      "status": "needs_review",
+      "limitations": [
+        "Candidate identity/source recorded; exact version, license, compatibility, security and cost were not independently pinned for this catalog."
+      ]
+    },
+    {
+      "id": "pino",
+      "category": "observability",
+      "kind": "library",
+      "source": "https://getpino.io/",
+      "license_state": "unknown",
+      "license_identifier": null,
+      "version": null,
+      "evidence_state": "unknown",
+      "cost_state": "unknown",
+      "security_state": "not_assessed",
+      "compatible_stacks": [],
+      "requires": [],
+      "conflicts": [],
+      "status": "needs_review",
+      "limitations": [
+        "Candidate identity/source recorded; exact version, license, compatibility, security and cost were not independently pinned for this catalog."
+      ]
+    },
+    {
+      "id": "opentelemetry",
+      "category": "observability",
+      "kind": "protocol",
+      "source": "https://opentelemetry.io/",
+      "license_state": "unknown",
+      "license_identifier": null,
+      "version": null,
+      "evidence_state": "unknown",
+      "cost_state": "unknown",
+      "security_state": "not_assessed",
+      "compatible_stacks": [],
+      "requires": [],
+      "conflicts": [],
+      "status": "needs_review",
+      "limitations": [
+        "Candidate identity/source recorded; exact version, license, compatibility, security and cost were not independently pinned for this catalog."
+      ]
+    },
+    {
+      "id": "vitest",
+      "category": "testing",
+      "kind": "library",
+      "source": "https://vitest.dev/",
+      "license_state": "unknown",
+      "license_identifier": null,
+      "version": null,
+      "evidence_state": "unknown",
+      "cost_state": "unknown",
+      "security_state": "not_assessed",
+      "compatible_stacks": [],
+      "requires": [],
+      "conflicts": [],
+      "status": "needs_review",
+      "limitations": [
+        "Candidate identity/source recorded; exact version, license, compatibility, security and cost were not independently pinned for this catalog."
+      ]
+    },
+    {
+      "id": "playwright",
+      "category": "testing",
+      "kind": "library",
+      "source": "https://playwright.dev/",
+      "license_state": "unknown",
+      "license_identifier": null,
+      "version": null,
+      "evidence_state": "unknown",
+      "cost_state": "unknown",
+      "security_state": "not_assessed",
+      "compatible_stacks": [],
+      "requires": [],
+      "conflicts": [],
+      "status": "needs_review",
+      "limitations": [
+        "Candidate identity/source recorded; exact version, license, compatibility, security and cost were not independently pinned for this catalog."
+      ]
+    },
+    {
+      "id": "unittest",
+      "category": "testing",
+      "kind": "local_tool",
+      "source": "https://docs.python.org/3/library/unittest.html",
+      "license_state": "unknown",
+      "license_identifier": null,
+      "version": null,
+      "evidence_state": "unknown",
+      "cost_state": "unknown",
+      "security_state": "not_assessed",
+      "compatible_stacks": [],
+      "requires": [],
+      "conflicts": [],
+      "status": "needs_review",
+      "limitations": [
+        "Candidate identity/source recorded; exact version, license, compatibility, security and cost were not independently pinned for this catalog."
+      ]
+    },
+    {
+      "id": "openapi",
+      "category": "api-documentation",
+      "kind": "protocol",
+      "source": "https://www.openapis.org/",
+      "license_state": "unknown",
+      "license_identifier": null,
+      "version": null,
+      "evidence_state": "unknown",
+      "cost_state": "unknown",
+      "security_state": "not_assessed",
+      "compatible_stacks": [],
+      "requires": [],
+      "conflicts": [],
+      "status": "needs_review",
+      "limitations": [
+        "Candidate identity/source recorded; exact version, license, compatibility, security and cost were not independently pinned for this catalog."
+      ]
+    },
+    {
+      "id": "nodemailer",
+      "category": "transactional-email",
+      "kind": "library",
+      "source": "https://nodemailer.com/",
+      "license_state": "unknown",
+      "license_identifier": null,
+      "version": null,
+      "evidence_state": "unknown",
+      "cost_state": "unknown",
+      "security_state": "not_assessed",
+      "compatible_stacks": [],
+      "requires": [],
+      "conflicts": [],
+      "status": "needs_review",
+      "limitations": [
+        "Candidate identity/source recorded; exact version, license, compatibility, security and cost were not independently pinned for this catalog."
+      ]
+    }
+  ]
+}

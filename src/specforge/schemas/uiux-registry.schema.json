@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:specforge:schema:uiux-registry:1.0.0",
+  "title": "SpecForge UI/UX Registry",
+  "type": "object", "additionalProperties": false,
+  "required": ["schema_version", "catalog_id", "observed_on", "resources", "profiles"],
+  "properties": {
+    "schema_version": {"const": "1.0.0"}, "catalog_id": {"const": "specforge.uiux"}, "observed_on": {"type": "string", "format": "date"},
+    "resources": {"type": "array", "items": {"$ref": "#/$defs/resource"}},
+    "profiles": {"type": "array", "items": {"$ref": "#/$defs/profile"}}
+  },
+  "$defs": {
+    "nonempty": {"type": "string", "minLength": 1, "pattern": "\\S"},
+    "resource": {"type": "object", "additionalProperties": false, "required": ["id", "kind", "source", "license_state", "evidence_state", "revision", "project_types", "compatibility", "status", "limitations"], "properties": {
+      "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{1,79}$"}, "kind": {"enum": ["component_library", "css_framework", "design_system", "admin_template", "visual_resource", "design_reference", "agent_skill"]},
+      "source": {"type": "string", "format": "uri"}, "license_state": {"enum": ["verified", "reported", "restricted", "unknown", "not_applicable"]}, "license_identifier": {"type": ["string", "null"]},
+      "evidence_state": {"enum": ["verified", "reported", "estimated", "unknown"]}, "revision": {"type": ["string", "null"]},
+      "project_types": {"type": "array", "items": {"$ref": "#/$defs/nonempty"}, "uniqueItems": true}, "compatibility": {"type": "array", "items": {"$ref": "#/$defs/nonempty"}, "uniqueItems": true},
+      "status": {"enum": ["cataloged", "needs_review", "verified", "ineligible"]}, "limitations": {"type": "array", "items": {"$ref": "#/$defs/nonempty"}}
+    }},
+    "profile": {"type": "object", "additionalProperties": false, "required": ["id", "label", "colors", "typography", "spacing", "border_radius", "accessibility", "responsive", "dark_mode", "animation_level", "visual_references"], "properties": {
+      "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{1,63}$"}, "label": {"$ref": "#/$defs/nonempty"},
+      "colors": {"type": "array", "items": {"$ref": "#/$defs/nonempty"}}, "typography": {"type": "array", "items": {"$ref": "#/$defs/nonempty"}},
+      "spacing": {"enum": ["compact", "balanced", "spacious", "unspecified"]}, "border_radius": {"enum": ["sharp", "subtle", "rounded", "unspecified"]},
+      "accessibility": {"type": "array", "items": {"$ref": "#/$defs/nonempty"}}, "responsive": {"type": "boolean"}, "dark_mode": {"enum": ["required", "preferred", "not_required", "unknown"]},
+      "animation_level": {"enum": ["none", "subtle", "expressive", "unspecified"]}, "visual_references": {"type": "array", "items": {"$ref": "#/$defs/nonempty"}}
+    }}
+  }
+}

@@ -1,6 +1,6 @@
 # Sprint 007 — Modular Bootstrap Engine & Independent Project Initialization
 
-**State:** ACTIVE — authorized implementation in progress; acceptance pending independent architectural review.
+**State:** ACTIVE — implementation candidate prepared for independent architectural review; acceptance pending.
 **Branch:** `feature/sprint-007-bootstrap-engine`
 **Starting main HEAD:** `6b75f56b8f0cca4a0c417c8eb9646142a58cb176`
 **Budget:** USD 0 additional.
@@ -83,3 +83,9 @@ No real Numera MX initialization, public distribution/release, migration or auto
 ## Current evidence state
 
 At plan creation, S007-01..S007-12 and CA-007-01..CA-007-12 are pending implementation evidence and independent acceptance. Manual readiness is complete for starting the authorized scope. Sprint 005 limitations remain unchanged; Sprint 006 is closed administratively for its adjusted Core scope, with Claude empirical phases deferred. Global progress remains `UNKNOWN` without an approved cross-sprint baseline.
+
+## Implementation evidence — candidate for independent review
+
+The authorized branch now contains versioned contracts and JSON catalogs, bounded compatibility and planning, a cancelable `init` wizard, approval-bound no-clobber apply, project-specific governance, and project-local Context Engine initialization. Two owned generation profiles are exercised: Python local automation and React/Vite/TypeScript. A constrained third profile archives, but does not integrate or execute, a pinned local Next.js SaaS source supplied by the caller. The synthetic source test does not count as real external-starter validation.
+
+The Python fixture is generated into an independent repository, its generated unittest suite is executed, and restore/audit/handoff plus post-generation G1/G2 are verified. Two separate React projects are generated and structurally inspected; dependency resolution, build, startup and functional UI behavior are not claimed. The full 268-test regression suite passed, preserving the 249-test baseline and adding 19 Sprint 007 tests. The wheel has been exercised from a fresh venv outside the checkout with existing local dependencies; exact scope and limits are recorded in [delivery evidence](../../operations/sprint-007-delivery-evidence.md). CA-007-12 remains conditional on independent review and separately authorized closure. No Sprint 008 planning is authorized or recorded.

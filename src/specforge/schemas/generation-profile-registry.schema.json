@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:specforge:schema:generation-profile-registry:1.0.0",
+  "title": "SpecForge owned generation profiles",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "catalog_id", "profiles"],
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "catalog_id": {"const": "specforge.generation-profiles"},
+    "profiles": {"type": "array", "minItems": 1, "items": {"type": "object"}}
+  }
+}

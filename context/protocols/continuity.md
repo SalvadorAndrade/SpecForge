@@ -1,6 +1,6 @@
 # CACCP — Cross-Agent Context Continuity Protocol
 
-**Fuente normativa canónica:** este documento define la continuidad verificable entre sesiones. [AGENTS.md](../../AGENTS.md), [CLAUDE.md](../../CLAUDE.md), el [protocolo de handoff](handoff.md) y las [operaciones de Context Engine](../../docs/operations/context-engine.md) remiten aquí y no duplican la política.
+**Fuente normativa canónica:** este documento define la continuidad verificable entre sesiones. [AGENTS.md](../../AGENTS.md), las instrucciones de Claude Code (cuando exista `CLAUDE.md`), el [protocolo de handoff](handoff.md) y las [operaciones de Context Engine](../../docs/operations/context-engine.md) remiten aquí y no duplican la política.
 
 CACCP establece prácticas de lectura y persistencia sobre Git y el Context Engine existente. No agrega un servicio, motor autónomo, hook, proveedor ni permiso. Git y los artefactos versionados siguen siendo la fuente de verdad.
 

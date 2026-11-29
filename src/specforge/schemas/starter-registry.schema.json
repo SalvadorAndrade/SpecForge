@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:specforge:schema:starter-registry:1.0.0",
+  "title": "SpecForge Starter Registry",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "catalog_id", "observed_on", "candidates"],
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "catalog_id": {"const": "specforge.starters"},
+    "observed_on": {"type": "string", "format": "date"},
+    "candidates": {"type": "array", "items": {"$ref": "#/$defs/candidate"}}
+  },
+  "$defs": {
+    "nonempty": {"type": "string", "minLength": 1, "pattern": "\\S"},
+    "evidence": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "claim", "state", "source", "observed_on", "limitations"],
+      "properties": {
+        "id": {"$ref": "#/$defs/nonempty"}, "claim": {"$ref": "#/$defs/nonempty"},
+        "state": {"enum": ["verified", "reported", "estimated", "unknown"]},
+        "source": {"type": "string", "format": "uri"},
+        "observed_on": {"type": "string", "format": "date"},
+        "revision": {"type": ["string", "null"]}, "sha256": {"type": ["string", "null"], "pattern": "^[a-f0-9]{64}$"},
+        "limitations": {"type": "array", "items": {"$ref": "#/$defs/nonempty"}}
+      }
+    },
+    "candidate": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "classification", "status", "source", "advisor_candidate_ref", "stack", "license", "revision", "included_features", "required_services", "dependencies", "deployment_profiles", "maintenance", "security", "cost", "import_strategy", "evidence", "limitations"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{1,79}$"},
+        "classification": {"enum": ["starter", "framework", "template", "minimal", "build_own"]},
+        "status": {"enum": ["cataloged", "needs_review", "verified", "ineligible"]},
+        "source": {"type": "object", "additionalProperties": false, "required": ["url", "repository_identity"], "properties": {"url": {"type": "string", "format": "uri"}, "repository_identity": {"$ref": "#/$defs/nonempty"}, "default_branch": {"type": ["string", "null"]}}},
+        "advisor_candidate_ref": {"type": ["string", "null"]},
+        "stack": {"type": "object", "additionalProperties": false, "required": ["language", "runtime", "framework", "package_manager"], "properties": {"language": {"type": ["string", "null"]}, "runtime": {"type": ["string", "null"]}, "framework": {"type": ["string", "null"]}, "package_manager": {"type": ["string", "null"]}}},
+        "license": {"type": "object", "additionalProperties": false, "required": ["state", "identifier", "evidence_ref"], "properties": {"state": {"enum": ["verified", "reported", "unknown", "restricted", "not_applicable"]}, "identifier": {"type": ["string", "null"]}, "evidence_ref": {"type": ["string", "null"]}}},
+        "revision": {"type": "object", "additionalProperties": false, "required": ["kind", "value", "state"], "properties": {"kind": {"enum": ["commit", "release", "version", "unknown"]}, "value": {"type": ["string", "null"]}, "state": {"enum": ["verified", "reported", "unknown"]}}},
+        "included_features": {"type": "array", "items": {"$ref": "#/$defs/nonempty"}, "uniqueItems": true},
+        "required_services": {"type": "array", "items": {"$ref": "#/$defs/nonempty"}, "uniqueItems": true},
+        "dependencies": {"type": "array", "items": {"$ref": "#/$defs/nonempty"}, "uniqueItems": true},
+        "deployment_profiles": {"type": "array", "items": {"$ref": "#/$defs/nonempty"}, "uniqueItems": true},
+        "maintenance": {"enum": ["active_verified", "reported", "unknown", "inactive", "archived"]},
+        "security": {"enum": ["reviewed", "reported", "not_assessed", "unknown", "ineligible"]},
+        "cost": {"type": "object", "additionalProperties": false, "required": ["state", "currency", "amount"], "properties": {"state": {"enum": ["known", "reported", "estimated", "unknown"]}, "currency": {"type": ["string", "null"]}, "amount": {"type": ["number", "null"], "minimum": 0}}},
+        "import_strategy": {"enum": ["owned_template", "local_source_review_required", "metadata_only", "not_supported"]},
+        "evidence": {"type": "array", "items": {"$ref": "#/$defs/evidence"}},
+        "limitations": {"type": "array", "items": {"$ref": "#/$defs/nonempty"}}
+      }
+    }
+  }
+}
