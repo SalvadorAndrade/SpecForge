@@ -4,19 +4,19 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 
 ## Identity and Git
 
-- Checkpoint: `chk-1ab99fd6a548` (schema 1.0).
-- Created (UTC): `2026-11-29T05:49:40Z`.
+- Checkpoint: `chk-609a9dfb5ae1` (schema 1.0).
+- Created (UTC): `2026-11-29T05:54:46Z`.
 - Project: `specforge`; repository: `https://github.com/SalvadorAndrade/SpecForge.git`.
-- Branch: `feature/sprint-007-bootstrap-engine`; context commit: `718fa2895413f500d95b4dcf9a4c5d77169181a5`.
+- Branch: `feature/sprint-007-bootstrap-engine`; context commit: `5d9eccaa317af8b27c8b481f22850b16bb86c47f`.
 - Working tree at capture: `clean`.
 - Commit containing this checkpoint is derived from Git after the artifact is committed; it is not embedded here.
 - Persistence: `local`; local revision `1`.
 
 ## Session and goal
 
-- Session: `codex-s007-final-review-2026-11-28`; role: `implementer`.
-- Sprint/task: `S007` / `unspecified`.
-- Objective: Persist the Sprint 007 implementation candidate and its independent-review handoff without treating acceptance limitations as missing context.
+- Session: `sprint-007-final-review-continuity`; role: `implementer`.
+- Sprint/task: `S007` / `S007-12`.
+- Objective: Persist the finalized Sprint 007 delivery ledger and independent-review handoff.
 
 ## Authorized scope and references
 
@@ -34,12 +34,11 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 - [passed/test] Local wheel installed into a fresh venv; 116 packaged resources matched; installed plan/apply and generated restore/audit/handoff passed using existing local jsonschema packages. (`docs/operations/bootstrap-packaging.md`)
 - [informational/artifact] Python fixture ran tests; React fixtures structural only; no approved real external starter was locally available. (`docs/operations/sprint-007-delivery-evidence.md`)
 - [pending/review] Draft PR #8 is open toward main and remains Draft; independent architectural acceptance pending. (`docs/operations/sprint-007-delivery-evidence.md`)
+- [passed/command] Documentation diff check passed; final continuity is already persisted and verified, and the Draft PR description contains the published artifact identifiers and digests. (`docs/operations/sprint-007-delivery-evidence.md`)
 
 ## Changes and unpersisted information
 
-- `src/specforge/bootstrap.py` — Implement deterministic plan validation and explicit safe local generation/apply.
-- `src/specforge/catalogs/starter-registry.v1.json` — Add versioned starter candidate catalog with conservative evidence states.
-- `docs/operations/sprint-007-delivery-evidence.md` — Record task/acceptance matrices, executed results, limitations and Draft PR #8.
+- `docs/operations/sprint-007-delivery-evidence.md` — Replaced obsolete future-tense checkpoint and handoff placeholders with verified published status.
 
 ## Blockers and pending work
 
@@ -60,7 +59,7 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 
 ## Next action
 
-Independent architectural review of Draft PR #8 using the published branch and this checkpoint.
+Independent architect review of Draft PR #8 using the published branch, delivery ledger, current checkpoint and handoff.
 
 ## Integrity and recovery
 
