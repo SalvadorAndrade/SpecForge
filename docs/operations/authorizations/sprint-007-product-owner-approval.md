@@ -66,3 +66,16 @@ The Product Owner expressly authorizes conservative credential screening in test
 Historical Saasy, Next.js SaaS Starter, React and Python outcomes must remain intact. This addendum does not authorize merge, sprint closure, release, Numera MX initialization, Advanced implementation, commercial services, infrastructure, global configuration changes or changes to the existing security controls. The alternative-candidate search is bounded to at most five metadata/source reviews and two full new candidate install/build attempts. It does not authorize unreviewed upstream modifications, broad credential exceptions, new permanent SpecForge dependencies or a general Starter Advisor recommendation.
 
 This record captures declared scope only; it does not authenticate the human actor or grant host permissions. Empirical evidence distinguishes executed, verified, reported, pending, blocked and not-applicable results.
+
+## Subsequent authorization — H007-06..H007-08 and Project Root integration
+
+**Recorded:** 2026-11-29
+
+**Authorized by:** Product Owner, explicit Sprint 007 R4 instruction
+
+**Authorized branch:** `feature/sprint-007-bootstrap-engine`; Draft PR #8
+**Additional budget:** USD 0
+
+The Product Owner expressly authorizes H007-06 (exact Plan/Apply consistency and TOCTOU remediation), H007-07 (concurrent materialization and destination safety), H007-08 (complete lockfile provenance and dependency inventory), controlled `ARCHIVE` and `PROJECT_ROOT` starter strategies, and repetition of affected regression, packaging and empirical validations. The already reviewed mickasmt/next-saas-stripe-starter source at immutable revision `c6df229ae73c207e87356d5e592779c511a9b56d` may be reused for bounded Project Root validation.
+
+The existing Archive strategy and all security controls and historical evidence must be preserved. Decisions DC-001..DC-044, approved acceptance criteria and task weights remain unchanged. No merge, sprint closure, release, Numera MX initialization, Advanced work, new infrastructure, permanent dependency, paid service, MCP activation, global configuration change or Sprint 008 activity is authorized. The authorization does not constitute architectural acceptance. Source and plan approvals remain declarations and do not authenticate identities or grant effective permissions.

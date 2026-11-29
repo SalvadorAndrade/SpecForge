@@ -49,9 +49,14 @@ specforge bootstrap apply \
 
 Changed profile, canonical Discovery/Manifest, policy, catalog, source bytes, destination or approval makes the plan stale or blocked. Apply never downloads or installs dependencies, executes imported code, activates MCP, creates infrastructure, configures a remote, or deploys.
 
-## Current generated profiles
+## Current generated profiles and starter strategies
 
-The repository-owned generators currently cover `python-local-automation` and `react-vite-typescript-minimal`. The external `external-starter-passthrough` profile archives a pinned, already available source under `.specforge/upstream/` after exact source and scoped evidence validation. An archive is not proof of an integrated or operational application. Other catalog candidates remain metadata-only until a compatible generator and evidence are added. A bounded Saasy empirical import after the H007 authorization is described in the [current evidence](sprint-007-h007-remediation-evidence.md); it does not grant general source-download or dependency-install permission.
+The repository-owned generators currently cover `python-local-automation` and `react-vite-typescript-minimal`. The external `external-starter-passthrough` profile requires a pinned, already available source and scoped source/import evidence. Its versioned `integration_strategy` is explicit:
+
+* `ARCHIVE` copies reviewed source under `.specforge/upstream/<starter-id>`. The generated setup metadata and README identify that archived directory as the source/application root. This preserves source for bounded review; it does not integrate the app into the project root.
+* `PROJECT_ROOT` is limited to a new absent destination. The pinned source becomes the actual application root, preserving its legitimate tree, README, package manifest, native lockfile, license and attribution. SpecForge governance is added only in planned reserved paths; onboarding and notices use `docs/specforge/`. Unsupported collisions block. No arbitrary merge into an existing app is supported.
+
+The strategy is bound into the profile, plan digest, compatibility decision, approval and lockfile. Schema 1.0 profiles without the field retain Archive semantics; old plans are read-only and require explicit re-planning. No automatic migration occurs. Other catalog candidates remain metadata-only until a compatible generator and evidence are added. The bounded Saasy Archive empirical import is historical evidence in the [H007 report](sprint-007-h007-remediation-evidence.md); it does not imply Project Root validation or general source-download permission.
 
 Generated React projects declare their package setup. `node_modules` is never copied or created, and no package manager runs. The generated Python local CLI has no external runtime dependency. Read the [generated-project guide](generated-project-guide.md) before interpreting the output.
 

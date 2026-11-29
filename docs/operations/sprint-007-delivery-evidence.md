@@ -200,3 +200,13 @@ The independent React fixture passed frozen dependency install, strict TypeScrip
 | Sprint 007 / PR #8 | ACTIVE; PR open Draft. | Await independent review. |
 
 Additional budget: USD 0. No merge, closure, release, Numera MX or Sprint 008 work occurred.
+
+## Authorized R4 remediation addendum — plan binding and Project Root validation
+
+The Product Owner authorized H007-06..H007-08, the explicit `ARCHIVE` and `PROJECT_ROOT` strategies, and affected regressions/empirical revalidation. The implementation commit is `65a24227dd522ded264e11e8dedf64d4ed9c8cd5`. The complete suite passed **292 tests** (275 prior tests preserved, 17 new methods; zero failures/skips). Compileall, schema meta-validation, catalog validation and diff-check passed.
+
+The new installed-distribution SaaS fixture imported the pinned mickasmt starter at `c6df229ae73c207e87356d5e592779c511a9b56d` as `PROJECT_ROOT`, and executed from that generated root. Frozen offline install, typecheck, production build, local startup, `/`, `/docs`, `/blog` HTTP checks and browser navigation passed. The independent React/Vite fixture passed frozen install, TypeScript typecheck, build, loopback preview and browser assertions. The Python fixture passed its documented CLI and unit test. Three distinct local Git identities, manifests, SpecForge locks, ownership inventories, checkpoints and handoffs were verified. Full results and digests are in [R4 remediation evidence](sprint-007-r4-remediation-evidence.md) and [machine-readable empirical evidence](sprint-007-r4-empirical-evidence.json).
+
+H007-06..08 are submitted for independent review. CA-007-10 is submitted as empirically satisfied after fresh isolated installation of the remediated wheel. CA-007-11 is submitted for the approved bounded three-project scope; the SaaS screen is not a security certification, authentication/database/billing/payments were not exercised, and browser requests to Fontshare were observed (complete outbound isolation was not established). There is no canonical Starter Advisor candidate reference for mickasmt; this remains an empirical fixture, not an Advisor recommendation. Earlier R1..R3 results and failures remain intact.
+
+Sprint 007 remains ACTIVE, PR #8 remains open and Draft, global readiness remains blocked, and global progress remains UNKNOWN. No main change, merge, closure, release, Numera MX initialization, Advanced work or Sprint 008 work occurred. Independent architectural review is the next action.
