@@ -1,0 +1,184 @@
+{
+  "acceptance_refs": [
+    "AC-002",
+    "AC-003",
+    "AC-008"
+  ],
+  "authorized_scope": [
+    "Record and persist Sprint 006 closure on main after the Product Owner-authorized PR #7 squash merge and post-squash continuity checks."
+  ],
+  "blockers": [],
+  "changes": [
+    {
+      "path": "framework.yaml",
+      "summary": "Records Sprint 006 closed and global readiness blocked."
+    },
+    {
+      "path": "docs/planning/roadmap.md",
+      "summary": "Records 7/8 Core sprints closed by count only and Sprint 007 not started, planned or authorized."
+    },
+    {
+      "path": "docs/operations/sprint-006-closure-evidence.md",
+      "summary": "Records authorized merge, pre-merge results, synthetic continuity and final administrative closure."
+    }
+  ],
+  "checkpoint_id": "chk-ee39c75f3c44",
+  "constraints": [
+    "Keep global readiness BLOCKED and global progress UNKNOWN.",
+    "AC-002 remains accepted functionally with limitations; AC-003 remains partial and Claude tests A/B remain DEFERRED_UNAVAILABLE.",
+    "Do not plan or start Sprint 007.",
+    "No additional budget; USD 0.",
+    "Checkpoint and handoff grant no permissions."
+  ],
+  "created_at": "2026-11-29T02:11:14Z",
+  "decision_refs": [
+    "DC-029",
+    "DC-030",
+    "DC-031",
+    "DC-032",
+    "DC-033",
+    "DC-034",
+    "DC-035",
+    "DC-036"
+  ],
+  "evidence": [
+    {
+      "kind": "review",
+      "path": "docs/operations/sprint-006-closure-evidence.md",
+      "result": "passed",
+      "summary": "PR #7 was squash-merged and closed; GitHub reports merge SHA 4851cc50d8a28075fe9e24aa1de5ad6ef629ece8."
+    },
+    {
+      "kind": "test",
+      "path": "docs/operations/sprint-006-closure-evidence.md",
+      "result": "passed",
+      "summary": "249 unit tests passed before merge; compileall, 35 schema checks, 14 skills, 28 projections and catalogs passed."
+    },
+    {
+      "kind": "test",
+      "path": "docs/operations/evidence/sprint-006-squash-continuity.json",
+      "result": "passed",
+      "summary": "Synthetic squash fixture demonstrated expected stale historical checkpoint and fresh synthetic-main recovery."
+    },
+    {
+      "kind": "command",
+      "path": "docs/operations/sprint-006-closure-evidence.md",
+      "result": "passed",
+      "summary": "Historical feature checkpoint became STALE with COMMIT_NOT_ANCESTOR after squash; historical artifacts remain preserved."
+    },
+    {
+      "kind": "decision",
+      "path": "docs/planning/sprints/sprint-006.md",
+      "result": "passed",
+      "summary": "Sprint 006 closed administratively for its adjusted Core scope; no real G3 READY result is claimed."
+    }
+  ],
+  "git": {
+    "branch": "main",
+    "context_commit": "21be7659fa4cf428043863a5d51a6a90651495a1",
+    "detached": false,
+    "unpersisted_paths": [],
+    "working_tree": "clean"
+  },
+  "next_action": "Wait for the architect to verify the final published main checkpoint, handoff and closure evidence; do not begin Sprint 007.",
+  "non_persisted_information": [
+    "The architect has not yet independently inspected the final published closure checkpoint and handoff."
+  ],
+  "objective": "Persist the authorized Sprint 006 closure state and main-bound continuity context after PR #7 squash merge.",
+  "pending": [
+    {
+      "owner": "architect",
+      "phase": "independent closure review",
+      "summary": "Independent architect verifies the final published closure artifacts and their hashes."
+    }
+  ],
+  "persistence": {
+    "revision": 1,
+    "state": "local"
+  },
+  "project": {
+    "id": "specforge",
+    "repository_identity": "https://github.com/SalvadorAndrade/SpecForge.git"
+  },
+  "references": [
+    {
+      "path": "AGENTS.md",
+      "purpose": "CACCP entry instructions",
+      "sha256": "5188ea178d0ea6e061b2d590b5e58a6185499f52e97782aebea2c7842fc5e2e0"
+    },
+    {
+      "path": "context/protocols/continuity.md",
+      "purpose": "Canonical cross-session continuity rules",
+      "sha256": "93949bcdd8f4a723181c55f9701fdf9f09c4828858f663a5320f43310ddd4601"
+    },
+    {
+      "path": "framework.yaml",
+      "purpose": "Current sprint lifecycle and global readiness",
+      "sha256": "6b45a6739965e2eca724fa9d711d08715d3625a974ac7e320861a7a12ea37543"
+    },
+    {
+      "path": "README.md",
+      "purpose": "Current repository and sprint status",
+      "sha256": "f64c30a1a4633b3d702d4100a35cf1d3306cdcf577c6a2aa1664de4a58d275ee"
+    },
+    {
+      "path": "docs/architecture/module-contracts.md",
+      "purpose": "Accepted module scope and limitations",
+      "sha256": "0732f4319ed47d602702414c10994b1b13a2031ef5fcd584e51430189ccf610b"
+    },
+    {
+      "path": "docs/operations/authorizations/sprint-006-product-owner-approval.md",
+      "purpose": "Explicit PO closure authorization",
+      "sha256": "bfc432526723ac863cd09dcc990fce36df742c648e11a3fe4690f80b413187e7"
+    },
+    {
+      "path": "docs/operations/sprint-006-closure-evidence.md",
+      "purpose": "Pre-merge, synthetic and closure evidence",
+      "sha256": "615e39fffae2c10b4c331a5e76ccced38c1995cda473a6666f424ea25c42e6e1"
+    },
+    {
+      "path": "docs/operations/sprint-006-delivery-evidence.md",
+      "purpose": "Sprint delivery and empirical limitations",
+      "sha256": "a27d35e06b2878d9e58683484de33508ae62583bd280397a40cdaa38089aa8ce"
+    },
+    {
+      "path": "docs/operations/sprint-006-remediation-evidence.md",
+      "purpose": "H006 remediation and final acceptance",
+      "sha256": "a1c8f462820d3071542aab47b03c9f94aed4fb5a428d9529ea6e159dbf9dcdcd"
+    },
+    {
+      "path": "docs/operations/evidence/sprint-006-squash-continuity.json",
+      "purpose": "Executed synthetic squash continuity scenario",
+      "sha256": "ef6c8624a46cba5fe4a4da96bec8d6014cf68d7e22f569c4aaf7251cf064b732"
+    },
+    {
+      "path": "docs/planning/roadmap.md",
+      "purpose": "Roadmap closure state and Sprint 007 authorization status",
+      "sha256": "9c840ac7d74500846db6d17736ca431349ad531c59e52fd57a7f35f72a366496"
+    },
+    {
+      "path": "docs/planning/sprints/sprint-006.md",
+      "purpose": "Sprint 006 scope, weights and final status",
+      "sha256": "6cdd9ba7d138e4b8e40e663b2ab7c352819fc1cdb21dbb72c84e866b239bcc5c"
+    },
+    {
+      "path": "docs/specifications/acceptance.md",
+      "purpose": "Global criteria state and limitations",
+      "sha256": "037b20d6299271ef1e7461b412f49991d606f04aa739a5d22672802db1af0bfb"
+    },
+    {
+      "path": "docs/specifications/traceability.md",
+      "purpose": "Global traceability and Sprint 006 acceptance",
+      "sha256": "cff9c23b88d0656d83611a2885505a3c0c585703643d480d3d45ce56e144a064"
+    }
+  ],
+  "schema_version": "1.0",
+  "session": {
+    "actor_role": "implementer",
+    "session_id": "sprint-006-final-closure-main"
+  },
+  "sprint": {
+    "id": "S006",
+    "task_id": null
+  }
+}

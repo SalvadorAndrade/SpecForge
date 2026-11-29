@@ -4,61 +4,57 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 
 ## Identity and Git
 
-- Checkpoint: `chk-86207606fdc3` (schema 1.0).
-- Created (UTC): `2026-11-29T01:58:33Z`.
+- Checkpoint: `chk-ee39c75f3c44` (schema 1.0).
+- Created (UTC): `2026-11-29T02:11:14Z`.
 - Project: `specforge`; repository: `https://github.com/SalvadorAndrade/SpecForge.git`.
-- Branch: `feature/sprint-006-agent-adapters-skills`; context commit: `d1d0a712a38cf5836780a2b3c0ed97b521f734d0`.
+- Branch: `main`; context commit: `21be7659fa4cf428043863a5d51a6a90651495a1`.
 - Working tree at capture: `clean`.
 - Commit containing this checkpoint is derived from Git after the artifact is committed; it is not embedded here.
 - Persistence: `local`; local revision `1`.
 
 ## Session and goal
 
-- Session: `sprint-006-authorized-closure-premerge`; role: `implementer`.
+- Session: `sprint-006-final-closure-main`; role: `implementer`.
 - Sprint/task: `S006` / `unspecified`.
-- Objective: Complete the authorized Sprint 006 closure procedure after static acceptance and H006 remediation, subject to synthetic and post-merge continuity checks.
+- Objective: Persist the authorized Sprint 006 closure state and main-bound continuity context after PR #7 squash merge.
 
 ## Authorized scope and references
 
-- Close Sprint 006 and squash-merge existing PR #7 only after all PO-authorized pre-merge and post-merge validations pass; perform closure documentation and Context Engine persistence only for this sprint.
+- Record and persist Sprint 006 closure on main after the Product Owner-authorized PR #7 squash merge and post-squash continuity checks.
 - Decisions: DC-029, DC-030, DC-031, DC-032, DC-033, DC-034, DC-035, DC-036.
 - Acceptance: AC-002, AC-003, AC-008.
 
 ## Evidence
 
-- [passed/command] Preflight verified account SalvadorAndrade, repository identity, clean tree, local/remote accepted HEAD before documentary closure changes, Draft PR #7 and unchanged main. (`docs/operations/sprint-006-closure-evidence.md`)
-- [passed/test] Current audited code suite executed locally: 249 passed, 0 failed, 0 skipped; no code or test files changed afterward. (`docs/operations/sprint-006-closure-evidence.md`)
-- [passed/command] Compileall, 35 schema meta-validation, 14 skills validation, 28 projections, agent/skill/MCP catalogs, links, secret/path scan and diff-check passed. (`docs/operations/sprint-006-closure-evidence.md`)
-- [passed/test] Synthetic squash continuity passed: original feature commit not ancestor, historical checkpoint STALE with COMMIT_NOT_ANCESTOR, old hashes unchanged, and fresh synthetic-main context READY/READY/VALID with no operations. (`docs/operations/evidence/sprint-006-squash-continuity.json`)
-- [informational/review] Architect accepted H006-01..04 and CA-006-01..09 at 95% on audited HEAD; review was static/cryptographic, not a local test execution. (`docs/operations/authorizations/sprint-006-product-owner-approval.md`)
+- [passed/review] PR #7 was squash-merged and closed; GitHub reports merge SHA 4851cc50d8a28075fe9e24aa1de5ad6ef629ece8. (`docs/operations/sprint-006-closure-evidence.md`)
+- [passed/test] 249 unit tests passed before merge; compileall, 35 schema checks, 14 skills, 28 projections and catalogs passed. (`docs/operations/sprint-006-closure-evidence.md`)
+- [passed/test] Synthetic squash fixture demonstrated expected stale historical checkpoint and fresh synthetic-main recovery. (`docs/operations/evidence/sprint-006-squash-continuity.json`)
+- [passed/command] Historical feature checkpoint became STALE with COMMIT_NOT_ANCESTOR after squash; historical artifacts remain preserved. (`docs/operations/sprint-006-closure-evidence.md`)
+- [passed/decision] Sprint 006 closed administratively for its adjusted Core scope; no real G3 READY result is claimed. (`docs/planning/sprints/sprint-006.md`)
 
 ## Changes and unpersisted information
 
-- `docs/operations/sprint-006-closure-evidence.md` — Record closure authorization, architectural acceptance, preflight and synthetic validation evidence.
-- `docs/operations/evidence/sprint-006-squash-continuity.json` — Persist the executed isolated squash continuity scenario.
-- `framework.yaml` — Record reported implementation completion and 95% pre-merge acceptance while keeping Sprint 006 active and global readiness blocked.
-- `docs/planning/roadmap.md` — Record gated closure status and keep Sprint 007 not started, unplanned and unauthorized.
-- `docs/specifications/traceability.md` — Distinguish the 95% pre-merge acceptance from pending CA-006-10.
+- `framework.yaml` — Records Sprint 006 closed and global readiness blocked.
+- `docs/planning/roadmap.md` — Records 7/8 Core sprints closed by count only and Sprint 007 not started, planned or authorized.
+- `docs/operations/sprint-006-closure-evidence.md` — Records authorized merge, pre-merge results, synthetic continuity and final administrative closure.
+- Not persisted: The architect has not yet independently inspected the final published closure checkpoint and handoff.
 
 ## Blockers and pending work
 
 - No active implementation blockers recorded.
-- Persist the pre-merge checkpoint and handoff, publish the documentary closure candidate to the existing branch, and verify PR/head/permissions before merge. (owner: implementer; phase: pre-merge closure)
-- After successful pre-merge checks and explicit PO authorization, squash-merge PR #7, verify merge/closed state and synchronize main by fast-forward. (owner: implementer; phase: authorized integration)
-- On main, record final closure, create new checkpoint/handoff and verify all post-merge hashes and READY/READY/VALID statuses. (owner: implementer; phase: post-merge closure)
-- Claude-dependent Test A receiver and Test B remain DEFERRED_UNAVAILABLE; AC-003 stays partial. (owner: Product Owner and architect; phase: future empirical availability; not a Sprint 007 authorization)
+- Independent architect verifies the final published closure artifacts and their hashes. (owner: architect; phase: independent closure review)
 
 ## Constraints
 
-- Preserve DC-001..DC-036, CF-001..CF-019, CACCP-001..CACCP-012, Test C/D evidence, AC-002 acceptance, Claude deferral, and original Sprint 006 weights.
-- Do not claim the architect ran 249 tests; these tests were executed locally by the implementer.
-- Maintain global readiness BLOCKED and global progress UNKNOWN.
-- No additional spend, dependencies, services, MCP activation, workflows, agent installs, Claude Code or external APIs.
-- No Sprint 007 planning or implementation. Handoff grants no permission.
+- Keep global readiness BLOCKED and global progress UNKNOWN.
+- AC-002 remains accepted functionally with limitations; AC-003 remains partial and Claude tests A/B remain DEFERRED_UNAVAILABLE.
+- Do not plan or start Sprint 007.
+- No additional budget; USD 0.
+- Checkpoint and handoff grant no permissions.
 
 ## Next action
 
-Commit and publish the pre-merge closure documents and this checkpoint/handoff, recheck PR #7 and effective repository permission, then proceed only through the authorized squash closure gate.
+Wait for the architect to verify the final published main checkpoint, handoff and closure evidence; do not begin Sprint 007.
 
 ## Integrity and recovery
 
