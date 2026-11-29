@@ -41,3 +41,14 @@ The Product Owner authorizes free downloads of verified open-source starter sour
 This does not authorize new permanent SpecForge dependencies, paid/commercial services, infrastructure, global configuration changes, production activity, merge, sprint closure, release, initialization of Numera MX, or work on Sprint 008. Upstream scripts and lifecycle hooks remain untrusted and must be reviewed before any execution. Source and package artifacts must remain temporary or isolated, with revision and digests recorded. No secrets, credentials, full upstream repository, dependency cache, `node_modules`, or virtual environment may be published.
 
 The authorization is a declared scope only; it does not authenticate the human actor or replace effective host permissions. It does not waive any acceptance criterion or permit reporting unexecuted checks as passed.
+
+## Subsequent authorization — H007-01/H007-02 remediation and empirical revalidation
+
+**Recorded:** 2026-11-29
+**Authorized by:** Product Owner, explicit Sprint 007 H007 remediation instruction
+**Authorized branch:** `feature/sprint-007-bootstrap-engine`; Draft PR #8
+**Additional budget:** USD 0
+
+The Product Owner expressly authorized the bounded React/Vite/TypeScript canonical-template correction (H007-01), external-starter credential-screening correction (H007-02), and repetition of affected empirical checks. Free acquisition of verified source and official-registry dependencies, isolated dependency installation, local compilation, startup and functional testing are included.
+
+All existing security controls remain in force. This authorization does not permit a global scanner bypass, unsafe path or credential exception, merge, Sprint 007 closure, release, Numera MX initialization, commercial services, new infrastructure, global configuration changes or Advanced implementation. It does not authorize new permanent SpecForge dependencies. The remediation is limited to the exact two findings, and the resulting evidence and any remaining blocker are recorded in [H007 remediation evidence](../sprint-007-h007-remediation-evidence.md).

@@ -1,13 +1,15 @@
-# Sprint 007 — Authorized Empirical Validation
+# Sprint 007 — Initial Authorized Empirical Validation (Historical)
 
 **Observed:** 2026-11-29
 **Branch:** `feature/sprint-007-bootstrap-engine`
 **PR:** [#8 — Draft](https://github.com/SalvadorAndrade/SpecForge/pull/8)
 **SpecForge source revision:** `70fb34d6ee8660c0d979276a26dacf67cca910d2`
 **Additional budget:** USD 0
-**Functional SpecForge changes:** none
+**Functional SpecForge changes in this initial phase:** none; subsequent H007 remediation is recorded separately.
 
 This report records empirical work within the Product Owner's bounded addendum in the [authorization record](authorizations/sprint-007-product-owner-approval.md). It does not claim independent architectural acceptance. The machine-readable record contains digests, commands, exit codes, dependency versions, fixture identities and Context Engine results: [sprint-007-empirical-evidence.json](sprint-007-empirical-evidence.json).
+
+The initial results below remain historical and are not rewritten. The later Product-Owner-authorized corrections and affected revalidation supersede the current React-template and external-starter statuses described here; see [H007 remediation and empirical revalidation](sprint-007-h007-remediation-evidence.md) and the `h007_revalidation` object in the machine-readable record.
 
 ## CA-007-10 — isolated installation
 

@@ -50,7 +50,7 @@ Initial observation date: 2026-11-28. The source table below records that initia
 | Materialize CSS | [materializecss/materialize](https://github.com/materializecss/materialize) | Maintained repository identity is `materializecss/materialize`; the page lists MIT and `main`. No exact commit/package revision or project compatibility was verified. | NEEDS_REVIEW; source and license are reported, maintenance/compatibility remain unknown. |
 | React Bits | [reactbits.dev](https://reactbits.dev/) and [official Pro license](https://pro.reactbits.dev/license) | Pro assets have a separate commercial, seat-bound license with redistribution restrictions. Those terms must not be generalized to the public/free component set; individual assets require their own license review. | NEEDS_REVIEW per asset; not assumed unrestricted MIT and not imported. |
 
-The pinned Next.js source review and alternative Open SaaS assessment are recorded in the empirical provenance document. No external starter passed the current import gate, so no real external SaaS project was materialized. The real-starter portion of CA-007-11 remains blocked.
+At the initial empirical attempt, the pinned Next.js source was blocked before apply and no real external SaaS project was materialized. The later authorized Saasy import and its server-build blocker are recorded in the H007 revalidation section below. The real-starter portion of CA-007-11 remains blocked.
 
 ## Implementation evidence — candidate for independent review
 
@@ -61,16 +61,16 @@ The authorized branch now contains the local Bootstrap implementation and suppor
 | Task | Weight | Implementation evidence and limitations |
 |---|---:|---|
 | S007-01 | 8% | Versioned profile, plan, lock, catalog and generation contracts; architecture and compatibility map reuse existing engines. New schemas are Draft 2020-12 validated in the focused and final suite. |
-| S007-02 | 10% | Starter Registry has 21 classified records and links to advisor candidates where they already exist. Unknown revisions, rights, security, maintenance and cost remain explicit. The pinned Next.js source was acquired and reviewed, but Bootstrap plan blocks import; synthetic import tests remain structural only. |
-| S007-03 | 7% | UI/UX registry has 12 resources and four declarative visual profiles. Candidate license and revision claims remain conservative; the owned React/Vite fixture was installed and run locally, but its strict TypeScript/build step is blocked by missing React type packages. |
+| S007-02 | 10% | Starter Registry has 21 classified records. The preferred Next.js source remains blocked at its pinned revision; the H007 revalidation imported a different pinned Saasy source using the remediated screening workflow and recorded MIT provenance/attribution. Its server build is blocked upstream. |
+| S007-03 | 7% | UI/UX registry has 12 resources and four declarative visual profiles. The remediated React/Vite fixture passed strict typecheck, production build, loopback preview and browser initial-render checks. Candidate metadata remains bounded and independent review is pending. |
 | S007-04 | 8% | Feature registry has 33 providers in 18 categories; transitive dependency checks, incompatibility and unresolved evidence are covered by regression cases. No providers are installed. |
 | S007-05 | 12% | Deterministic composition checks are integrated with existing advisors and hard constraints for the two owned generation profiles and restricted external passthrough. This is a bounded selection evaluator, not an arbitrary semver solver. |
 | S007-06 | 10% | `init` supports a bounded interactive wizard, profile input, missing/conflicting inputs and cancellation without writes. CLI/catalog/plan/validate paths have functional regressions. |
 | S007-07 | 10% | Plan is deterministic/read-only and binds relevant profile, Discovery, manifest, catalog, policy, source, destination and code inputs. Approval is checked separately; stale input and destination conflict are rejected. |
 | S007-08 | 12% | Local apply stages new projects, confines paths, uses no-clobber/exclusive writes, detects symlinks and preserves user files. Interruption rollback is tested; multi-file atomicity is not claimed. |
-| S007-09 | 8% | Generated projects receive independent identity, manifest, lock, selected skills/adapter, local Git and Context Engine artifacts. Python returns restore/audit/handoff `READY`/`READY`/`VALID`; the React fixture preserves its active build blocker as restore/audit `BLOCKED`/`BLOCKED` with a `VALID` handoff. No remote or master-project approvals/history are copied. |
-| S007-10 | 5% | The 2026-11-29 isolated install rebuilt the wheel and installed it plus all six hash-verified runtime wheels into a fresh Python 3.12.13 venv outside the checkout. System site packages and user site were disabled, `PYTHONPATH` was unset, module origins were inside the venv, all 122 wheel payload members matched canonical sources, 44 schemas passed meta-validation, and installed CLI/Bootstrap/Context Engine checks passed. Exact hashes and commands are in the [empirical report](sprint-007-empirical-validation.md) and JSON record. Empirical result submitted as satisfied by the implementer; architectural acceptance pending. |
-| S007-11 | 5% | Python automation ran its test and CLI; the owned React/Vite fixture installed 66 packages, failed strict TypeScript/build because the canonical template lacks React type packages, then started locally and passed HTTP 200 plus initial DOM rendering. A pinned real Next.js SaaS source was reviewed but Bootstrap plan blocked it before writes due credential-screening matches. No real external SaaS project or service-backed behavior was executed. CA-007-11 remains blocked. |
+| S007-09 | 8% | Three generated projects have distinct identities, manifests, locks, ownership inventories, local Git histories and Context Engine records, with no remotes. React and Python restore/audit/handoff are `READY`/`READY`/`VALID`; the SaaS fixture records its server-build blocker as `BLOCKED`/`BLOCKED` with a `VALID` no-permissions handoff. |
+| S007-10 | 5% | The remediated wheel SHA-256 `299c42eac6dce82bd1e3bc966e2ac07d361fbc79dda94ea16c6b89f7d3c88b56` was installed in a new isolated Python 3.12.13 venv. System/user site packages, `PYTHONPATH`, editable installs and checkout imports were absent; 122 payload hashes matched; 44 schemas passed meta-validation. Implementer evidence is submitted for independent acceptance. |
+| S007-11 | 5% | Remediated React fixture passed install, typecheck, build, loopback production preview and browser initial render; Python passed its generated test and CLI. The real pinned Saasy source imported and its client built/rendered, but its server build failed on upstream TS2345 and backend/service features remain unverified. CA-007-11 remains blocked. |
 | S007-12 | 5% | Architecture, operator, generated-project, packaging, research, plan, readiness and traceability documents are updated. Delivery remains a candidate; independent review and separately authorized closure/post-merge continuity are pending. |
 | **Total** | **100%** | Original task weights preserved. No derived sprint progress or acceptance is asserted by this table. |
 
@@ -79,27 +79,27 @@ The authorized branch now contains the local Bootstrap implementation and suppor
 | Criterion | Implementation evidence | Limitations / acceptance state |
 |---|---|---|
 | CA-007-01 | Versioned contracts, packaged schemas/catalogs and compatibility integration are exercised. | Independent review pending. |
-| CA-007-02 | 21 stable starter records, provenance fields and conservative states pass catalog validation. | Real external source import was not exercised; independent review pending. |
-| CA-007-03 | 12 UI/UX resources and four declarative profiles validate. | Catalog metadata is not a security/legal assessment; React strict type-check and build were attempted but blocked by missing type packages. |
+| CA-007-02 | 21 starter records pass catalog validation; a real pinned Saasy source was imported under the H007 screen, while the preferred Next.js revision remains blocked. | Saasy has no Advisor candidate reference; no recommendation claim. Upstream server build failed; independent review pending. |
+| CA-007-03 | 12 UI/UX resources and four profiles validate. Remediated generated React/Vite passed typecheck/build/preview/initial-render checks. | Catalog metadata is not a security/legal assessment; independent review pending. |
 | CA-007-04 | 33 feature providers, explicit selection states and transitive dependency rejection are exercised. | No automatic installation; independent review pending. |
 | CA-007-05 | Deterministic composition rejects incompatible/unverified transitive providers; package and source runs return structured plans. | Does not resolve arbitrary package graphs; independent review pending. |
 | CA-007-06 | Wizard, JSON profile flow, CLI output and side-effect-free cancellation are tested. | Interactive host-specific behavior is bounded to the implemented prompts. |
 | CA-007-07 | Read-only plan, exact digest, approval binding, stale-plan and destination-conflict rejection are tested. | Declarative approvals do not authenticate identity or host permissions. |
 | CA-007-08 | No-clobber generation, existing-user-file preservation, symlink rejection and interruption rollback are tested. | No universal multi-file transaction guarantee; platform-specific behavior remains limited to this host. |
-| CA-007-09 | Generated project manifests/locks/skills/adapters and Context Engine artifacts are locally verified. Python restore/audit/handoff are `READY`/`READY`/`VALID`; React restore/audit are `BLOCKED` due its recorded active blocker and handoff is `VALID`. | Local synthetic projects only; no remote recovery or real pilot. |
-| CA-007-10 | A rebuilt SpecForge wheel and hash-locked runtime dependency set were installed and exercised in a fresh venv outside the checkout, with no system/user site packages, editable install or source-checkout import. CLI, schemas, catalogs, templates, Bootstrap plan/validate/apply and generated-project restore/audit/handoff were executed. | Empirically satisfied by implementer for the isolated installation scope; independent architectural acceptance pending. No permanent dependency change or package-index publication. |
-| CA-007-11 | Python local automation passed its generated unittest and CLI. React/Vite dependencies resolved and installed; local Vite startup, HTTP 200 and initial DOM were observed. Next.js SaaS source was pinned and reviewed, but its Bootstrap plan was `BLOCKED` before any write. | **BLOCKED / not satisfied.** React strict TypeScript check and production build failed because `@types/react` and `@types/react-dom` are missing from the owned template. No real external SaaS project was generated or run; its required database/payment path was not exercised. |
+| CA-007-09 | Three independent projects have separate manifests, locks, identities, ownership inventories, checkpoints and handoffs. React/Python restore/audit/handoff are `READY`/`READY`/`VALID`; SaaS remains `BLOCKED` due its explicit server build blocker, with handoff `VALID`. | Local fixture evidence only; no remote recovery or pilot. |
+| CA-007-10 | Remediated wheel `299c42e…88b56` and verified runtime wheels were installed in a new isolated venv, with module origins inside that environment, 122 matching payload hashes, 44 schema validations, CLI and Bootstrap/context checks. | Empirically satisfied by implementer and submitted for independent acceptance. No permanent dependency change or package-index publication. |
+| CA-007-11 | React/Vite passed lockfile install, strict typecheck, production build/preview and browser initial render; Python passed its local test and CLI; a real pinned Saasy source imported, client built and rendered. | **BLOCKED / not satisfied.** Saasy server build fails upstream with TS2345; server startup and auth/database/billing features were not verified. The preferred Next.js source remains blocked at its pinned revision. |
 | CA-007-12 | Delivery and continuity documentation are prepared on the authorized feature branch. | Independent review, PR review, any later merge and post-merge continuity remain pending and unauthorized here. |
 
 ## Validation record
 
 - Baseline before Sprint 007 implementation: **249 passed, 0 failed, 0 skipped** on the starting commit; this is historical baseline evidence.
-- Sprint 007 focused tests: **19 passed** as included in the final suite.
-- Final command: `.venv/bin/python -m unittest discover -s tests -v`.
-- Final result after the generated-project link regression: **268 passed, 0 failed, 0 skipped** in 358.460 seconds. The 249-test starting baseline is preserved; Sprint 007 adds 19 tests.
+- Sprint 007 focused test methods: 19 before H007 and 23 after four added regression methods.
+- The pre-H007 final command `.venv/bin/python -m unittest discover -s tests -v` returned **268 passed, 0 failed, 0 skipped** in 358.460 seconds; this remains historical evidence.
+- After H007 functional changes, the full suite ran using the isolated Python 3.12.13 environment: `PYTHONPATH=src <isolated-venv-python> -m unittest discover -s tests -v`; result **272 passed, 0 failed, 0 skipped** in 370.243 seconds. The 268-test baseline was preserved.
 - `compileall`: `.venv/bin/python -m compileall -q src/specforge tests`; passed.
 - Draft 2020-12 meta-validation: 44 schemas, including packaged and root canonical schemas; all valid.
-- The 268-test full suite, compileall and 44-schema validation were executed before this empirical-only phase. They remain historical results and were not rerun because functional source and tests are unchanged. This phase rebuilt and installed the wheel separately; see the packaging and empirical records for dependency hashes and actual isolated import origins.
+- Compileall and 44-schema meta-validation passed for the remediated revision. The new wheel and its runtime environment are documented in [H007 remediation evidence](sprint-007-h007-remediation-evidence.md) and [packaging evidence](bootstrap-packaging.md).
 - Catalog validation: 21 starters, 12 UI/UX resources, 33 feature providers, three generation profiles; status `VALID`, errors empty, network access false.
 - Core Skills validation: 14 owned skills, status `VALID`, no issues; updated `specforge-project-init` source and existing projections have matching digests.
 - Full unittest and all-schema meta-validation: passed as recorded above.
@@ -111,7 +111,7 @@ The authorized branch now contains the local Bootstrap implementation and suppor
 - GitHub account: `SalvadorAndrade`. `main` remains at the authorized base `6b75f56b8f0cca4a0c417c8eb9646142a58cb176`; remote feature branch was newly published. PR #8 is open, Draft, targets `main`, and GitHub reported `mergeable: true` at the first publication check. The PR head and remote branch are rechecked after final continuity commits.
 - The final branch-bound checkpoint and handoff are persisted and verified. Their identifiers and digests, plus the final PR/remote HEAD, are recorded in the Draft PR description; no permission is implied.
 
-## Known limitations and blockers
+## Initial empirical blockers — historical; current status follows H007 revalidation
 
 - CA-007-11 remains blocked: the pinned Next.js SaaS starter source was not importable under existing credential screening, and the owned React/Vite profile's strict TypeScript build fails for missing React type declaration packages. No generated file was manually repaired.
 - The Next.js source README requires database setup/migration/seed and Stripe login; no database, payment account, service or external starter script was run. Dependency audit and bundled third-party license review remain incomplete.
@@ -119,6 +119,8 @@ The authorized branch now contains the local Bootstrap implementation and suppor
 - External candidate records remain `NEEDS_REVIEW` where revision, license scope, security, maintenance, cost or compatibility are unresolved. No candidate was automatically adopted.
 - No generated real project, customer data, payment, service, infrastructure, remote, workflow, MCP server, external agent or public package was used.
 - Independent architectural acceptance, CA-007-12 completion and any Sprint 007 closure remain pending. Sprint 008 is neither planned nor authorized.
+
+The React and importer issues in this historical list were remediated under the later Product Owner authorization. The server-side SaaS build failure, service-backed limitations and pending independent review remain current; see [H007 remediation evidence](sprint-007-h007-remediation-evidence.md).
 
 ## Authorized empirical validation addendum — 2026-11-29
 
@@ -155,3 +157,18 @@ Node `v25.7.0`, npm `11.10.1` and available pnpm `12.15.0` were observed; npm wa
 ## Final validation and continuity
 
 The final Draft PR URL, published branch HEAD, checkpoint and handoff identifiers and digests are recorded in the PR description. The published branch was rechecked clean and synchronized; no merge or sprint closure is permitted by this authorization.
+
+## H007 authorized remediation and current empirical state
+
+This section supersedes pre-H007 statements above about the React type/build failure, blocked external starter import and the 268-test suite, while preserving those earlier outcomes as historical evidence. The Product Owner separately authorized exactly H007-01/H007-02 and affected empirical revalidation. Functional remediation commit: `cdc3290f47d85353fbf8ffc151d178a822b31bb4`. The original 268-test baseline remains intact; the complete post-change suite returned **272 passed, 0 failed, 0 skipped**. Compileall passed. The functional correction changed six files: `src/specforge/bootstrap.py`, `src/specforge/catalogs/starter-registry.v1.json`, `src/specforge/cli.py`, `src/specforge/schemas/bootstrap-profile.schema.json`, `src/specforge/templates/react-vite-typescript-minimal/package.json` and `tests/test_sprint007_bootstrap.py`.
+
+| Finding / criterion | Current implementer result | Independent acceptance |
+|---|---|---|
+| H007-01 | Canonical React template now includes React type declarations in devDependencies, explicit typecheck and strict build; newly generated fixture passed typecheck/build and local production preview/browser initial render. | Pending architect review. |
+| H007-02 | Bounded redacted screening classifies the pinned Saasy source findings; exact source/path/digest/category/disposition review binding, blocked finding behavior and apply-time revalidation have regressions. | Pending architect review; not a comprehensive secret/security audit. |
+| CA-007-10 | Remediated wheel SHA-256 `299c42eac6dce82bd1e3bc966e2ac07d361fbc79dda94ea16c6b89f7d3c88b56` installed and exercised in a fresh isolated Python 3.12.13 environment. | Submitted as empirically satisfied by implementer; independent acceptance pending. |
+| CA-007-11 | React fixture passed its applicable stages; Python automation passed its test/CLI; real pinned Saasy imported and its client built/rendered, but its upstream server build failed TS2345. Auth/database/billing behavior was not verified. | `BLOCKED_NOT_SATISFIED`; no waiver claimed. |
+
+The preferred Next.js SaaS source remains blocked at its pinned revision and was not given an exception. Saasy has no canonical Starter Advisor candidate reference; it was selected for the bounded authorized empirical import, and `COMPATIBLE_FOR_STRUCTURAL_GENERATION` is not a Starter Advisor recommendation. No remote services or accounts were created. The current machine record and per-fixture Context Engine IDs/digests are in [H007 remediation evidence](sprint-007-h007-remediation-evidence.md) and [empirical evidence JSON](sprint-007-empirical-evidence.json). The historical Python README command discrepancy, absent package-security/license audit and SaaS service limitations remain visible.
+
+Sprint 007 remains ACTIVE, global readiness remains `blocked`, and global progress remains `UNKNOWN`. PR #8 remains open and Draft. This change does not authorize merge, closure, release, Numera MX, or Sprint 008.

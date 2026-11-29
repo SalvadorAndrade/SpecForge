@@ -12,7 +12,7 @@ The lockfile records the plan and catalog digests, selected component provenance
 - **Started** requires a local process to have been launched and observed.
 - **Functionally exercised** requires the relevant user-level behavior to have been executed.
 
-Do not infer a later level from the existence of source files or a successful Context Engine restore. The Sprint 007 React fixtures are structural only. The Python fixture runs a local unittest suite; it is not an external-service or production validation.
+Do not infer a later level from the existence of source files or a successful Context Engine restore. The remediated Sprint 007 React/Vite fixture independently resolved a native npm lockfile, installed without lifecycle scripts, passed strict TypeScript checking and production build, and passed loopback production-preview plus browser initial-render checks. This validates the generated scaffold, not a backend service workflow. The Python fixture ran one local unittest and a deterministic synthetic CSV CLI. The separate external Saasy fixture imported and built its client, but its upstream server build failed; authentication, database and billing behavior remain unverified. See the [current H007 evidence](sprint-007-h007-remediation-evidence.md).
 
 ## Review before continuing
 
