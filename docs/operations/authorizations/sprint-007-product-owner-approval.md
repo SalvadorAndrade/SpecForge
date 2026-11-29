@@ -79,3 +79,15 @@ This record captures declared scope only; it does not authenticate the human act
 The Product Owner expressly authorizes H007-06 (exact Plan/Apply consistency and TOCTOU remediation), H007-07 (concurrent materialization and destination safety), H007-08 (complete lockfile provenance and dependency inventory), controlled `ARCHIVE` and `PROJECT_ROOT` starter strategies, and repetition of affected regression, packaging and empirical validations. The already reviewed mickasmt/next-saas-stripe-starter source at immutable revision `c6df229ae73c207e87356d5e592779c511a9b56d` may be reused for bounded Project Root validation.
 
 The existing Archive strategy and all security controls and historical evidence must be preserved. Decisions DC-001..DC-044, approved acceptance criteria and task weights remain unchanged. No merge, sprint closure, release, Numera MX initialization, Advanced work, new infrastructure, permanent dependency, paid service, MCP activation, global configuration change or Sprint 008 activity is authorized. The authorization does not constitute architectural acceptance. Source and plan approvals remain declarations and do not authenticate identities or grant effective permissions.
+
+## R5 authorization — Feature Freeze and H007-09 only
+
+**Recorded:** 2026-11-29
+**Authorized by:** Product Owner, explicit R5 instruction
+**Repository/PR/branch:** `SalvadorAndrade/SpecForge`, PR #8 Draft, `feature/sprint-007-bootstrap-engine`
+**Starting remote HEAD reported:** `216c831039838129282797a8c559f3c0f7e8f16b`
+**Additional budget:** USD 0
+
+The Product Owner authorizes only H007-09 remediation (approved materialization versus Git baseline integrity), its focused regression tests, validation of affected functionality, and documentation/continuity updates. Feature Freeze is effective. No criteria, task weights, decisions DC-001..DC-044, or historical evidence may be changed. No new features, starters, providers, infrastructure, permanent dependencies, merge, Sprint 007 closure, release, Numera MX initialization, or Advanced work is authorized.
+
+The independent architecture baseline is reported as: H007-01..08 accepted within bounded Core scope; H007-09 remains the sole identified blocking finding; CA-007-01..06 accepted; CA-007-07/08 conditional on H007-09; CA-007-09..11 accepted for reviewed scope and functional revision; CA-007-12 pending independent final review and separately authorized closure. Weighted acceptance is 73% before H007-09 and is expected to become 95% after successful remediation and independent review. The final 5% remains conditional on authorized closure and post-merge continuity. This is an authorization and reported review baseline, not implementer acceptance.
