@@ -40,4 +40,37 @@ The isolated repository had no remote. Its initial `main` commit was `6b575128b0
 
 DC-001..DC-036, CF-001..CF-019, CACCP-001..CACCP-012, original Sprint 006 weights, and prior empirical records are preserved. AC-002 is functionally accepted with Test C limitations. AC-003 remains partial: Test A receiver and Test B are `DEFERRED_UNAVAILABLE`; Test D is same-agent Codex continuity, not provider parity. Claude adapter structure is validated, but empirical Claude compatibility is not demonstrated. Global readiness remains `BLOCKED`; global progress remains `UNKNOWN`. Sprint 007 stays `NOT_STARTED`, unplanned, and unauthorized.
 
-The procedure will distinguish evidence executed by the closure operator, independently verified by GitHub/architect, reported by a prior session, and still pending. The sprint is not closed unless the actual merge succeeds and final continuity checks pass.
+This pre-merge section distinguishes evidence executed by the closure operator, independently verified by GitHub/architect, reported by a prior session, and pending at that stage. The actual merge and final outcome are recorded in the superseding section below.
+
+## Final closure execution — 2026-11-29
+
+### Merge and synchronized main
+
+The explicit Product Owner authorization was exercised after the pre-merge gates passed. The PR was verified at feature HEAD `7de7252828d187bb443b261d3609ad31b8f153ec`, based on `main` at `1c54ffb91b535fdc20585d9f4877242aba0d4b6e`; GitHub reported the PR mergeable, the effective collaborator permission was `admin`, and the PR was marked Ready for Review. PR #7 was squash-merged and is closed with `merged=true`:
+
+- PR: https://github.com/SalvadorAndrade/SpecForge/pull/7
+- Squash merge SHA: `4851cc50d8a28075fe9e24aa1de5ad6ef629ece8`
+- Feature HEAD at merge: `7de7252828d187bb443b261d3609ad31b8f153ec`
+- Pre-merge base `main`: `1c54ffb91b535fdc20585d9f4877242aba0d4b6e`
+
+Local `main` was synchronized with `git pull --ff-only origin main`; local HEAD and `origin/main` both became `4851cc50d8a28075fe9e24aa1de5ad6ef629ece8`. GitHub PR metadata independently reported the PR closed and merged at `2026-11-29T02:03:13Z` with the same merge SHA.
+
+### Post-squash historical context
+
+The pre-merge current checkpoint `chk-86207606fdc3` remains byte-for-byte intact (SHA-256 `25c6423d8b318a8c308c426d38f18becac613070719afe5e2403501e974dc82e`). Its `context_commit` `d1d0a712a38cf5836780a2b3c0ed97b521f734d0` is not an ancestor of the squashed `main`, as expected. Before replacing the pointer with new main-bound artifacts, Context Engine returned `STALE` with `COMMIT_NOT_ANCESTOR`, plus branch-change review issues. Historical handoff `hof-1d43fad84001` remained intact and did not grant operations. No historical checkpoint, handoff, commit or digest was rewritten.
+
+The isolated pre-merge squash fixture independently confirmed the expected ancestry loss and unchanged historical artifact hashes. It is recorded in [machine-readable continuity evidence](evidence/sprint-006-squash-continuity.json).
+
+### Acceptance and closure status
+
+The architectural 95% pre-merge acceptance of H006-01..H006-04 and CA-006-01..CA-006-09 remains a distinct historical review stage. The authorized post-squash continuity condition CA-006-10 was completed by the closure operator; final acceptance is 100% for the adjusted Sprint 006 Core scope, pending independent inspection of the final published closure artifacts.
+
+The real Sprint Engine/G3 path cannot validly derive a post-squash final-close from the preserved feature-bound history. Closure is therefore **administrative** under the explicit Product Owner authorization. No G3 `READY` result, transition, independent review, or historical approval was fabricated. Sprint 006 is `CLOSED` for the approved adjusted scope. Sprint 007 remains `NOT_STARTED`, not planned and not authorized. The roadmap count is 7 of 8 Core sprints (87.5% by sprint count only); this is not weighted project progress.
+
+Preserved limitations: global readiness remains `BLOCKED`; global progress remains `UNKNOWN`; AC-002 remains accepted functionally with the reported Test C limitations; AC-003 remains partial; Test A receiver and Test B remain `DEFERRED_UNAVAILABLE`; no empirical Claude Code compatibility or Codex/Claude parity is claimed. DC-001..DC-036, CF-001..CF-019 and CACCP-001..CACCP-012 are preserved. Additional budget is USD 0.
+
+### Continuity and verification accounting
+
+The final main-bound checkpoint and handoff are created by Context Engine after closure documentation is committed. Their IDs, content digests and linked-reference count are published in the PR #7 record; `.specforge/context/current.json` and generated [checkpoint report](checkpoint.md) are canonical for recovery. This closure record does not embed its own checkpoint digest, avoiding a self-reference cycle. Final restore, context-audit, handoff, reference hashes, clean-tree status and remote synchronization are verified after artifact publication and reported with the final checkpoint/handoff in PR #7.
+
+The full 249-test suite, compileall, all 35 schema meta-checks, 14-skill validation, 28 projection audit and catalog checks were executed by the implementer before merge and before the documentation-only closure updates. They were not independently run by the architect. The architect's prior acceptance review was static and cryptographic. No functional source or tests changed after that accepted HEAD.

@@ -28,4 +28,13 @@ The targeted `tests.test_sprint006_interop` suite passed **35/35** before the fi
 
 Functional CLI/output-contract checks passed: `skills recommend` returned `RECOMMENDED`; `mcp plan` returned inactive `NEEDS_REVIEW`; Codex projection audit returned `MATCH`; ChatGPT projection audit returned `NOT_APPLICABLE` with exit 0; ChatGPT doctor returned `NEEDS_REVIEW` with unknown effective permissions. During pre-persistence CLI checking, Codex doctor returned `STALE` because the prior checkpoint correctly detects the in-progress documentation changes; the final post-persistence doctor result is recorded in the PR. Five modified Markdown documents had zero broken relative links; the scoped scan of twelve H006 delta files found no secret patterns or personal filesystem paths; `git diff --check` was clean. Final checkpoint/handoff status and digests are recorded by the Context Engine artifacts and the Draft PR summary after persistence.
 
-No independent architectural acceptance is claimed. Sprint 006 remains open and PR #7 remains Draft; `main` is not modified, no merge is authorized, and Sprint 007 remains not started, unplanned and unauthorized.
+At the time of this R1 remediation snapshot, independent architectural acceptance was not yet recorded; Sprint 006 remained open and PR #7 Draft, and `main` was unchanged. This historical status is superseded by the final closure section below. Sprint 007 remains not started, unplanned and unauthorized.
+
+
+## Closure status — 2026-11-29
+
+The architect accepted H006-01..H006-04 and CA-006-01..CA-006-09 at 95% pre-merge on `fa7f7959c121ef33de29a8047e9a51470481d012`. PR #7 was subsequently squash-merged as `4851cc50d8a28075fe9e24aa1de5ad6ef629ece8`; the post-squash continuity condition for CA-006-10 was satisfied by the closure operator. This closes the adjusted Sprint 006 Core scope at 100%, pending independent verification of final published artifacts. The previous architectural review did not execute the 249 tests; they were executed by the implementer before merge. Claude compatibility remains unverified, AC-003 remains partial, and Sprint 007 remains not started or authorized.
+
+## Final closure result — 2026-11-29
+
+The H006 remediation was accepted by the architect before merge as part of the 95% acceptance of CA-006-01..09. After passing the authorized post-squash continuity condition, CA-006-10 is satisfied by the closure operator and Sprint 006 is closed administratively for the adjusted Core scope at 100%, pending independent verification of final published artifacts. PR #7 merged as `4851cc50d8a28075fe9e24aa1de5ad6ef629ece8`. No functional changes were introduced after the accepted HEAD. Real G3 is not claimed READY; Claude compatibility remains unverified and AC-003 remains partial.

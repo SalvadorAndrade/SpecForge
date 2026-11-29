@@ -1,10 +1,10 @@
 # Sprint 006 — Agent Adapters, Skills Registry & Empirical Compatibility
 
-**State:** ACTIVE (closure candidate; awaiting CA-006-10 continuity verification)
+**State:** CLOSED administratively for the adjusted Core scope after authorized PR #7 squash merge; CA-006-10 continuity condition satisfied, final artifact review pending
 **Branch:** `feature/sprint-006-agent-adapters-skills`
 **Budget:** USD 0 additional
 **Global implementation readiness:** remains `blocked`
-**Independent acceptance:** CA-006-01..09 and H006-01..04 accepted at 95% before merge; CA-006-10 pending post-squash continuity checks
+**Independent acceptance:** CA-006-01..09 accepted at 95% pre-merge; CA-006-10 closure condition completed post-merge; 100% final for the adjusted sprint scope, pending independent review of final published artifacts
 
 ## Goal and approved scope
 
@@ -38,11 +38,11 @@ The Product Owner authorized H006-01..H006-04 for the existing PR #7 branch at a
 
 This remediation does not change the sprint's ten tasks, weights, or acceptance criteria and does not revisit Test C/Test D or any Claude Code phase. The original weights remain intact; at this stage acceptance remained pending. The later architect dictamen is recorded in the closure section below.
 
-## Authorized closure candidate — 2026-11-28
+## Pre-merge closure candidate — historical snapshot, 2026-11-28
 
 The architect independently accepted H006-01..H006-04 and CA-006-01..CA-006-09 on audited HEAD `fa7f7959c121ef33de29a8047e9a51470481d012`; weighted pre-merge acceptance is 95%. The review verified GitHub metadata and exact checkpoint/reference/handoff digests but was static: the architect did not execute the 249 tests or inspect the local working tree. CA-006-10 (5%) remains conditional on the pre-merge synthetic squash scenario and post-merge continuity evidence.
 
-The Product Owner explicitly authorized Sprint 006 closure and PR #7 squash merge only if all preflight, regression, synthetic continuity, and post-merge validation conditions pass. This is authorization to perform the gated procedure, not evidence that merge or closure has occurred. Until post-merge checks pass, Sprint 006 remains `ACTIVE`, the PR remains Draft/under review, and `framework.yaml` global implementation readiness remains `blocked`. Sprint 007 remains `NOT_STARTED`, `next_planned: false`, and `next_authorized: false`. See [closure evidence](../../operations/sprint-006-closure-evidence.md) and [approval record](../../operations/authorizations/sprint-006-product-owner-approval.md).
+At the time of this pre-merge snapshot, the Product Owner had authorized the gated procedure but the merge and post-merge validation had not yet occurred. The final outcome is recorded in [Final closure](#final-closure--2026-11-29) and [closure evidence](../../operations/sprint-006-closure-evidence.md). Sprint 007 remains `NOT_STARTED`, `next_planned: false`, and `next_authorized: false`.
 
 ## Dependencies and contracts
 
@@ -70,3 +70,11 @@ Persist per-task and CA-006-01..10 evidence, DC-029..036, official documentation
 ## Decision record
 
 DC-029..DC-035 and their explicit scope are recorded in the [approved baseline ADR](../../architecture/adr/0001-approved-baseline.md). The global readiness field in `framework.yaml` remains blocked.
+
+## Final closure — 2026-11-29
+
+PR #7 was squash-merged with merge commit `4851cc50d8a28075fe9e24aa1de5ad6ef629ece8`; feature HEAD at merge was `7de7252828d187bb443b261d3609ad31b8f153ec`. Local `main` was advanced by fast-forward and matched `origin/main`. The architect's 95% pre-merge acceptance of CA-006-01..09 was preserved as a historical stage; the authorized post-squash continuity checks satisfied CA-006-10, so final acceptance is 100% for this sprint's adjusted Core scope, pending independent review of final published artifacts.
+
+Closure is administrative because the real Sprint Engine/G3 path cannot represent a valid post-squash final-close from the preserved historical context. No G3 `READY` result or fabricated transition/review was created. The previous branch checkpoint `chk-86207606fdc3` remains immutable and becomes `STALE` on main with `COMMIT_NOT_ANCESTOR`; its handoff is retained historically and does not grant permissions. A fresh main-bound checkpoint/handoff is maintained by Context Engine; consult `.specforge/context/current.json` and [generated checkpoint report](../../operations/checkpoint.md) for the current identity and integrity.
+
+Preserved status: DC-001..DC-036, CF-001..CF-019 and CACCP-001..CACCP-012 remain intact; global readiness is `BLOCKED`; global progress is `UNKNOWN`; AC-002 remains accepted functionally with limitations; AC-003 remains partial; Claude-dependent Test A receiver and Test B remain `DEFERRED_UNAVAILABLE`. Sprint 007 is `NOT_STARTED`, `next_planned: false`, `next_authorized: false`. Roadmap progress is 7/8 sprints (87.5% by sprint count only), not weighted effort. Additional budget: USD 0.

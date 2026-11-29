@@ -25,6 +25,11 @@ This authorization preserves DC-001..DC-036, CACCP-001..CACCP-012, the original 
 
 ## Approval addendum — authorized closure and squash merge
 
-On 2026-11-28, the Product Owner explicitly authorized closure of Sprint 006 and squash merge of PR #7, conditional on every pre-merge and post-merge continuity check in the [closure procedure](../sprint-006-closure-evidence.md) passing. The authorization is limited to the existing branch and PR. It does not authorize functional changes beyond the audited H006 delivery, any additional spend, or Sprint 007 planning or implementation.
+On 2026-11-28, the Product Owner explicitly authorized closure
 
 The architect independently accepted H006-01..H006-04 and CA-006-01..CA-006-09 on audited HEAD `fa7f7959c121ef33de29a8047e9a51470481d012`, weighted pre-merge acceptance 95%. This was a static and cryptographic GitHub review. The architect verified PR metadata, the remediated diff, checkpoint digest and twelve reference hashes, handoff file and canonical digests, source-checkpoint relation, and absence of granted operations. The architect did **not** run the 249 tests or inspect the local working tree. CA-006-10 (5%) remains conditioned on synthetic and post-merge continuity evidence; authorization and pre-merge acceptance do not themselves close the sprint.
+
+
+## Closure execution record — 2026-11-29
+
+The conditional authorization was exercised after the pre-merge checks passed. PR #7 was marked Ready for Review and squash-merged; merge commit `4851cc50d8a28075fe9e24aa1de5ad6ef629ece8`. The local `main` fast-forwarded to the merge commit. The final closure operator recorded CA-006-10 satisfied after post-squash continuity checks and Sprint 006 closed administratively for the adjusted Core scope. This addendum records execution evidence; it does not authenticate human identity or replace platform permissions. No Sprint 007 activity was authorized.

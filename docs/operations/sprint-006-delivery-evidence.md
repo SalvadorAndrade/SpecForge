@@ -170,7 +170,7 @@ Procedures and result fields are in [empirical continuity tests](sprint-006-empi
 * AC-004 remains accepted only for Discovery and G0–G2 scope. AC-005 remains partial; real dogfooding and global progress remain blocked/unknown. AC-006 remains Advanced. AC-007 remains accepted only for local cost evaluation, with external enforcement unproven. AC-009 and core AC-010 remain pending; AC-011 remains pilot-pending.
 * Sprint 005 records and known limitations were preserved; no historical checkpoint, handoff, transition, evidence or review was rewritten.
 * The Sprint 006 manual readiness result applies only to local work in the approved scope. Global implementation readiness remains `blocked`.
-* Sprint 006 remains `ACTIVE` / submitted for review. No merge, closure or Sprint 007 planning is performed.
+* At the time of this earlier delivery snapshot, Sprint 006 remained `ACTIVE` / submitted for review and no merge or closure had been performed. This historical status is superseded by the authorized final closure record below.
 
 ## Empirical availability adjustment — approved 2026-11-28
 
@@ -202,4 +202,11 @@ H006 changed the local diagnostic result, skill-selection result, MCP plan resol
 
 ## Closure authorization and architectural acceptance
 
-On 2026-11-28 the Product Owner authorized a gated closure and squash merge of PR #7. The architect accepted H006-01..04 and CA-006-01..09 on audited HEAD `fa7f7959c121ef33de29a8047e9a51470481d012` at 95% weighted acceptance. The review was static/cryptographic through GitHub and did not execute the 249 tests or inspect the local working tree. CA-006-10 remains conditional on final continuity. Sprint 006 is still ACTIVE at this pre-merge point; acceptance is not yet 100% and no merge is yet recorded. Full preflight, synthetic-squash and post-merge evidence will be appended only after those steps actually pass.
+Historical pre-merge snapshot (superseded by the final closure section below): on 2026-11-28 the Product Owner authorized a gated closure and squash merge of PR #7. The architect accepted H006-01..04 and CA-006-01..09 on audited HEAD `fa7f7959c121ef33de29a8047e9a51470481d012` at 95% weighted acceptance. The review was static/cryptographic through GitHub and did not execute the 249 tests or inspect the local working tree. At that snapshot CA-006-10 remained conditional and the merge had not yet occurred.
+
+
+## Authorized final closure — 2026-11-29
+
+PR #7 was marked Ready for Review and squash-merged after the gated pre-merge validations. The merge commit is `4851cc50d8a28075fe9e24aa1de5ad6ef629ece8`; the merged feature HEAD was `7de7252828d187bb443b261d3609ad31b8f153ec`, and the PR is closed/merged. Local `main` was fast-forward synchronized with `origin/main`. The independent pre-merge architectural acceptance remains 95% (CA-006-01..09); the authorized post-squash continuity condition CA-006-10 was satisfied, completing 100% for the adjusted Sprint 006 Core scope. The prior architect did not execute the 249 tests; the implementer did so before merge.
+
+The prior feature-bound checkpoint `chk-86207606fdc3` is preserved intact and now reports `STALE / COMMIT_NOT_ANCESTOR` on main because squash removed ancestry. Its historic handoff remains preserved and grants no permissions. A fresh main-bound checkpoint and handoff are maintained through Context Engine; final IDs, digests, reference count and READY/READY/VALID results are in the merged PR #7 record and the generated [checkpoint report](checkpoint.md). Closure is administrative; real G3 is not claimed READY. Sprint 007 remains `NOT_STARTED`, not planned or authorized. Global readiness stays blocked, global progress unknown, AC-002 keeps its functional acceptance with limitations, and AC-003 remains partial with Claude phases deferred.
