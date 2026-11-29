@@ -4,11 +4,11 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 
 ## Identity and Git
 
-- Checkpoint: `chk-fddb77ff3f2d` (schema 1.0).
-- Created (UTC): `2026-11-29T01:15:07Z`.
+- Checkpoint: `chk-7a5cdeaa9eff` (schema 1.0).
+- Created (UTC): `2026-11-29T01:15:56Z`.
 - Project: `specforge`; repository: `https://github.com/SalvadorAndrade/SpecForge.git`.
-- Branch: `feature/sprint-006-agent-adapters-skills`; context commit: `32c738dbf676f2faadb81827cf1410a2524e9f64`.
-- Working tree at capture: `dirty`.
+- Branch: `feature/sprint-006-agent-adapters-skills`; context commit: `737ff646f16d87255e1b4bccfde5a911748f0ba5`.
+- Working tree at capture: `clean`.
 - Commit containing this checkpoint is derived from Git after the artifact is committed; it is not embedded here.
 - Persistence: `local`; local revision `1`.
 
@@ -28,7 +28,7 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 
 - [passed/test] Full repository unittest suite executed after final code changes: 249 passed, 0 failed, 0 skipped; original 235 retained with 14 H006 regressions. (`docs/operations/sprint-006-remediation-evidence.md`)
 - [passed/command] compileall, all 35 Draft 2020-12 schemas, functional CLI output contracts, Markdown links, scoped secret/personal-path scan and git diff --check passed. (`docs/operations/sprint-006-remediation-evidence.md`)
-- [informational/artifact] Changes committed locally as 32c738dbf676f2faadb81827cf1410a2524e9f64; publication and final continuity verification remain pending. (`docs/operations/sprint-006-remediation-evidence.md`)
+- [informational/artifact] Implementation, regressions and H006 documentation committed as 32c738dbf676f2faadb81827cf1410a2524e9f64; current checkpoint will bind to checkpoint-persistence commit 737ff646f16d87255e1b4bccfde5a911748f0ba5 before handoff creation and publication. (`docs/operations/sprint-006-remediation-evidence.md`)
 
 ## Changes and unpersisted information
 
@@ -36,7 +36,8 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 - `src/specforge/cli.py` — Treat NOT_APPLICABLE adapter audit as a successful non-required local audit.
 - `tests/test_sprint006_interop.py` — Add focused adversarial and functional CLI regressions.
 - `docs/operations/sprint-006-remediation-evidence.md` — Record H006 finding-level evidence and limitations.
-- At capture, unpersisted paths: `.specforge/context/checkpoints/chk-2a7217354596.json`, `.specforge/context/current.json`, `docs/operations/checkpoint.md`.
+- `.specforge/context/current.json` — Persist the current Context Engine pointer and immutable H006 checkpoint records.
+- `docs/operations/checkpoint.md` — Refresh the generated human-readable checkpoint projection.
 
 ## Blockers and pending work
 
