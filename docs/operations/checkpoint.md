@@ -4,19 +4,19 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 
 ## Identity and Git
 
-- Checkpoint: `chk-4d90b1cb7e32` (schema 1.0).
-- Created (UTC): `2026-11-29T07:14:02Z`.
+- Checkpoint: `chk-974b9b51ea4f` (schema 1.0).
+- Created (UTC): `2026-11-29T07:16:52Z`.
 - Project: `specforge`; repository: `https://github.com/SalvadorAndrade/SpecForge.git`.
-- Branch: `feature/sprint-007-bootstrap-engine`; context commit: `5d96c2c06c379031ed767a9ac9bca040d3430fb8`.
+- Branch: `feature/sprint-007-bootstrap-engine`; context commit: `088666d3f4bd70c23a0a18991cb541ae85fe7260`.
 - Working tree at capture: `clean`.
 - Commit containing this checkpoint is derived from Git after the artifact is committed; it is not embedded here.
 - Persistence: `local`; local revision `1`.
 
 ## Session and goal
 
-- Session: `sprint-007-empirical-finalization`; role: `implementer`.
+- Session: `sprint-007-independent-review-context`; role: `implementer`.
 - Sprint/task: `S007` / `S007-12`.
-- Objective: Persist the actual empirical results for isolated SpecForge packaging and CA-007-11 project execution for independent review.
+- Objective: Persist the reviewed CA-007-10 result and CA-007-11 blocker for independent architectural review.
 
 ## Authorized scope and references
 
@@ -38,7 +38,6 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 - `docs/operations/authorizations/sprint-007-product-owner-approval.md` — Recorded the narrowly scoped Product Owner authorization for free official-registry downloads and isolated CA-007-10/11 validation.
 - `docs/operations/sprint-007-empirical-validation.md` — Recorded the actual installed-distribution results, fixture stages, external starter screening blocker and remaining limitations.
 - `docs/operations/sprint-007-empirical-evidence.json` — Added machine-readable commands, versions, digests, observed outcomes and acceptance blockers.
-- Not persisted: Temporary virtual environments, node_modules, downloaded upstream working copy and full execution logs are intentionally not published; portable hashes, command outcomes and stage evidence are recorded in the linked report and JSON artifact.
 
 ## Blockers and pending work
 
