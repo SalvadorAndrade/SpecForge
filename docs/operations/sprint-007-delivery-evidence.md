@@ -3,7 +3,8 @@
 **State:** ACTIVE; implementation and independent acceptance pending.
 **Authorized branch:** `feature/sprint-007-bootstrap-engine`
 **Starting `main`:** `6b75f56b8f0cca4a0c417c8eb9646142a58cb176`
-**Draft PR:** to be created from the authorized branch after this delivery evidence and checkpoint are committed.
+**Draft PR:** [#8 — Sprint 007: Modular Bootstrap Engine](https://github.com/SalvadorAndrade/SpecForge/pull/8), open as Draft against `main`.
+**Initial implementation commit:** `77ddc72f4aaa122db2bf81db3cb1aa4c23070559` (branch continues with this evidence update and final continuity artifacts).
 **Additional budget:** USD 0.
 
 This file is an append/updateable delivery ledger, not acceptance. It distinguishes this implementer's executed/verified evidence from Product-Owner-reported history and pending independent checks. No sprint closure, merge, release, public distribution or real-pilot initialization is authorized.
@@ -106,7 +107,9 @@ The authorized branch now contains the local Bootstrap implementation and suppor
 - Markdown links: 113 relative links in changed canonical repository Markdown were checked at their repository paths, with zero broken links; a generated-project regression separately checked 16 projected links with zero broken links.
 - Scoped scan across 79 changed files: zero secret-pattern or personal absolute-path findings.
 - Staged `git diff --cached --check`: passed.
-- Final Context Engine hashes and published PR/remote HEAD verification: pending final publication pass.
+- `framework.yaml`: parsed successfully; Sprint 007 is `active`, implementation candidate prepared for independent review, acceptance pending, global readiness `blocked`, Sprint 008 `not_started`, `next_planned: false`, `next_authorized: false`.
+- GitHub account: `SalvadorAndrade`. `main` remains at the authorized base `6b75f56b8f0cca4a0c417c8eb9646142a58cb176`; remote feature branch was newly published. PR #8 is open, Draft, targets `main`, and GitHub reported `mergeable: true` at the first publication check. The PR head and remote branch are rechecked after final continuity commits.
+- A final branch-bound checkpoint and handoff are being persisted in a follow-on Context Engine commit. Their digests and final PR/remote HEAD will be recorded in the Draft PR description after verification; no permission is implied.
 
 ## Known limitations and blockers
 
