@@ -1,0 +1,85 @@
+# Sprint 007 — Modular Bootstrap Engine & Independent Project Initialization
+
+**State:** ACTIVE — authorized implementation in progress; acceptance pending independent architectural review.
+**Branch:** `feature/sprint-007-bootstrap-engine`
+**Starting main HEAD:** `6b75f56b8f0cca4a0c417c8eb9646142a58cb176`
+**Budget:** USD 0 additional.
+**Global readiness:** `blocked` (unchanged).
+**Sprint readiness:** manual `READY_WITH_LIMITATIONS_MANUAL`; this does not authorize an individual project apply.
+
+## Goal and approved scope
+
+Implement a local-first, stack-neutral and agent-neutral Bootstrap Engine that composes existing Discovery, Readiness, advisor, governance, skills/adapter, Spec/Sprint and Context capabilities. The generated application's stack is independent of SpecForge's Python 3.12+ runtime. React, Node.js and TypeScript receive initial catalog priority without excluding Python, PHP, mobile or other supported stacks.
+
+Separate catalog evaluation, composition validation, plan creation, approval validation, generation and independent-project initialization. Do not recreate existing engines or introduce a competing scoring, approval, readiness or source-of-truth system. Preserve DC-001..DC-036, CF-001..CF-019 and CACCP-001..CACCP-012.
+
+The explicit Product Owner approval and its limits are recorded in [Sprint 007 authorization](../../operations/authorizations/sprint-007-product-owner-approval.md); manual scoped readiness is in [readiness-sprint-007.md](../../operations/readiness-sprint-007.md). The general implementation readiness remains blocked.
+
+## Tasks, weights and acceptance mapping
+
+| Task | Weight | Criterion | Deliverable and evidence |
+|---|---:|---|---|
+| S007-01 | 8% | CA-007-01 | Versioned contracts, architecture, canonical resource loading and compatibility map to existing engines. |
+| S007-02 | 10% | CA-007-02 | Starter catalog with stable IDs, classifications, sources, revisions, rights, dependencies, provenance and explicit UNKNOWN values; no automatic adoption. |
+| S007-03 | 7% | CA-007-03 | Independent UI/UX and visual-reference catalog with declarative profiles, types and license-aware evidence; no forced UI. |
+| S007-04 | 8% | CA-007-04 | Feature categories/providers, need-based selection states, duplicate prevention and no automatic installation. |
+| S007-05 | 12% | CA-007-05 | Deterministic compatibility evaluation for bounded selected compositions, hard conflicts, unknowns and evidence; reuse Sprint 004 rules. |
+| S007-06 | 10% | CA-007-06 | Bounded `specforge init` interaction and reproducible JSON profile flow; missing/conflicting inputs and cancellation remain explicit. |
+| S007-07 | 10% | CA-007-07 | Read-only digest-bound plan, exact file operations/ownership, stale-plan checks, approval validation and conflict report. |
+| S007-08 | 12% | CA-007-08 | Confined local generation with staging, no-clobber semantics, exclusive writes, journals and fault-injection recovery. |
+| S007-09 | 8% | CA-007-09 | Independent generated-project identity, selected skills/adapters, governance, valid references and Context Engine recovery. |
+| S007-10 | 5% | CA-007-10 | Wheel resources and clean isolated installation outside the checkout, only with available local artifacts and no global install. |
+| S007-11 | 5% | CA-007-11 | Three separate synthetic projects (SaaS, web tool, local Python automation) with accurately scoped structural/build/runtime evidence. |
+| S007-12 | 5% | CA-007-12 | Docs, traceability, delivery evidence, independent review handoff and continuity; remains conditional on review and authorized closure. |
+| **Total** | **100%** |  |  |
+
+## Dependencies and work sequence
+
+1. S007-01 contracts and architecture precede catalog and engine implementation.
+2. S007-02..04 define catalog identities; S007-05 validates their bounded composition.
+3. S007-06 consumes existing Discovery answers and catalog/engine reports; it never downloads, installs, writes or applies implicitly.
+4. S007-07 binds inputs, approvals, source bytes, catalog/policy digests, destination and file inventory into a deterministic read-only plan.
+5. S007-08 revalidates the plan and destination immediately before writes; S007-09 initializes independent governance only after identity/Git baseline exists.
+6. S007-10 verifies packaged data; S007-11 runs isolated fixtures; S007-12 records evidence and prepares PR review.
+
+Existing dependencies are Python 3.12+, `argparse`, `unittest`, `jsonschema==4.26.0`, `GitInspector`, `safe_repo_path()`, reference and approval validators, existing schemas/catalogs, `validate_acceptance_catalog()`, Discovery/Readiness, Sprint 004 advisor rules, Sprint 006 skill/adapters and Context Engine. No new permanent dependency is planned.
+
+## Contracts and operating boundaries
+
+- JSON is canonical for schemas, plans, catalogs, lockfiles and evidence; Markdown documents procedures and generated human-readable projections.
+- A profile is preference/input, not an approval. Recommendations, approval, readiness, authorization and execution remain separate.
+- Plan is read-only and deterministic. Apply requires separately scoped, currently valid approval tied to plan digest, project, destination and operation plus effective local permissions.
+- Generate an independent project identity, repository, manifest, `.specforge/lock.json`, instructions, selected skills, context and records. Never copy SpecForge history, identity, approvals, secrets or remote.
+- Use source SHA-256 and stable catalog IDs; unknown rights, provenance, security, compatibility, version or cost cannot be treated as verified.
+- Preserve user files. Reject traversal, symlink/junction escapes, duplicate normalized/case-fold paths, Git internals, unsupported entries, unexpected source changes and unbounded copies.
+- Existing-project multi-file writes are not claimed universally atomic; use a bounded journal and only roll back files demonstrably created by this operation.
+- External starter import only from an already available, approved local copy. Never clone/download/install, execute scripts/hooks, import upstream Git history or activate upstream workflows. A synthetic import does not satisfy real-starter evidence.
+- MCP candidates stay inactive; no services, paid calls, infrastructure, workflow, global settings or external API operations.
+- Structural output, dependency resolution, build, startup and functional behavior are separate evidence states.
+
+## Risks and recovery
+
+| Risk | Control and recovery |
+|---|---|
+| Existing engines or catalogs diverge | One canonical source per record; explicit adapter/reference layer; compatibility tests against existing consumers. |
+| Unknown external rights or source bytes | Keep candidate `UNKNOWN`/`NEEDS_REVIEW`; do not import. Use synthetic structural fixture without claiming external-starter acceptance. |
+| User customization or destination race | Plan reports conflicts; apply rechecks identity/plan/destination and uses no-clobber exclusive writes; stop with exact recovery on conflict. |
+| Unsafe symlink or filesystem semantics | Fail closed on unsupported entry types or platform-specific containment uncertainty; test symlink/junction cases. |
+| Partial materialization | Staging and journal, bounded rollback of only newly created files; report partial rollback honestly. |
+| Offline wheel artifacts unavailable | Do not fetch/install tools; record exact missing artifact and leave clean-install criterion pending. |
+| Starter scripts or package installation could have side effects | Never execute them during import; setup stays an explicit documented later action. |
+| Global readiness and prior Sprint 005 engine limits | Keep global readiness blocked; do not fabricate real G3 or modify Sprint 005 history. |
+
+## Validation strategy
+
+Preserve the previously accepted 249-test baseline and run the full suite after implementation. Also run compileall, Draft 2020-12 meta-validation, output contracts, CLI, registry/compatibility tests, path and ownership adversarial tests, fault injection, packaging and clean-install checks if local offline artifacts allow, independent project fixtures, selected-skill/context recovery, links, `git diff --check`, and scoped secret/personal-path scans. No tests may access the network, call external services, install packages or run an agent. Use fixed dates and synthetic identities where applicable.
+
+Do not run the unrelated full battery after each trivial edit; run focused regressions during implementation and the complete validation at delivery. Record commands, actual counts and every blocked or pending criterion. The implementer does not self-accept architectural criteria.
+
+## Explicit exclusions and stop conditions
+
+No real Numera MX initialization, public distribution/release, migration or automatic upgrade engine, marketplace, arbitrary package dependency solver, all-provider code composition, external starter acquisition, package installation, scripts, deployment, MCP activation, new service/database, new permanent dependency, workflow, web UI, autonomous agent orchestration, Advanced roadmap, Sprint 008 planning or implementation. Stop an individual generation on changed plan inputs, invalid/absent approval, destination conflict, uncertain containment, budget/effect expansion, or a partial write that cannot be safely recovered.
+
+## Current evidence state
+
+At plan creation, S007-01..S007-12 and CA-007-01..CA-007-12 are pending implementation evidence and independent acceptance. Manual readiness is complete for starting the authorized scope. Sprint 005 limitations remain unchanged; Sprint 006 is closed administratively for its adjusted Core scope, with Claude empirical phases deferred. Global progress remains `UNKNOWN` without an approved cross-sprint baseline.

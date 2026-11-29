@@ -1,6 +1,6 @@
 name: SpecForge
 version: 0.0.1-dev
-status: sprint-closed
+status: sprint-active
 visibility: private
 agents:
   implementer: codex
@@ -55,11 +55,12 @@ sprint:
   previous_derived_state_after_squash: stale
   previous_real_g3_final_close: blocked
   previous_real_dogfooding: blocked
-  current: "006"
-  current_branch: "main"
-  state: closed
-  implementation: complete_reported
-  acceptance: "100_percent_final_for_adjusted_core_scope; 95_percent_architecturally_accepted_pre_merge_CA-006-01_to_CA-006-09; CA-006-10_continuity_condition_satisfied_post_merge_pending_independent_artifact_review"
+  previous_final_architectural_acceptance: "Product Owner reports architect accepted CA-006-10 after final artifact verification; current implementer recalculated checkpoint and handoff hashes; GitHub PR review timeline has no formal submission"
+  current: "007"
+  current_branch: "feature/sprint-007-bootstrap-engine"
+  state: active
+  implementation: planning_complete_preimplementation
+  acceptance: pending_independent_architectural_review
   closure_mode: "administrative; real_G3_not_claimed_READY"
   merge_commit: "4851cc50d8a28075fe9e24aa1de5ad6ef629ece8"
   squash_feature_head: "7de7252828d187bb443b261d3609ad31b8f153ec"
@@ -69,7 +70,12 @@ sprint:
   authorization_reference: "docs/operations/authorizations/sprint-006-product-owner-approval.md"
   closure_evidence_reference: "docs/operations/sprint-006-closure-evidence.md"
   additional_budget_usd: 0
-  next: "007"
+  scoped_readiness: ready_with_limitations_manual
+  readiness_reference: "docs/operations/readiness-sprint-007.md"
+  authorization_reference: "docs/operations/authorizations/sprint-007-product-owner-approval.md"
+  plan_reference: "docs/planning/sprints/sprint-007.md"
+  additional_budget_usd: 0
+  next: "008"
   next_state: not_started
   next_planned: false
   next_authorized: false
