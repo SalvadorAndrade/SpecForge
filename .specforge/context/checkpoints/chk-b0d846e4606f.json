@@ -1,0 +1,253 @@
+{
+  "acceptance_refs": [
+    "AC-002",
+    "AC-003",
+    "AC-008"
+  ],
+  "authorized_scope": [
+    "Implement the Product Owner-approved Sprint 006 scope on feature/sprint-006-agent-adapters-skills.",
+    "Commit and publish this branch and create/update Draft PR #7 toward main.",
+    "Do not merge, close Sprint 006, plan or start Sprint 007, activate MCP, install agents or skills, or incur additional cost."
+  ],
+  "blockers": [],
+  "changes": [
+    {
+      "path": "src/specforge/interop.py",
+      "summary": "Added local deterministic agent, skills, projection and MCP interoperability operations."
+    },
+    {
+      "path": "src/specforge/cli.py",
+      "summary": "Exposed agent, adapter, skills and MCP command families."
+    },
+    {
+      "path": "src/specforge/catalogs/skills-registry.v1.json",
+      "summary": "Added canonical 14-skill registry and conservative external candidates."
+    },
+    {
+      "path": "skills/core",
+      "summary": "Added fourteen canonical Core Agent Skills and project-scoped projections."
+    },
+    {
+      "path": "docs/operations/sprint-006-delivery-evidence.md",
+      "summary": "Persisted task/criterion matrix, validation evidence and empirical limitations."
+    },
+    {
+      "path": "docs/planning/sprints/sprint-006.md",
+      "summary": "Recorded approved scope, weights, risks and validation plan."
+    }
+  ],
+  "checkpoint_id": "chk-b0d846e4606f",
+  "constraints": [
+    "No merge, Sprint 006 closure, Sprint 007 planning or implementation.",
+    "No agent installation or login, agent inference or launch, MCP activation, OAuth, service, workflow or infrastructure.",
+    "No global user configuration changes, secret access, new dependencies or additional spending; budget remains USD 0.",
+    "Sprint 005 historical artifacts and limitations remain unchanged; global readiness is blocked and global project progress is UNKNOWN.",
+    "A checkpoint or handoff grants no permission; independent acceptance is pending."
+  ],
+  "created_at": "2026-11-28T20:50:20Z",
+  "decision_refs": [
+    "DC-029",
+    "DC-030",
+    "DC-031",
+    "DC-032",
+    "DC-033",
+    "DC-034",
+    "DC-035"
+  ],
+  "evidence": [
+    {
+      "kind": "test",
+      "path": "docs/operations/sprint-006-delivery-evidence.md",
+      "result": "passed",
+      "summary": "Full unittest suite passed: 235 tests, 0 failures, 0 skipped; compileall and all 33 Draft 2020-12 schema checks passed."
+    },
+    {
+      "kind": "command",
+      "path": "docs/operations/sprint-006-delivery-evidence.md",
+      "result": "passed",
+      "summary": "Codex and Claude projection audits matched 14/14 skills each; skills registry and MCP registry validated; fixture A/B/C behavior recorded."
+    },
+    {
+      "kind": "artifact",
+      "path": "docs/operations/sprint-006-delivery-evidence.md",
+      "result": "passed",
+      "summary": "Existing setuptools backend built a wheel without installing dependencies; packaged resources matched canonical sources; clean-environment installation remains pending Sprint 007."
+    },
+    {
+      "kind": "command",
+      "path": null,
+      "result": "passed",
+      "summary": "Draft PR #7 is open against main; branch implementation commit 799f416bb39b543bd210cfb4a16b143d6f5395ec is published."
+    },
+    {
+      "kind": "artifact",
+      "path": "docs/operations/sprint-006-empirical-tests.md",
+      "result": "pending",
+      "summary": "Real Codex-to-Claude, Claude-to-Codex and independent new-ChatGPT continuity sessions have not been performed."
+    }
+  ],
+  "git": {
+    "branch": "feature/sprint-006-agent-adapters-skills",
+    "context_commit": "6255e269a8cbcd5f387bfd5739342744a8eea793",
+    "detached": false,
+    "unpersisted_paths": [],
+    "working_tree": "clean"
+  },
+  "next_action": "Wait for independent architectural review of Draft PR #7; do not merge or close Sprint 006. The reviewer may then coordinate the three explicitly documented empirical continuity procedures with the Product Owner.",
+  "non_persisted_information": [
+    "No full conversation transcript, account credential, token, environment value or private global configuration is persisted.",
+    "Real Claude and new-ChatGPT session results are not available and must not be inferred from synthetic fixtures."
+  ],
+  "objective": "Persist the Sprint 006 implementation delivery for independent architectural review and establish agent-neutral continuity.",
+  "pending": [
+    {
+      "owner": "Architect / independent reviewer",
+      "phase": "Sprint 006 acceptance",
+      "summary": "Independent architectural review of open Draft PR #7 and its published evidence."
+    },
+    {
+      "owner": "Product Owner with Codex and Claude Code sessions",
+      "phase": "CA-006-08 empirical continuity",
+      "summary": "Run a real Codex session followed by a separate real Claude Code session in an isolated synthetic repository using procedure A; record session/surface/version/commit/checkpoint/handoff and results."
+    },
+    {
+      "owner": "Product Owner with Claude Code and Codex sessions",
+      "phase": "CA-006-08 empirical continuity",
+      "summary": "Run a real Claude Code session followed by a distinct Codex session in the isolated synthetic repository using procedure B; record recovery and next authorized task."
+    },
+    {
+      "owner": "Product Owner and independent ChatGPT conversation",
+      "phase": "AC-002 / CA-006-08",
+      "summary": "From a new ChatGPT conversation, use authorized read-only access to the private repository, branch and PR; recover context from CACCP artifacts without copying this conversation."
+    },
+    {
+      "owner": "Future authorized Sprint 007",
+      "phase": "Sprint 007",
+      "summary": "Clean-environment package installation remains unverified and assigned to Sprint 007; do not begin it under this authorization."
+    }
+  ],
+  "persistence": {
+    "revision": 1,
+    "state": "local"
+  },
+  "project": {
+    "id": "specforge",
+    "repository_identity": "https://github.com/SalvadorAndrade/SpecForge.git"
+  },
+  "references": [
+    {
+      "path": "AGENTS.md",
+      "purpose": "repository implementation constraints and CACCP entry",
+      "sha256": "5188ea178d0ea6e061b2d590b5e58a6185499f52e97782aebea2c7842fc5e2e0"
+    },
+    {
+      "path": "CLAUDE.md",
+      "purpose": "Claude Code pointer to common instructions",
+      "sha256": "ba92f013ff4322498cebe0adea68ddbc56940c7b2e840aac958c6ae7257454e9"
+    },
+    {
+      "path": "context/protocols/continuity.md",
+      "purpose": "canonical CACCP-001..012",
+      "sha256": "93949bcdd8f4a723181c55f9701fdf9f09c4828858f663a5320f43310ddd4601"
+    },
+    {
+      "path": "framework.yaml",
+      "purpose": "current sprint and global readiness status",
+      "sha256": "564d322fd769e5e407adfd75c99bb73399565c7d0bf2f5652a50408cd29d8996"
+    },
+    {
+      "path": "README.md",
+      "purpose": "project status and Sprint 006 CLI overview",
+      "sha256": "101a75fa2cf9310be3283c12b9a6820be35dd59e7c5e046417294f3479fcb3cd"
+    },
+    {
+      "path": "docs/architecture/adr/0001-approved-baseline.md",
+      "purpose": "approved DC-001..035",
+      "sha256": "2c8e2ca9adf9a9b4dac9357e84acda657817c26b43e0233c0b46f0ae90c3abdd"
+    },
+    {
+      "path": "docs/architecture/agent-adapters-and-skills.md",
+      "purpose": "adapter, skill and MCP architecture and official references",
+      "sha256": "059c35aad525a5017bf0c4af483e65914e20fe6177551f80ad32350155f5be3d"
+    },
+    {
+      "path": "docs/architecture/module-contracts.md",
+      "purpose": "Core interoperability contracts",
+      "sha256": "905f6ec9ac04b83ffecd146872ca46b4e78b5e2433a429ab8ece7009caa9d1b6"
+    },
+    {
+      "path": "docs/operations/authorizations/sprint-006-product-owner-approval.md",
+      "purpose": "explicit authorized scope",
+      "sha256": "686ea47726eadb3ba9196240335fc1e4eb99165c887b4aee0f6941a07eb38d4f"
+    },
+    {
+      "path": "docs/operations/readiness-sprint-006.md",
+      "purpose": "manual scoped readiness and limits",
+      "sha256": "da6137c19e5237b834db81f0d2ea35810b1b500d4c4e4855c45053796c36ab98"
+    },
+    {
+      "path": "docs/operations/sprint-006-empirical-tests.md",
+      "purpose": "Codex/Claude/ChatGPT procedures and pending evidence",
+      "sha256": "47f2228fca7829035866b2da19eadc47f1593d10eee1b886650bf171fd3d41ff"
+    },
+    {
+      "path": "docs/operations/sprint-006-delivery-evidence.md",
+      "purpose": "delivery matrix, validation results and known limits",
+      "sha256": "6fd593d33ba32e074bc72cfec7a51b10cdce5a0613807273fe91bf7f1b463e10"
+    },
+    {
+      "path": "docs/planning/roadmap.md",
+      "purpose": "current roadmap status; Sprint 007 unplanned",
+      "sha256": "19b07b388b7330a93ef68c555e49a02accc0aabd578073743270952126ae8c03"
+    },
+    {
+      "path": "docs/planning/sprints/sprint-006.md",
+      "purpose": "approved Sprint 006 weights and criteria",
+      "sha256": "fc32233cbc64eae92798a505e65a26ce6cce6c14975e4a5e03ec13c7db29c954"
+    },
+    {
+      "path": "docs/specifications/traceability.md",
+      "purpose": "global AC evidence and limits",
+      "sha256": "b1974534cd27153ae50eab52231ad32dc04479d6af8017bc18f482c86795e0b3"
+    },
+    {
+      "path": "skills/registry.yaml",
+      "purpose": "pointer to canonical skill catalog",
+      "sha256": "c5920af3a1df8795adfdee909e8fc0a06b0271e618063e12d92b9c1b9d8df6e8"
+    },
+    {
+      "path": "src/specforge/catalogs/agent-capabilities.v1.json",
+      "purpose": "agent and surface capability registry",
+      "sha256": "88385991a6e3bbaffa291f660be74fbcf06aa6babf802484c46a66add814239f"
+    },
+    {
+      "path": "src/specforge/catalogs/skills-registry.v1.json",
+      "purpose": "canonical skills and candidates catalog",
+      "sha256": "78ec12409418347e9a30649f366fd6a5c0d0d3be5b63b76eddf33e9be1e695fb"
+    },
+    {
+      "path": "src/specforge/catalogs/mcp-registry.v1.json",
+      "purpose": "canonical inactive MCP candidate catalog",
+      "sha256": "0d53090626e42cba4c76e5018367dacefa55db67f9393936113bbeaf17ffe019"
+    },
+    {
+      "path": "src/specforge/interop.py",
+      "purpose": "local adapter, skill selection and MCP evaluation implementation",
+      "sha256": "e0f01017cea0de2cd23bec53a8ceba116a909348a9ad5a09f6c6467147b99467"
+    },
+    {
+      "path": "tests/test_sprint006_interop.py",
+      "purpose": "Sprint 006 functional and adversarial regressions",
+      "sha256": "bc1ad0d6eb0f266414414a534f91b03887e7981a6f90fb7d6b1a64f9d4337e72"
+    }
+  ],
+  "schema_version": "1.0",
+  "session": {
+    "actor_role": "implementer",
+    "session_id": "sprint-006-delivery-implementation-session"
+  },
+  "sprint": {
+    "id": "S006",
+    "task_id": "S006-10"
+  }
+}

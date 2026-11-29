@@ -1,5 +1,7 @@
 # Catálogo MCP candidato — H-004
 
+**Nota de vigencia:** este registro conserva la evaluación histórica de H-004. El catálogo versionado y el estado de las fuentes revisadas para Sprint 006 están en [`src/specforge/catalogs/mcp-registry.v1.json`](../../src/specforge/catalogs/mcp-registry.v1.json) y en el [contrato de adaptadores y MCP](../architecture/agent-adapters-and-skills.md). La referencia YAML de este directorio es ahora solo un puntero; no contiene una segunda lista canónica.
+
 Registro de planificación, sin instalación ni activación. Los siete candidatos provienen de mcp/registry.yaml existente; esta remediación no repite investigación ni verifica conectividad, versión, licencia, precio o permisos efectivos. Compatibilidad a comprobar por agente antes de cada adopción. La disponibilidad de conectores en una sesión no constituye una integración de SpecForge.
 
 | Candidato | Propósito / activación por necesidad | Permiso mínimo propuesto | Riesgos | Dependencias / costos potenciales | Verificación |

@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "synthetic-offline-automation",
+  "needs": [],
+  "required_effects": [],
+  "project_type": "automation",
+  "maturity": "prototype",
+  "risk": "low",
+  "sensitive_activities": [],
+  "budget": {
+    "amount": 0,
+    "currency": "USD",
+    "evidence_state": "reported",
+    "approval_ref": null
+  }
+}

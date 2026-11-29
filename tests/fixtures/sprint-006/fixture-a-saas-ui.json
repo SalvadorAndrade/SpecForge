@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "synthetic-saas-ui",
+  "project_type": "saas",
+  "phase": "prototype",
+  "risk": "moderate",
+  "maturity": "prototype",
+  "needs": [
+    "discovery",
+    "architecture",
+    "specification",
+    "cicd",
+    "ui/ux"
+  ],
+  "stack": [
+    "unknown"
+  ],
+  "agent": "codex",
+  "budget": {
+    "amount": null,
+    "currency": "USD",
+    "evidence_state": "unknown",
+    "approval_ref": null
+  }
+}

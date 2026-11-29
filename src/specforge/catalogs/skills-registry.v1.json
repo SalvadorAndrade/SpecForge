@@ -1,0 +1,551 @@
+{
+  "schema_version": "1.0.0",
+  "observed_on": "2026-11-28",
+  "source_of_truth": "skills/core",
+  "skills": [
+    {
+      "id": "specforge-project-init",
+      "name": "specforge-project-init",
+      "description": "Prepare a project for discovery and a later authorized initialization.",
+      "version": "1.0.0",
+      "path": "skills/core/specforge-project-init/SKILL.md",
+      "sha256": "2f6977ad5c1985b86578cb3cf72678db8d5ad07925227a1027a0539fbc56e47d",
+      "origin": "SpecForge repository; source-controlled core skill",
+      "license": "Repository use only; public distribution is not authorized",
+      "compatibility": [
+        "codex-cli",
+        "claude-code-project-skills",
+        "agent-skills-format"
+      ],
+      "tags": [
+        "project-init",
+        "discovery",
+        "manifest",
+        "readiness"
+      ],
+      "dependencies": [],
+      "permissions": [
+        "READ"
+      ],
+      "effects": [
+        "READ"
+      ],
+      "cost": "UNKNOWN; no additional service is required by the instructions",
+      "activation": "explicit or host-supported discovery; no automatic installation",
+      "review_status": "reviewed"
+    },
+    {
+      "id": "specforge-discovery",
+      "name": "specforge-discovery",
+      "description": "Collect and validate a partial project Discovery brief.",
+      "version": "1.0.0",
+      "path": "skills/core/specforge-discovery/SKILL.md",
+      "sha256": "5bcf0c86a7cf0f787abde2c17b91431c4726ed0340a4be0da35c9cc723ecc348",
+      "origin": "SpecForge repository; source-controlled core skill",
+      "license": "Repository use only; public distribution is not authorized",
+      "compatibility": [
+        "codex-cli",
+        "claude-code-project-skills",
+        "agent-skills-format"
+      ],
+      "tags": [
+        "discovery",
+        "requirements"
+      ],
+      "dependencies": [],
+      "permissions": [
+        "READ"
+      ],
+      "effects": [
+        "READ"
+      ],
+      "cost": "UNKNOWN; no additional service is required by the instructions",
+      "activation": "explicit or host-supported discovery; no automatic installation",
+      "review_status": "reviewed"
+    },
+    {
+      "id": "specforge-readiness",
+      "name": "specforge-readiness",
+      "description": "Evaluate a project readiness gate and explain its result.",
+      "version": "1.0.0",
+      "path": "skills/core/specforge-readiness/SKILL.md",
+      "sha256": "a22c92ba5024fa48594f27d9a0783c325f8759931f5b1c56c79d7fee568c18dd",
+      "origin": "SpecForge repository; source-controlled core skill",
+      "license": "Repository use only; public distribution is not authorized",
+      "compatibility": [
+        "codex-cli",
+        "claude-code-project-skills",
+        "agent-skills-format"
+      ],
+      "tags": [
+        "readiness",
+        "gate",
+        "implementation"
+      ],
+      "dependencies": [],
+      "permissions": [
+        "READ"
+      ],
+      "effects": [
+        "READ"
+      ],
+      "cost": "UNKNOWN; no additional service is required by the instructions",
+      "activation": "explicit or host-supported discovery; no automatic installation",
+      "review_status": "reviewed"
+    },
+    {
+      "id": "specforge-stack-advisor",
+      "name": "specforge-stack-advisor",
+      "description": "Compare technology stack candidates against project needs.",
+      "version": "1.0.0",
+      "path": "skills/core/specforge-stack-advisor/SKILL.md",
+      "sha256": "3d3dda4af913195f4cbb7ded05a525e7d2b837d684737e2907bdb5efca83dd31",
+      "origin": "SpecForge repository; source-controlled core skill",
+      "license": "Repository use only; public distribution is not authorized",
+      "compatibility": [
+        "codex-cli",
+        "claude-code-project-skills",
+        "agent-skills-format"
+      ],
+      "tags": [
+        "stack",
+        "architecture",
+        "technical-choice"
+      ],
+      "dependencies": [],
+      "permissions": [
+        "READ"
+      ],
+      "effects": [
+        "READ"
+      ],
+      "cost": "UNKNOWN; no additional service is required by the instructions",
+      "activation": "explicit or host-supported discovery; no automatic installation",
+      "review_status": "reviewed"
+    },
+    {
+      "id": "specforge-deployment-advisor",
+      "name": "specforge-deployment-advisor",
+      "description": "Evaluate deployment options against project constraints.",
+      "version": "1.0.0",
+      "path": "skills/core/specforge-deployment-advisor/SKILL.md",
+      "sha256": "87887feb33c5490cdc0f25c1badd03f90c7de3d9cffb17462528481f0823333a",
+      "origin": "SpecForge repository; source-controlled core skill",
+      "license": "Repository use only; public distribution is not authorized",
+      "compatibility": [
+        "codex-cli",
+        "claude-code-project-skills",
+        "agent-skills-format"
+      ],
+      "tags": [
+        "deployment",
+        "operations",
+        "hosting"
+      ],
+      "dependencies": [],
+      "permissions": [
+        "READ"
+      ],
+      "effects": [
+        "READ"
+      ],
+      "cost": "UNKNOWN; no additional service is required by the instructions",
+      "activation": "explicit or host-supported discovery; no automatic installation",
+      "review_status": "reviewed"
+    },
+    {
+      "id": "specforge-starter-advisor",
+      "name": "specforge-starter-advisor",
+      "description": "Compare reuse, starter and from-scratch options.",
+      "version": "1.0.0",
+      "path": "skills/core/specforge-starter-advisor/SKILL.md",
+      "sha256": "011725f504e6ec2b085678a07a67f07811ef1feb4b4cb5e0515960a4fdd4f5e1",
+      "origin": "SpecForge repository; source-controlled core skill",
+      "license": "Repository use only; public distribution is not authorized",
+      "compatibility": [
+        "codex-cli",
+        "claude-code-project-skills",
+        "agent-skills-format"
+      ],
+      "tags": [
+        "starter",
+        "reuse",
+        "license"
+      ],
+      "dependencies": [],
+      "permissions": [
+        "READ"
+      ],
+      "effects": [
+        "READ"
+      ],
+      "cost": "UNKNOWN; no additional service is required by the instructions",
+      "activation": "explicit or host-supported discovery; no automatic installation",
+      "review_status": "reviewed"
+    },
+    {
+      "id": "specforge-cicd-manager",
+      "name": "specforge-cicd-manager",
+      "description": "Estimate CI/CD consumption and audit a proposed plan.",
+      "version": "1.0.0",
+      "path": "skills/core/specforge-cicd-manager/SKILL.md",
+      "sha256": "7edbc97e943a6219508eaa7c472e591d836877f72fa3c6421773646e862e89ea",
+      "origin": "SpecForge repository; source-controlled core skill",
+      "license": "Repository use only; public distribution is not authorized",
+      "compatibility": [
+        "codex-cli",
+        "claude-code-project-skills",
+        "agent-skills-format"
+      ],
+      "tags": [
+        "cicd",
+        "testing",
+        "cost-governance"
+      ],
+      "dependencies": [],
+      "permissions": [
+        "READ"
+      ],
+      "effects": [
+        "READ"
+      ],
+      "cost": "UNKNOWN; no additional service is required by the instructions",
+      "activation": "explicit or host-supported discovery; no automatic installation",
+      "review_status": "reviewed"
+    },
+    {
+      "id": "specforge-spec-manager",
+      "name": "specforge-spec-manager",
+      "description": "Validate requirements, specifications and their acceptance catalog.",
+      "version": "1.0.0",
+      "path": "skills/core/specforge-spec-manager/SKILL.md",
+      "sha256": "3b962d9f2dc441cbc06bced4e224d3f56084743f8a3bb18fb551486f5f42c516",
+      "origin": "SpecForge repository; source-controlled core skill",
+      "license": "Repository use only; public distribution is not authorized",
+      "compatibility": [
+        "codex-cli",
+        "claude-code-project-skills",
+        "agent-skills-format"
+      ],
+      "tags": [
+        "specification",
+        "requirements",
+        "acceptance",
+        "traceability"
+      ],
+      "dependencies": [],
+      "permissions": [
+        "READ"
+      ],
+      "effects": [
+        "READ"
+      ],
+      "cost": "UNKNOWN; no additional service is required by the instructions",
+      "activation": "explicit or host-supported discovery; no automatic installation",
+      "review_status": "reviewed"
+    },
+    {
+      "id": "specforge-sprint-manager",
+      "name": "specforge-sprint-manager",
+      "description": "Validate sprint scope, inspect progress and identify a next task.",
+      "version": "1.0.0",
+      "path": "skills/core/specforge-sprint-manager/SKILL.md",
+      "sha256": "52a3b1ca5cefe552fd6bf21fdd3651e0404a1ef7af5149dd09336e7168a428da",
+      "origin": "SpecForge repository; source-controlled core skill",
+      "license": "Repository use only; public distribution is not authorized",
+      "compatibility": [
+        "codex-cli",
+        "claude-code-project-skills",
+        "agent-skills-format"
+      ],
+      "tags": [
+        "sprint",
+        "planning",
+        "tasks"
+      ],
+      "dependencies": [],
+      "permissions": [
+        "READ"
+      ],
+      "effects": [
+        "READ"
+      ],
+      "cost": "UNKNOWN; no additional service is required by the instructions",
+      "activation": "explicit or host-supported discovery; no automatic installation",
+      "review_status": "reviewed"
+    },
+    {
+      "id": "specforge-checkpoint",
+      "name": "specforge-checkpoint",
+      "description": "Persist a meaningful work milestone using Context Engine.",
+      "version": "1.0.0",
+      "path": "skills/core/specforge-checkpoint/SKILL.md",
+      "sha256": "e70905cae1bb56cab60079c9c9360b1f076a15f3e6d39de7037f2c15acb1ba70",
+      "origin": "SpecForge repository; source-controlled core skill",
+      "license": "Repository use only; public distribution is not authorized",
+      "compatibility": [
+        "codex-cli",
+        "claude-code-project-skills",
+        "agent-skills-format"
+      ],
+      "tags": [
+        "checkpoint",
+        "continuity",
+        "context"
+      ],
+      "dependencies": [],
+      "permissions": [
+        "READ"
+      ],
+      "effects": [
+        "READ"
+      ],
+      "cost": "UNKNOWN; no additional service is required by the instructions",
+      "activation": "explicit or host-supported discovery; no automatic installation",
+      "review_status": "reviewed"
+    },
+    {
+      "id": "specforge-restore",
+      "name": "specforge-restore",
+      "description": "Recover repository context from a current or historical checkpoint.",
+      "version": "1.0.0",
+      "path": "skills/core/specforge-restore/SKILL.md",
+      "sha256": "cf7d60b9ffecfa873972e666cc2de578c7433ae56e9dcfa2daee94794cec7049",
+      "origin": "SpecForge repository; source-controlled core skill",
+      "license": "Repository use only; public distribution is not authorized",
+      "compatibility": [
+        "codex-cli",
+        "claude-code-project-skills",
+        "agent-skills-format"
+      ],
+      "tags": [
+        "restore",
+        "continuity",
+        "context"
+      ],
+      "dependencies": [],
+      "permissions": [
+        "READ"
+      ],
+      "effects": [
+        "READ"
+      ],
+      "cost": "UNKNOWN; no additional service is required by the instructions",
+      "activation": "explicit or host-supported discovery; no automatic installation",
+      "review_status": "reviewed"
+    },
+    {
+      "id": "specforge-progress-tracker",
+      "name": "specforge-progress-tracker",
+      "description": "Calculate implementation, verified and accepted progress.",
+      "version": "1.0.0",
+      "path": "skills/core/specforge-progress-tracker/SKILL.md",
+      "sha256": "0ff319179c67784076a32be66349b3f2d6e73377265cb0488a25f5d8dcd622b7",
+      "origin": "SpecForge repository; source-controlled core skill",
+      "license": "Repository use only; public distribution is not authorized",
+      "compatibility": [
+        "codex-cli",
+        "claude-code-project-skills",
+        "agent-skills-format"
+      ],
+      "tags": [
+        "progress",
+        "metrics",
+        "acceptance"
+      ],
+      "dependencies": [],
+      "permissions": [
+        "READ"
+      ],
+      "effects": [
+        "READ"
+      ],
+      "cost": "UNKNOWN; no additional service is required by the instructions",
+      "activation": "explicit or host-supported discovery; no automatic installation",
+      "review_status": "reviewed"
+    },
+    {
+      "id": "specforge-agent-handoff",
+      "name": "specforge-agent-handoff",
+      "description": "Prepare a neutral handoff to another session or agent.",
+      "version": "1.0.0",
+      "path": "skills/core/specforge-agent-handoff/SKILL.md",
+      "sha256": "3794be43ae736a8dd107946966e2fa54f47194a64045fdbd6e72dc2a48012faa",
+      "origin": "SpecForge repository; source-controlled core skill",
+      "license": "Repository use only; public distribution is not authorized",
+      "compatibility": [
+        "codex-cli",
+        "claude-code-project-skills",
+        "agent-skills-format"
+      ],
+      "tags": [
+        "handoff",
+        "continuity",
+        "agents"
+      ],
+      "dependencies": [],
+      "permissions": [
+        "READ"
+      ],
+      "effects": [
+        "READ"
+      ],
+      "cost": "UNKNOWN; no additional service is required by the instructions",
+      "activation": "explicit or host-supported discovery; no automatic installation",
+      "review_status": "reviewed"
+    },
+    {
+      "id": "specforge-drift-auditor",
+      "name": "specforge-drift-auditor",
+      "description": "Audit deterministic reference, hash, state and context drift.",
+      "version": "1.0.0",
+      "path": "skills/core/specforge-drift-auditor/SKILL.md",
+      "sha256": "8adbef33bb35e7a967fa70837bf1cd0ac17fcefa2e3e2aa4c46bc8cc35919fb4",
+      "origin": "SpecForge repository; source-controlled core skill",
+      "license": "Repository use only; public distribution is not authorized",
+      "compatibility": [
+        "codex-cli",
+        "claude-code-project-skills",
+        "agent-skills-format"
+      ],
+      "tags": [
+        "drift",
+        "audit",
+        "references",
+        "hashes"
+      ],
+      "dependencies": [],
+      "permissions": [
+        "READ"
+      ],
+      "effects": [
+        "READ"
+      ],
+      "cost": "UNKNOWN; no additional service is required by the instructions",
+      "activation": "explicit or host-supported discovery; no automatic installation",
+      "review_status": "reviewed"
+    }
+  ],
+  "candidates": [
+    {
+      "id": "spec-kit",
+      "kind": "external_skill",
+      "status": "NEEDS_REVIEW",
+      "source": "https://github.com/github/spec-kit",
+      "license": "MIT reported in official repository; exact release asset scope needs recheck",
+      "version": "v1.4.5 release observed; main project metadata showed 1.1.2.dev0",
+      "compatibility": "Potential overlap with existing Spec Engine; not adopted",
+      "cost": "UNKNOWN",
+      "limitations": [
+        "Release and source metadata were not aligned during review",
+        "No install or execution"
+      ]
+    },
+    {
+      "id": "impeccable",
+      "kind": "external_skill",
+      "status": "CANDIDATE",
+      "source": "https://github.com/pbakaus/impeccable",
+      "license": "Apache-2.0 reported by repository",
+      "version": "4.11.1 release observed 2026-11-26",
+      "compatibility": "UI-specific; Node >=18.19 reported; exact host compatibility needs review",
+      "cost": "UNKNOWN",
+      "limitations": [
+        "Installer can add hooks and commands outside scope",
+        "No install or activation"
+      ]
+    },
+    {
+      "id": "claude-mem",
+      "kind": "memory",
+      "status": "NOT_SELECTED",
+      "source": "https://github.com/thedotmack/claude-mem",
+      "license": "Apache-2.0 reported by repository",
+      "version": "UNKNOWN",
+      "compatibility": "Third-party Claude-focused memory; duplicates Context Engine",
+      "cost": "UNKNOWN",
+      "limitations": [
+        "Data handling and exact release not fully reviewed",
+        "No install or activation"
+      ]
+    },
+    {
+      "id": "goal-spec",
+      "kind": "external_skill",
+      "status": "NEEDS_REVIEW",
+      "source": null,
+      "license": "UNKNOWN",
+      "version": "UNKNOWN",
+      "compatibility": "UNKNOWN; no unambiguous identity found",
+      "cost": "UNKNOWN",
+      "limitations": [
+        "Do not match by name alone"
+      ]
+    },
+    {
+      "id": "agent-skills-standard",
+      "kind": "standard",
+      "status": "SELECTED_FORMAT",
+      "source": "https://agentskills.io/specification",
+      "license": "Standard specification; not a package selection",
+      "version": "Current specification page observed 2026-11-28",
+      "compatibility": "Conservative frontmatter subset implemented",
+      "cost": "No package cost; runtime use UNKNOWN",
+      "limitations": [
+        "No general YAML parser or complete spec conformance claimed"
+      ]
+    },
+    {
+      "id": "amicro-ui-reference",
+      "kind": "ui_reference",
+      "status": "NEEDS_REVIEW",
+      "source": "https://amicro.dev/",
+      "license": "UNKNOWN",
+      "version": "UNKNOWN",
+      "compatibility": "UI reference only; not an Agent Skill",
+      "cost": "UNKNOWN",
+      "limitations": [
+        "Public source fetch returned HTTP 403"
+      ]
+    },
+    {
+      "id": "reactbits-ui-reference",
+      "kind": "ui_reference",
+      "status": "CANDIDATE",
+      "source": "https://reactbits.dev/",
+      "license": "UNKNOWN at component level",
+      "version": "UNKNOWN",
+      "compatibility": "UI component source; project-specific assessment required",
+      "cost": "UNKNOWN",
+      "limitations": [
+        "No code downloaded or adopted"
+      ]
+    },
+    {
+      "id": "aceternity-ui-reference",
+      "kind": "ui_reference",
+      "status": "CANDIDATE",
+      "source": "https://ui.aceternity.com/components",
+      "license": "UNKNOWN at component level",
+      "version": "UNKNOWN",
+      "compatibility": "UI components/templates; not a skill",
+      "cost": "UNKNOWN",
+      "limitations": [
+        "No code downloaded or adopted"
+      ]
+    },
+    {
+      "id": "shadcn-ui-reference",
+      "kind": "ui_reference",
+      "status": "CANDIDATE",
+      "source": "https://ui.shadcn.com/",
+      "license": "UNKNOWN at component level",
+      "version": "UNKNOWN",
+      "compatibility": "Customizable UI components; project-specific assessment required",
+      "cost": "UNKNOWN",
+      "limitations": [
+        "No code downloaded or adopted"
+      ]
+    }
+  ]
+}

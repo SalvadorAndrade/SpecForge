@@ -1,0 +1,76 @@
+{
+  "allowed_operations": [],
+  "authorized_scope": [
+    "Continue Sprint 006 documentation and continuity work on feature/sprint-006-agent-adapters-skills under the existing Product Owner authorization"
+  ],
+  "blockers": [],
+  "completed": [
+    "Recorded PO-reported Claude Code unavailability as DEFERRED_UNAVAILABLE without marking unexecuted phases PASS",
+    "Recorded AC-002 architect acceptance for functional scope with the reported independent-cryptographic-verification limitation",
+    "Created a separate pending DC-036 and CA-006-03/CA-006-08 proposal without changing approved DC-001..DC-035 or original criteria",
+    "Prepared and locally verified the producer phase of an isolated Codex-to-Codex fallback; its receiver has not run",
+    "Created a replacement current checkpoint classifying Claude-dependent unavailable tests as pending rather than an active blocker; the earlier blocked checkpoint and handoff are preserved as history."
+  ],
+  "constraints": [
+    "Preserve the Claude adapter and all fourteen Claude projections and preserve original Test A evidence.",
+    "No unexecuted empirical phase is PASS; the Codex-to-Codex fallback is not Codex/Claude parity.",
+    "DC-036 and proposed CA-006-03/08 wording are pending formal PO approval; original Sprint 006 criteria remain authoritative.",
+    "Do not modify main, merge, close Sprint 006, or plan/start Sprint 007.",
+    "No new subscription, dependencies, services, employer account, credentials, MCP activation, inference APIs or additional cost.",
+    "This handoff grants no permissions; allowed_operations is empty."
+  ],
+  "created_at": "2026-11-28T23:01:46Z",
+  "evidence": [
+    {
+      "reference": "docs/operations/sprint-006-delivery-evidence.md",
+      "summary": "Current Sprint 006 delivery and empirical status"
+    },
+    {
+      "reference": "docs/architecture/proposals/dc-036-empirical-validation-availability.md",
+      "summary": "Pending decision and criterion proposal"
+    },
+    {
+      "reference": "docs/operations/sprint-006-empirical-tests.md",
+      "summary": "Local Codex-to-Codex receiver procedure and producer verification"
+    },
+    {
+      "reference": ".specforge/context/checkpoints/chk-fd88ecb2bdbd.json",
+      "summary": "Current adjustment checkpoint with Claude-dependent phases deferred as pending and no active blocker for the local recovery task."
+    }
+  ],
+  "expires_at": null,
+  "git": {
+    "branch": "feature/sprint-006-agent-adapters-skills",
+    "context_commit": "2e4a308f2e3eefa4b3330836cd8ace244bdcabd8"
+  },
+  "handoff_id": "hof-7a834672a666",
+  "integrity": {
+    "algorithm": "sha256",
+    "digest": "759a13785150c7a92cf24e4d71e068d76e76719e07ae8f3867345e2033924e17"
+  },
+  "next_action": "The Product Owner manually opens /tmp/specforge-ac003-codex-to-codex as a new Codex project/session. Use its fixture-specific current checkpoint chk-41afe12a579d and handoff hof-3ba2eb80f6cb, verify Context Engine integrity and native skill discovery, and perform only the receiver action if all checks pass.",
+  "pending": [
+    "The Product Owner manually opens /tmp/specforge-ac003-codex-to-codex in a distinct Codex session and directs that session to follow its receiver instructions and fixture-specific handoff",
+    "Record the receiver's actual native skill discovery observation and task result; do not treat manual file reading as discovery",
+    "The Product Owner must formally approve, reject, or revise DC-036 and the proposed CA adjustments before treating them as changes",
+    "Use current checkpoint chk-fd88ecb2bdbd; prior checkpoint chk-8a198a34c175 is historical and accurately records the earlier active blocker."
+  ],
+  "project": {
+    "id": "specforge",
+    "repository_identity": "https://github.com/SalvadorAndrade/SpecForge.git"
+  },
+  "recipient": {
+    "logical_id": "independent-codex-session",
+    "role": "implementer"
+  },
+  "schema_version": "1.1",
+  "sender": {
+    "logical_id": "codex-sprint006-availability-adjustment",
+    "role": "implementer"
+  },
+  "source_checkpoint": {
+    "checkpoint_id": "chk-fd88ecb2bdbd",
+    "sha256": "ac294ef250e823376b2bfbd51d8aff9c57d87eb7bd1700f423c294e943853c08"
+  },
+  "task": "Recover the Sprint 006 availability adjustment from the authorized branch, keep all criteria and approvals honest, and follow the local Test D fixture only after the Product Owner opens the separate Codex session."
+}

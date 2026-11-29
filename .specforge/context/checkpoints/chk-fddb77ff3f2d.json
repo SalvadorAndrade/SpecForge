@@ -1,0 +1,177 @@
+{
+  "acceptance_refs": [
+    "AC-002",
+    "AC-003",
+    "AC-008"
+  ],
+  "authorized_scope": [
+    "Implement the four PO-authorized H006 corrections on feature/sprint-006-agent-adapters-skills and update PR #7 evidence only."
+  ],
+  "blockers": [],
+  "changes": [
+    {
+      "path": "src/specforge/interop.py",
+      "summary": "Implement H006-01 through H006-04 behavior."
+    },
+    {
+      "path": "src/specforge/cli.py",
+      "summary": "Treat NOT_APPLICABLE adapter audit as a successful non-required local audit."
+    },
+    {
+      "path": "tests/test_sprint006_interop.py",
+      "summary": "Add focused adversarial and functional CLI regressions."
+    },
+    {
+      "path": "docs/operations/sprint-006-remediation-evidence.md",
+      "summary": "Record H006 finding-level evidence and limitations."
+    }
+  ],
+  "checkpoint_id": "chk-fddb77ff3f2d",
+  "constraints": [
+    "Preserve DC-001..DC-036, CACCP-001..CACCP-012, original Sprint 006 criteria/weights, Test C/D evidence, AC-002 functional acceptance, and Claude Code deferral.",
+    "No additional spend, new dependencies, agent/skill/MCP installation, MCP activation, global configuration changes or external services.",
+    "Do not modify main, merge, close Sprint 006, or plan or start Sprint 007.",
+    "H006 implementation is not independent architectural acceptance; this checkpoint grants no permissions."
+  ],
+  "created_at": "2026-11-29T01:15:07Z",
+  "decision_refs": [
+    "DC-029",
+    "DC-030",
+    "DC-031",
+    "DC-032",
+    "DC-033",
+    "DC-034",
+    "DC-035",
+    "DC-036"
+  ],
+  "evidence": [
+    {
+      "kind": "test",
+      "path": "docs/operations/sprint-006-remediation-evidence.md",
+      "result": "passed",
+      "summary": "Full repository unittest suite executed after final code changes: 249 passed, 0 failed, 0 skipped; original 235 retained with 14 H006 regressions."
+    },
+    {
+      "kind": "command",
+      "path": "docs/operations/sprint-006-remediation-evidence.md",
+      "result": "passed",
+      "summary": "compileall, all 35 Draft 2020-12 schemas, functional CLI output contracts, Markdown links, scoped secret/personal-path scan and git diff --check passed."
+    },
+    {
+      "kind": "artifact",
+      "path": "docs/operations/sprint-006-remediation-evidence.md",
+      "result": "informational",
+      "summary": "Changes committed locally as 32c738dbf676f2faadb81827cf1410a2524e9f64; publication and final continuity verification remain pending."
+    }
+  ],
+  "git": {
+    "branch": "feature/sprint-006-agent-adapters-skills",
+    "context_commit": "32c738dbf676f2faadb81827cf1410a2524e9f64",
+    "detached": false,
+    "unpersisted_paths": [
+      ".specforge/context/checkpoints/chk-2a7217354596.json",
+      ".specforge/context/current.json",
+      "docs/operations/checkpoint.md"
+    ],
+    "working_tree": "dirty"
+  },
+  "next_action": "Publish only feature/sprint-006-agent-adapters-skills, update Draft PR #7 with the H006 matrix and final continuity artifacts, verify restore/audit/handoff and remote HEAD, then stop for independent architectural review.",
+  "non_persisted_information": [],
+  "objective": "Persist the authorized H006-01 through H006-04 remediation and its verified evidence for independent review.",
+  "pending": [
+    {
+      "owner": "implementer",
+      "phase": "publication and continuity verification",
+      "summary": "Publish the existing authorized branch, update Draft PR #7 and verify final checkpoint/handoff integrity and remote HEAD."
+    },
+    {
+      "owner": "architect",
+      "phase": "Sprint 006 review",
+      "summary": "Independent architectural review of H006 and remaining Sprint 006 acceptance."
+    },
+    {
+      "owner": "Product Owner and architect",
+      "phase": "empirical compatibility, subject to authorized agent availability",
+      "summary": "Claude-dependent Test A receiver and Test B remain DEFERRED_UNAVAILABLE; AC-003 remains partial and provider parity is unproven."
+    }
+  ],
+  "persistence": {
+    "revision": 1,
+    "state": "local"
+  },
+  "project": {
+    "id": "specforge",
+    "repository_identity": "https://github.com/SalvadorAndrade/SpecForge.git"
+  },
+  "references": [
+    {
+      "path": "docs/operations/sprint-006-remediation-evidence.md",
+      "purpose": "H006 causes, corrections, regressions, results and residual limits",
+      "sha256": "e74e0146f4c6db0e327b2c42f2bd71615a3e1b7257f0a2dda2809ee2e63d2d72"
+    },
+    {
+      "path": "docs/operations/sprint-006-delivery-evidence.md",
+      "purpose": "Sprint 006 delivery state and validation summary",
+      "sha256": "61b3639b31668842a450b00a42c86568cdf47f1e3e3acacbbe0d1e5796008594"
+    },
+    {
+      "path": "docs/operations/authorizations/sprint-006-product-owner-approval.md",
+      "purpose": "PO authorization for H006 scope",
+      "sha256": "1df7fada18a8f82c2da642c224594e2f3b7b28e35fe7ebdd06af03e7882b63b7"
+    },
+    {
+      "path": "docs/planning/sprints/sprint-006.md",
+      "purpose": "Approved Sprint 006 scope, weights and H006 authorization",
+      "sha256": "14ca958b852080db81a8e5400ecf400e9d922bbf4edb84863947dbef0ecbae75"
+    },
+    {
+      "path": "docs/architecture/agent-adapters-and-skills.md",
+      "purpose": "Canonical adapter, skill and MCP operational contracts",
+      "sha256": "5dc5ac1fd78de2c12e876af95968e9cfb5b61efcc2b240671bed191730d3291f"
+    },
+    {
+      "path": "src/specforge/interop.py",
+      "purpose": "H006 implementation for doctor, skill closure, MCP scope and adapter audit",
+      "sha256": "a1def699a6388b806134b7741fb5400a185354b9be3af5f656374624a0084240"
+    },
+    {
+      "path": "src/specforge/cli.py",
+      "purpose": "CLI exit contract for NOT_APPLICABLE adapter audits",
+      "sha256": "bec95096d9d0a964f242d262975622bc35b5d70342d4ecaed953e9a6a0ce3287"
+    },
+    {
+      "path": "src/specforge/schemas/agent-doctor-result.schema.json",
+      "purpose": "Structured local agent doctor output contract",
+      "sha256": "8b28fbff40a0f49332520afe1501a14712973df9c9b22882ca6d262115c712b4"
+    },
+    {
+      "path": "src/specforge/schemas/adapter-audit-result.schema.json",
+      "purpose": "Structured adapter audit applicability/status contract",
+      "sha256": "6a0a6dec921ef3ae18fdd458c8e4186b9ba9a50a73ce097895382427c7b529d8"
+    },
+    {
+      "path": "src/specforge/schemas/mcp-evaluation-result.schema.json",
+      "purpose": "MCP candidate resolution and inactive proposal output contract",
+      "sha256": "94df49fd8c6098a26842605c10cbb7dff86f89bbf1c1a66f340ae123e7c0e712"
+    },
+    {
+      "path": "src/specforge/schemas/skill-selection-result.schema.json",
+      "purpose": "Skill dependency closure and blocked recommendation output contract",
+      "sha256": "f30d278447e75c2d2ee6b25028c11890ac826f6a4f45761b0857fef313d71abe"
+    },
+    {
+      "path": "tests/test_sprint006_interop.py",
+      "purpose": "H006 regression and functional CLI coverage",
+      "sha256": "23c85fef50024ba79464dd3a6159ec651d30275755dc3e4f21bd2d21599cc6cf"
+    }
+  ],
+  "schema_version": "1.0",
+  "session": {
+    "actor_role": "implementer",
+    "session_id": "sprint-006-h006-final-remediation"
+  },
+  "sprint": {
+    "id": "S006",
+    "task_id": null
+  }
+}

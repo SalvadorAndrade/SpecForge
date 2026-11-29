@@ -1,0 +1,71 @@
+{
+  "allowed_operations": [],
+  "authorized_scope": [
+    "Implement the four PO-authorized H006 corrections on feature/sprint-006-agent-adapters-skills and update PR #7 evidence only."
+  ],
+  "blockers": [],
+  "completed": [
+    "Corrected agent doctor output/status for executable/version, adapter, projection, documented/observed capabilities, context and unknown permissions.",
+    "Added deterministic O(V+E) transitive skill dependency closure, compatibility checks, deduplication and dependency-first ordering.",
+    "Excluded MCP candidates with undocumented required effects from usable configuration proposals while preserving incompatibility reasons and extra-effect review.",
+    "Added explicit adapter audit statuses including NOT_APPLICABLE for ChatGPT local projection surfaces.",
+    "Executed the complete unittest suite after the final code changes: 249 passed, 0 failed, 0 skipped; original 235 tests retained with 14 H006 regressions.",
+    "Executed compileall, Draft 2020-12 validation for all 35 schemas, CLI output-contract checks, links, scoped secret/personal-path scan and git diff --check.",
+    "Recorded H006 authorization and evidence; DC-001..DC-036, CACCP-001..CACCP-012, original criteria/weights, Test C/D, AC-002 scope and Claude deferral remain preserved."
+  ],
+  "constraints": [
+    "Keep PR #7 Draft and Sprint 006 open; do not modify main or merge.",
+    "Do not plan or start Sprint 007.",
+    "Preserve DC-001..DC-036, CACCP-001..CACCP-012, original Sprint 006 criteria/weights, Test C/D evidence, AC-002 functional acceptance, and Claude deferral.",
+    "No additional spend, dependencies, agent/skill/MCP installation, MCP activation, global configuration change or external service.",
+    "allowed_operations is empty; this handoff conveys no permission."
+  ],
+  "created_at": "2026-11-29T01:18:39Z",
+  "evidence": [
+    {
+      "reference": "docs/operations/sprint-006-remediation-evidence.md",
+      "summary": "H006 cause, correction, files, regressions, results and residual limits."
+    },
+    {
+      "reference": "docs/operations/sprint-006-delivery-evidence.md",
+      "summary": "Full suite: 249 passed, 0 failed, 0 skipped; compileall, 35 schemas, CLI and document checks passed."
+    },
+    {
+      "reference": "docs/operations/authorizations/sprint-006-product-owner-approval.md",
+      "summary": "PO authorization for H006 on existing PR #7 branch."
+    }
+  ],
+  "expires_at": null,
+  "git": {
+    "branch": "feature/sprint-006-agent-adapters-skills",
+    "context_commit": "eda4ba17b6a44258ce879afaf00ea6dc9460eea7"
+  },
+  "handoff_id": "hof-2317630e94de",
+  "integrity": {
+    "algorithm": "sha256",
+    "digest": "1c0fb32f1ca854d64ec8003ad128b68225b0d7350f791c1e559c29e199cc96e7"
+  },
+  "next_action": "Independently review the published Draft PR #7 and H006 remediation evidence from GitHub; report acceptance or findings. Do not merge, close Sprint 006, or start Sprint 007.",
+  "pending": [
+    "Independent architectural review of H006 and remaining Sprint 006 acceptance; PR #7 remains Draft and Sprint 006 remains open.",
+    "Claude-dependent Test A receiver and Test B remain DEFERRED_UNAVAILABLE; AC-003 remains partial and provider parity is not demonstrated."
+  ],
+  "project": {
+    "id": "specforge",
+    "repository_identity": "https://github.com/SalvadorAndrade/SpecForge.git"
+  },
+  "recipient": {
+    "logical_id": "independent-sprint006-reviewer",
+    "role": "architect"
+  },
+  "schema_version": "1.1",
+  "sender": {
+    "logical_id": "codex-sprint006-h006-remediation",
+    "role": "implementer"
+  },
+  "source_checkpoint": {
+    "checkpoint_id": "chk-49dad0ae76fd",
+    "sha256": "c4dd724363cb663ad5c8f9caf4442fce20f9b51eafa03240af6ffe8a503ca28c"
+  },
+  "task": "Review the PO-authorized H006-01 through H006-04 remediation on Draft PR #7."
+}

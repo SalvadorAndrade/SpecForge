@@ -1,0 +1,73 @@
+{
+  "allowed_operations": [],
+  "authorized_scope": [
+    "Documentation and portable evidence consolidation on feature/sprint-006-agent-adapters-skills and PR #7 only."
+  ],
+  "blockers": [],
+  "completed": [
+    "Recorded DC-036 as PO-approved in the canonical ADR and documented the exact scope.",
+    "Updated only CA-006-03 and CA-006-08; preserved their original weights and all other criteria.",
+    "Recorded Test C as PO-reported EXECUTED_WITH_LIMITATIONS and AC-002 architect-accepted for functional scope.",
+    "Inspected Test D fixture, receiver evidence, exact result bytes/hash, producer ancestry, checkpoint/handoff digests, and the post-action STALE/BLOCKED state.",
+    "Created portable Test D evidence without publishing the synthetic repository or modifying its history."
+  ],
+  "constraints": [
+    "No additional spend, subscriptions, dependencies, agent installation, MCP, services, APIs, workflows or infrastructure.",
+    "Do not modify main, merge, close Sprint 006, or plan/start Sprint 007.",
+    "AC-003 remains partial; Test D is same-agent continuity only and cannot establish Codex/Claude compatibility.",
+    "allowed_operations is empty; this handoff conveys no permission or execution authority."
+  ],
+  "created_at": "2026-11-28T23:43:17Z",
+  "evidence": [
+    {
+      "reference": "docs/architecture/adr/0001-approved-baseline.md",
+      "summary": "Approved DC-036 and scoped criteria amendment"
+    },
+    {
+      "reference": "docs/operations/sprint-006-empirical-tests.md",
+      "summary": "Test C/D consolidated procedure and provenance"
+    },
+    {
+      "reference": "docs/operations/evidence/sprint-006-test-d-codex-to-codex.json",
+      "summary": "Portable Test D evidence record"
+    },
+    {
+      "reference": "docs/operations/sprint-006-delivery-evidence.md",
+      "summary": "Current delivery matrix and limitations"
+    }
+  ],
+  "expires_at": null,
+  "git": {
+    "branch": "feature/sprint-006-agent-adapters-skills",
+    "context_commit": "870846a178e007b5de6c4a273e948b993a4dd303"
+  },
+  "handoff_id": "hof-93dc28b4da53",
+  "integrity": {
+    "algorithm": "sha256",
+    "digest": "1eebf2c15ead01374457b9faae0e872086fa4a704172034e2ef7907387df338f"
+  },
+  "next_action": "Review the published Draft PR #7 independently and report acceptance, findings, or remaining limitations. Do not change PR state, merge, close Sprint 006, or initiate Sprint 007.",
+  "pending": [
+    "Final independent architectural review of PR #7; PR remains Draft and Sprint 006 remains active.",
+    "Claude-dependent Test A receiver and Test B remain DEFERRED_UNAVAILABLE; do not report PASS or infer provider parity.",
+    "Activation of the receiver-discovered skill and the receiving host version remain unverified/UNKNOWN."
+  ],
+  "project": {
+    "id": "specforge",
+    "repository_identity": "https://github.com/SalvadorAndrade/SpecForge.git"
+  },
+  "recipient": {
+    "logical_id": "independent-final-reviewer",
+    "role": "architect"
+  },
+  "schema_version": "1.1",
+  "sender": {
+    "logical_id": "codex-sprint006-final-evidence",
+    "role": "implementer"
+  },
+  "source_checkpoint": {
+    "checkpoint_id": "chk-c99f9e91c187",
+    "sha256": "fe8b164f52c37e13bb5670b875acffafc7e83128dfc3f6fdb813d7e57d93a445"
+  },
+  "task": "Review the PO-approved Sprint 006 empirical evidence consolidation and remaining acceptance independently."
+}

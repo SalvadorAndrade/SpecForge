@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://specforge.local/schemas/adapter-projection-request-v1.schema.json",
+  "title": "SpecForge Adapter Projection Request",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "agent"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "agent": {
+      "enum": [
+        "codex",
+        "claude-code",
+        "chatgpt"
+      ]
+    }
+  }
+}

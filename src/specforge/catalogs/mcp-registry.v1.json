@@ -1,0 +1,233 @@
+{
+  "schema_version": "1.0.0",
+  "observed_on": "2026-11-28",
+  "default_active": false,
+  "servers": [
+    {
+      "id": "github",
+      "provider": "GitHub",
+      "server_identity": "github/github-mcp-server",
+      "transport": "Documentation identifies local/remote deployment variants; selected transport UNKNOWN",
+      "source": "https://github.com/github/github-mcp-server",
+      "version": "Current repository page; pinned revision UNKNOWN",
+      "tools": [
+        "Repository and issue tools (exact enabled toolset UNKNOWN)"
+      ],
+      "auth": "Credential scope not inspected; use symbolic secret reference only",
+      "permissions": [
+        "Repository-scoped minimal READ preferred"
+      ],
+      "effects": [
+        "READ",
+        "LOCAL_WRITE",
+        "EXTERNAL_WRITE"
+      ],
+      "cost": "UNKNOWN",
+      "status": "CANDIDATE",
+      "alternatives": [
+        "gh CLI for supported local tasks"
+      ],
+      "limitations": [
+        "No credentials or server access used"
+      ],
+      "capabilities": [
+        "repository.read",
+        "issue.read",
+        "pull-request.read",
+        "repository.write"
+      ]
+    },
+    {
+      "id": "cloudflare",
+      "provider": "Cloudflare",
+      "server_identity": null,
+      "transport": "Unknown for account-management candidate",
+      "source": "https://developers.cloudflare.com/agents/model-context-protocol/",
+      "version": "UNKNOWN",
+      "tools": [],
+      "auth": "UNKNOWN",
+      "permissions": [
+        "UNKNOWN"
+      ],
+      "effects": [
+        "EXTERNAL_WRITE",
+        "COSTED"
+      ],
+      "cost": "UNKNOWN",
+      "status": "NEEDS_REVIEW",
+      "alternatives": [
+        "Cloudflare dashboard/CLI only if separately authorized"
+      ],
+      "limitations": [
+        "Official docs describe MCP hosting/integration, not a verified general account server"
+      ],
+      "capabilities": [
+        "mcp.hosting",
+        "remote.integration"
+      ]
+    },
+    {
+      "id": "supabase",
+      "provider": "Supabase",
+      "server_identity": "Supabase MCP documented service",
+      "transport": "Remote transport documented; exact server config is project-specific",
+      "source": "https://supabase.com/docs/guides/ai-tools/mcp",
+      "version": "UNKNOWN",
+      "tools": [
+        "Project and database operations; exact scope varies"
+      ],
+      "auth": "Account/project authentication required; no connection made",
+      "permissions": [
+        "Project-scoped least privilege required"
+      ],
+      "effects": [
+        "READ",
+        "LOCAL_WRITE",
+        "EXTERNAL_WRITE",
+        "COSTED"
+      ],
+      "cost": "UNKNOWN",
+      "status": "NEEDS_REVIEW",
+      "alternatives": [
+        "Existing local CLI or files when sufficient"
+      ],
+      "limitations": [
+        "Potentially high impact; no connection"
+      ],
+      "capabilities": [
+        "database.project",
+        "database.read",
+        "database.write",
+        "auth.integration"
+      ]
+    },
+    {
+      "id": "render",
+      "provider": "Render",
+      "server_identity": "https://mcp.render.com/mcp",
+      "transport": "Remote HTTP MCP",
+      "source": "https://render.com/docs/mcp-server",
+      "version": "Current docs; server revision UNKNOWN",
+      "tools": [
+        "Service, database and deployment operations per official docs"
+      ],
+      "auth": "OAuth/API key documented; no credential read",
+      "permissions": [
+        "Workspace/resource scope must be established"
+      ],
+      "effects": [
+        "READ",
+        "EXTERNAL_WRITE",
+        "COSTED"
+      ],
+      "cost": "UNKNOWN",
+      "status": "NEEDS_REVIEW",
+      "alternatives": [
+        "Render CLI/docs for read-only tasks if separately authorized"
+      ],
+      "limitations": [
+        "No connection; writes and deployment can affect paid resources"
+      ],
+      "capabilities": [
+        "service.management",
+        "database.management",
+        "deployment"
+      ]
+    },
+    {
+      "id": "vercel",
+      "provider": "Vercel",
+      "server_identity": "https://mcp.vercel.com",
+      "transport": "Remote HTTP MCP",
+      "source": "https://vercel.com/docs/agent-resources/vercel-mcp",
+      "version": "Current docs; server revision UNKNOWN",
+      "tools": [
+        "Project and deployment management per docs"
+      ],
+      "auth": "OAuth documented; no login or connection",
+      "permissions": [
+        "Project-scoped minimum required"
+      ],
+      "effects": [
+        "READ",
+        "EXTERNAL_WRITE",
+        "COSTED"
+      ],
+      "cost": "UNKNOWN",
+      "status": "NEEDS_REVIEW",
+      "alternatives": [
+        "Local files or CLI when sufficient"
+      ],
+      "limitations": [
+        "No connection; external writes/cost possible"
+      ],
+      "capabilities": [
+        "project.management",
+        "deployment"
+      ]
+    },
+    {
+      "id": "context7",
+      "provider": "Upstash",
+      "server_identity": "upstash/context7",
+      "transport": "Local stdio package or service option per official project",
+      "source": "https://github.com/upstash/context7",
+      "version": "Current repository metadata reviewed; exact server pin UNKNOWN",
+      "tools": [
+        "Documentation retrieval"
+      ],
+      "auth": "Optional API key reported; do not embed values",
+      "permissions": [
+        "READ"
+      ],
+      "effects": [
+        "READ",
+        "COSTED"
+      ],
+      "cost": "UNKNOWN",
+      "status": "CANDIDATE",
+      "alternatives": [
+        "Official documentation read directly"
+      ],
+      "limitations": [
+        "Service entitlement, limits and current cost unknown; no package install"
+      ],
+      "capabilities": [
+        "documentation.lookup",
+        "library.documentation"
+      ]
+    },
+    {
+      "id": "playwright",
+      "provider": "Microsoft",
+      "server_identity": "microsoft/playwright-mcp",
+      "transport": "Local stdio package",
+      "source": "https://playwright.dev/mcp",
+      "version": "Current docs; package revision UNKNOWN",
+      "tools": [
+        "Browser navigation and interaction"
+      ],
+      "auth": "Browser/session auth can expose external accounts; not configured",
+      "permissions": [
+        "Use isolated, non-sensitive browser context"
+      ],
+      "effects": [
+        "READ",
+        "LOCAL_WRITE",
+        "EXTERNAL_WRITE"
+      ],
+      "cost": "UNKNOWN",
+      "status": "NEEDS_REVIEW",
+      "alternatives": [
+        "Existing deterministic local tests"
+      ],
+      "limitations": [
+        "Runtime/package/browser installation not authorized"
+      ],
+      "capabilities": [
+        "browser.control",
+        "web.testing"
+      ]
+    }
+  ]
+}

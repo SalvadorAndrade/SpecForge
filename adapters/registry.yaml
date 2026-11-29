@@ -1,0 +1,3 @@
+# Pointer only. Canonical metadata is packaged in JSON.
+canonical_registry: src/specforge/catalogs/agent-capabilities.v1.json
+format: versioned JSON

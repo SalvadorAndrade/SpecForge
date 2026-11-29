@@ -1,3 +1,5 @@
-status: draft
-candidates: [spec-kit, impeccable, claude-mem, goal-spec, agent-skills]
-required_metadata: [source, version, license, compatibility, permissions, activation, cost]
+# Pointer only. Canonical metadata is packaged in JSON.
+status: pointer
+canonical_registry: src/specforge/catalogs/skills-registry.v1.json
+canonical_sources: skills/core/
+format: Agent Skills with repository-supported frontmatter subset

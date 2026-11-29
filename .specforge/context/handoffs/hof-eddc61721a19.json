@@ -1,0 +1,71 @@
+{
+  "allowed_operations": [],
+  "authorized_scope": [
+    "Implement the Product Owner-approved Sprint 006 scope on feature/sprint-006-agent-adapters-skills.",
+    "Commit and publish this branch and create/update Draft PR #7 toward main.",
+    "Do not merge, close Sprint 006, plan or start Sprint 007, activate MCP, install agents or skills, or incur additional cost."
+  ],
+  "blockers": [],
+  "completed": [
+    "Published Sprint 006 contracts, catalogs, CLI, fourteen Core skills, project-scope projections, documentation, tests and delivery report.",
+    "Full unittest suite passed 235/235; compileall, 33 Draft 2020-12 schemas, fixtures, projection audits, relative links, secret/path scan and diff-check passed.",
+    "Created open Draft PR #7 toward main; no merge or sprint closure occurred."
+  ],
+  "constraints": [
+    "No merge, Sprint 006 closure, Sprint 007 planning or implementation.",
+    "No agent installation/login/inference/launch, MCP activation, external service, workflow, infrastructure or paid use.",
+    "No new dependencies, global configuration changes or additional spend; budget USD 0.",
+    "Sprint 005 history and limitations are unchanged; global readiness is blocked and global progress UNKNOWN.",
+    "This handoff grants no permissions; allowed_operations is empty."
+  ],
+  "created_at": "2026-11-28T20:55:36Z",
+  "evidence": [
+    {
+      "reference": "docs/operations/sprint-006-delivery-evidence.md",
+      "summary": "Task and criterion matrix, tests, candidate findings and limitations."
+    },
+    {
+      "reference": "docs/operations/sprint-006-empirical-tests.md",
+      "summary": "Reproducible procedures and evidence templates for real continuity tests."
+    },
+    {
+      "reference": "docs/planning/sprints/sprint-006.md",
+      "summary": "Approved scope, criteria and weights."
+    }
+  ],
+  "expires_at": null,
+  "git": {
+    "branch": "feature/sprint-006-agent-adapters-skills",
+    "context_commit": "9ee06d6a5be826f54289f915083203db24cbfb68"
+  },
+  "handoff_id": "hof-eddc61721a19",
+  "integrity": {
+    "algorithm": "sha256",
+    "digest": "fa2f7ce5b0a0c48d3a7f588629c22f2efbfe9ade79f7a13bcebe6f18378e2c7d"
+  },
+  "next_action": "Perform independent architectural review of Draft PR #7. Do not merge or close Sprint 006. Coordinate the pending real continuity sessions through the Product Owner after review.",
+  "pending": [
+    "Independent architectural review and acceptance of Sprint 006.",
+    "Real Codex-to-Claude and Claude-to-Codex sessions in both directions.",
+    "Read-only recovery from a distinct new ChatGPT conversation with authorized private GitHub access.",
+    "Clean-environment installation is assigned to Sprint 007 and not authorized by this task."
+  ],
+  "project": {
+    "id": "specforge",
+    "repository_identity": "https://github.com/SalvadorAndrade/SpecForge.git"
+  },
+  "recipient": {
+    "logical_id": "independent-architect-reviewer",
+    "role": "architect"
+  },
+  "schema_version": "1.1",
+  "sender": {
+    "logical_id": "codex-sprint-006-implementer",
+    "role": "implementer"
+  },
+  "source_checkpoint": {
+    "checkpoint_id": "chk-6e857a244f17",
+    "sha256": "cb16df6b189f9237e9018a69d9d996cc277c1435d59fcfada1b53703deb4bec8"
+  },
+  "task": "Review the implementation and evidence of Sprint 006 in Draft PR #7; no merge or closure is authorized."
+}

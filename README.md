@@ -2,7 +2,7 @@
 
 AI-native, spec-driven software engineering framework for reusable project initialization with Claude Code and Codex.
 
-**Status:** private, pre-alpha. Sprint 002 closed after authorized PR #3 merge and continuity recovery; Sprint 003 closed after PR #4 and CA-003-10; Sprint 004 closed after PR #5 and CA-004-10. Sprint 005 was administratively closed on `main` after the Product Owner-authorized squash merge of PR #6 (`6ffe2f2dd58c0a3009d5af6207588db1efb72c0c`) and verified post-merge continuity. The architect accepted CA-005-01..09 at 95% before merge; CA-005-10 continuity is satisfied and final acceptance is 100% for the delivered Core scope. The review was static; the implementer separately ran 214 tests and verified hashes/recovery. Administrative closure does not claim a valid automated close transition: the real Sprint Engine derives `stale` after squash, real G3 final-close is `BLOCKED`, and dogfooding remains blocked. AC-005 is partially satisfied; real global MVP/release progress is `UNKNOWN` without an approved denominator. Global implementation readiness remains `blocked`. Six of eight roadmap sprints (000–005) are closed (75% by sprint count only, not overall project progress). Sprint 006 is `NOT_STARTED`, unplanned and unauthorized.
+**Status:** private, pre-alpha. Sprint 002 closed after authorized PR #3 merge and continuity recovery; Sprint 003 closed after PR #4 and CA-003-10; Sprint 004 closed after PR #5 and CA-004-10. Sprint 005 was administratively closed on `main` after the Product Owner-authorized squash merge of PR #6 (`6ffe2f2dd58c0a3009d5af6207588db1efb72c0c`) and verified post-merge continuity. The architect accepted CA-005-01..09 at 95% before merge; CA-005-10 continuity is satisfied and final acceptance is 100% for the delivered Core scope. The review was static; the implementer separately ran 214 tests and verified hashes/recovery. Administrative closure does not claim a valid automated close transition: the real Sprint Engine derives `stale` after squash, real G3 final-close is `BLOCKED`, and dogfooding remains blocked. AC-005 is partially satisfied; real global MVP/release progress is `UNKNOWN` without an approved denominator. Global implementation readiness remains `blocked`. For Sprint 006, the architect accepted H006-01..04 and CA-006-01..09 at 95% on the audited HEAD; CA-006-10 is conditioned on final continuity checks. The PO authorized the gated close/squash procedure. Sprint 007 remains `NOT_STARTED`, unplanned and unauthorized.
 
 ## Purpose and audience
 For solo developers, founders, architects and small teams who want repeatable, cost-aware development without rebuilding authentication, deployment, documentation or agent workflows for every product. Supports SaaS, internal systems, websites, APIs, mobile apps and libraries; no mandatory language or cloud provider.
@@ -70,6 +70,25 @@ specforge readiness evaluate --gate G3 --input evaluation-bundle.json --stage pr
 
 See [Spec Engine, Sprint and Progress contract](docs/architecture/spec-engine.md) for record paths, acceptance semantics, G3 and limitations. These capabilities remain pending independent architectural review.
 
+## Agent interoperability (Sprint 006)
+
+Sprint 006 adds provider-neutral capability records, a single JSON skills catalog, fourteen Core Agent Skills, read-only adapter plans, and inactive MCP candidate evaluation. Canonical skill text is in `skills/core/`; hash-checked project copies are under `.agents/skills/` and `.claude/skills/`. Existing user files are preserved and reported as conflicts. MCP servers are not configured or activated.
+
+```sh
+specforge agent describe --agent codex --json
+specforge agent doctor --agent claude-code --json
+specforge adapter plan --input adapter-request.json --json
+specforge adapter audit --input adapter-request.json --json
+specforge skills list --json
+specforge skills validate --json
+specforge skills recommend --input skill-needs.json --json
+specforge mcp list --json
+specforge mcp evaluate --input mcp-needs.json --json
+specforge mcp plan --input mcp-needs.json --json
+```
+
+`adapter plan`, `adapter audit` and diagnostics are read-only. The repository-only projection helper requires explicit `--apply`, writes only missing project-scope skill files, and never edits global settings. See [adapter, skills and MCP contract](docs/architecture/agent-adapters-and-skills.md), the [empirical continuity procedures](docs/operations/sprint-006-empirical-tests.md), and [Sprint 006 fixtures](tests/fixtures/sprint-006/). The architect accepted AC-002 for its functional recovery scope after the Product Owner-reported favorable new-ChatGPT recovery on 2026-11-28, with limitations in independent cryptographic verification. DC-036 and revised CA-006-03/08 are PO-approved. Test D's Codex receiver evidence supports same-agent session continuity; Claude-dependent phases A/B remain `DEFERRED_UNAVAILABLE`, and AC-003 remains partial. The architect accepted CA-006-01..09 at 95% before merge; CA-006-10 awaits the authorized post-squash continuity check. See [Sprint 006 closure evidence](docs/operations/sprint-006-closure-evidence.md).
+
 ## Planned framework commands (not implemented)
 | Command | Purpose |
 |---|---|
@@ -95,7 +114,7 @@ See [Spec Engine, Sprint and Progress contract](docs/architecture/spec-engine.md
 | /drift-audit | Compare specs, code and evidence |
 | /release | Prepare controlled release |
 
-The slash-prefixed framework commands above remain documentary candidates. Local Context, advisor, Spec, Sprint, Evidence/Review, Progress and G3 operations are delivered on `main` and accepted for the Sprint 005 Core scope. Installation in a new environment remains assigned to Sprint 007. Empirical cross-agent adapter compatibility is still pending; Sprint 006 is not started, planned or authorized.
+The slash-prefixed framework commands above remain documentary candidates. Local Context, advisor, Spec, Sprint, Evidence/Review, Progress and G3 operations are delivered on `main` and accepted for the Sprint 005 Core scope. Installation in a new environment remains assigned to Sprint 007. Sprint 006 is implementing agent adapters, skills and MCP selection plans on its authorized feature branch; cross-agent compatibility and new-conversation ChatGPT recovery require real independent sessions and are not claimed as complete.
 
 ## Design principles
 Git is authoritative; session memory is replaceable. No coding before applicable gates pass. Progress is weighted and evidence-based. Agent roles are configurable. CI/CD complexity and cost must match risk and maturity. Reuse before build. Local-first capability; remote memory and vector search are optional. No secrets in Git. No paid services or production changes without approval.

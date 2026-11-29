@@ -1,0 +1,71 @@
+{
+  "allowed_operations": [],
+  "authorized_scope": [
+    "Close Sprint 006 and squash-merge existing PR #7 only after all PO-authorized pre-merge and post-merge validations pass; perform closure documentation and Context Engine persistence only for this sprint."
+  ],
+  "blockers": [],
+  "completed": [
+    "Verified current audited HEAD, account/repository, clean tree, PR #7 Draft state, base main, and original checkpoint/handoff digests before documentary closure changes.",
+    "Registered the explicit PO closure authorization and static/cryptographic architect acceptance of H006-01..04 and CA-006-01..09 at 95%, while keeping CA-006-10 pending.",
+    "Executed all 249 unit tests (0 failed/skipped), compileall, all 35 schema meta-checks, all 14 skills validation, 28 projection audits, agent/skill/MCP catalog checks, docs checks, and H006 regressions.",
+    "Executed an isolated synthetic squash scenario: pre-squash READY/READY/VALID, historical checkpoint STALE with COMMIT_NOT_ANCESTOR, immutable historical hashes, and fresh synthetic-main READY/READY/VALID without permissions."
+  ],
+  "constraints": [
+    "Keep the original Sprint 006 criteria/weights, DC-001..DC-036, CF-001..CF-019, CACCP-001..CACCP-012, prior Test C/D evidence, AC-002 scope, and Claude deferral.",
+    "The architect did not execute the 249-test suite or inspect the local working tree; the test run is implementer-executed evidence.",
+    "Maintain global readiness BLOCKED and global progress UNKNOWN.",
+    "Do not start, plan or create artifacts for Sprint 007.",
+    "No extra spend, dependencies, services, agent/MCP installs, MCP activation, workflows, Claude Code or external APIs.",
+    "allowed_operations is empty; this handoff grants no permission."
+  ],
+  "created_at": "2026-11-29T01:58:54Z",
+  "evidence": [
+    {
+      "reference": "docs/operations/sprint-006-closure-evidence.md",
+      "summary": "Pre-merge closure and static architect/PO decision record."
+    },
+    {
+      "reference": "docs/operations/evidence/sprint-006-squash-continuity.json",
+      "summary": "Machine-readable synthetic continuity results."
+    },
+    {
+      "reference": "docs/operations/sprint-006-remediation-evidence.md",
+      "summary": "H006 implementation matrix and 249-test result."
+    }
+  ],
+  "expires_at": null,
+  "git": {
+    "branch": "feature/sprint-006-agent-adapters-skills",
+    "context_commit": "d1d0a712a38cf5836780a2b3c0ed97b521f734d0"
+  },
+  "handoff_id": "hof-1d43fad84001",
+  "integrity": {
+    "algorithm": "sha256",
+    "digest": "f117809c4876e55d86ac9e64690d656d4011cf02338a16d55fda5e1765f43270"
+  },
+  "next_action": "Recheck the current remote branch, PR, main and effective permission; proceed with the authorized squash gate only when every condition still passes, then verify post-merge continuity and stop for independent confirmation.",
+  "pending": [
+    "Commit/publish this checkpoint and handoff with the documentary closure candidate; confirm branch remote head and Draft PR #7.",
+    "Verify effective permission, mark PR #7 Ready for Review, repeat HEAD/base checks and squash-merge only if all conditions still hold.",
+    "After merge, synchronize main, record final closure, create main-bound checkpoint/handoff, verify all hashes and restore/audit/handoff states, update the PR/evidence, and stop.",
+    "Claude-dependent Test A receiver and Test B remain DEFERRED_UNAVAILABLE; AC-003 remains partial."
+  ],
+  "project": {
+    "id": "specforge",
+    "repository_identity": "https://github.com/SalvadorAndrade/SpecForge.git"
+  },
+  "recipient": {
+    "logical_id": "independent-sprint006-closure-reviewer",
+    "role": "architect"
+  },
+  "schema_version": "1.1",
+  "sender": {
+    "logical_id": "codex-sprint006-closure-operator",
+    "role": "implementer"
+  },
+  "source_checkpoint": {
+    "checkpoint_id": "chk-86207606fdc3",
+    "sha256": "25c6423d8b318a8c308c426d38f18becac613070719afe5e2403501e974dc82e"
+  },
+  "task": "Verify final Sprint 006 continuity and independently confirm the recorded closure result after authorized PR #7 squash merge."
+}

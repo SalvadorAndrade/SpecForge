@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0.0",
+  "test_id": "s006-08-d-codex-session-pair",
+  "actor": "Independent Codex receiver; logical identity declared, not authenticated",
+  "agent": "Codex",
+  "surface": "UNKNOWN (receiver report)",
+  "version": null,
+  "session_ref": "codex-independent-receiver-2026-11-28",
+  "date": "2026-11-28",
+  "repository": "Synthetic local Git repository; no remote; identity git-local:dc8d04f7f0b23f3adf6bc18232bbd9b42f9d9c28b3eba8a2c57bdd93d182448e",
+  "branch": "feature/codex-session-pair",
+  "commit": "2ecca9c1b59299e3f652e67b0676f6ca620792c4 (producer context HEAD; receiver work uncommitted)",
+  "status": "reported",
+  "commands": [
+    "git status --short --branch",
+    "git rev-parse HEAD",
+    "git remote -v",
+    "git show 847e13466f88cb2aeff24f30c5282de0f36654a5:result.txt",
+    "wc -c result.txt",
+    "shasum -a 256 result.txt",
+    "specforge restore --json",
+    "specforge context-audit --json",
+    "specforge handoff show hof-3ba2eb80f6cb --json"
+  ],
+  "results": [
+    "Receiver artifact reports PASS and says the pending receiver action was completed in the independent Codex session; this implementer inspected the artifact and working tree, but did not observe or authenticate that session.",
+    "The receiver artifact reports the host-native skills catalog exposed specforge-restore before manual SKILL.md reading. This implementer did not observe that catalog; native activation was not demonstrated.",
+    "Directly verified current branch feature/codex-session-pair and HEAD 2ecca9c1b59299e3f652e67b0676f6ca620792c4; producer context commit 847e13466f88cb2aeff24f30c5282de0f36654a5 is its ancestor. The synthetic main commit is 39aed0a88f3818b0a27aa1d7939d0bebca5b421a; the feature HEAD is not an ancestor of main.",
+    "Directly verified the only working-tree changes are result.txt and evidence/codex-receiver.json; the fixture has no Git remote. No receiver commit was created.",
+    "Directly verified result.txt is exactly 33 bytes containing producer=alpha-7 followed by receiver=beta-9, each newline terminated; SHA-256 a7dd5a25b783f1e1577f528ac9ca973e549da5549923666273cf337387e937c5.",
+    "Producer result at context commit 847e13466f88cb2aeff24f30c5282de0f36654a5 remains producer=alpha-7 newline terminated, 17 bytes, SHA-256 9eb0ed9413cd656394069cb3eae40309f9df007610bd97a78a02ed786ce2456e. Producer evidence file SHA-256 d496769a8a823cd42de043e937f6e3167730f7592274e42711e41b46bf68fd49.",
+    "Directly verified the unchanged historical checkpoint chk-41afe12a579d SHA-256 dd80f78b86e3910824b4a9c41c583d5fe163380957161b9e708a8087e35a39bf and pointer digest. All 16 references match their content in the committed producer/context HEAD; 15 of 16 still match the current working tree because result.txt now includes the expected receiver line.",
+    "Directly verified the unchanged historical handoff hof-3ba2eb80f6cb file SHA-256 011d340cded1193bf21c25c350f0935c7c55c79c0384f03fcda65e9c08602a65 and canonical digest 21db20b3812cbb78b3a2731ed64454d7f630cd3df20f700bd1b34b3748e9c9dd. Its source checkpoint digest matches and allowed_operations is empty; the receiver artifact reports permission_grant false, while the handoff itself does not carry a positive grant field.",
+    "After the uncommitted receiver action, current Context Engine reports restore STALE, context-audit STALE, and handoff BLOCKED due to the changed result.txt reference and unpersisted work. The receiver-reported pre-action READY/READY/VALID state was not personally observed by this implementer."
+  ],
+  "limitations": [
+    "Status remains reported for the cross-session empirical action; JSON files and hashes do not authenticate the receiver or session.",
+    "Receiving Codex surface and exact host version are UNKNOWN. Native skill discovery is reported by the receiver; activation is not demonstrated.",
+    "The synthetic repository remains local and unpublished, and its receiver changes remain uncommitted. The historical checkpoint/handoff predate those changes and now correctly evaluate stale/blocked.",
+    "This demonstrates only same-agent Codex session continuity under the architect-accepted modified CA-006-08 scope; it does not demonstrate Claude Code compatibility or complete AC-003."
+  ],
+  "checkpoint": "chk-41afe12a579d; sha256 dd80f78b86e3910824b4a9c41c583d5fe163380957161b9e708a8087e35a39bf",
+  "handoff": "hof-3ba2eb80f6cb; file sha256 011d340cded1193bf21c25c350f0935c7c55c79c0384f03fcda65e9c08602a65; canonical digest 21db20b3812cbb78b3a2731ed64454d7f630cd3df20f700bd1b34b3748e9c9dd"
+}

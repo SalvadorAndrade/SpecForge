@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0.0",
+  "project_id": "synthetic-api-integration",
+  "needs": [
+    "documentation retrieval for an external SDK"
+  ],
+  "required_effects": [
+    "READ"
+  ],
+  "server_ids": [
+    "context7"
+  ],
+  "project_type": "api",
+  "maturity": "beta",
+  "risk": "high",
+  "sensitive_activities": [
+    "external API integration"
+  ],
+  "budget": {
+    "amount": null,
+    "currency": "USD",
+    "evidence_state": "unknown",
+    "approval_ref": null
+  }
+}
