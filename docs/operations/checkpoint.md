@@ -4,58 +4,54 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 
 ## Identity and Git
 
-- Checkpoint: `chk-dd557296edcb` (schema 1.0).
-- Created (UTC): `2026-11-29T18:40:22Z`.
+- Checkpoint: `chk-c7d9749d7ec6` (schema 1.0).
+- Created (UTC): `2026-11-29T21:10:58Z`.
 - Project: `specforge`; repository: `https://github.com/SalvadorAndrade/SpecForge.git`.
-- Branch: `feature/sprint-007-bootstrap-engine`; context commit: `a0d1df6bac7f5c68f83e74407ccc18934dd36d8c`.
+- Branch: `feature/sprint-007-bootstrap-engine`; context commit: `9bb7dc661b65c97a0380f5796e893be7bbfb8eef`.
 - Working tree at capture: `clean`.
 - Commit containing this checkpoint is derived from Git after the artifact is committed; it is not embedded here.
 - Persistence: `local`; local revision `1`.
 
 ## Session and goal
 
-- Session: `s007-r3-alternative-validation`; role: `implementer`.
-- Sprint/task: `S007` / `S007-12`.
-- Objective: Persist the authorized H007-03..05 remediation, bounded alternative SaaS validation and current empirical submission for independent architectural review.
+- Session: `sprint-007-r4-remediation-delivery`; role: `implementer`.
+- Sprint/task: `S007` / `S007-09`.
+- Objective: Complete the authorized R4 remediation and bounded empirical revalidation; leave Sprint 007 open for independent review.
 
 ## Authorized scope and references
 
-- Apply CACCP; finish R3 evidence consolidation; publish only feature/sprint-007-bootstrap-engine and update Draft PR #8; create verified checkpoint and handoff.
-- Decisions: DC-037, DC-038, DC-039, DC-040, DC-041, DC-042, DC-043, DC-044.
-- Acceptance: AC-001, AC-009, AC-011.
+- Implement and validate only the Product-Owner-authorized Sprint 007 R4 remediation.
+- Persist executed empirical results and limitations for the installed distribution and three independent synthetic projects.
+- Submit evidence for independent architectural review; no acceptance is self-granted.
+- Decisions: (none recorded).
+- Acceptance: AC-007, AC-009, AC-011.
 
 ## Evidence
 
-- [passed/test] Full suite after functional remediation: 275 passed, 0 failed, 0 skipped; 272-test baseline retained; 3 regression methods added. (`tests/test_sprint007_bootstrap.py`)
-- [passed/artifact] Remediated wheel installed in fresh isolated Python 3.12.13 environment; 121 payload hashes matched, 44 Draft 2020-12 schema meta-checks passed. (`docs/operations/sprint-007-r3-empirical-evidence.json`)
-- [passed/artifact] H007-03, H007-04, H007-05 and V007-06 documented; independent architectural acceptance is pending. (`docs/operations/sprint-007-r3-remediation-evidence.md`)
-- [passed/artifact] Three independent project fixtures verified for their recorded scope; external SaaS public routes/navigation exercised. Authentication, database, billing and payment behavior not tested. (`docs/operations/sprint-007-r3-empirical-evidence.json`)
+- [passed/test] Full unittest suite passed: 292 passed, zero failed/skipped; compileall and Draft 2020-12 schema checks passed. (`docs/operations/sprint-007-r4-remediation-evidence.md`)
+- [informational/artifact] Installed wheel and three independent local fixture outcomes, hashes and limitations are recorded in machine evidence. (`docs/operations/sprint-007-r4-empirical-evidence.json`)
 
 ## Changes and unpersisted information
 
-- `src/specforge/bootstrap.py` — Conservative credential screening remediation committed as 233faa10.
-- `src/specforge/templates/python-local-automation/README.md` — Generated Python README commands now use the normalized module entry point.
-- `docs/operations/sprint-007-r3-remediation-evidence.md` — New durable R3 remediation and empirical report.
-- `docs/operations/sprint-007-r3-empirical-evidence.json` — New machine-readable R3 evidence with three fixture identities and digests.
-- `docs/operations/sprint-007-delivery-evidence.md` — Current delivery status appended; prior empirical failures retained.
+- `src/specforge/bootstrap.py` — Hardened exact Plan/Apply bundle binding, destination concurrency safety, ownership-aware rollback, and lock/dependency provenance; added Archive/Project Root strategy.
+- `docs/operations/sprint-007-r4-remediation-evidence.md` — Recorded R4 authorization, implementation, empirical outcomes and acceptance submission.
 
 ## Blockers and pending work
 
 - No active implementation blockers recorded.
-- Review H007-03..05, alternative starter provenance/import semantics, CA-007-10/CA-007-11 evidence and service-backed limitations. (owner: independent_architect; phase: Sprint 007 review)
-- Provide any new authorization only if requested; no merge, sprint closure, release, Numera MX initialization or Sprint 008 is authorized. (owner: product_owner; phase: after independent review)
+- Independent architect review of H007-06..08 and CA-007-10/11 submission; retain the stated SaaS service and outbound-network limitations. (owner: architect; phase: independent acceptance)
 
 ## Constraints
 
-- Additional budget USD 0.
-- Do not modify main, merge PR #8, close Sprint 007, release Core, initialize Numera MX, or start Sprint 008.
-- No new permanent dependencies, infrastructure, paid services, MCP activation, global configuration changes, Claude Code execution or publication of temporary projects/dependency caches.
-- No upstream source patch; no historical evidence overwrite.
-- Checkpoint and handoff grant no permissions.
+- Additional budget USD 0
+- No new permanent dependency or infrastructure
+- Do not modify main or merge PR #8
+- Do not close Sprint 007, release, initialize Numera MX or begin Advanced/Sprint 008
+- Preserve all historical evidence and approved criteria/weights
 
 ## Next action
 
-Independent architectural review of the published R3 remediation and empirical evidence.
+Independent architectural review of the published R4 code and empirical evidence.
 
 ## Integrity and recovery
 
