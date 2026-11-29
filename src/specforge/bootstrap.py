@@ -58,8 +58,56 @@ _KNOWN_TOKEN_CONTENT = re.compile(
 )
 _ENV_ASSIGNMENT = re.compile(r"(?:export\s+)?([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*?)\s*")
 _ENV_REFERENCE = re.compile(r"(?:\$\{[A-Za-z_][A-Za-z0-9_]*\}|\$[A-Za-z_][A-Za-z0-9_]*)")
-_PLACEHOLDER_VALUE = re.compile(r"(?i)^(?:your(?:[_-][a-z0-9_-]+)?|change[_-]?me|replace[_-]?me|placeholder|example|dummy|test|fake|<[^<>]+>|\*{3,})$")
+_PLACEHOLDER_VALUE = re.compile(r"(?i)^(?:your[-_](?:secret[-_]key|api[-_]?key|password|token|credential)|change[-_]?me|replace[-_]?me|placeholder|<(?:your[-_](?:secret[-_]key|api[-_]?key|password|token|credential)|change[-_]?me|replace[-_]?me|placeholder)>|\*{3,})$")
 _CODE_SUFFIXES = {".bash", ".c", ".cc", ".cpp", ".cs", ".envrc", ".go", ".java", ".js", ".json", ".jsx", ".mjs", ".php", ".py", ".rb", ".rs", ".sh", ".sql", ".toml", ".ts", ".tsx", ".yaml", ".yml"}
+_TEST_PATH_COMPONENTS = {"test", "tests", "e2e", "__tests__", "spec", "specs", "unit", "integration"}
+_TEST_FILE_SUFFIX = re.compile(r"(?i)\.(?:test|spec)\.(?:[cm]?[jt]sx?|py|json)$")
+_SOURCE_ASSIGNMENT_PREFIX = re.compile(r"(?i)\b([A-Za-z_$][A-Za-z0-9_$]*)[\"']?\s*(?:\?\s*)?(?:=|:)")
+_SOURCE_SENSITIVE_WORDS = {"password", "passwd", "secret", "token", "credential"}
+_SOURCE_SCHEMA_RHS = re.compile(
+    r"(?i)^(?:string|number|boolean|date|timestamp|buffer|(?:string|number|boolean|timestamp)\s*(?:\|\s*(?:null|undefined)\s*)?|"
+    r"(?:text|timestamp)\(\s*['\"][A-Za-z0-9_ -]+['\"]\s*\)(?:\.\s*(?:notNull|unique|primaryKey)\(\))*|"
+    r"(?:varchar|char)\(\s*['\"][A-Za-z0-9_ -]+['\"](?:\s*,\s*\{[^{}]*\})?\s*\)"
+    r"(?:\.\s*(?:notNull|unique|primaryKey)\(\))?|"
+    r"z\.string\(\)(?:\.\s*(?:min|max|email|optional|nullable)\([^()]*\))*|"
+    r"string\s*\(\s*\))$"
+)
+_SOURCE_ENV_ACCESSOR = re.compile(
+    r"(?i)^(?:process(?:\?\.)?\.env(?:\.[A-Za-z_$][A-Za-z0-9_$]*|\[['\"][A-Za-z_][A-Za-z0-9_]*['\"]\])|"
+    r"import\.meta\.env\.[A-Za-z_$][A-Za-z0-9_$]*|"
+    r"Deno\.env\.get\(\s*['\"][A-Za-z_][A-Za-z0-9_]*['\"]\s*\)|"
+    r"(?:env|getEnv)\(\s*['\"][A-Za-z_][A-Za-z0-9_]*['\"]\s*\))$"
+)
+_SOURCE_INPUT_ACCESSOR = re.compile(
+    r"(?i)^(?:(?:request|req)\.(?:body|headers|query)\.[A-Za-z_$][A-Za-z0-9_$]*|"
+    r"(?:input|body|formData|params)\.[A-Za-z_$][A-Za-z0-9_$]*|"
+    r"(?:request|formData)\.get\(\s*['\"][A-Za-z_$][A-Za-z0-9_$-]*['\"]\s*\))$"
+)
+_SOURCE_STRING_LITERAL = re.compile(r"(?:'([^'\\\n]*)'|\"([^\"\\\n]*)\"|`([^`\n]*)`)")
+_SOURCE_DIRECT_STRING = re.compile(r"^(?:'([^'\\\n]*)'|\"([^\"\\\n]*)\"|`([^`\n]*)`)$")
+
+
+def _source_identifier_words(identifier: str) -> list[str]:
+    separated = re.sub(r"([a-z0-9])([A-Z])", r"\1_\2", identifier)
+    return [part.casefold() for part in re.split(r"[^A-Za-z0-9]+", separated) if part]
+
+
+def _source_sensitive_identifier(identifier: str) -> bool:
+    words = _source_identifier_words(identifier)
+    return bool(_SOURCE_SENSITIVE_WORDS.intersection(words)) or any(
+        pair in {("api", "key"), ("client", "secret"), ("private", "key"), ("database", "url"), ("direct", "url")}
+        for pair in zip(words, words[1:])
+    )
+
+
+def _source_has_sensitive_identifier(text: str) -> bool:
+    identifiers = re.findall(r"[A-Za-z_$][A-Za-z0-9_$]*", text)
+    return any(_source_sensitive_identifier(identifier) for identifier in identifiers)
+
+
+def _source_env_reference_chain(expression: str) -> bool:
+    parts = re.split(r"\s*(?:\?\?|\|\|)\s*", expression)
+    return 2 <= len(parts) <= 3 and all(_SOURCE_ENV_ACCESSOR.fullmatch(part) for part in parts)
 
 
 def _resource(path: str) -> bytes:
@@ -400,6 +448,10 @@ def _screen_external_file(path: str, data: bytes) -> list[dict[str, Any]]:
     digest = sha256_bytes(data)
     findings: list[dict[str, Any]] = []
 
+    path_parts = tuple(part.casefold() for part in PurePosixPath(path).parts)
+    test_context = any(part in _TEST_PATH_COMPONENTS for part in path_parts) or bool(_TEST_FILE_SUFFIX.search(path))
+    seed_context = "seed" in PurePosixPath(path).name.casefold()
+
     def add(rule: str, category: str, disposition: str, explanation: str, follow_up: str) -> None:
         findings.append({
             "path": path,
@@ -409,6 +461,7 @@ def _screen_external_file(path: str, data: bytes) -> list[dict[str, Any]]:
             "disposition": disposition,
             "explanation": explanation,
             "required_follow_up": follow_up,
+            "source_context": "test_path" if test_context else "seed_path" if seed_context else "source_path",
         })
 
     text = data.decode("utf-8", "replace")
@@ -511,8 +564,7 @@ def _screen_external_file(path: str, data: bytes) -> list[dict[str, Any]]:
             if _CREDENTIAL_NAME.search(text):
                 add("SOURCE-JSON-SENSITIVE-FIELD", "malformed_sensitive_json", "NEEDS_REVIEW", "Malformed JSON contains a credential-related field name; content is redacted.", "Review the exact file or use a clean immutable source revision.")
         else:
-            test_only = any(part.casefold() in {"test", "tests", "e2e", "__tests__", "spec"} for part in PurePosixPath(path).parts)
-            seed_file = "seed" in PurePosixPath(path).name.casefold() and not test_only
+            seed_file = seed_context
             schema_keys = {"type", "format", "title", "description", "minlength", "maxlength", "pattern", "writeonly", "readonly", "required", "nullable"}
 
             def inspect_json(value: Any, parents: tuple[str, ...] = ()) -> None:
@@ -527,12 +579,27 @@ def _screen_external_file(path: str, data: bytes) -> list[dict[str, Any]]:
                                     pass  # The file-wide token finding above is already redacted and blocking.
                                 elif not child or _PLACEHOLDER_VALUE.fullmatch(child) or _ENV_REFERENCE.fullmatch(child):
                                     add("SOURCE-JSON-CREDENTIAL-PLACEHOLDER", "explicit_placeholder", "SAFE_REVIEWED", "Credential-related JSON value is empty or an explicit placeholder/reference; content is redacted.", "Replace placeholders through a project-specific secret mechanism before use.")
-                                elif test_only:
-                                    add("SOURCE-JSON-TEST-CREDENTIAL", "test_only_dummy_credential", "SAFE_REVIEWED", "Credential-like JSON value is in a test-only path; content is redacted.", "Keep the file test-only and ensure the value is not accepted by deployed services.")
                                 elif seed_file:
                                     add("SOURCE-JSON-SEED-CREDENTIAL", "default_seed_credential", "BLOCKED", "A seed JSON file contains a literal credential-like value; content is redacted.", "Remove the default credential or use a clean immutable source revision.")
+                                elif test_context:
+                                    add("SOURCE-JSON-TEST-CREDENTIAL", "test_path_credential_requires_review", "NEEDS_REVIEW", "A credential-like JSON value appears in a test-context path; path context does not establish that it is synthetic or inactive. Content is redacted.", "Review the exact file digest and value provenance; use an explicit recognized placeholder or a clean immutable source revision.")
                                 else:
                                     add("SOURCE-JSON-LITERAL-CREDENTIAL", "literal_credential", "BLOCKED", "A credential-related JSON field contains a literal value; content is redacted.", "Remove or rotate the value and use a clean immutable source revision.")
+                            elif isinstance(child, dict) and any(str(item).casefold() in {"default", "const"} for item in child):
+                                defaults = [item for key, item in child.items() if str(key).casefold() in {"default", "const"}]
+                                unsafe_defaults = [item for item in defaults if not (isinstance(item, str) and (not item or _PLACEHOLDER_VALUE.fullmatch(item) or _ENV_REFERENCE.fullmatch(item)))]
+                                if unsafe_defaults and seed_file:
+                                    add("SOURCE-JSON-SEED-CREDENTIAL", "default_seed_credential", "BLOCKED", "A seed JSON schema contains a literal credential default; content is redacted.", "Remove the default or choose a clean immutable source revision.")
+                                elif unsafe_defaults and test_context:
+                                    add("SOURCE-JSON-TEST-CREDENTIAL", "test_path_credential_requires_review", "NEEDS_REVIEW", "A credential-like JSON default appears in test context; path context does not establish that it is synthetic or inactive. Content is redacted.", "Review the exact file digest and default provenance.")
+                                elif unsafe_defaults:
+                                    add("SOURCE-JSON-CREDENTIAL-DEFAULT", "credential_default_value", "BLOCKED", "A credential-related JSON field has a literal default value; content is redacted.", "Remove the default and use a clean immutable source revision.")
+                                else:
+                                    add("SOURCE-JSON-CREDENTIAL-PLACEHOLDER", "explicit_placeholder", "SAFE_REVIEWED", "Credential-related JSON default is empty or matches a recognized placeholder/reference; content is redacted.", "Keep it non-operational and re-screen changed file digests.")
+                            elif isinstance(child, dict) and {"name", "type"} <= {str(item).casefold() for item in child} and {str(item).casefold() for item in child} <= {"name", "type", "notnull", "primarykey", "default", "unique", "autoincrement"} and child.get("default") in (None, ""):
+                                add("SOURCE-JSON-CREDENTIAL-DECLARATION", "schema_or_type_declaration", "SAFE_REVIEWED", "Credential-related field is a recognized database schema column without an active default value.", "Review application handling separately; schema structure does not prove secure processing.")
+                            elif isinstance(child, dict) and {str(item).casefold() for item in child} <= {"columns", "name", "nullsnotdistinct"} and isinstance(child.get("columns"), list) and isinstance(child.get("name"), str) and child["name"].casefold().endswith(("_unique", "_index", "_idx")):
+                                add("SOURCE-JSON-CREDENTIAL-DECLARATION", "schema_constraint_metadata", "SAFE_REVIEWED", "Credential-related identifier appears only in recognized database constraint metadata.", "This bounded classification does not evaluate database access controls.")
                             elif isinstance(child, dict) and "type" in child and set(map(str.casefold, child.keys())) <= schema_keys and not any(item in child for item in ("default", "const", "examples", "enum")):
                                 add("SOURCE-JSON-CREDENTIAL-DECLARATION", "schema_or_type_declaration", "SAFE_REVIEWED", "Credential-related JSON field is a type/schema declaration without a default value.", "Review the surrounding implementation before deployment; this declaration does not prove secure handling.")
                             elif isinstance(child, (dict, list)):
@@ -546,60 +613,119 @@ def _screen_external_file(path: str, data: bytes) -> list[dict[str, Any]]:
 
             inspect_json(json_value)
     elif suffix in _CODE_SUFFIXES:
-        test_only = any(part.casefold() in {"test", "tests", "e2e", "__tests__", "spec"} for part in PurePosixPath(path).parts) or PurePosixPath(path).name.casefold().endswith((".test.ts", ".test.tsx", ".spec.ts", ".spec.tsx", ".test.js", ".spec.js"))
-        seed_file = "seed" in PurePosixPath(path).name.casefold() and not test_only
-        for line in text.splitlines():
-            stripped = line.strip()
+        source_lines = text.splitlines()
+        for line_index, raw_line in enumerate(source_lines):
+            stripped = raw_line.strip()
             if not stripped:
                 continue
-            commented = False
-            for marker in ("//", "#", "*", "/*", "--"):
-                if stripped.startswith(marker):
-                    stripped = stripped[len(marker):].strip()
-                    commented = True
-                    break
-            if commented and not (_CREDENTIAL_NAME.search(stripped) or _SENSITIVE_ENV_NAME.search(stripped)):
+            commented = stripped.startswith(("//", "#", "*", "/*", "--"))
+            line = stripped.lstrip("/*#- ") if commented else stripped
+            general_assignment = re.search(r"\b(?:const|let|var)\s+[A-Za-z_$][A-Za-z0-9_$]*\s*=\s*(.*)$", line)
+            if not commented and general_assignment:
+                expression = general_assignment.group(1).strip().rstrip(",;")
+                if _source_has_sensitive_identifier(expression) and (_SOURCE_ENV_ACCESSOR.fullmatch(expression) or _source_env_reference_chain(expression)):
+                    add("SOURCE-CREDENTIAL-REFERENCE", "environment_reference_chain" if "??" in expression or "||" in expression else "credential_access_expression", "SAFE_REVIEWED", "Credential-related value is derived only from exact environment accessors with no literal values.", "Review runtime configuration separately; this classification does not prove authorization behavior.")
+                    continue
+            if not commented and re.fullmatch(r"\.\.\.\(\s*(?:process(?:\?\.)?\.env\.[A-Za-z_$][A-Za-z0-9_$]*|import\.meta\.env\.[A-Za-z_$][A-Za-z0-9_$]*)\s*&&\s*\{", line):
+                add("SOURCE-CREDENTIAL-GUARD", "conditional_environment_presence_guard", "SAFE_REVIEWED", "A conditional spread tests only whether an exact environment reference is present; the expression contains no embedded credential value.", "Review the guarded object separately; this bounded rule does not validate authorization or downstream use.")
                 continue
-            line = stripped
-            match = re.search(r"(?i)\b([A-Za-z_$][A-Za-z0-9_$]*(?:password|passwd|secret|token|api[_-]?key|client[_-]?secret|private[_-]?key|credential)[A-Za-z0-9_$]*|password|passwd|secret|token|api[_-]?key|client[_-]?secret|private[_-]?key|credential)\b[\"']?\s*(?:=|:)\s*(.+)$", line)
-            if not match:
-                schema = re.search(r"(?i)\b(password|passwd|secret|token)\b\s*(?::\s*(?:string|number|boolean)\b|:\s*(?:text|varchar|char|z\.|string\s*\()|\s+(?:text|varchar|char)\s*(?:\(|\b))", line)
-                if schema:
-                    add("SOURCE-CREDENTIAL-DECLARATION", "schema_or_type_declaration", "SAFE_REVIEWED", "Credential-related field is declared as a schema/type, without a literal value on the declaration.", "Review the surrounding implementation before deployment; schema declarations do not prove secure handling.")
-                continue
-            _name_match, rhs = match.groups()
-            identifier = _name_match.strip("\"'")
-            if identifier[:1].isupper() and re.match(r"(?i)^(?:invalid|missing|expired|wrong|incorrect|passwordreset)", identifier):
-                add("SOURCE-CREDENTIAL-STATUS-LABEL", "credential_error_or_status_label", "SAFE_REVIEWED", "Credential-related identifier is a status/error label rather than a credential assignment; content is redacted.", "Review literal credential fields separately; this bounded classification is not semantic source analysis.")
-                continue
-            rhs = rhs.strip().rstrip(",;")
-            accessor_rhs = re.sub(r"\.(?:get|has)\(\s*(['\"`])(?:password|passwd|secret|token|credential)\1\s*\)", ".get(CREDENTIAL_FIELD)", rhs, flags=re.I)
-            literal = re.match(r"^(['\"`])([^'\"`]*)\1", accessor_rhs)
-            hashed_literal = re.search(r"(?i)\b(?:hash|hashpassword|bcrypt|scrypt|argon2|encrypt)\s*\(\s*(['\"`])([^'\"`]*)\1", accessor_rhs)
-            credential_reference = bool(re.search(r"(?:process(?:\?\.)?\.env|import\.meta\.env|Deno\.env|\benv\s*\(|\b(?:input|formData|request|body|params)\.[A-Za-z_$]|\.get\(CREDENTIAL_FIELD\))", accessor_rhs))
-            if credential_reference and not literal and not hashed_literal:
-                add("SOURCE-CREDENTIAL-REFERENCE", "credential_access_expression", "SAFE_REVIEWED", "Credential-related value is referenced from an input or environment accessor; no literal value was reported.", "Keep the referenced source scoped and review its runtime configuration separately.")
-            elif literal or hashed_literal:
-                value = (literal or hashed_literal).group(2)
-                if not value:
-                    if test_only:
-                        add("SOURCE-TEST-CREDENTIAL", "test_only_empty_credential_fixture", "SAFE_REVIEWED", "Credential-related test fixture uses an empty value; no secret content is present.", "Keep the file test-only and review its behavior separately.")
+            assignment = next(
+                (match for match in _SOURCE_ASSIGNMENT_PREFIX.finditer(line) if _source_sensitive_identifier(match.group(1))),
+                None,
+            )
+            if assignment:
+                identifier = assignment.group(1)
+                rhs = line[assignment.end():].strip().rstrip(",;")
+                if not rhs:
+                    continuation: list[str] = []
+                    for next_line in source_lines[line_index + 1:line_index + 4]:
+                        next_text = next_line.strip()
+                        if not next_text or next_text.startswith(("//", "#", "/*", "*")):
+                            break
+                        if re.match(r"(?i)^(?:const|let|var|export|return|throw|if|else|})\b", next_text):
+                            break
+                        continuation.append(next_text)
+                        if next_text.endswith((";", ",")):
+                            break
+                    rhs = " ".join(continuation).rstrip(",;")
+                category_base = "test_path_credential_requires_review" if test_context else "ambiguous_credential_expression"
+                if commented:
+                    if rhs or _SOURCE_STRING_LITERAL.search(line):
+                        add("SOURCE-COMMENTED-CREDENTIAL", "commented_credential_material", "NEEDS_REVIEW", "A credential-related comment contains a potential value or assignment; comments are not treated as proof of safety. Content is redacted.", "Review the exact file digest and remove or justify credential-like content.")
+                    continue
+                if not rhs:
+                    add("SOURCE-CREDENTIAL-EXPRESSION", category_base, "NEEDS_REVIEW", "A credential-related assignment is incomplete or multiline and cannot be classified by the bounded scanner.", "Review the exact source expression and revision or use a clean source revision.")
+                    continue
+                if _SOURCE_SCHEMA_RHS.fullmatch(rhs):
+                    add("SOURCE-CREDENTIAL-DECLARATION", "schema_or_type_declaration", "SAFE_REVIEWED", "Credential-related field is a recognized declaration without a default value.", "Review surrounding implementation separately; declaration safety does not establish secure handling.")
+                    continue
+                if _SOURCE_ENV_ACCESSOR.fullmatch(rhs) or _SOURCE_INPUT_ACCESSOR.fullmatch(rhs):
+                    add("SOURCE-CREDENTIAL-REFERENCE", "credential_access_expression", "SAFE_REVIEWED", "Credential-related value is an exact recognized environment or input reference with no fallback expression.", "Review runtime configuration and authorization separately.")
+                    continue
+                empty_fallback = re.fullmatch(r"(.+?)\s*(?:\?\?|\|\|)\s*(['\"])\2", rhs)
+                if empty_fallback and _SOURCE_ENV_ACCESSOR.fullmatch(empty_fallback.group(1).strip()):
+                    add("SOURCE-CREDENTIAL-REFERENCE", "empty_environment_fallback", "SAFE_REVIEWED", "Credential expression uses a recognized environment reference with only an empty fallback; no credential literal is embedded.", "Verify runtime configuration separately; this pattern does not grant access or prove authentication behavior.")
+                    continue
+                if _source_env_reference_chain(rhs):
+                    add("SOURCE-CREDENTIAL-REFERENCE", "environment_reference_chain", "SAFE_REVIEWED", "Credential expression is a bounded chain of exact environment references without literal values.", "Review runtime configuration separately; this classification does not prove authorization behavior.")
+                    continue
+                generated_secret_fallback = re.fullmatch(r"(.+?)\s*\|\|\s*crypto\.randomUUID\(\)\s*\+\s*crypto\.randomUUID\(\)", rhs)
+                if generated_secret_fallback and _SOURCE_ENV_ACCESSOR.fullmatch(generated_secret_fallback.group(1).strip()):
+                    add("SOURCE-CREDENTIAL-REFERENCE", "generated_runtime_secret_fallback", "SAFE_REVIEWED", "Credential expression uses an environment reference with the exact reviewed runtime-random UUID fallback pattern; no static credential is embedded.", "This bounded rule does not assess runtime secret rotation or session behavior.")
+                    continue
+                if suffix == ".tsx" and line.lstrip().startswith("<") and re.fullmatch(r"</[A-Za-z][A-Za-z0-9-]*>", rhs):
+                    add("SOURCE-CREDENTIAL-EXAMPLE", "empty_ui_environment_label", "SAFE_REVIEWED", "Credential-related environment variable is shown as an empty UI label with no value.", "Keep the label non-operational and do not place secret values in UI examples.")
+                    continue
+                direct = _SOURCE_DIRECT_STRING.fullmatch(rhs)
+                if direct and rhs.startswith("`") and "${" in rhs:
+                    direct = None
+                if direct:
+                    value = next((item for item in direct.groups() if item is not None), "")
+                    if not value:
+                        if test_context:
+                            add("SOURCE-TEST-CREDENTIAL", "empty_test_credential", "SAFE_REVIEWED", "Credential-related test value is empty; test path is recorded as context only.", "Keep the value empty and do not infer safety for other test-path literals.")
+                        else:
+                            add("SOURCE-CREDENTIAL-EMPTY", "empty_credential_assignment", "NEEDS_REVIEW", "Credential-related assignment is empty; runtime behavior remains uncertain.", "Review the exact file digest or remove the empty assignment.")
+                    elif _PLACEHOLDER_VALUE.fullmatch(value):
+                        add("SOURCE-CREDENTIAL-PLACEHOLDER", "explicit_placeholder", "SAFE_REVIEWED", "Credential-related value matches a narrowly recognized placeholder; content is redacted.", "Replace the placeholder through an authorized secret mechanism before use.")
+                    elif seed_context:
+                        add("SOURCE-SEED-CREDENTIAL", "default_seed_credential", "BLOCKED", "A seed file assigns a literal credential that could become usable; content is redacted.", "Remove the default credential or select a safely remediated immutable source revision.")
+                    elif test_context:
+                        add("SOURCE-TEST-CREDENTIAL", "test_path_credential_requires_review", "NEEDS_REVIEW", "A credential-like literal appears in test context; location alone does not prove it is synthetic or inactive. Content is redacted.", "Review this exact file digest and value provenance.")
                     else:
-                        add("SOURCE-CREDENTIAL-EMPTY", "empty_credential_assignment", "NEEDS_REVIEW", "Credential-related assignment is empty; runtime behavior needs review.", "Review the exact file digest or remove the empty credential assignment.")
-                elif _PLACEHOLDER_VALUE.fullmatch(value):
-                    add("SOURCE-CREDENTIAL-PLACEHOLDER", "explicit_placeholder", "SAFE_REVIEWED", "Credential-related field uses an explicit placeholder; content is redacted.", "Replace the placeholder through a project-specific secret mechanism before use.")
-                elif test_only:
-                    add("SOURCE-TEST-CREDENTIAL", "test_only_dummy_credential", "SAFE_REVIEWED", "Literal appears in a test-only path and is treated as fixture data; content is redacted.", "Keep the file test-only and ensure the value is not accepted by a deployed service.")
-                elif seed_file:
-                    add("SOURCE-SEED-CREDENTIAL", "default_seed_credential", "BLOCKED", "A seed file assigns a literal credential that could become usable; content is redacted.", "Remove the default credential or select a safely remediated immutable source revision.")
-                elif commented:
-                    add("SOURCE-COMMENTED-CREDENTIAL", "commented_literal_credential", "NEEDS_REVIEW", "A commented credential-like literal was detected; content is redacted and its safety is not inferred.", "Review this exact source file and revision or choose a clean immutable source revision.")
-                else:
-                    add("SOURCE-LITERAL-CREDENTIAL", "literal_credential", "BLOCKED", "A credential-related field is assigned a literal value; content is redacted.", "Remove or rotate the value and use a clean immutable source revision.")
-            elif re.match(r"^(?:text|varchar|char|z\.|string\b|number\b|boolean\b|Date\b|Buffer\b)", rhs, re.I):
-                add("SOURCE-CREDENTIAL-DECLARATION", "schema_or_type_declaration", "SAFE_REVIEWED", "Credential-related field is a declaration, not a literal credential value.", "Review the surrounding implementation before deployment.")
-            else:
-                add("SOURCE-CREDENTIAL-REFERENCE", "credential_handling_expression", "SAFE_REVIEWED", "Credential-related value is derived from code or an input, with no embedded literal on the assignment; content is redacted.", "Review runtime flows separately; this screen does not prove authentication or secret handling is secure.")
+                        add("SOURCE-LITERAL-CREDENTIAL", "literal_credential", "BLOCKED", "A credential-related field is assigned a literal value; content is redacted.", "Remove or rotate the value and use a clean immutable source revision.")
+                    continue
+                quoted_values = [value for match in _SOURCE_STRING_LITERAL.finditer(rhs) for value in match.groups() if value is not None]
+                if quoted_values:
+                    if seed_context:
+                        disposition, category = "BLOCKED", "default_seed_credential"
+                    elif test_context:
+                        disposition, category = "NEEDS_REVIEW", "test_path_credential_requires_review"
+                    else:
+                        disposition, category = "NEEDS_REVIEW", "ambiguous_credential_expression"
+                    add("SOURCE-CREDENTIAL-EXPRESSION", category, disposition, "A credential-related expression contains literal text in a fallback, call, conditional, template or composite expression; content is redacted.", "Review or remove the literal using a new immutable source revision; references elsewhere in the expression do not establish safety.")
+                    continue
+                add("SOURCE-CREDENTIAL-EXPRESSION", category_base, "NEEDS_REVIEW", "A credential-related expression is outside the bounded set of positively recognized safe patterns.", "Review the exact source expression and revision; unsupported syntax is not assumed safe.")
+                continue
+
+            if not _source_has_sensitive_identifier(line):
+                continue
+            if commented:
+                if _SOURCE_STRING_LITERAL.search(line):
+                    add("SOURCE-COMMENTED-CREDENTIAL", "commented_credential_material", "NEEDS_REVIEW", "A credential-related comment contains potential literal material; comments are not treated as proof of safety. Content is redacted.", "Review the exact file digest and remove or justify credential-like content.")
+                continue
+            if re.search(r"(?i)Authorization\s*:\s*[\"'`]Bearer\s+\$\{\s*(?:process(?:\?\.)?\.env|import\.meta\.env)\.[A-Za-z_$][A-Za-z0-9_$]*\s*\}[\"'`]", line):
+                add("SOURCE-CREDENTIAL-REFERENCE", "credential_access_expression", "SAFE_REVIEWED", "Authorization header contains only a bounded bearer prefix and an exact environment reference; no token literal is present.", "Review token scope and network behavior separately.")
+                continue
+            # Bounded property/type declarations with no assignment default.
+            declaration = re.search(r"(?i)\b(?:password|passwd|secret|token|api[_-]?key|client[_-]?secret|private[_-]?key|credential)\b\s*(?::\s*([^=;,{]+)|\s+(text|varchar|char)\s*\([^)]*\))\s*[,;]?\s*$", line)
+            if declaration:
+                rhs = (declaration.group(1) or declaration.group(2) or "").strip()
+                if rhs and (rhs.casefold() in {"string", "number", "boolean", "date", "buffer", "string | undefined", "string | null"} or re.fullmatch(r"(?:text|varchar|char)\([^)]*\)", rhs, re.I)):
+                    add("SOURCE-CREDENTIAL-DECLARATION", "schema_or_type_declaration", "SAFE_REVIEWED", "Credential-related field is a bounded type/schema declaration without a default value.", "Review surrounding implementation separately; this classification is not a security certification.")
+                    continue
+            if _source_has_sensitive_identifier(line) and (line.endswith(("=", ":", "||", "??", "+", "?")) or line.count("(") > line.count(")")):
+                add("SOURCE-CREDENTIAL-EXPRESSION", "ambiguous_credential_expression", "NEEDS_REVIEW", "A credential-related declaration or expression is incomplete or spans unsupported syntax.", "Review the complete exact expression and source revision.")
     return findings
 
 

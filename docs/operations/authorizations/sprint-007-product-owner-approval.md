@@ -52,3 +52,17 @@ The authorization is a declared scope only; it does not authenticate the human a
 The Product Owner expressly authorized the bounded React/Vite/TypeScript canonical-template correction (H007-01), external-starter credential-screening correction (H007-02), and repetition of affected empirical checks. Free acquisition of verified source and official-registry dependencies, isolated dependency installation, local compilation, startup and functional testing are included.
 
 All existing security controls remain in force. This authorization does not permit a global scanner bypass, unsafe path or credential exception, merge, Sprint 007 closure, release, Numera MX initialization, commercial services, new infrastructure, global configuration changes or Advanced implementation. It does not authorize new permanent SpecForge dependencies. The remediation is limited to the exact two findings, and the resulting evidence and any remaining blocker are recorded in [H007 remediation evidence](../sprint-007-h007-remediation-evidence.md).
+
+
+## Subsequent authorization — H007-03/H007-04/H007-05 and alternative SaaS validation
+
+**Recorded:** 2026-11-29
+**Authorized by:** Product Owner, explicit Sprint 007 R3 instruction
+**Authorized branch:** `feature/sprint-007-bootstrap-engine`; Draft PR #8
+**Additional budget:** USD 0
+
+The Product Owner expressly authorizes conservative credential screening in test paths (H007-03), conservative classification of ambiguous credential expressions (H007-04), correction of the generated Python README instructions (H007-05), bounded selection and empirical validation of an alternative real open-source SaaS starter, and repetition of affected regression, packaging and empirical validation. Free verified source/package downloads, isolated installation, local compile/startup and local functional tests remain within scope.
+
+Historical Saasy, Next.js SaaS Starter, React and Python outcomes must remain intact. This addendum does not authorize merge, sprint closure, release, Numera MX initialization, Advanced implementation, commercial services, infrastructure, global configuration changes or changes to the existing security controls. The alternative-candidate search is bounded to at most five metadata/source reviews and two full new candidate install/build attempts. It does not authorize unreviewed upstream modifications, broad credential exceptions, new permanent SpecForge dependencies or a general Starter Advisor recommendation.
+
+This record captures declared scope only; it does not authenticate the human actor or grant host permissions. Empirical evidence distinguishes executed, verified, reported, pending, blocked and not-applicable results.

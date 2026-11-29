@@ -9,6 +9,7 @@ import os
 from pathlib import Path
 import re
 import shutil
+import shlex
 import subprocess
 import sys
 import tempfile
@@ -157,6 +158,15 @@ class Sprint007BootstrapTests(BootstrapFixture):
         self.assertEqual(report["status"], "VALID", report["errors"])
         catalogs, _ = load_bootstrap_catalogs()
         self.assertGreaterEqual(len(catalogs["starters"]["candidates"]), 20)
+        empirical_candidate = next(
+            item for item in catalogs["starters"]["candidates"]
+            if item["id"] == "mickasmt-next-saas-stripe-starter"
+        )
+        self.assertEqual(empirical_candidate["status"], "needs_review")
+        self.assertIsNone(empirical_candidate["advisor_candidate_ref"])
+        self.assertEqual(empirical_candidate["revision"]["value"], "c6df229ae73c207e87356d5e592779c511a9b56d")
+        self.assertEqual(empirical_candidate["security"], "not_assessed")
+        self.assertEqual(empirical_candidate["cost"]["state"], "unknown")
         self.assertEqual(validate_skills(SOURCE_ROOT)["status"], "VALID")
         for schema_name in (
             "starter-registry.schema.json", "uiux-registry.schema.json", "feature-registry.schema.json",
@@ -429,14 +439,40 @@ class Sprint007BootstrapTests(BootstrapFixture):
             ("src/token.ts", b"const token = 'ghp_abcdefghijklmnopqrstuvwxyz123456789012';\n", "BLOCKED", "recognized_access_token"),
             ("src/settings.json", b'{"password":"ambiguous-literal-value"}\n', "BLOCKED", "literal_credential"),
             ("src/schema.json", b'{"properties":{"password":{"type":"string","minLength":8}}}\n', "SAFE_REVIEWED", "schema_or_type_declaration"),
+            ("src/schema-default.json", b'{"password":{"type":"string","default":"ambiguous-default"}}\n', "BLOCKED", "credential_default_value"),
+            ("tests/empty.json", b'{"password":""}\n', "SAFE_REVIEWED", "explicit_placeholder"),
+            ("tests/placeholder.json", b'{"password":"<your-secret-key>"}\n', "SAFE_REVIEWED", "explicit_placeholder"),
+            ("tests/ambiguous-angle.json", b'{"password":"<active-looking-value>"}\n', "NEEDS_REVIEW", "test_path_credential_requires_review"),
             ("src/schema.ts", b"password: text('password')\n", "SAFE_REVIEWED", "schema_or_type_declaration"),
+            ("src/schema.ts", b'password: text("password").default("unsafe-default")\n', "NEEDS_REVIEW", "ambiguous_credential_expression"),
             ("src/types.ts", b"password: string;\n", "SAFE_REVIEWED", "schema_or_type_declaration"),
             ("src/db.ts", b"const password = process.env.DB_PASSWORD;\n", "SAFE_REVIEWED", "credential_access_expression"),
-            ("src/errorMessages.ts", b'InvalidCredentials: "Invalid credentials."\n', "SAFE_REVIEWED", "credential_error_or_status_label"),
-            ("e2e/login.spec.ts", b'const password = "dummy-test-password";\n', "SAFE_REVIEWED", "test_only_dummy_credential"),
+            ("src/config.ts", b'const password = process.env.DB_PASSWORD ?? process.env.LEGACY_PASSWORD;\n', "SAFE_REVIEWED", "environment_reference_chain"),
+            ("src/config.ts", b'const password = process.env.DB_PASSWORD ?? "";\n', "SAFE_REVIEWED", "empty_environment_fallback"),
+            ("src/config.ts", b'...(process.env.GITHUB_TOKEN && {\n', "SAFE_REVIEWED", "conditional_environment_presence_guard"),
+            ("src/config.ts", b'const secret =\n  process.env.APP_SECRET || crypto.randomUUID() + crypto.randomUUID()\nconst nextValue = true\n', "SAFE_REVIEWED", "generated_runtime_secret_fallback"),
+            ("src/errorMessages.ts", b'PasswordReset: "Invalid credentials."\n', "BLOCKED", "literal_credential"),
+            ("e2e/login.spec.ts", b'const password = "dummy-test-password";\n', "NEEDS_REVIEW", "test_path_credential_requires_review"),
+            ("tests/fixtures/login.json", b'{"password":"arbitrary-fixture-value"}\n', "NEEDS_REVIEW", "test_path_credential_requires_review"),
+            ("nested/tests/fixtures/token.json", b'{"token":"ghp_abcdefghijklmnopqrstuvwxyz123456789012"}\n', "BLOCKED", "recognized_access_token"),
+            ("nested/tests/private.ts", b'const key = "-----BEGIN PRIVATE KEY-----\\nsynthetic\\n-----END PRIVATE KEY-----";\n', "BLOCKED", "private_key_material"),
+            ("test-password.mock.ts", b'const password = "ambiguous-password";\n', "BLOCKED", "literal_credential"),
+            ("src/fixture.ts", b'const password = "placeholder";\n', "SAFE_REVIEWED", "explicit_placeholder"),
+            ("src/ambiguous-angle.ts", b'const password = "<active-looking-value>";\n', "BLOCKED", "literal_credential"),
+            ("src/fixture.test.ts", b'const password = "";\n', "SAFE_REVIEWED", "empty_test_credential"),
+            ("tests/nested/seed.ts", b'user.password = "seed-default-123";\n', "BLOCKED", "default_seed_credential"),
+            ("src/config.ts", b'const password = process.env.DB_PASSWORD || "fallback-pass";\n', "NEEDS_REVIEW", "ambiguous_credential_expression"),
+            ("src/config.ts", b'const password = condition ? process.env.DB_PASSWORD : "fallback-pass";\n', "NEEDS_REVIEW", "ambiguous_credential_expression"),
+            ("src/config.ts", b'const password = process.env.DB_PASSWORD + "suffix";\n', "NEEDS_REVIEW", "ambiguous_credential_expression"),
+            ("src/config.ts", b'const password = `${process.env.DB_PASSWORD}-suffix`;\n', "NEEDS_REVIEW", "ambiguous_credential_expression"),
+            ("src/config.ts", b'const password = getPassword("literal-pass");\n', "NEEDS_REVIEW", "ambiguous_credential_expression"),
+            ("src/config.ts", b'const password = hash("literal-pass");\n', "NEEDS_REVIEW", "ambiguous_credential_expression"),
+            ("src/config.ts", b'const password = process.env.DB_PASSWORD ?? getDefault();\n', "NEEDS_REVIEW", "ambiguous_credential_expression"),
+            ("src/config.ts", b'const password =\n  buildPassword();\n', "NEEDS_REVIEW", "ambiguous_credential_expression"),
+            ("src/config.ts", b'// password = "possibly-active-value"\n', "NEEDS_REVIEW", "commented_credential_material"),
             ("src/config.ts", b"const password = 'local-value-123';\n", "BLOCKED", "literal_credential"),
             ("src/config.ts", b"const dbPassword = 'local-value-123';\n", "BLOCKED", "literal_credential"),
-            ("src/config.ts", b"// password = 'commented-unverified-value'\n", "NEEDS_REVIEW", "commented_literal_credential"),
+            ("src/config.ts", b"// password = 'commented-unverified-value'\n", "NEEDS_REVIEW", "commented_credential_material"),
             ("prisma/seed.ts", b"user: { password: 'seed-pass-123' }\n", "BLOCKED", "default_seed_credential"),
             (".env.example", b"export SECRET_KEY=$(cat /tmp/key)\n", "BLOCKED", "environment_example_syntax"),
             (".env.example", b'SECRET_KEY="$(cat /tmp/key)"\n', "BLOCKED", "environment_example_syntax"),
@@ -454,6 +490,67 @@ class Sprint007BootstrapTests(BootstrapFixture):
 
         package_dependency = _screen_external_file("packages/server/package.json", b'{"dependencies":{"jsonwebtoken":"^9.0.2"},"devDependencies":{"@types/jsonwebtoken":"^9.0.3"}}\n')
         self.assertFalse(any(item["disposition"] == "BLOCKED" for item in package_dependency), package_dependency)
+
+    def test_generated_python_readme_command_uses_normalized_package_and_runs(self) -> None:
+        self.profile = self.make_profile(project_id="billing-data-lab-api", project_type="automation")
+        self.profile["discovery"]["project"]["name"] = "Billing Data Lab + API!"
+        self.write_profile()
+        plan = self.create_plan()
+        self.assertEqual(plan["status"], "PLANNED", plan.get("errors"))
+        result = self.apply_plan(plan)
+        self.assertEqual(result["status"], "APPLIED_LOCAL", result.get("errors"))
+        destination = Path(result["destination"])
+        package_name = "billing_data_lab_api"
+        self.assertTrue((destination / f"src/{package_name}/cli.py").is_file())
+        project = (destination / "pyproject.toml").read_text(encoding="utf-8")
+        self.assertIn(f'billing-data-lab-api = "{package_name}.cli:main"', project)
+        readme = (destination / "README.md").read_text(encoding="utf-8")
+        command_line = next(line for line in readme.splitlines() if line.startswith("PYTHONPATH=src python -m "))
+        parts = shlex.split(command_line)
+        self.assertEqual(parts[:4], ["PYTHONPATH=src", "python", "-m", f"{package_name}.cli"])
+        environment = {**os.environ, "PYTHONPATH": "src"}
+        executed = subprocess.run([sys.executable, *parts[2:]], cwd=destination, env=environment, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, check=False)
+        self.assertEqual(executed.returncode, 0, executed.stdout)
+        self.assertEqual(executed.stdout.strip(), "normalized 1 data rows")
+        self.assertTrue((destination / "output/result.csv").is_file())
+        tests_line = next(line for line in readme.splitlines() if line.startswith("PYTHONPATH=src python -m unittest"))
+        test_parts = shlex.split(tests_line)
+        tested = subprocess.run([sys.executable, *test_parts[2:]], cwd=destination, env=environment, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, check=False)
+        self.assertEqual(tested.returncode, 0, tested.stdout)
+
+    def test_test_path_context_never_weakens_exact_screening_review_binding(self) -> None:
+        first = _screen_external_file("nested/tests/login.fixture.ts", b'const password = "fixture-pass-1";\n')[0]
+        changed = _screen_external_file("nested/tests/login.fixture.ts", b'const password = "fixture-pass-2";\n')[0]
+        self.assertEqual(first["disposition"], "NEEDS_REVIEW")
+        self.assertEqual(first["source_context"], "test_path")
+        self.assertNotEqual(first["file_sha256"], changed["file_sha256"])
+        self.assertNotEqual(
+            _screening_review_subject("https://github.com/example/repo.git", "a" * 40, first, "SAFE_REVIEWED"),
+            _screening_review_subject("https://github.com/example/repo.git", "a" * 40, changed, "SAFE_REVIEWED"),
+        )
+
+    def test_test_path_scoped_review_does_not_survive_source_revision_or_digest_change(self) -> None:
+        source_root, source_data, _commit = self._reviewable_external_source(env_bytes=b"SECRET_KEY=your-secret-key\n")
+        test_source = source_root / "tests/fixtures/login.fixture.ts"
+        test_source.parent.mkdir(parents=True)
+        test_source.write_text('const password = "fixture-value-needs-review";\n', encoding="utf-8")
+        _git(source_root, "add", "tests/fixtures/login.fixture.ts")
+        _git(source_root, "commit", "--quiet", "-m", "add synthetic test fixture")
+        source_data["expected_commit"] = _git(source_root, "rev-parse", "HEAD")
+        repository = "https://github.com/nextjs/saas-starter.git"
+        initial = _inventory_external_starter(self.engine_root, source_data, repository, project_id="sample-automation")
+        finding = next(item for item in initial[4] if item["path"] == "tests/fixtures/login.fixture.ts")
+        self.assertEqual(finding["disposition"], "NEEDS_REVIEW")
+        self._approve_external_finding(source_data, source_data["expected_commit"], finding, "test-path-exact-review")
+        reviewed = _inventory_external_starter(self.engine_root, source_data, repository, project_id="sample-automation")
+        self.assertFalse(any("requires exact scoped review at tests/fixtures/login.fixture.ts" in error for error in reviewed[3]), reviewed[3])
+
+        test_source.write_text('const password = "changed-fixture-value";\n', encoding="utf-8")
+        _git(source_root, "add", "tests/fixtures/login.fixture.ts")
+        _git(source_root, "commit", "--quiet", "-m", "change reviewed test fixture")
+        source_data["expected_commit"] = _git(source_root, "rev-parse", "HEAD")
+        changed = _inventory_external_starter(self.engine_root, source_data, repository, project_id="sample-automation")
+        self.assertTrue(any("requires exact scoped review at tests/fixtures/login.fixture.ts" in error for error in changed[3]), changed[3])
 
     def test_external_screening_is_revalidated_before_apply(self) -> None:
         source_root, source_data, commit = self._reviewable_external_source(env_bytes=b"STRIPE_SECRET_KEY=your-secret-key\n")
