@@ -4,17 +4,17 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 
 ## Identity and Git
 
-- Checkpoint: `chk-6733e2082e76` (schema 1.0).
-- Created (UTC): `2026-11-29T02:12:56Z`.
+- Checkpoint: `chk-4f23ec09c4d3` (schema 1.0).
+- Created (UTC): `2026-11-29T02:15:11Z`.
 - Project: `specforge`; repository: `https://github.com/SalvadorAndrade/SpecForge.git`.
-- Branch: `main`; context commit: `c585021d4d90e8c52f95491d0fd15bb0cc84f6b4`.
+- Branch: `main`; context commit: `ee1da5d017d75eb2a43dae6449bd8961be1344b8`.
 - Working tree at capture: `clean`.
 - Commit containing this checkpoint is derived from Git after the artifact is committed; it is not embedded here.
 - Persistence: `local`; local revision `1`.
 
 ## Session and goal
 
-- Session: `sprint-006-final-closure-review-handoff`; role: `implementer`.
+- Session: `sprint-006-final-closure-review-handoff-v2`; role: `implementer`.
 - Sprint/task: `S006` / `unspecified`.
 - Objective: Persist the final Sprint 006 closure context on main and prepare a bounded read-only independent review handoff.
 
@@ -38,7 +38,6 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 - `framework.yaml` — Records Sprint 006 closed, overall readiness blocked, and no next sprint authorization.
 - `docs/planning/roadmap.md` — Records 7/8 Core sprints closed by count only; Sprint 007 remains unplanned and unauthorized.
 - `docs/operations/sprint-006-closure-evidence.md` — Records authorized squash merge, validation stages and administrative closure.
-- Not persisted: The architect has not yet independently inspected the final published closure checkpoint, handoff and repository state.
 
 ## Blockers and pending work
 
