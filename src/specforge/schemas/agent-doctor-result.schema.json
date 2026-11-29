@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://specforge.local/schemas/agent-doctor-result-v1.schema.json",
+  "title": "SpecForge Local Agent Doctor Result",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "status",
+    "agent",
+    "agent_status",
+    "surface",
+    "context_readiness",
+    "executable",
+    "adapter_availability",
+    "documented_capabilities",
+    "observed_capabilities",
+    "authorization",
+    "effective_permissions",
+    "account_or_quota",
+    "inference_started",
+    "global_configuration_read"
+  ],
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "status": {"enum": ["READY", "NEEDS_REVIEW", "BLOCKED", "STALE", "INVALID"]},
+    "agent": {"type": "string", "minLength": 1, "pattern": "\\S"},
+    "agent_status": {"enum": ["SUPPORTED", "VERIFIED", "MANUAL", "UNSUPPORTED", "UNKNOWN"]},
+    "surface": {
+      "type": "object",
+      "required": ["id", "status", "version"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1, "pattern": "\\S"},
+        "status": {"enum": ["SUPPORTED", "VERIFIED", "MANUAL", "UNSUPPORTED", "UNKNOWN"]},
+        "version": {"type": ["string", "null"]}
+      },
+      "additionalProperties": true
+    },
+    "profiles": {"type": "array", "items": {"type": "object"}},
+    "context_readiness": {
+      "type": "object",
+      "required": ["status", "restore", "context_audit"],
+      "properties": {
+        "status": {"enum": ["READY", "NEEDS_REVIEW", "BLOCKED", "STALE", "INVALID", "NOT_APPLICABLE"]},
+        "restore": {"type": "string"},
+        "context_audit": {"type": "string"}
+      },
+      "additionalProperties": false
+    },
+    "executable": {
+      "type": "object",
+      "required": ["name", "available", "version", "probe"],
+      "properties": {
+        "name": {"type": ["string", "null"]},
+        "available": {"oneOf": [{"type": "boolean"}, {"const": "UNKNOWN"}]},
+        "version": {"type": "string"},
+        "probe": {"type": "string"}
+      },
+      "additionalProperties": false
+    },
+    "adapter_availability": {"enum": ["AVAILABLE", "MANUAL", "UNAVAILABLE", "UNKNOWN"]},
+    "documented_capabilities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "status", "method"],
+        "properties": {
+          "id": {"type": "string"},
+          "status": {"enum": ["SUPPORTED", "VERIFIED", "MANUAL", "UNSUPPORTED", "UNKNOWN"]},
+          "method": {"type": "string"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "observed_capabilities": {"type": "object"},
+    "projection": {"type": "object"},
+    "authorization": {"const": "UNKNOWN"},
+    "effective_permissions": {"const": "UNKNOWN"},
+    "account_or_quota": {"const": "UNKNOWN"},
+    "inference_started": {"const": false},
+    "global_configuration_read": {"const": false},
+    "limitations": {"type": "array", "items": {"type": "string"}}
+  },
+  "additionalProperties": true
+}

@@ -153,7 +153,26 @@
       "type": [
         "object",
         "null"
-      ]
+      ],
+      "properties": {
+        "server_ids": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+        "server_scope": {"type": "array", "items": {"type": "object"}},
+        "active": {"const": false},
+        "credentials": {"type": "string"},
+        "write_performed": {"const": false},
+        "authorization_granted": {"const": false},
+        "execution_authorized": {"const": false}
+      }
+    },
+    "candidate_resolution": {
+      "type": "object",
+      "required": ["identified_candidate_ids", "incompatible_candidates", "pending_review_candidate_ids", "compatible_proposal_ids"],
+      "properties": {
+        "identified_candidate_ids": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+        "incompatible_candidates": {"type": "array", "items": {"type": "object", "required": ["id", "reason", "scope_compatibility"]}},
+        "pending_review_candidate_ids": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+        "compatible_proposal_ids": {"type": "array", "items": {"type": "string"}, "uniqueItems": true}
+      }
     },
     "write_performed": {
       "const": false

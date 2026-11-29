@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://specforge.local/schemas/adapter-audit-result-v1.schema.json",
+  "title": "SpecForge Adapter Projection Audit Result",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "status",
+    "agent",
+    "applicability",
+    "files",
+    "missing_count",
+    "conflict_count",
+    "write_performed",
+    "authorization_granted"
+  ],
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "status": {"enum": ["NOT_APPLICABLE", "MATCH", "NEEDS_REVIEW", "CONFLICT", "INVALID"]},
+    "agent": {"type": "string", "minLength": 1, "pattern": "\\S"},
+    "applicability": {"enum": ["APPLICABLE", "NOT_APPLICABLE", "UNKNOWN"]},
+    "files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["source", "destination", "sha256", "state", "existing_sha256", "effect"],
+        "properties": {
+          "source": {"type": "string", "minLength": 1, "pattern": "\\S"},
+          "destination": {"type": "string", "minLength": 1, "pattern": "\\S"},
+          "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+          "state": {"enum": ["MISSING", "MATCH", "CUSTOM", "CONFLICT", "UNSAFE"]},
+          "existing_sha256": {"type": ["string", "null"], "pattern": "^[a-f0-9]{64}$"},
+          "effect": {"const": "LOCAL_WRITE"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "missing_count": {"type": "integer", "minimum": 0},
+    "conflict_count": {"type": "integer", "minimum": 0},
+    "issues": {"type": "array", "items": {"type": "string"}},
+    "reason": {"type": "string", "minLength": 1, "pattern": "\\S"},
+    "write_performed": {"const": false},
+    "authorization_granted": {"const": false}
+  },
+  "additionalProperties": false
+}

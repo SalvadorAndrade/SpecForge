@@ -32,6 +32,12 @@ Preserve all Sprint 005 outcomes and limitations: it closed administratively; re
 
 The Product Owner approved DC-036 and amended only CA-006-03 and CA-006-08. Their original 10% weights remain unchanged. CA-006-03 requires structural validation of the Claude Code adapter; host-specific empirical validation is deferred because no authorized Claude session is available within the approved budget. CA-006-08 covers Test C's independent ChatGPT recovery and Test D's independent Codex-session continuity. Test A's Claude receiver and Test B remain `DEFERRED_UNAVAILABLE`. This does not establish Claude compatibility or complete AC-003. See the [decision and approval record](../../architecture/proposals/dc-036-empirical-validation-availability.md).
 
+### Authorized targeted architecture remediation H006 — 2026-11-28
+
+The Product Owner authorized H006-01..H006-04 for the existing PR #7 branch at audited HEAD `015e1bf35d375fae75b57daf122c6803cc617bf1`. The four findings address: (1) `agent doctor` reporting global readiness without executable/adapter checks; (2) skill selection omitting transitive dependencies; (3) MCP plans listing candidates whose required effects are undocumented; and (4) empty ChatGPT projections incorrectly auditing as `MATCH`. The authorized corrections and evidence are tracked in the [H006 remediation record](../../operations/sprint-006-remediation-evidence.md).
+
+This remediation does not change the sprint's ten tasks, weights, or acceptance criteria and does not revisit Test C/Test D or any Claude Code phase. The original weights remain intact; independent architectural acceptance remains pending.
+
 ## Dependencies and contracts
 
 Depends on accepted Core-scope contracts through Sprint 005, packaged JSON Schema Draft 2020-12, `GitInspector`, `validate_references()`, `validate_approval()`, Context Engine and AI/CI governance. It must not rebuild those engines. `skills/registry.yaml` and `mcp/registry.yaml` are legacy pointers to their respective canonical JSON registries; no YAML parser dependency is added. YAML frontmatter support is limited to the documented subset used by these repository-owned skills.

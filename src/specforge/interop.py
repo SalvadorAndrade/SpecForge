@@ -231,7 +231,7 @@ def recommend_skills(root: Path, request: Any) -> dict[str, Any]:
         return {"schema_version": "1.0.0", "status": "INVALID", "issues": errors, "recommendations": [], "external_candidates": [], "authorization_granted": False, "installation_performed": False}
     validation = validate_skills(root)
     if validation["status"] != "VALID":
-        return {"schema_version": "1.0.0", "status": "BLOCKED", "issues": validation["issues"], "recommendations": [], "external_candidates": [], "authorization_granted": False, "installation_performed": False}
+        return {"schema_version": "1.0.0", "status": "BLOCKED", "issues": validation["issues"], "recommendations": [], "blocked_recommendations": [], "external_candidates": [], "authorization_granted": False, "installation_performed": False}
     wanted = {str(value).casefold() for value in request["needs"]}
     if request.get("project_type"):
         wanted.add(request["project_type"].casefold())
@@ -245,15 +245,79 @@ def recommend_skills(root: Path, request: Any) -> dict[str, Any]:
     registry = _catalog("skills-registry.v1.json")
     requested_agent = request.get("agent")
     agent_compatibility = {"codex": "codex-cli", "claude-code": "claude-code-project-skills"}.get(requested_agent)
-    selected = []
+    skills = registry["skills"]
+    by_id = {skill["id"]: skill for skill in skills}
+    direct: dict[str, list[str]] = {}
     for skill in registry["skills"]:
-        if requested_agent and agent_compatibility not in skill["compatibility"]:
-            continue
         tags = {value.casefold() for value in skill["tags"]}
         overlap = sorted(wanted & tags)
         if overlap:
-            selected.append({"id": skill["id"], "path": skill["path"], "matched_needs": overlap, "status": "CANDIDATE", "activation": skill["activation"], "permissions": skill["permissions"]})
-    selected.sort(key=lambda value: value["id"])
+            direct[skill["id"]] = overlap
+
+    # validate_skills has already rejected missing references and cycles. Build one
+    # dependency-first order and resolve the union of direct selections in O(V+E).
+    dependents: dict[str, list[str]] = {skill["id"]: [] for skill in skills}
+    remaining = {skill["id"]: len(skill["dependencies"]) for skill in skills}
+    for skill in skills:
+        for dependency in skill["dependencies"]:
+            dependents[dependency].append(skill["id"])
+    ready = [skill["id"] for skill in skills if remaining[skill["id"]] == 0]
+    topological: list[str] = []
+    cursor = 0
+    while cursor < len(ready):
+        skill_id = ready[cursor]
+        cursor += 1
+        topological.append(skill_id)
+        for dependent in dependents[skill_id]:
+            remaining[dependent] -= 1
+            if remaining[dependent] == 0:
+                ready.append(dependent)
+
+    eligible: dict[str, bool] = {}
+    surface_compatible: dict[str, bool] = {}
+    for skill_id in topological:
+        skill = by_id[skill_id]
+        surface_compatible[skill_id] = not requested_agent or agent_compatibility in skill["compatibility"]
+        eligible[skill_id] = surface_compatible[skill_id] and all(eligible[dependency] for dependency in skill["dependencies"])
+
+    blocked_recommendations = []
+    for skill_id, matched in direct.items():
+        skill = by_id[skill_id]
+        blocking_dependencies = [dependency for dependency in skill["dependencies"] if not eligible[dependency]]
+        incompatible_dependencies = [dependency for dependency in skill["dependencies"] if not surface_compatible[dependency]]
+        if not eligible[skill_id]:
+            blocked_recommendations.append({
+                "id": skill_id,
+                "matched_needs": matched,
+                "reason": "skill or a required dependency closure is incompatible with the requested agent surface",
+                "surface_compatible": surface_compatible[skill_id],
+                "blocking_dependency_ids": blocking_dependencies,
+                "incompatible_dependencies": incompatible_dependencies,
+            })
+
+    included: set[str] = set()
+    stack = [skill_id for skill_id in direct if eligible.get(skill_id, False)]
+    while stack:
+        skill_id = stack.pop()
+        if skill_id in included:
+            continue
+        included.add(skill_id)
+        stack.extend(by_id[skill_id]["dependencies"])
+
+    selected = []
+    for skill_id in topological:
+        if skill_id not in included:
+            continue
+        skill = by_id[skill_id]
+        selected.append({
+            "id": skill_id,
+            "path": skill["path"],
+            "matched_needs": direct.get(skill_id, []),
+            "selection_reason": "DIRECT_NEED" if skill_id in direct else "TRANSITIVE_DEPENDENCY",
+            "status": "CANDIDATE",
+            "activation": skill["activation"],
+            "permissions": skill["permissions"],
+        })
     external = []
     candidate_triggers = {
         "impeccable": {"ui", "ux", "ui/ux", "visual-interface", "visual", "design"},
@@ -266,7 +330,13 @@ def recommend_skills(root: Path, request: Any) -> dict[str, Any]:
             external.append({"id": candidate["id"], "status": "NEEDS_REVIEW", "kind": candidate["kind"], "source": candidate["source"], "license": candidate["license"], "version": candidate["version"], "compatibility": candidate["compatibility"], "cost": candidate["cost"], "budget_state": (request.get("budget") or {}).get("evidence_state", "unknown"), "reason": "Need match only; provenance, compatibility, license, effects, cost and duplication require project-specific review", "limitations": candidate["limitations"], "installation_performed": False})
     budget = request.get("budget")
     budget_status = "NOT_PROVIDED" if budget is None else "DECLARED_NOT_AUTHENTICATED"
-    return {"schema_version": "1.0.0", "status": "RECOMMENDED" if selected or external else "NOT_NEEDED", "project_id": request["project_id"], "context": {"project_type": request.get("project_type"), "stack": request.get("stack", []), "phase": request.get("phase"), "risk": request.get("risk"), "maturity": request.get("maturity"), "agent": requested_agent, "budget_status": budget_status}, "recommendations": selected, "external_candidates": external, "authorization_granted": False, "installation_performed": False}
+    if blocked_recommendations and not selected:
+        status = "BLOCKED"
+    elif blocked_recommendations:
+        status = "NEEDS_REVIEW"
+    else:
+        status = "RECOMMENDED" if selected or external else "NOT_NEEDED"
+    return {"schema_version": "1.0.0", "status": status, "project_id": request["project_id"], "context": {"project_type": request.get("project_type"), "stack": request.get("stack", []), "phase": request.get("phase"), "risk": request.get("risk"), "maturity": request.get("maturity"), "agent": requested_agent, "budget_status": budget_status}, "recommendations": selected, "blocked_recommendations": blocked_recommendations, "external_candidates": external, "authorization_granted": False, "installation_performed": False}
 
 
 def _host_version(agent: str) -> dict[str, Any]:
@@ -286,6 +356,86 @@ def _host_version(agent: str) -> dict[str, Any]:
     # Version output is intentionally the only command output included.
     version = output[0][:120] if result.returncode == 0 and output else None
     return {"executable": executable, "available": True, "version": version, "probe": "version only"}
+
+
+def _adapter_availability(agent: str) -> str:
+    if agent in {"codex", "claude-code"}:
+        return "AVAILABLE"
+    if agent == "chatgpt":
+        return "MANUAL"
+    return "UNAVAILABLE"
+
+
+def _doctor_agent(root: Path, selected: dict[str, Any], profiles: list[dict[str, Any]], host: dict[str, Any]) -> dict[str, Any]:
+    agent = selected["id"]
+    adapter = _adapter_availability(agent)
+    surface = next((item for item in selected["surfaces"] if item["id"] == "cli"), None)
+    documented = [] if surface is None else [
+        {"id": item["id"], "status": item["status"], "method": item["method"]}
+        for item in surface["capabilities"]
+    ]
+    result: dict[str, Any] = {
+        "schema_version": "1.0.0",
+        "status": "NEEDS_REVIEW",
+        "agent": agent,
+        "agent_status": selected["status"],
+        "surface": {"id": surface["id"], "status": surface["status"], "version": surface["version"]} if surface else {"id": "cli", "status": "UNKNOWN", "version": None},
+        "profiles": [profile for profile in profiles if profile["agent_id"] == agent],
+        "context_readiness": {"status": "NOT_APPLICABLE", "restore": "NOT_APPLICABLE", "context_audit": "NOT_APPLICABLE"},
+        "executable": {"name": host.get("executable"), "available": host.get("available", "UNKNOWN"), "version": host.get("version") or "UNKNOWN", "probe": host.get("probe", "UNKNOWN")},
+        "adapter_availability": adapter,
+        "documented_capabilities": documented,
+        "observed_capabilities": {},
+        "authorization": "UNKNOWN",
+        "effective_permissions": "UNKNOWN",
+        "account_or_quota": "UNKNOWN",
+        "inference_started": False,
+        "global_configuration_read": False,
+    }
+    if agent == "chatgpt":
+        result["observed_capabilities"] = {"local_diagnostic": "NOT_APPLICABLE", "remote_repository_access": "UNKNOWN"}
+        result["limitations"] = ["A local checkout cannot verify a separate ChatGPT conversation or its authorized GitHub connector"]
+        return result
+
+    instructions = {"AGENTS.md": (root / "AGENTS.md").is_file(), "CLAUDE.md": (root / "CLAUDE.md").is_file()}
+    try:
+        restore = restore_context(root)
+        audit = audit_context(root)
+    except Exception:
+        restore = {"status": "BLOCKED"}
+        audit = {"status": "BLOCKED"}
+    context_statuses = (restore.get("status", "UNKNOWN"), audit.get("status", "UNKNOWN"))
+    if all(value == "READY" for value in context_statuses):
+        context_status = "READY"
+    elif "BLOCKED" in context_statuses or "INVALID" in context_statuses:
+        context_status = "BLOCKED"
+    elif "STALE" in context_statuses:
+        context_status = "STALE"
+    else:
+        context_status = "NEEDS_REVIEW"
+    projection = adapter_audit(root, agent)
+    projection_status = projection.get("status", "INVALID")
+    result["context_readiness"] = {"status": context_status, "restore": context_statuses[0], "context_audit": context_statuses[1]}
+    result["observed_capabilities"] = {
+        "instructions": {name: "PRESENT" if present else "MISSING" for name, present in instructions.items()},
+        "skill_projection_audit": projection_status,
+        "project_skill_paths": {".agents/skills": (root / ".agents/skills").is_dir(), ".claude/skills": (root / ".claude/skills").is_dir()},
+    }
+    result["projection"] = {"status": projection_status, "missing_count": projection.get("missing_count", 0), "conflict_count": projection.get("conflict_count", 0)}
+    available = host.get("available")
+    if context_status == "BLOCKED" or available is False or adapter == "UNAVAILABLE":
+        status = "BLOCKED"
+    elif context_status == "STALE":
+        status = "STALE"
+    elif projection_status == "INVALID":
+        status = "INVALID"
+    elif context_status == "READY" and available is True and bool(host.get("version")) and adapter == "AVAILABLE" and projection_status == "MATCH":
+        status = "READY"
+    else:
+        status = "NEEDS_REVIEW"
+    result["status"] = status
+    result["limitations"] = ["READY describes local context, executable and adapter checks only; it does not establish account access, authorization or effective host permissions"]
+    return result
 
 
 def describe_agent(root: Path, agent: str, doctor: bool = False) -> dict[str, Any]:
@@ -326,27 +476,7 @@ def describe_agent(root: Path, agent: str, doctor: bool = False) -> dict[str, An
     host = _host_version(agent)
     result: dict[str, Any] = {"status": selected["status"], "agent_status": selected["status"], "profiles": [profile for profile in profiles if profile["agent_id"] == agent], "agent": selected, "host": host, "schema_issues": errors, "account_or_quota": "UNKNOWN", "inference_started": False, "global_configuration_read": False}
     if doctor:
-        if agent == "chatgpt":
-            result["status"] = "NEEDS_REVIEW"
-            result["project"] = {"local_diagnostic": "NOT_APPLICABLE", "remote_repository_access": "UNKNOWN"}
-            result["limitations"] = ["A local checkout cannot verify a separate ChatGPT conversation or its authorized GitHub connector", "Use the read-only procedure in adapters/chatgpt/README.md"]
-            return result
-        instructions = {"AGENTS.md": (root / "AGENTS.md").is_file(), "CLAUDE.md": (root / "CLAUDE.md").is_file()}
-        skills = {".agents/skills": (root / ".agents/skills").is_dir(), ".claude/skills": (root / ".claude/skills").is_dir()}
-        try:
-            restore = restore_context(root)
-            audit = audit_context(root)
-        except Exception:
-            restore = {"status": "BLOCKED"}
-            audit = {"status": "BLOCKED"}
-        result["project"] = {"instructions": instructions, "skill_paths": skills, "restore": restore.get("status"), "context_audit": audit.get("status")}
-        if restore.get("status") == "READY" and audit.get("status") == "READY":
-            result["status"] = "READY"
-        elif restore.get("status") in {"BLOCKED", "INVALID"} or audit.get("status") in {"BLOCKED", "INVALID"}:
-            result["status"] = "BLOCKED"
-        else:
-            result["status"] = "NEEDS_REVIEW"
-        result["limitations"] = ["Filesystem presence does not prove host discovery or invocation", "Account, quota, effective permissions and remote surfaces were not inspected"]
+        return _doctor_agent(root, selected, profiles, host)
     return result
 
 
@@ -395,11 +525,13 @@ def adapter_plan(root: Path, agent: str) -> dict[str, Any]:
 def adapter_audit(root: Path, agent: str) -> dict[str, Any]:
     plan = adapter_plan(root, agent)
     if plan.get("status") == "INVALID":
-        return {"status": "INVALID", "agent": agent, "files": [], "missing_count": 0, "conflict_count": 0, "issues": plan.get("issues", []), "write_performed": False, "authorization_granted": False}
+        return {"schema_version": "1.0.0", "status": "INVALID", "agent": agent, "applicability": "UNKNOWN", "files": [], "missing_count": 0, "conflict_count": 0, "issues": plan.get("issues", []), "write_performed": False, "authorization_granted": False}
+    if agent == "chatgpt":
+        return {"schema_version": "1.0.0", "status": "NOT_APPLICABLE", "agent": agent, "applicability": "NOT_APPLICABLE", "files": [], "missing_count": 0, "conflict_count": 0, "reason": "ChatGPT has no local skill projection surface", "write_performed": False, "authorization_granted": False}
     missing = sum(item["state"] == "MISSING" for item in plan["files"])
     mismatches = sum(item["state"] in {"CUSTOM", "CONFLICT", "UNSAFE"} for item in plan["files"])
     status = "MATCH" if not missing and not mismatches else "NEEDS_REVIEW" if not mismatches else "CONFLICT"
-    return {"status": status, "agent": agent, "files": plan["files"], "missing_count": missing, "conflict_count": mismatches, "write_performed": False, "authorization_granted": False}
+    return {"schema_version": "1.0.0", "status": status, "agent": agent, "applicability": "APPLICABLE", "files": plan["files"], "missing_count": missing, "conflict_count": mismatches, "issues": [], "write_performed": False, "authorization_granted": False}
 
 
 def _reject_secret_values(value: Any, path: str = "$") -> list[str]:
@@ -474,8 +606,26 @@ def evaluate_mcp(request: Any) -> dict[str, Any]:
 
 def mcp_plan(request: Any) -> dict[str, Any]:
     report = evaluate_mcp(request)
-    report["configuration"] = None
-    if report.get("candidates"):
-        report["configuration"] = {"server_ids": [item["id"] for item in report["candidates"]], "server_scope": [{"id": item["id"], "requested_effects": item["requested_effects"], "scope_compatibility": item["scope_compatibility"], "permissions": item["permissions"], "cost": item["cost"]} for item in report["candidates"]], "active": False, "credentials": "No values supplied; symbolic references only if separately needed", "write_performed": False, "authorization_granted": False, "execution_authorized": False}
+    candidates = report.get("candidates", [])
+    compatible = [item for item in candidates if item.get("scope_compatibility") == "MATCHES_DECLARED_EFFECTS"]
+    incompatible = [item for item in candidates if item.get("scope_compatibility") == "REQUIRED_EFFECT_NOT_DOCUMENTED"]
+    report["candidate_resolution"] = {
+        "identified_candidate_ids": [item["id"] for item in candidates],
+        "incompatible_candidates": [{"id": item["id"], "reason": "required effects are not documented by this candidate", "scope_compatibility": item["scope_compatibility"]} for item in incompatible],
+        "pending_review_candidate_ids": [item["id"] for item in compatible],
+        "compatible_proposal_ids": [item["id"] for item in compatible],
+    }
+    report["configuration"] = {
+        "server_ids": [item["id"] for item in compatible],
+        "server_scope": [
+            {"id": item["id"], "requested_effects": item["requested_effects"], "scope_compatibility": item["scope_compatibility"], "permissions": item["permissions"], "additional_declared_effects": item["additional_declared_effects"], "additional_effects_review": "REQUIRED" if item["additional_declared_effects"] else "NOT_REQUIRED", "cost": item["cost"]}
+            for item in compatible
+        ],
+        "active": False,
+        "credentials": "No values supplied; symbolic references only if separately needed",
+        "write_performed": False,
+        "authorization_granted": False,
+        "execution_authorized": False,
+    }
     report["write_performed"] = False
     return report

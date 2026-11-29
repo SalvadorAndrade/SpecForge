@@ -423,7 +423,7 @@ def main(argv: list[str] | None = None) -> int:
             agent_id = payload.get("agent")
             report = adapter_plan(root, agent_id) if args.adapter_command == "plan" else adapter_audit(root, agent_id)
             _emit(report, json_mode)
-            return EXIT_OK if report.get("status") in {"PLANNED", "MATCH", "NEEDS_REVIEW"} else EXIT_NEEDS_REVIEW if report.get("status") == "CONFLICT" else EXIT_OPERATION_FAILED
+            return EXIT_OK if report.get("status") in {"PLANNED", "MATCH", "NEEDS_REVIEW", "NOT_APPLICABLE"} else EXIT_NEEDS_REVIEW if report.get("status") == "CONFLICT" else EXIT_OPERATION_FAILED
         if args.command == "skills":
             if args.skills_command == "list":
                 report = list_skills(root)
