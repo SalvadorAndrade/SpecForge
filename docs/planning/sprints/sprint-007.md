@@ -28,8 +28,8 @@ The explicit Product Owner approval and its limits are recorded in [Sprint 007 a
 | S007-07 | 10% | CA-007-07 | Read-only digest-bound plan, exact file operations/ownership, stale-plan checks, approval validation and conflict report. |
 | S007-08 | 12% | CA-007-08 | Confined local generation with staging, no-clobber semantics, exclusive writes, journals and fault-injection recovery. |
 | S007-09 | 8% | CA-007-09 | Independent generated-project identity, selected skills/adapters, governance, valid references and Context Engine recovery. |
-| S007-10 | 5% | CA-007-10 | Wheel resources and clean isolated installation outside the checkout, only with available local artifacts and no global install. |
-| S007-11 | 5% | CA-007-11 | Three separate synthetic projects (SaaS, web tool, local Python automation) with accurately scoped structural/build/runtime evidence. |
+| S007-10 | 5% | CA-007-10 | Wheel resources and clean isolated installation outside the checkout with hash-verified dependencies; no global install. |
+| S007-11 | 5% | CA-007-11 | Empirical evidence for the pinned real SaaS starter, owned React/Vite/TypeScript profile and local Python automation; report structural, install, type-check, build, startup, HTTP and functional stages separately. |
 | S007-12 | 5% | CA-007-12 | Docs, traceability, delivery evidence, independent review handoff and continuity; remains conditional on review and authorized closure. |
 | **Total** | **100%** |  |  |
 
@@ -53,7 +53,7 @@ Existing dependencies are Python 3.12+, `argparse`, `unittest`, `jsonschema==4.2
 - Use source SHA-256 and stable catalog IDs; unknown rights, provenance, security, compatibility, version or cost cannot be treated as verified.
 - Preserve user files. Reject traversal, symlink/junction escapes, duplicate normalized/case-fold paths, Git internals, unsupported entries, unexpected source changes and unbounded copies.
 - Existing-project multi-file writes are not claimed universally atomic; use a bounded journal and only roll back files demonstrably created by this operation.
-- External starter import only from an already available, approved local copy. Never clone/download/install, execute scripts/hooks, import upstream Git history or activate upstream workflows. A synthetic import does not satisfy real-starter evidence.
+- The initial sprint plan limited external starter import to an already available approved local copy. The Product Owner's 2026-11-29 addendum authorizes free source/dependency downloads and isolated local execution only for CA-007-10/11. It does not permit bypassing source controls, running unreviewed scripts/hooks, importing upstream Git history or activating upstream workflows. A synthetic import does not satisfy real-starter evidence.
 - MCP candidates stay inactive; no services, paid calls, infrastructure, workflow, global settings or external API operations.
 - Structural output, dependency resolution, build, startup and functional behavior are separate evidence states.
 
@@ -78,7 +78,11 @@ Do not run the unrelated full battery after each trivial edit; run focused regre
 
 ## Explicit exclusions and stop conditions
 
-No real Numera MX initialization, public distribution/release, migration or automatic upgrade engine, marketplace, arbitrary package dependency solver, all-provider code composition, external starter acquisition, package installation, scripts, deployment, MCP activation, new service/database, new permanent dependency, workflow, web UI, autonomous agent orchestration, Advanced roadmap, Sprint 008 planning or implementation. Stop an individual generation on changed plan inputs, invalid/absent approval, destination conflict, uncertain containment, budget/effect expansion, or a partial write that cannot be safely recovered.
+No real Numera MX initialization, public distribution/release, migration or automatic upgrade engine, marketplace, arbitrary package dependency solver, all-provider code composition, general external starter acquisition or installation outside the bounded CA-007-10/11 authorization, unreviewed scripts, deployment, MCP activation, new service/database, new permanent dependency, workflow, web UI, autonomous agent orchestration, Advanced roadmap, Sprint 008 planning or implementation. Stop an individual generation on changed plan inputs, invalid/absent approval, destination conflict, uncertain containment, budget/effect expansion, or a partial write that cannot be safely recovered.
+
+### Bounded empirical authorization addendum — 2026-11-29
+
+The Product Owner separately authorized free downloads of verified open-source starter source and official-registry dependencies, installation into isolated environments, and local compile/start/function checks strictly necessary for CA-007-10 and CA-007-11. Additional budget remains USD 0. No permanent SpecForge dependency, paid service, infrastructure, global configuration, production activity, merge, closure, release, Numera MX initialization or Sprint 008 work is authorized. Source review and CA-007-10/11 results are recorded in [the authorization record](../../operations/authorizations/sprint-007-product-owner-approval.md) and [empirical evidence](../../operations/sprint-007-empirical-validation.md).
 
 ## Current evidence state
 

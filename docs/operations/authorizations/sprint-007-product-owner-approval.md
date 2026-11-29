@@ -23,8 +23,21 @@ The previous main-bound checkpoint and handoff are immutable. After creating the
 - Implement only S007-01..S007-12 and CA-007-01..CA-007-12 as described in [the sprint plan](../../planning/sprints/sprint-007.md).
 - Keep global implementation readiness `blocked`.
 - Do not treat readiness, a recommendation, a Bootstrap Plan, declarative approval, or a checkpoint/handoff as effective permission.
-- Do not download, install or execute an external starter. External starter import can use an already available approved local source; synthetic import remains explicitly synthetic.
+- The initial Sprint 007 authorization prohibited downloading, installing or executing an external starter or its dependencies. That restriction is superseded only by the bounded CA-007-10/11 addendum below; the original scope and all other exclusions remain in force.
 - Keep external MCP proposals inactive and do not connect, authenticate, or start servers.
 - Preserve historical Sprint 005/006 evidence; do not fabricate transitions, reviews, test runs, or acceptance.
 
 This record summarizes the Product Owner's explicit instruction in the Codex conversation. It records declared scope, not human authentication or platform permissions. The repository and account were verified separately; effective host permissions remain subject to the platform.
+
+## Subsequent authorization — empirical completion of CA-007-10 and CA-007-11
+
+**Recorded:** 2026-11-29 (client date)
+**Authorized by:** Product Owner, explicit instruction in the Sprint 007 empirical-validation request
+**Authorized branch:** `feature/sprint-007-bootstrap-engine`; Draft PR #8
+**Additional budget:** USD 0
+
+The Product Owner authorizes free downloads of verified open-source starter source and verified dependencies from official package registries; installation in isolated environments; local compilation, startup and functional tests; and operations strictly necessary to complete CA-007-10 and CA-007-11. This addendum supersedes only the earlier restriction against downloading/installing a starter or package dependencies, and only for these bounded empirical checks.
+
+This does not authorize new permanent SpecForge dependencies, paid/commercial services, infrastructure, global configuration changes, production activity, merge, sprint closure, release, initialization of Numera MX, or work on Sprint 008. Upstream scripts and lifecycle hooks remain untrusted and must be reviewed before any execution. Source and package artifacts must remain temporary or isolated, with revision and digests recorded. No secrets, credentials, full upstream repository, dependency cache, `node_modules`, or virtual environment may be published.
+
+The authorization is a declared scope only; it does not authenticate the human actor or replace effective host permissions. It does not waive any acceptance criterion or permit reporting unexecuted checks as passed.

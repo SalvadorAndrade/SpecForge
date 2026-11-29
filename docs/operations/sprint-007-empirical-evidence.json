@@ -1,0 +1,370 @@
+{
+  "schema_version": "1.0.0",
+  "record_type": "sprint-007-empirical-validation",
+  "observed_on": "2026-11-29",
+  "actor": {
+    "logical_id": "sprint-007-empirical-implementer",
+    "role": "implementer",
+    "identity_authentication": "GitHub account SalvadorAndrade was verified for repository operations; this record does not authenticate a human identity"
+  },
+  "repository": {
+    "identity": "https://github.com/SalvadorAndrade/SpecForge.git",
+    "branch": "feature/sprint-007-bootstrap-engine",
+    "pull_request": 8,
+    "pull_request_state": "OPEN_DRAFT",
+    "specforge_source_revision": "70fb34d6ee8660c0d979276a26dacf67cca910d2",
+    "functional_code_changed": false,
+    "additional_budget_usd": 0
+  },
+  "authorization": {
+    "record": "docs/operations/authorizations/sprint-007-product-owner-approval.md",
+    "scope": [
+      "Free downloads of verified open-source starter source and verified dependencies from official registries",
+      "Installation into isolated environments",
+      "Local compilation, startup and functional testing only for CA-007-10 and CA-007-11"
+    ],
+    "not_authorized": [
+      "Permanent SpecForge dependencies",
+      "Paid services or extra spend",
+      "Infrastructure or production activity",
+      "Global configuration changes",
+      "Merge, sprint closure or release",
+      "Numera MX initialization or Sprint 008 work"
+    ]
+  },
+  "ca_007_10": {
+    "result": "EXECUTED_AND_VERIFIED_BY_IMPLEMENTER",
+    "submitted_for_architectural_acceptance": true,
+    "installation_isolation": {
+      "python": "3.12.13",
+      "fresh_virtual_environment_outside_checkout": true,
+      "include_system_site_packages": false,
+      "user_site_enabled": false,
+      "pythonpath_set": false,
+      "editable_install": false,
+      "source_checkout_on_sys_path": false,
+      "specforge_import_origin": "fresh virtual environment site-packages",
+      "jsonschema_import_origin": "fresh virtual environment site-packages"
+    },
+    "build_tooling": {
+      "uv": "0.11.2",
+      "setuptools": "84.2.1",
+      "wheel": "0.46.3",
+      "command": "uv build --wheel --no-build-isolation --no-index --out-dir <wheel-output>",
+      "exit_code": 0
+    },
+    "installed_distribution": {
+      "name": "specforge",
+      "version": "0.0.1.dev0",
+      "filename": "specforge-0.0.1.dev0-py3-none-any.whl",
+      "final_wheel_sha256": "f530ec9370240dc68a36d164643450e79c260c100eff44319eba010b9483d56e",
+      "earlier_wheel_used_for_bootstrap_apply_sha256": "60d7848f768d872b31356f59dbae222ecb740b2055788e55252d1ddc9bde635b",
+      "final_wheel_members": 127,
+      "canonical_payload_comparisons": 122,
+      "payload_mismatches": 0,
+      "canonical_project_manifest_schema_sha256": "7d72d256983cd02f4bb0b3385fac06b731f4681a5fc92271b04c73865a26a232"
+    },
+    "runtime_dependencies": [
+      {
+        "name": "jsonschema",
+        "version": "4.26.0",
+        "wheel": "jsonschema-4.26.0-py3-none-any.whl",
+        "registry": "PyPI",
+        "sha256": "d489f15263b8d200f8387e64b4c3a75f06629559fb73deb8fdfb525f2dab50ce"
+      },
+      {
+        "name": "attrs",
+        "version": "26.1.0",
+        "wheel": "attrs-26.1.0-py3-none-any.whl",
+        "registry": "PyPI",
+        "sha256": "c647aa4a12dfbad9333ca4e71fe62ddc36f4e63b2d260a37a8b83d2f043ac309"
+      },
+      {
+        "name": "jsonschema-specifications",
+        "version": "2025.9.1",
+        "wheel": "jsonschema_specifications-2025.9.1-py3-none-any.whl",
+        "registry": "PyPI",
+        "sha256": "98802fee3a11ee76ecaca44429fda8a41bff98b00a0f2838151b113f210cc6fe"
+      },
+      {
+        "name": "referencing",
+        "version": "0.37.0",
+        "wheel": "referencing-0.37.0-py3-none-any.whl",
+        "registry": "PyPI",
+        "sha256": "381329a9f99628c9069361716891d34ad94af76e461dcb0335825aecc7692231"
+      },
+      {
+        "name": "rpds-py",
+        "version": "2026.9.1",
+        "wheel": "rpds_py-2026.9.1-cp312-cp312-macosx_11_0_arm64.whl",
+        "registry": "PyPI",
+        "sha256": "e21c1429e205828ea886a2293a4a2c8e01f4c25d9893ca330e97a6cf73f52e7b"
+      },
+      {
+        "name": "typing-extensions",
+        "version": "4.16.0",
+        "wheel": "typing_extensions-4.16.0-py3-none-any.whl",
+        "registry": "PyPI",
+        "sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8"
+      }
+    ],
+    "runtime_install": {
+      "command": "uv pip install --offline --no-index --find-links <wheelhouse> --python <fresh-venv>/bin/python --require-hashes -r <runtime.lock>",
+      "exit_code": 0,
+      "packages_checked_or_installed": 6
+    },
+    "schema_and_resource_checks": {
+      "draft_2020_12_schema_meta_validations": 44,
+      "packaged_schemas": 43,
+      "project_manifest_schema": 1,
+      "packaged_core_skills_present": 14,
+      "canonical_payload_hash_matches": 122,
+      "canonical_payload_hash_mismatches": 0
+    },
+    "installed_cli_checks": [
+      {
+        "command": "specforge --version",
+        "result": "specforge 0.0.1.dev0",
+        "exit_code": 0
+      },
+      {
+        "command": "specforge bootstrap catalog validate --json",
+        "result": "VALID; network_access false",
+        "exit_code": 0
+      },
+      {
+        "command": "specforge skills validate --json",
+        "result": "VALID; 14 packaged skills, 9 selected in the generated Python project",
+        "exit_code": 0
+      },
+      {
+        "command": "specforge manifest validate --input .specforge/manifest.json --json",
+        "result": "VALID; schema source installed-package; canonical schema true",
+        "exit_code": 0
+      },
+      {
+        "command": "specforge bootstrap plan --input <python-profile> --json",
+        "result": "PLANNED",
+        "exit_code": 0,
+        "wheel_role": "earlier isolated wheel of unchanged functional source"
+      },
+      {
+        "command": "specforge bootstrap validate --input <python-plan> --json",
+        "result": "VALID",
+        "exit_code": 0,
+        "wheel_role": "earlier isolated wheel of unchanged functional source"
+      },
+      {
+        "command": "specforge bootstrap apply --input <python-plan> --json",
+        "result": "APPLIED_LOCAL",
+        "write_scope": "isolated synthetic destination",
+        "exit_code": 0,
+        "wheel_role": "earlier isolated wheel of unchanged functional source"
+      }
+    ]
+  },
+  "ca_007_11": {
+    "result": "BLOCKED_NOT_SATISFIED",
+    "submitted_as_accepted": false,
+    "external_starter": {
+      "repository": "https://github.com/nextjs/saas-starter",
+      "commit": "6e33e58b1e553a41fe22e6b941a7229a002de361",
+      "commit_date": "2025-12-11T14:35:36-08:00",
+      "license": "MIT",
+      "license_copyright": "2025 Vercel",
+      "license_file_sha256": "20ea571df8e6868cf80e0c5262f535cc3d854f1416ae33f856f15544ebc65512",
+      "readme_sha256": "fa5ca24285adf44bb5061de1904b6651d9d294598ae5f495c2fbe31dd317aca7",
+      "package_json_sha256": "a400adb82feae55f2a9a7453be65f8d33fc3942b48ec8532a0ba7aeb32dc9465",
+      "pnpm_lock_sha256": "f289636b937c0330b631b0e1b9dc455d78714903fec88d5620cc54f95a76c54b",
+      "source_inventory_entry_count": 52,
+      "source_inventory_sha256": "3cccf89c87d0eed91769f55f6fada87cb09947e2e159aba22530b1e9d83920ff",
+      "package_manager": "pnpm, per pinned README; lockfile version 9.0",
+      "package_manifest_engines": null,
+      "package_manifest_package_manager": null,
+      "direct_runtime_dependency_count": 27,
+      "install_lifecycle_hooks": [],
+      "documented_external_services": ["PostgreSQL", "Stripe"],
+      "scripts_reviewed_but_not_run": ["db:setup", "db:seed", "db:generate", "db:migrate", "db:studio"],
+      "security_advisories_page_observation": "No published repository advisories were shown at observation time; this is not a dependency audit or proof of absence of vulnerabilities",
+      "npm_audit": "NOT_RUN",
+      "third_party_dependency_license_review": "INCOMPLETE",
+      "bootstrap_plan": {
+        "command": "specforge bootstrap plan --input .specforge/bootstrap/profiles/sf007-nextjs-saas.json --json",
+        "status": "BLOCKED",
+        "exit_code": 5,
+        "write_performed": false,
+        "reasons": [
+          "excluded credential-like path: .env.example",
+          "credential screening match: lib/db/schema.ts",
+          "credential screening match: lib/db/seed.ts"
+        ]
+      },
+      "bootstrap_apply": "NOT_RUN",
+      "generated_project_identity": null,
+      "dependencies_installed": false,
+      "scripts_or_lifecycle_hooks_executed": false
+    },
+    "alternative_considered": {
+      "candidate": "Wasp Open SaaS",
+      "source": "https://github.com/wasp-lang/open-saas/blob/main/README.md",
+      "result": "NEEDS_REVIEW_NOT_SELECTED",
+      "reason": "Official README describes a Wasp toolchain and multiple Stripe/Polar/Lemon Squeezy, analytics, S3, email and OpenAI integrations; local-only operation and licensing/dependency details were not verified. Not downloaded, installed, imported or run."
+    },
+    "blockers": [
+      {
+        "id": "BOOTSTRAP_CREDENTIAL_SCREEN",
+        "cause": "The current importer rejects the pinned source at planning time due to a credential-like .env.example path and content matches in its database schema and seed files.",
+        "minimum_next_step": "Independent architectural review of the exact screening result and a narrowly scoped policy for safe source handling, or evaluate another immutable SaaS starter that passes existing controls. Obtain separate authorization before any functional policy change; never copy the sample seed or bypass screening."
+      },
+      {
+        "id": "REACT_TEMPLATE_TYPES",
+        "cause": "The owned React/Vite template omits @types/react and @types/react-dom required by strict TypeScript JSX configuration.",
+        "minimum_next_step": "Independent architectural review and separate authorization for a minimal canonical template change, then regenerate and rerun affected checks. No generated file was manually repaired."
+      }
+    ]
+  },
+  "fixtures": [
+    {
+      "type": "react-vite-typescript-minimal",
+      "project_id": "sf007-react-vite",
+      "repository_identity": "git-local:ff4bccd7d53c6d643972366bb3e00bec3d9efc2f2182e1ac55476278e9c6f890",
+      "branch": "main",
+      "head": "ac3ca4c6f582f32ad21e3af0bd8a0c6374bed92d",
+      "remote_configured": false,
+      "manifest_sha256": "7088eaf25b06b4aca5c8d5078b28842a4cd5ddabe80f704ea0a91cb4557ba873",
+      "specforge_lock_and_ownership_inventory_sha256": "f4d555a78aa16b016a774cf99f050db21a291bb06bdc18802d343ff6ea52e6d3",
+      "npm_lockfile_artifact": "docs/operations/empirical-artifacts/sprint-007-react-vite.package-lock.json",
+      "npm_lockfile_sha256": "eafa7f6a54fe84c2ec7baf82958b66c1c58d0c2b09fd7ee1b83ff1a37755900e",
+      "context": {
+        "checkpoint_id": "chk-d04b4e98f184",
+        "checkpoint_sha256": "453b177d4813b9edddcfb7ef28bdca8cf46e5757ee41a8b8fcd35252feca1202",
+        "pointer_sha256": "5d4173143f47f7f9cb21e824ca61d053e6a6d4667ff2668b2a771101bfe13de3",
+        "context_commit": "ae5bef4c1608c84c698f51475d0f947b61824262",
+        "restore": "BLOCKED",
+        "context_audit": "BLOCKED",
+        "handoff_id": "hof-145f98824427",
+        "handoff_file_sha256": "83449250144e38bb5be2074cd94524bd3d235dd16eb0450819c398b5863376c4",
+        "handoff_canonical_sha256": "efb8329d3f0a268aa2351bb323b9e456c9253e6f828d5d47a481fce2d35bb111",
+        "handoff_status": "VALID",
+        "allowed_operations": [],
+        "permission_grant": false
+      },
+      "stages": {
+        "structurally_generated": "VERIFIED",
+        "dependencies_installed": "VERIFIED",
+        "type_checked": "BLOCKED",
+        "built": "BLOCKED",
+        "started": "VERIFIED",
+        "http_verified": "VERIFIED",
+        "functionally_verified": "PARTIAL"
+      },
+      "environment": {
+        "node": "v25.7.0",
+        "npm": "11.10.1",
+        "pnpm_available_not_used": "12.15.0",
+        "registry": "https://registry.npmjs.org",
+        "resolved_direct_dependencies": {
+          "@vitejs/plugin-react": "4.7.0",
+          "react": "19.3.1",
+          "react-dom": "19.3.1",
+          "typescript": "5.7.3",
+          "vite": "6.4.6"
+        },
+        "packages_added": 66,
+        "lifecycle_scripts_executed": false,
+        "dependency_audit": "NOT_RUN"
+      },
+      "commands": [
+        {"command": "npm install --package-lock-only --ignore-scripts --no-audit --no-fund", "exit_code": 0},
+        {"command": "npm ci --ignore-scripts --no-audit --no-fund", "exit_code": 0},
+        {"command": "npm run build", "exit_code": 1, "result": "Strict TypeScript failed because React declaration packages are absent; Vite production build was not reached."},
+        {"command": "npm run dev -- --host 127.0.0.1 --port 4179", "started": true, "shutdown": "controlled SIGINT", "exit_code": 130},
+        {"command": "GET http://127.0.0.1:4179/", "http_status": 200, "curl_exit_code": 0}
+      ],
+      "functional_assertions": {
+        "initial_page_rendered": true,
+        "title": "Synthetic sf007-react-vite",
+        "heading": "Synthetic sf007-react-vite",
+        "main_element_count": 1,
+        "interactions_after_initial_render": false
+      }
+    },
+    {
+      "type": "python-local-automation",
+      "project_id": "sf007-python-automation",
+      "repository_identity": "git-local:5b74d1971fa4a9fbd4286b6f9353690601eed591c215ca7c6b36d0bc6e83bb12",
+      "branch": "main",
+      "head": "d203bced2814148e543986614172946ada06ec17",
+      "remote_configured": false,
+      "manifest_sha256": "23e90db3ddc83334ce09d0bf0968682b5f68eaf6451c58842d0185fea1a99a75",
+      "specforge_lock_and_ownership_inventory_sha256": "1f6096d7916afb4bcc2d1d1b6c69b98c9ea0f36f25d6ea84ba6e7e0cc1141672",
+      "context": {
+        "checkpoint_id": "chk-6a4e8897a227",
+        "checkpoint_sha256": "948dc0f42bd387d1311f988007ef99f4f7a737bdfd8dbe011d7f0889745f6af3",
+        "pointer_sha256": "ee47f395cdb31d483b29a4390c9057a6dc8acb7283b065ea671cb1b0ab3e4084",
+        "context_commit": "e8ce64d1b66d4e7a1114ea2fdb2f2619631529e5",
+        "restore": "READY",
+        "context_audit": "READY",
+        "handoff_id": "hof-e67316461b69",
+        "handoff_file_sha256": "321b39e63a783f2f48cbbcf6dfe022f0aa23708f2daa0cfd8b6e49b88b5283bd",
+        "handoff_canonical_sha256": "e1eae4779def2620f02bf3c95be62e997521cfe452bf01d2e58de1677ff80f76",
+        "handoff_status": "VALID",
+        "allowed_operations": [],
+        "permission_grant": false
+      },
+      "stages": {
+        "structurally_generated": "VERIFIED",
+        "dependencies_installed": "NOT_APPLICABLE",
+        "type_checked": "NOT_APPLICABLE",
+        "built": "NOT_APPLICABLE",
+        "started": "NOT_APPLICABLE",
+        "http_verified": "NOT_APPLICABLE",
+        "functionally_verified": "VERIFIED"
+      },
+      "commands": [
+        {"command": "PYTHONPATH=src <fresh-venv>/bin/python -m unittest discover -s tests -v", "exit_code": 0, "result": "1 passed, 0 failed, 0 skipped"},
+        {"command": "PYTHONPATH=src <fresh-venv>/bin/python -m sf007_python_automation.cli <synthetic-input.csv> --output <synthetic-output.csv>", "exit_code": 0, "result": "normalized one synthetic row"}
+      ],
+      "output_artifact": "docs/operations/empirical-artifacts/sprint-007-python-automation-output.csv",
+      "output_sha256": "dfaf8eba8192442ac2b868bcdd754db37e6cb05acf10d136dee39bce055d55da",
+      "network_calls": "none",
+      "external_services": "none"
+    },
+    {
+      "type": "real-external-saas-starter",
+      "project_id": null,
+      "structurally_generated": "BLOCKED_BEFORE_APPLY",
+      "dependencies_installed": "NOT_RUN",
+      "type_checked": "NOT_RUN",
+      "built": "NOT_RUN",
+      "started": "NOT_RUN",
+      "http_verified": "NOT_RUN",
+      "functionally_verified": "BLOCKED",
+      "context_artifacts": "NONE_GENERATED_FOR_EXTERNAL_PROJECT",
+      "services_created_or_used": []
+    }
+  ],
+  "regression_suite": {
+    "previously_executed_baseline": {"passed": 268, "failed": 0, "skipped": 0, "reported_at": "2026-11-29"},
+    "rerun_in_this_empirical_phase": false,
+    "reason": "No SpecForge functional code or tests changed; the previous result is retained as historical evidence, not presented as a new run."
+  },
+  "security_and_cost": {
+    "external_scripts_executed": false,
+    "payment_accounts_activated": false,
+    "database_or_cloud_services_used": false,
+    "mcp_activated": false,
+    "private_repository_contents_sent_to_registries": false,
+    "npm_dependency_audit": "NOT_RUN",
+    "additional_budget_usd": 0,
+    "permanent_specforge_dependencies_added": false
+  },
+  "overall_limitations": [
+    "CA-007-11 is blocked because the real starter did not pass the existing Bootstrap source-screening policy and the React profile does not type-check/build.",
+    "The real SaaS candidate's database/payment integrations were not executed; service-backed features remain unverified.",
+    "The React fixture passed only dependency installation, local startup, HTTP smoke and initial render; no production build or interactions were verified.",
+    "Repository advisory-page observation does not replace npm audit or an independent dependency/security review.",
+    "The previously executed 268-test suite was not rerun in this documentation/evidence-only phase.",
+    "Independent architectural acceptance remains pending."
+  ]
+}
