@@ -1161,5 +1161,186 @@ class Sprint007BootstrapTests(BootstrapFixture):
         self.assertIn("local_git_baseline", journal["pending_stages"])
 
 
+    def test_git_stage_refuses_materialized_file_changed_before_staging(self) -> None:
+        plan = self.create_plan()
+        approval = self.approval(approval_id="git-prestage-mutation", action="bootstrap.apply", scope=["bootstrap:apply"], destination=plan["destination"], subject_digest=plan["plan_digest"])
+        destination = Path(plan["destination"])
+        from specforge import bootstrap as bootstrap_module
+        original = bootstrap_module._stage_approved_git_file
+        changed = False
+
+        def mutate_before_stage(root, path, data, record):
+            nonlocal changed
+            if not changed:
+                (destination / "README.md").write_text("unapproved after materialization\n", encoding="utf-8")
+                changed = True
+            return original(root, path, data, record)
+
+        with patch("specforge.bootstrap._stage_approved_git_file", side_effect=mutate_before_stage):
+            result = apply_bootstrap_plan(self.engine_root, plan, approval)
+        self.assertEqual(result["status"], "PARTIAL_INITIALIZATION")
+        self.assertTrue(result["recovery_required"])
+        self.assertTrue(changed)
+        self.assertEqual((destination / "README.md").read_text(encoding="utf-8"), "unapproved after materialization\n")
+        self.assertFalse(subprocess.run(["git", "-C", str(destination), "rev-parse", "--verify", "HEAD"], check=False, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0)
+
+    def test_git_stage_rechecks_file_changed_during_staging(self) -> None:
+        plan = self.create_plan()
+        approval = self.approval(approval_id="git-midstage-mutation", action="bootstrap.apply", scope=["bootstrap:apply"], destination=plan["destination"], subject_digest=plan["plan_digest"])
+        destination = Path(plan["destination"])
+        from specforge import bootstrap as bootstrap_module
+        original = bootstrap_module._stage_approved_git_file
+        changed = False
+
+        def mutate_during_stage(root, path, data, record):
+            nonlocal changed
+            result = original(root, path, data, record)
+            if not changed:
+                (destination / "README.md").write_text("concurrent content kept\n", encoding="utf-8")
+                changed = True
+            return result
+
+        with patch("specforge.bootstrap._stage_approved_git_file", side_effect=mutate_during_stage):
+            result = apply_bootstrap_plan(self.engine_root, plan, approval)
+        self.assertEqual(result["status"], "PARTIAL_INITIALIZATION")
+        self.assertTrue(result["recovery_required"])
+        self.assertEqual((destination / "README.md").read_text(encoding="utf-8"), "concurrent content kept\n")
+        self.assertFalse(subprocess.run(["git", "-C", str(destination), "rev-parse", "--verify", "HEAD"], check=False, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0)
+
+    def test_git_index_rejects_unplanned_paths_and_content(self) -> None:
+        from specforge import bootstrap as bootstrap_module
+        for mutation in ("path", "content"):
+            with self.subTest(mutation=mutation):
+                self.profile = self.make_profile(project_id=f"index-mutation-{mutation}")
+                self.write_profile()
+                plan = self.create_plan()
+                approval = self.approval(approval_id=f"git-index-{mutation}", action="bootstrap.apply", scope=["bootstrap:apply"], destination=plan["destination"], subject_digest=plan["plan_digest"])
+                destination = Path(plan["destination"])
+                original = bootstrap_module._stage_approved_git_file
+                injected = False
+
+                def inject_after_exact_paths(root, path, data, record):
+                    nonlocal injected
+                    result = original(root, path, data, record)
+                    if not injected and path == max(item["path"] for item in plan["file_operations"] if item["action"] == "create"):
+                        if mutation == "path":
+                            payload = b"unexpected path\n"
+                            object_id = bootstrap_module._git_run(root, ["hash-object", "-w", "--no-filters", "--stdin"], input_data=payload).decode("ascii").strip()
+                            bootstrap_module._git_run(root, ["update-index", "--add", "--cacheinfo", f"100644,{object_id},unapproved.txt"])
+                        else:
+                            payload = b"unapproved index content\n"
+                            object_id = bootstrap_module._git_run(root, ["hash-object", "-w", "--no-filters", "--stdin"], input_data=payload).decode("ascii").strip()
+                            bootstrap_module._git_run(root, ["update-index", "--add", "--cacheinfo", f"100644,{object_id},README.md"])
+                        injected = True
+                    return result
+
+                with patch("specforge.bootstrap._stage_approved_git_file", side_effect=inject_after_exact_paths):
+                    result = apply_bootstrap_plan(self.engine_root, plan, approval)
+                self.assertEqual(result["status"], "PARTIAL_INITIALIZATION")
+                self.assertTrue(result["recovery_required"])
+                self.assertTrue(injected)
+                self.assertFalse(subprocess.run(["git", "-C", str(destination), "rev-parse", "--verify", "HEAD"], check=False, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0)
+
+    def test_existing_preserved_file_change_is_not_staged_or_rolled_back(self) -> None:
+        plan, destination, approval = self.existing_project_plan(approval_id="preserved-git-mutation")
+        original_user_data = destination / "user-data.txt"
+        from specforge import bootstrap as bootstrap_module
+        original = bootstrap_module._stage_approved_git_file
+        changed = False
+
+        def mutate_preserved_file(root, path, data, record):
+            nonlocal changed
+            result = original(root, path, data, record)
+            if not changed:
+                original_user_data.write_text("user edit preserved\n", encoding="utf-8")
+                changed = True
+            return result
+
+        baseline = _git(destination, "rev-parse", "HEAD")
+        with patch("specforge.bootstrap._stage_approved_git_file", side_effect=mutate_preserved_file):
+            result = apply_bootstrap_plan(self.engine_root, plan, approval)
+        self.assertEqual(result["status"], "PARTIAL_INITIALIZATION")
+        self.assertTrue(result["recovery_required"])
+        self.assertEqual(original_user_data.read_text(encoding="utf-8"), "user edit preserved\n")
+        self.assertEqual(_git(destination, "rev-parse", "HEAD"), baseline)
+
+    def test_git_blob_transformation_is_rejected_against_approved_bytes(self) -> None:
+        plan = self.create_plan()
+        approval = self.approval(approval_id="git-transform-mismatch", action="bootstrap.apply", scope=["bootstrap:apply"], destination=plan["destination"], subject_digest=plan["plan_digest"])
+        destination = Path(plan["destination"])
+        from specforge import bootstrap as bootstrap_module
+        original = bootstrap_module._stage_approved_git_file
+        transformed = False
+
+        def transform_staged_blob(root, path, data, record):
+            nonlocal transformed
+            mode, object_id = original(root, path, data, record)
+            if path == "README.md":
+                replacement = data.replace(b"Synthetic", b"Transformed", 1)
+                object_id = bootstrap_module._git_run(root, ["hash-object", "-w", "--no-filters", "--stdin"], input_data=replacement).decode("ascii").strip()
+                bootstrap_module._git_run(root, ["update-index", "--add", "--cacheinfo", f"100644,{object_id},{path}"])
+                transformed = True
+                return "100644", object_id
+            return mode, object_id
+
+        with patch("specforge.bootstrap._stage_approved_git_file", side_effect=transform_staged_blob):
+            result = apply_bootstrap_plan(self.engine_root, plan, approval)
+        self.assertEqual(result["status"], "PARTIAL_INITIALIZATION")
+        self.assertTrue(result["recovery_required"])
+        self.assertTrue(transformed)
+        generated_readme = (destination / "README.md").read_bytes()
+        self.assertTrue(generated_readme.startswith(b"# Synthetic automation"))
+        self.assertNotIn(b"Transformed", generated_readme)
+
+    def test_index_change_after_tree_verification_preserves_mismatched_commit(self) -> None:
+        plan = self.create_plan()
+        approval = self.approval(approval_id="git-postverify-index-change", action="bootstrap.apply", scope=["bootstrap:apply"], destination=plan["destination"], subject_digest=plan["plan_digest"])
+        destination = Path(plan["destination"])
+        from specforge import bootstrap as bootstrap_module
+        original = bootstrap_module._git_run
+        injected = False
+
+        def mutate_index_at_commit(root, arguments, **kwargs):
+            nonlocal injected
+            if not injected and "commit" in arguments and "chore: initialize project scaffold" in arguments:
+                payload = b"unapproved after tree verification\n"
+                object_id = original(root, ["hash-object", "-w", "--no-filters", "--stdin"], input_data=payload).decode("ascii").strip()
+                original(root, ["update-index", "--add", "--cacheinfo", f"100644,{object_id},late-unapproved.txt"])
+                injected = True
+            return original(root, arguments, **kwargs)
+
+        with patch("specforge.bootstrap._git_run", side_effect=mutate_index_at_commit):
+            result = apply_bootstrap_plan(self.engine_root, plan, approval)
+        self.assertEqual(result["status"], "PARTIAL_INITIALIZATION")
+        self.assertTrue(result["recovery_required"])
+        self.assertTrue(result["baseline_commit_preserved"])
+        self.assertTrue(injected)
+        head = _git(destination, "rev-parse", "HEAD")
+        self.assertEqual(_git(destination, "show", "HEAD:late-unapproved.txt"), "unapproved after tree verification")
+        self.assertNotEqual(head, "")
+        self.assertTrue(Path(destination / ".specforge/operations/bootstrap").is_dir())
+
+    def test_exact_git_baseline_and_journal_commits_follow_derived_recipes(self) -> None:
+        plan = self.create_plan()
+        result = self.apply_plan(plan)
+        self.assertEqual(result["status"], "APPLIED_LOCAL", result.get("errors"))
+        destination = Path(result["destination"])
+        commits = _git(destination, "rev-list", "--reverse", "HEAD").splitlines()
+        self.assertEqual(len(commits), 4)
+        journal_path = next(item["path"] for item in plan["derived_artifacts"] if item["generator"] == "bootstrap-operation-journal-v1")
+        changed = [set(_git(destination, "diff-tree", "--no-commit-id", "--name-only", "-r", commit).splitlines()) for commit in commits]
+        self.assertEqual(changed[1], {journal_path})
+        self.assertEqual(changed[2], {
+            f".specforge/context/checkpoints/{result['git']['checkpoint_id']}.json",
+            ".specforge/context/current.json",
+            f".specforge/context/handoffs/{result['git']['handoff_id']}.json",
+            "docs/operations/checkpoint.md",
+        })
+        self.assertEqual(changed[3], {journal_path})
+        journal = read_json(destination / journal_path)
+        self.assertEqual(journal["state"], "COMPLETE")
+        self.assertEqual(_git(destination, "rev-parse", "HEAD^{tree}"), _git(destination, "write-tree"))
+
+
 if __name__ == "__main__":
     unittest.main()

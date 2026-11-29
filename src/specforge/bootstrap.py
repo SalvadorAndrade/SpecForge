@@ -13,6 +13,7 @@ import json
 import math
 import os
 import platform
+from contextlib import contextmanager
 from pathlib import Path, PurePosixPath, PureWindowsPath
 import re
 import stat
@@ -1193,7 +1194,14 @@ def _rewrite_owned_file_at(root_fd: int, record: dict[str, Any], data: bytes) ->
         os.close(parent_fd)
 
 
-def _update_journal(root: Path, plan: dict[str, Any], records: list[dict[str, Any]], *, state: str, completed: list[str], pending: list[str]) -> None:
+def _journal_bytes_for_records(
+    plan: dict[str, Any],
+    records: list[dict[str, Any]],
+    *,
+    state: str,
+    completed: list[str],
+    pending: list[str],
+) -> tuple[str, bytes]:
     path = next(item["path"] for item in plan["derived_artifacts"] if item["generator"] == "bootstrap-operation-journal-v1")
     journal = next((item for item in records if item["path"] == path), None)
     if journal is None:
@@ -1205,6 +1213,12 @@ def _update_journal(root: Path, plan: dict[str, Any], records: list[dict[str, An
             continue
         operation_records.append({"path": item["path"], "sha256": item["sha256"], "ownership": ownership.get(item["path"], "framework_generated"), "device": item["device"], "inode": item["inode"]})
     data = _operation_journal(plan, state=state, completed=completed, pending=pending, created=operation_records)
+    return path, data
+
+
+def _update_journal(root: Path, plan: dict[str, Any], records: list[dict[str, Any]], *, state: str, completed: list[str], pending: list[str]) -> None:
+    path, data = _journal_bytes_for_records(plan, records, state=state, completed=completed, pending=pending)
+    journal = next(item for item in records if item["path"] == path)
     root_fd = os.open(root, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
     try:
         _rewrite_owned_file_at(root_fd, journal, data)
@@ -1212,12 +1226,39 @@ def _update_journal(root: Path, plan: dict[str, Any], records: list[dict[str, An
         os.close(root_fd)
 
 
-def _commit_journal_update(root: Path, author: dict[str, str], journal_path: str, message: str) -> None:
-    # Journal paths are exact framework-owned files already declared by the
-    # operation; force-add only this one path when an upstream ignore rule
-    # overlaps the reserved governance tree.
-    _git_run(root, ["add", "-f", "--", journal_path], author=author)
-    _git_run(root, ["-c", "core.hooksPath=" + os.devnull, "commit", "-m", message], author=author)
+def _commit_journal_update(
+    root: Path,
+    plan: dict[str, Any],
+    author: dict[str, str],
+    records: list[dict[str, Any]],
+    *,
+    state: str,
+    completed: list[str],
+    pending: list[str],
+    expected_files: dict[str, bytes],
+    expected_root: tuple[int, int],
+    extra_derived_files: dict[str, bytes] | None = None,
+    required_parent: str | None = None,
+    required_ref: str | None = None,
+    message: str,
+) -> str:
+    journal_path, journal_bytes = _journal_bytes_for_records(
+        plan, records, state=state, completed=completed, pending=pending,
+    )
+    current_files = dict(expected_files)
+    current_files[journal_path] = journal_bytes
+    if extra_derived_files:
+        current_files.update(extra_derived_files)
+    journal_record = next(item for item in records if item["path"] == journal_path)
+    if journal_record["sha256"] != sha256_bytes(journal_bytes):
+        raise ContextError("operation journal digest does not match its supported state transition")
+    expected_entries, tree_id, expected_parent, expected_ref = _stage_approved_git_files(
+        root, {journal_path: journal_bytes}, {journal_path: journal_record},
+        expected_files=current_files, expected_root=expected_root,
+        allow_replace_paths={journal_path},
+        expected_git_state=(required_parent, required_ref) if required_ref is not None else None,
+    )
+    return _commit_verified_index(root, author, message, tree_id, expected_entries, expected_parent, expected_ref)
 
 
 def _verify_project_context_after_journal(root: Path, context: dict[str, Any]) -> dict[str, Any]:
@@ -2168,28 +2209,319 @@ def _fsync_directory_tree(root: Path) -> None:
             os.close(fd)
 
 
-def _git_run(root: Path, args: list[str], *, author: dict[str, str] | None = None) -> None:
-    command = ["git", "-C", str(root)]
+_BOOTSTRAP_GIT_ENV_OVERRIDES = (
+    "GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE", "GIT_OBJECT_DIRECTORY",
+    "GIT_ALTERNATE_OBJECT_DIRECTORIES", "GIT_COMMON_DIR", "GIT_CONFIG_PARAMETERS", "GIT_CONFIG_COUNT",
+)
+
+
+def _bootstrap_git_environment(author: dict[str, str] | None = None) -> dict[str, str]:
     env = os.environ.copy()
-    env.update({"GIT_OPTIONAL_LOCKS": "0", "GIT_TERMINAL_PROMPT": "0", "GIT_CONFIG_NOSYSTEM": "1", "GIT_CONFIG_GLOBAL": os.devnull})
+    env.update({
+        "GIT_OPTIONAL_LOCKS": "0", "GIT_TERMINAL_PROMPT": "0",
+        "GIT_CONFIG_NOSYSTEM": "1", "GIT_CONFIG_GLOBAL": os.devnull,
+        "GIT_ATTR_NOSYSTEM": "1",
+    })
+    for key in _BOOTSTRAP_GIT_ENV_OVERRIDES:
+        env.pop(key, None)
+    for key in tuple(env):
+        if key.startswith(("GIT_CONFIG_KEY_", "GIT_CONFIG_VALUE_")):
+            env.pop(key, None)
     if author:
-        env.update({"GIT_AUTHOR_NAME": author["name"], "GIT_AUTHOR_EMAIL": author["email"], "GIT_COMMITTER_NAME": author["name"], "GIT_COMMITTER_EMAIL": author["email"]})
+        env.update({
+            "GIT_AUTHOR_NAME": author["name"], "GIT_AUTHOR_EMAIL": author["email"],
+            "GIT_COMMITTER_NAME": author["name"], "GIT_COMMITTER_EMAIL": author["email"],
+        })
+    return env
+
+
+@contextmanager
+def _isolated_bootstrap_git_config():
+    """Scope Git subprocesses to the project config, with no inherited index or filters."""
+    keys = set(_BOOTSTRAP_GIT_ENV_OVERRIDES) | {
+        "GIT_CONFIG_NOSYSTEM", "GIT_CONFIG_GLOBAL", "GIT_ATTR_NOSYSTEM",
+        "GIT_CONFIG_COUNT", "GIT_CONFIG_PARAMETERS",
+    }
+    keys.update(key for key in os.environ if key.startswith(("GIT_CONFIG_KEY_", "GIT_CONFIG_VALUE_")))
+    prior = {key: os.environ.get(key) for key in keys}
+    for key in _BOOTSTRAP_GIT_ENV_OVERRIDES:
+        os.environ.pop(key, None)
+    for key in tuple(os.environ):
+        if key.startswith(("GIT_CONFIG_KEY_", "GIT_CONFIG_VALUE_")):
+            os.environ.pop(key, None)
+    os.environ["GIT_CONFIG_NOSYSTEM"] = "1"
+    os.environ["GIT_CONFIG_GLOBAL"] = os.devnull
+    os.environ["GIT_ATTR_NOSYSTEM"] = "1"
+    try:
+        yield
+    finally:
+        for key, value in prior.items():
+            if value is None:
+                os.environ.pop(key, None)
+            else:
+                os.environ[key] = value
+
+
+def _git_run(
+    root: Path,
+    args: list[str],
+    *,
+    author: dict[str, str] | None = None,
+    input_data: bytes | None = None,
+) -> bytes:
+    command = ["git", "-C", str(root)]
     command.extend(args)
     try:
-        result = subprocess.run(command, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, timeout=20, check=False, env=env)
+        result = subprocess.run(command, input=input_data, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, timeout=20, check=False, env=_bootstrap_git_environment(author))
     except (OSError, subprocess.TimeoutExpired) as exc:
         raise ContextError(f"local Git operation failed: {exc.__class__.__name__}") from exc
     if result.returncode:
         raise ContextError(f"local Git operation failed: {args[0]}")
+    return result.stdout
 
 
-def _generated_context(destination: Path, profile: dict[str, Any], created_files: list[str], author: dict[str, str]) -> dict[str, Any]:
+def _git_current_head(root: Path) -> tuple[str | None, str]:
+    ref = _git_run(root, ["symbolic-ref", "--quiet", "HEAD"]).decode("utf-8", "strict").strip()
+    if not ref.startswith("refs/heads/"):
+        raise ContextError("Bootstrap requires a named local branch, not detached HEAD")
+    probe = subprocess.run(
+        ["git", "-C", str(root), "rev-parse", "--verify", "HEAD"],
+        stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, timeout=20, check=False,
+        env=_bootstrap_git_environment(),
+    )
+    if probe.returncode == 0:
+        return probe.stdout.decode("ascii", "strict").strip(), ref
+    show_ref = subprocess.run(
+        ["git", "-C", str(root), "show-ref", "--verify", "--quiet", ref],
+        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=20, check=False,
+        env=_bootstrap_git_environment(),
+    )
+    if show_ref.returncode == 1:
+        return None, ref
+    raise ContextError("could not establish the current Git branch tip safely")
+
+
+def _reject_configured_external_git_drivers(root: Path) -> None:
+    """Do not let status or commit execute repository-configured filters/hooks."""
+    if not (root / ".git").exists():
+        return
+    result = subprocess.run(
+        [
+            "git", "-C", str(root), "config", "--local", "--no-includes", "--name-only",
+            "--get-regexp", r"^(include\.|includeif\.|filter\..+\.(clean|process|smudge)$|core\.fsmonitor$)",
+        ],
+        stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, timeout=20, check=False,
+        env=_bootstrap_git_environment(),
+    )
+    if result.returncode == 0 and result.stdout.strip():
+        raise ContextError("existing repository config contains an include, external filter or fsmonitor; refusing to execute it")
+    if result.returncode not in {0, 1}:
+        raise ContextError("existing repository Git config could not be screened safely")
+
+
+def _git_tree_entries(root: Path, treeish: str) -> dict[str, tuple[str, str]]:
+    raw = _git_run(root, ["ls-tree", "-r", "-z", "--full-tree", treeish])
+    entries: dict[str, tuple[str, str]] = {}
+    for record in raw.split(b"\0"):
+        if not record:
+            continue
+        try:
+            header, raw_path = record.split(b"\t", 1)
+            mode, _kind, object_id = header.decode("ascii").split(" ")
+            path = raw_path.decode("utf-8", "strict")
+        except (ValueError, UnicodeDecodeError) as exc:
+            raise ContextError("Git tree contains an unsupported path or entry") from exc
+        if path in entries:
+            raise ContextError("Git tree contains a duplicate path")
+        entries[path] = (mode, object_id)
+    return entries
+
+
+def _git_index_entries(root: Path) -> dict[str, tuple[str, str]]:
+    raw = _git_run(root, ["ls-files", "--stage", "-z"])
+    entries: dict[str, tuple[str, str]] = {}
+    for record in raw.split(b"\0"):
+        if not record:
+            continue
+        try:
+            header, raw_path = record.split(b"\t", 1)
+            mode, object_id, stage = header.decode("ascii").split(" ")
+            path = raw_path.decode("utf-8", "strict")
+        except (ValueError, UnicodeDecodeError) as exc:
+            raise ContextError("Git index contains an unsupported path or entry") from exc
+        if stage != "0" or path in entries:
+            raise ContextError("Git index has an unmerged or duplicate entry")
+        entries[path] = (mode, object_id)
+    return entries
+
+
+def _read_owned_git_file(root: Path, path: str, record: dict[str, Any]) -> tuple[bytes, str]:
+    root_fd = os.open(root, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+    try:
+        parent_fd, name = _open_parent_at(root_fd, path)
+        try:
+            fd = os.open(name, os.O_RDONLY | os.O_NOFOLLOW, dir_fd=parent_fd)
+            try:
+                info = os.fstat(fd)
+                if not stat.S_ISREG(info.st_mode) or (info.st_dev, info.st_ino) != (record["device"], record["inode"]):
+                    raise ContextError(f"materialized file identity changed before Git staging: {path}")
+                if info.st_mode & 0o111:
+                    raise ContextError(f"unexpected executable mode before Git staging: {path}")
+                chunks = bytearray()
+                while True:
+                    chunk = os.read(fd, 65536)
+                    if not chunk:
+                        break
+                    chunks.extend(chunk)
+                data = bytes(chunks)
+            finally:
+                os.close(fd)
+        finally:
+            os.close(parent_fd)
+    finally:
+        os.close(root_fd)
+    if sha256_bytes(data) != record["sha256"]:
+        raise ContextError(f"materialized file digest changed before Git staging: {path}")
+    return data, "100644"
+
+
+def _verify_project_file_inventory(root: Path, expected_root: tuple[int, int], expected_files: dict[str, bytes]) -> None:
+    try:
+        before = root.lstat()
+        if not stat.S_ISDIR(before.st_mode) or stat.S_ISLNK(before.st_mode) or (before.st_dev, before.st_ino) != expected_root:
+            raise ContextError("destination identity changed at Git integrity boundary")
+        _state, observed = _destination_snapshot(root)
+        after = root.lstat()
+    except OSError as exc:
+        raise ContextError("destination could not be verified at Git integrity boundary") from exc
+    if (after.st_dev, after.st_ino) != expected_root:
+        raise ContextError("destination identity changed during Git integrity verification")
+    if set(observed) != set(expected_files):
+        raise ContextError("project file inventory differs from approved materialization at Git integrity boundary")
+    if observed != expected_files:
+        raise ContextError("project file content differs from approved materialization at Git integrity boundary")
+
+
+def _stage_approved_git_file(root: Path, path: str, data: bytes, record: dict[str, Any]) -> tuple[str, str]:
+    observed, mode = _read_owned_git_file(root, path, record)
+    if observed != data:
+        raise ContextError(f"materialized bytes differ from approved bundle before Git staging: {path}")
+    # hash-object --no-filters and update-index avoid clean filters, attributes,
+    # auto-CRLF conversion and implicit path discovery. The exact reviewed bytes
+    # become the Git blob; executable files are not generated by Bootstrap.
+    object_id = _git_run(root, ["hash-object", "-w", "--no-filters", "--stdin"], input_data=observed).decode("ascii", "strict").strip()
+    _git_run(root, ["update-index", "--add", "--cacheinfo", f"{mode},{object_id},{path}"])
+    return mode, object_id
+
+
+def _verify_staged_git_tree(
+    root: Path,
+    expected_entries: dict[str, tuple[str, str]],
+    expected_tree: str | None = None,
+) -> str:
+    index_entries = _git_index_entries(root)
+    if index_entries != expected_entries:
+        raise ContextError("Git index path, mode or blob inventory differs from the approved baseline")
+    tree_id = _git_run(root, ["write-tree"]).decode("ascii", "strict").strip()
+    if expected_tree is not None and tree_id != expected_tree:
+        raise ContextError("Git index tree changed after its approved-tree verification")
+    if _git_tree_entries(root, tree_id) != expected_entries:
+        raise ContextError("Git tree differs from the exact approved staged inventory")
+    return tree_id
+
+
+def _stage_approved_git_files(
+    root: Path,
+    files_to_stage: dict[str, bytes],
+    records: dict[str, dict[str, Any]],
+    *,
+    expected_files: dict[str, bytes],
+    expected_root: tuple[int, int],
+    allow_replace_paths: set[str] | None = None,
+    expected_git_state: tuple[str | None, str] | None = None,
+) -> tuple[dict[str, tuple[str, str]], str, str | None, str]:
+    _verify_project_file_inventory(root, expected_root, expected_files)
+    parent, branch_ref = _git_current_head(root)
+    if expected_git_state is not None and (parent, branch_ref) != expected_git_state:
+        raise ContextError("Git branch tip changed before Bootstrap staging")
+    base_entries = _git_tree_entries(root, f"{parent}^{{tree}}") if parent else {}
+    if _git_index_entries(root) != base_entries:
+        raise ContextError("Git index contains staged or unexpected paths before Bootstrap staging")
+    replaceable = allow_replace_paths or set()
+    expected_entries = dict(base_entries)
+    for path, data in sorted(files_to_stage.items()):
+        if path not in records:
+            raise ContextError(f"Git staging lacks an ownership record for {path}")
+        if path in base_entries and path not in replaceable:
+            raise ContextError(f"approved Git staging path already exists in the baseline: {path}")
+        if path not in base_entries and path in replaceable:
+            raise ContextError(f"declared derived replacement is absent from the Git baseline: {path}")
+        expected_blob = _git_run(root, ["hash-object", "--no-filters", "--stdin"], input_data=data).decode("ascii", "strict").strip()
+        actual = _stage_approved_git_file(root, path, data, records[path])
+        if actual != ("100644", expected_blob):
+            raise ContextError(f"staged Git blob differs from approved raw content: {path}")
+        expected_entries[path] = ("100644", expected_blob)
+    tree_id = _verify_staged_git_tree(root, expected_entries)
+    _verify_project_file_inventory(root, expected_root, expected_files)
+    return expected_entries, tree_id, parent, branch_ref
+
+
+def _commit_verified_index(
+    root: Path,
+    author: dict[str, str],
+    message: str,
+    expected_tree: str,
+    expected_entries: dict[str, tuple[str, str]],
+    expected_parent: str | None,
+    expected_ref: str,
+) -> str:
+    current_parent, current_ref = _git_current_head(root)
+    if current_parent != expected_parent or current_ref != expected_ref:
+        raise ContextError("Git branch tip changed after approved-index verification; recovery is required")
+    _verify_staged_git_tree(root, expected_entries, expected_tree)
+    _git_run(
+        root,
+        ["-c", "core.hooksPath=" + os.devnull, "-c", "commit.gpgsign=false", "commit", "--no-verify", "-m", message],
+        author=author,
+    )
+    try:
+        committed_head = _git_run(root, ["rev-parse", "--verify", "HEAD"]).decode("ascii", "strict").strip()
+        committed_tree = _git_run(root, ["rev-parse", "--verify", f"{committed_head}^{{tree}}"])
+        committed_tree_id = committed_tree.decode("ascii", "strict").strip()
+        commit_record = _git_run(root, ["cat-file", "-p", committed_head]).decode("utf-8", "strict")
+        parents = [line.split(" ", 1)[1] for line in commit_record.splitlines() if line.startswith("parent ")]
+        expected_parents = [expected_parent] if expected_parent else []
+        if committed_tree_id != expected_tree or _git_tree_entries(root, committed_tree_id) != expected_entries or parents != expected_parents:
+            raise ContextError("committed Git tree or parent differs from the verified operation; recovery is required")
+        head_after, ref_after = _git_current_head(root)
+        if head_after != committed_head or ref_after != expected_ref:
+            raise ContextError("Git branch tip changed after Bootstrap commit; recovery is required")
+        _verify_staged_git_tree(root, expected_entries, expected_tree)
+    except ContextError as exc:
+        if "recovery is required" in str(exc):
+            raise
+        raise ContextError("Git commit postconditions could not be verified; recovery is required") from exc
+    return committed_head
+
+
+def _generated_context(
+    destination: Path,
+    profile: dict[str, Any],
+    created_files: list[str],
+    author: dict[str, str],
+    *,
+    plan: dict[str, Any],
+    expected_files: dict[str, bytes],
+    expected_root: tuple[int, int],
+    expected_git_state: tuple[str | None, str],
+) -> dict[str, Any]:
     # The caller commits the scaffold exactly once before context persistence.
     # This commit is the checkpoint's context_commit and is intentionally
     # distinct from the later commit that contains the checkpoint itself.
     baseline = GitInspector(destination).inspect()
     if baseline.changes:
         raise ContextError("generated scaffold commit did not leave a clean working tree")
+    _verify_project_file_inventory(destination, expected_root, expected_files)
     try:
         generated_manifest = read_json(destination / ".specforge/manifest.json")
         generated_discovery = read_json(destination / "docs/specifications/discovery.json")
@@ -2247,12 +2579,53 @@ def _generated_context(destination: Path, profile: dict[str, Any], created_files
         ".specforge/context/current.json",
         ".specforge/context/handoffs/" + handoff["handoff_id"] + ".json", "docs/operations/checkpoint.md",
     ]
-    _git_run(destination, ["add", "-f", "--", *context_paths], author=author)
-    _git_run(destination, ["-c", "core.hooksPath=" + os.devnull, "commit", "-m", "docs: persist initial project context"], author=author)
+    context_templates = {
+        ".specforge/context/checkpoints/{checkpoint_id}.json",
+        ".specforge/context/current.json",
+        ".specforge/context/handoffs/{handoff_id}.json",
+        "docs/operations/checkpoint.md",
+    }
+    planned_templates = {item["path"] for item in plan["derived_artifacts"] if item.get("generator") == "Context Engine"}
+    if planned_templates != context_templates:
+        raise ContextError("Bootstrap plan does not declare the exact Context Engine derived-artifact paths")
+    checkpoint_path = destination / context_paths[0]
+    pointer_path = destination / context_paths[1]
+    handoff_path = destination / context_paths[2]
+    checkpoint_bytes = checkpoint_path.read_bytes()
+    pointer = read_json(pointer_path)
+    saved_checkpoint = read_json(checkpoint_path)
+    if pointer.get("checkpoint_id") != checkpoint["checkpoint_id"] or pointer.get("checkpoint_sha256") != sha256_bytes(checkpoint_bytes):
+        raise ContextError("generated Context Engine checkpoint pointer does not bind its exact bytes")
+    if saved_checkpoint.get("git", {}).get("context_commit") != baseline.commit or saved_checkpoint.get("project", {}).get("repository_identity") != baseline.repository_identity:
+        raise ContextError("generated checkpoint does not bind the approved project baseline and identity")
+    saved_handoff = read_json(handoff_path)
+    if saved_handoff != handoff or saved_handoff.get("source_checkpoint", {}).get("checkpoint_id") != checkpoint["checkpoint_id"] or saved_handoff.get("allowed_operations") != []:
+        raise ContextError("generated handoff does not match its checkpoint or has implicit operations")
+    context_files = {path: (destination / path).read_bytes() for path in context_paths}
+    current_files = {**expected_files, **context_files}
+    _verify_project_file_inventory(destination, expected_root, current_files)
+    context_records: dict[str, dict[str, Any]] = {}
+    for path, data in context_files.items():
+        info = (destination / path).lstat()
+        if not stat.S_ISREG(info.st_mode) or stat.S_ISLNK(info.st_mode):
+            raise ContextError("Context Engine produced an unsupported derived artifact")
+        context_records[path] = {"path": path, "device": info.st_dev, "inode": info.st_ino, "sha256": sha256_bytes(data)}
+    entries, tree_id, parent, branch_ref = _stage_approved_git_files(
+        destination, context_files, context_records,
+        expected_files=current_files, expected_root=expected_root,
+        expected_git_state=expected_git_state,
+        allow_replace_paths={path for path in context_paths if path in _git_tree_entries(destination, f"{expected_git_state[0]}^{{tree}}")},
+    )
+    context_commit = _commit_verified_index(
+        destination, author, "docs: persist initial project context", tree_id, entries, parent, branch_ref,
+    )
+    _verify_project_file_inventory(destination, expected_root, current_files)
     restored = restore_context(destination)
     audited = audit_context(destination)
     shown = ContextStore(destination).read_handoff(handoff["handoff_id"])
     final_snapshot = GitInspector(destination).inspect()
+    if restored.get("status") != "READY" or audited.get("status") != "READY" or shown is None or final_snapshot.working_tree != "clean":
+        raise ContextError("Context Engine postconditions failed after exact-tree commit")
     return {
         "checkpoint_id": checkpoint["checkpoint_id"], "checkpoint_sha256": pointer["checkpoint_sha256"],
         "handoff_id": handoff["handoff_id"], "handoff_path": handoff_path,
@@ -2261,13 +2634,19 @@ def _generated_context(destination: Path, profile: dict[str, Any], created_files
         "audit_status": audited.get("status"), "handoff_status": "VALID" if shown else "BLOCKED",
         "post_generation_readiness": {"G1": g1.get("status"), "G2": g2.get("status")},
         "working_tree": final_snapshot.working_tree, "repository_identity": final_snapshot.repository_identity,
+        "_derived_files": context_files, "_context_commit": context_commit,
     }
 
 
-def apply_bootstrap_plan(root: Path, plan: Any, approval_reference: str, *, fault_after: int | None = None) -> dict[str, Any]:
+def _apply_bootstrap_plan_impl(root: Path, plan: Any, approval_reference: str, *, fault_after: int | None = None) -> dict[str, Any]:
     """Revalidate one exact bundle, then publish it without adopting new paths."""
     if not isinstance(plan, dict) or plan.get("status") != "PLANNED" or plan.get("conflicts"):
         return {"status": "BLOCKED", "errors": ["only a conflict-free PLANNED plan can be applied"], "write_performed": False, "apply_authorized": False}
+    try:
+        preview_destination = _secure_absolute_directory(plan["destination"], allow_missing=True)
+        _reject_configured_external_git_drivers(preview_destination)
+    except (ContextError, OSError, KeyError) as exc:
+        return {"status": "BLOCKED", "errors": [str(exc) if isinstance(exc, ContextError) else exc.__class__.__name__], "write_performed": False, "apply_authorized": False}
     report, _initial_bundle = _validate_bootstrap_plan(root, plan)
     if report.get("status") != "VALID":
         return {**report, "write_performed": False, "apply_authorized": False}
@@ -2395,6 +2774,8 @@ def apply_bootstrap_plan(root: Path, plan: Any, approval_reference: str, *, faul
     git_staged = False
     durable_effect = False
     context_started = False
+    baseline_parent_before_commit: str | None = None
+    baseline_commit_attempted = False
     try:
         parent_info = dest.parent.stat()
         expected_parent = plan["destination_state"]["identity"]
@@ -2470,37 +2851,110 @@ def apply_bootstrap_plan(root: Path, plan: Any, approval_reference: str, *, faul
             _git_run(dest, ["init", "--initial-branch=main"], author=author)
             git_initialized = True
         changed_paths = sorted(record["path"] for record in created_files)
+        operation_create_paths = {item["path"] for item in plan["file_operations"] if item["action"] == "create"}
+        if len(changed_paths) != len(set(changed_paths)) or set(changed_paths) != operation_create_paths:
+            raise ContextError("created-file ownership records differ from the approved create operations")
+        for item in plan["file_operations"]:
+            if item["action"] == "preserve" and existing.get(item["path"]) != files.get(item["path"]):
+                raise ContextError(f"preserved file differs from the approved plan: {item['path']}")
+        journal_completed = ["plan_validated", "approval_revalidated", "materialization_bundle_verified", "exclusive_additive_writes" if existing_mode else "atomic_directory_published"]
+        journal_pending = ["local_git_baseline", "context_initialization"]
+        journal_path, materialized_journal = _journal_bytes_for_records(
+            plan, created_files, state="FILES_MATERIALIZED", completed=journal_completed, pending=journal_pending,
+        )
+        expected_project_files = dict(existing)
+        for path in changed_paths:
+            record = next(item for item in created_files if item["path"] == path)
+            data = materialized_journal if path == journal_path else files.get(path)
+            if data is None or (path != journal_path and record["sha256"] != sha256_bytes(data)):
+                raise ContextError(f"created-file record does not match the approved bytes: {path}")
+            expected_project_files[path] = data
+        _verify_project_file_inventory(dest, root_identity, expected_project_files)
         if changed_paths:
+            current_head, current_ref = _git_current_head(dest)
             if existing_mode:
-                pending_git = GitInspector(dest).inspect()
-                if {item.path for item in pending_git.changes} != set(changed_paths):
-                    raise ContextError("unexpected concurrent changes appeared; only this operation's exact paths may be committed")
-            # Only the exact, digest-bound files created by this operation are
-            # force-added. This preserves safe upstream examples such as
-            # .env.example even when a later broad ignore rule masks them.
-            _git_run(dest, ["add", "-f", "--", *changed_paths], author=author)
+                expected_git = plan["destination_git"]
+                if current_head != expected_git["commit"] or current_ref != f"refs/heads/{expected_git['branch']}":
+                    raise ContextError("existing Git baseline changed before approved file staging")
+            elif current_head is not None or current_ref != "refs/heads/main":
+                raise ContextError("new project Git baseline is not the expected unborn main branch")
             git_staged = True
-            _git_run(dest, ["-c", "core.hooksPath=" + os.devnull, "commit", "-m", "chore: initialize project scaffold"], author=author)
+            expected_entries, staged_tree, expected_parent, expected_ref = _stage_approved_git_files(
+                dest,
+                {path: expected_project_files[path] for path in changed_paths},
+                {item["path"]: item for item in created_files},
+                expected_files=expected_project_files,
+                expected_root=root_identity,
+                expected_git_state=(current_head, current_ref),
+            )
+            baseline_parent_before_commit = expected_parent
+            baseline_commit_attempted = True
+            scaffold_commit = _commit_verified_index(
+                dest, author, "chore: initialize project scaffold", staged_tree,
+                expected_entries, expected_parent, expected_ref,
+            )
             baseline_committed = True
             durable_effect = True
+            _verify_project_file_inventory(dest, root_identity, expected_project_files)
             _update_journal(dest, plan, created_files, state="BASELINE_COMMITTED", completed=["plan_validated", "approval_revalidated", "materialization_bundle_verified", "project_files_materialized", "local_git_baseline"], pending=["context_initialization"])
-            _commit_journal_update(dest, author, journal_path, "docs: record Bootstrap baseline stage")
+            baseline_journal_bytes = _journal_bytes_for_records(
+                plan, created_files, state="BASELINE_COMMITTED",
+                completed=["plan_validated", "approval_revalidated", "materialization_bundle_verified", "project_files_materialized", "local_git_baseline"],
+                pending=["context_initialization"],
+            )[1]
+            baseline_commit = _commit_journal_update(
+                dest, plan, author, created_files,
+                state="BASELINE_COMMITTED",
+                completed=["plan_validated", "approval_revalidated", "materialization_bundle_verified", "project_files_materialized", "local_git_baseline"],
+                pending=["context_initialization"], expected_files=expected_project_files,
+                expected_root=root_identity, required_parent=scaffold_commit,
+                required_ref=expected_ref, message="docs: record Bootstrap baseline stage",
+            )
+            expected_project_files[journal_path] = baseline_journal_bytes
         if not existing_mode and not baseline_committed:
             raise ContextError("new project did not produce its required initial Git baseline")
         named_root = dest.lstat()
         if (named_root.st_dev, named_root.st_ino) != root_identity:
             raise ContextError("destination identity changed before Context Engine initialization")
         context_started = True
-        context = _generated_context(dest, profile, changed_paths, author)
+        context = _generated_context(
+            dest, profile, changed_paths, author, plan=plan,
+            expected_files=expected_project_files, expected_root=root_identity,
+            expected_git_state=(baseline_commit, expected_ref),
+        )
+        context_files = context.pop("_derived_files")
+        context_commit = context.pop("_context_commit")
         if context["restore_status"] != "READY" or context["audit_status"] != "READY" or context["handoff_status"] != "VALID" or context["working_tree"] != "clean" or context["post_generation_readiness"] != {"G1": "READY", "G2": "READY"}:
             raise ContextError("generated project did not pass Context Engine postconditions")
         _update_journal(dest, plan, created_files, state="COMPLETE", completed=["plan_validated", "approval_revalidated", "materialization_bundle_verified", "project_files_materialized", "local_git_baseline", "context_initialization", "restore_audit_handoff_verified"], pending=[])
-        _commit_journal_update(dest, author, journal_path, "docs: complete Bootstrap operation record")
+        complete_journal_bytes = _journal_bytes_for_records(
+            plan, created_files, state="COMPLETE",
+            completed=["plan_validated", "approval_revalidated", "materialization_bundle_verified", "project_files_materialized", "local_git_baseline", "context_initialization", "restore_audit_handoff_verified"],
+            pending=[],
+        )[1]
+        _commit_journal_update(
+            dest, plan, author, created_files,
+            state="COMPLETE",
+            completed=["plan_validated", "approval_revalidated", "materialization_bundle_verified", "project_files_materialized", "local_git_baseline", "context_initialization", "restore_audit_handoff_verified"],
+            pending=[], expected_files=expected_project_files,
+            expected_root=root_identity, extra_derived_files=context_files,
+            required_parent=context_commit, required_ref=expected_ref,
+            message="docs: complete Bootstrap operation record",
+        )
+        expected_project_files[journal_path] = complete_journal_bytes
+        expected_project_files.update(context_files)
+        _verify_project_file_inventory(dest, root_identity, expected_project_files)
         context = _verify_project_context_after_journal(dest, context)
         if context["restore_status"] != "READY" or context["audit_status"] != "READY" or context["handoff_status"] != "VALID" or context["working_tree"] != "clean":
             raise ContextError("final Context Engine checks failed after operation journal persistence")
         return {"status": "APPLIED_LOCAL", "project_id": plan["project"]["id"], "destination": str(dest), "created_files": changed_paths, "preserved_files": sorted(item["path"] for item in plan["file_operations"] if item["action"] == "preserve"), "git": context, "materialization_bundle_sha256": plan["generation_bundle"]["sha256"], "integration_strategy": plan["integration_strategy"], "authorization_declaration": "valid; authenticity and effective permission not verified", "apply_authorized": False, "execution_authorized": False, "external_operations": False, "recovery_required": False}
     except (ContextError, GitInspectionError, OSError, ValueError) as exc:
+        if baseline_commit_attempted and not baseline_committed:
+            try:
+                actual_head, _actual_ref = _git_current_head(dest)
+                baseline_committed = actual_head != baseline_parent_before_commit
+            except (ContextError, OSError):
+                baseline_committed = True
         context_effect = False
         if existing_mode and context_started and plan.get("destination_git"):
             try:
@@ -2509,7 +2963,17 @@ def apply_bootstrap_plan(root: Path, plan: Any, approval_reference: str, *, faul
             except GitInspectionError:
                 context_effect = True
         if published or baseline_committed or git_staged or context_effect:
-            return {"status": "PARTIAL_INITIALIZATION", "errors": [str(exc) if isinstance(exc, ContextError) else exc.__class__.__name__], "destination": str(dest), "created_files": sorted(record["path"] for record in created_files), "baseline_commit_preserved": baseline_committed, "git_index_staged": git_staged, "context_status": "requires_recovery", "write_performed": published or durable_effect or git_staged or context_effect, "recovery_required": True, "rollback": "not_attempted_to_preserve_published_or_committed_state", "apply_authorized": False, "execution_authorized": False}
+            recovery_git_state: dict[str, Any] = {}
+            if git_initialized or baseline_commit_attempted or baseline_committed:
+                try:
+                    recovery_head, recovery_ref = _git_current_head(dest)
+                    recovery_git_state = {"head": recovery_head, "branch_ref": recovery_ref, "expected_parent": baseline_parent_before_commit}
+                    if recovery_head:
+                        recovery_git_state["head_tree"] = _git_run(dest, ["rev-parse", "--verify", f"{recovery_head}^{{tree}}"]).decode("ascii", "strict").strip()
+                    recovery_git_state["index_tree"] = _git_run(dest, ["write-tree"]).decode("ascii", "strict").strip()
+                except (ContextError, OSError):
+                    recovery_git_state["inspection"] = "unavailable; preserve repository for manual recovery"
+            return {"status": "PARTIAL_INITIALIZATION", "errors": [str(exc) if isinstance(exc, ContextError) else exc.__class__.__name__], "destination": str(dest), "created_files": sorted(record["path"] for record in created_files), "baseline_commit_preserved": baseline_committed, "git_index_staged": git_staged, "git_recovery_state": recovery_git_state, "context_status": "requires_recovery", "write_performed": published or durable_effect or git_staged or context_effect, "recovery_required": True, "rollback": "not_attempted_to_preserve_published_or_committed_state", "apply_authorized": False, "execution_authorized": False}
         if existing_mode and root_identity is not None:
             complete = _remove_created_files(dest, created_files, created_dirs, expected_root=root_identity)
             status = "ROLLED_BACK" if complete else "PARTIAL_ROLLBACK"
@@ -2536,3 +3000,9 @@ def apply_bootstrap_plan(root: Path, plan: Any, approval_reference: str, *, faul
                 stage, locals().get("stage_identity", ()),
                 locals().get("staged_files", []), locals().get("staged_dirs", []),
             )
+
+
+def apply_bootstrap_plan(root: Path, plan: Any, approval_reference: str, *, fault_after: int | None = None) -> dict[str, Any]:
+    """Apply under a scoped Git environment with no global/system filters or hooks."""
+    with _isolated_bootstrap_git_config():
+        return _apply_bootstrap_plan_impl(root, plan, approval_reference, fault_after=fault_after)
