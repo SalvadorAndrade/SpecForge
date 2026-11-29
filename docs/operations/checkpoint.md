@@ -4,61 +4,68 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 
 ## Identity and Git
 
-- Checkpoint: `chk-c80b32a41086` (schema 1.0).
-- Created (UTC): `2026-11-29T03:08:24Z`.
+- Checkpoint: `chk-f5cd3a0c3d41` (schema 1.0).
+- Created (UTC): `2026-11-29T05:45:39Z`.
 - Project: `specforge`; repository: `https://github.com/SalvadorAndrade/SpecForge.git`.
-- Branch: `feature/sprint-007-bootstrap-engine`; context commit: `3f0b3753caeecb0696b74efde6e7732763c81df8`.
+- Branch: `feature/sprint-007-bootstrap-engine`; context commit: `8e0799fad2beada2d1acc1572991bfa581236712`.
 - Working tree at capture: `clean`.
 - Commit containing this checkpoint is derived from Git after the artifact is committed; it is not embedded here.
 - Persistence: `local`; local revision `1`.
 
 ## Session and goal
 
-- Session: `sprint-007-plan-ready`; role: `implementer`.
+- Session: `codex-s007-delivery-2026-11-28`; role: `implementer`.
 - Sprint/task: `S007` / `unspecified`.
-- Objective: Recover the authorized Sprint 007 context and begin Bootstrap Engine work from a verified feature-branch checkpoint.
+- Objective: Prepare the authorized Sprint 007 Bootstrap Engine implementation candidate for independent architectural review.
 
 ## Authorized scope and references
 
-- Implement the locally authorized Sprint 007 Core scope on feature/sprint-007-bootstrap-engine.
-- Commit and publish only the authorized feature branch and create or update one Draft PR toward main.
-- Use bounded local tests and synthetic projects; no real pilot initialization or external service activity.
-- Decisions: DC-001, DC-002, DC-003, DC-004, DC-005, DC-006, DC-007, DC-008, DC-009, DC-010, DC-011, DC-012, DC-013, DC-014, DC-015, DC-016, DC-017, DC-018, DC-019, DC-020, DC-021, DC-022, DC-023, DC-024, DC-025, DC-026, DC-027, DC-028, DC-029, DC-030, DC-031, DC-032, DC-033, DC-034, DC-035, DC-036, DC-037, DC-038, DC-039, DC-040, DC-041, DC-042, DC-043, DC-044.
-- Acceptance: AC-001, AC-002, AC-003, AC-004, AC-005, AC-006, AC-007, AC-008, AC-009, AC-010, AC-011.
+- Implement the approved local Bootstrap Core scope
+- Commit and publish only feature/sprint-007-bootstrap-engine
+- Maintain Draft PR #8 targeting main
+- Persist branch-bound checkpoint and handoff
+- Decisions: DC-037, DC-038, DC-039, DC-040, DC-041, DC-042, DC-043, DC-044.
+- Acceptance: AC-001, AC-004, AC-008, AC-009, AC-010, AC-011.
 
 ## Evidence
 
-- [passed/review] Manual sprint-scoped readiness is READY_WITH_LIMITATIONS_MANUAL; global implementation readiness remains blocked. (`docs/operations/readiness-sprint-007.md`)
-- [passed/test] Before implementation, all 249 pre-existing unittest cases passed using the existing Python 3.12.13 virtual environment. (`docs/operations/sprint-007-delivery-evidence.md`)
-- [passed/command] Repository, synchronized main, authorized feature branch and initial HEAD were verified. (`docs/operations/sprint-007-delivery-evidence.md`)
-- [informational/artifact] The Product Owner reports Sprint 006 final architect acceptance; this is recorded as reported evidence because PR #7 has no formal review event. (`docs/operations/sprint-007-product-owner-approval.md`)
+- [passed/test] Full regression suite: 268 passed, 0 failed, 0 skipped; baseline 249 retained and 19 Sprint 007 tests added. (`docs/operations/sprint-007-delivery-evidence.md`)
+- [passed/test] 44 Draft 2020-12 schemas meta-valid; catalogs VALID with 21 starters, 12 UI/UX records, 33 features and three profiles; 14 skills VALID. (`docs/operations/sprint-007-delivery-evidence.md`)
+- [passed/test] Wheel from local setuptools installed into a fresh venv; 116 package resources matched; plan/apply and generated project restore/audit/handoff passed using existing local jsonschema packages. (`docs/operations/bootstrap-packaging.md`)
+- [informational/artifact] Python fixture tests executed; React fixtures structural only; no approved real external starter was locally available. (`docs/operations/sprint-007-delivery-evidence.md`)
+- [pending/review] Draft PR #8 is open toward main and remains Draft; independent architectural acceptance is pending. (`docs/operations/sprint-007-delivery-evidence.md`)
 
 ## Changes and unpersisted information
 
-- `docs/planning/sprints/sprint-007.md` — Recorded the approved twelve-task plan, weights, criteria, dependencies, risks and boundaries before implementation.
-- `docs/operations/readiness-sprint-007.md` — Recorded manual scoped readiness and retained global implementation readiness blocked.
-- `docs/operations/sprint-007-delivery-evidence.md` — Recorded preflight, 249-test baseline and initial official-source research.
-- `framework.yaml` — Set Sprint 007 active and kept global readiness blocked.
+- `src/specforge/bootstrap.py` — Add deterministic plan validation and explicit safe local generation/apply.
+- `src/specforge/catalogs/starter-registry.v1.json` — Add versioned starter candidate catalog with conservative evidence states.
+- `docs/operations/sprint-007-delivery-evidence.md` — Record Sprint 007 matrices, executed evidence, limitations and Draft PR #8.
+- Not persisted: No complete isolated dependency-wheel installation was run.
+- Not persisted: No real external starter was imported.
+- Not persisted: No React build, startup or browser behavior was observed.
 
 ## Blockers and pending work
 
-- No active implementation blockers recorded.
-- Implement S007-01 versioned contracts and architecture, then continue catalog and engine work. (owner: implementer; phase: Sprint 007)
-- A real external starter source is not yet available locally with pinned revision and complete rights review; no download or import is authorized. (owner: implementer; phase: S007-02/S007-08; acceptance evidence)
-- Clean isolated installation and generated-project validations are pending and must use existing local artifacts without downloading dependencies. (owner: implementer; phase: S007-10/S007-11)
-- Independent architect review and separate closure authorization remain pending. (owner: architect and Product Owner; phase: after Draft PR delivery)
+- CA-007-10 — A fully isolated dependency-wheel installation was not demonstrated; jsonschema dependencies were reused from the existing local site-packages path. (owner: implementer/Product Owner; recovery: Review local wheel availability and request a bounded installation authorization if unavailable.)
+- CA-007-11 — No already-local approved external starter source was available; synthetic passthrough is not real-starter evidence. (owner: Product Owner; recovery: Provide an already available source with pinned revision, license evidence and required scoped approval, or retain the criterion as pending.)
+- CA-007-11-react — React generation was structurally inspected; Node dependency resolution, build, startup and browser behavior were not run. (owner: Product Owner; recovery: Provide approved local package artifacts or bounded authorization before runtime validation.)
+- CA-007-review — Independent architectural review and acceptance remain pending. (owner: architect; recovery: Review Draft PR #8 and the persisted delivery evidence.)
+- Independent architectural review of the published Sprint 007 candidate. (owner: architect; phase: Sprint 007 acceptance)
+- Resolve or formally retain CA-007-10 and CA-007-11 limitations without acquiring sources or dependencies automatically. (owner: Product Owner; phase: Sprint 007 acceptance)
 
 ## Constraints
 
-- Only feature/sprint-007-bootstrap-engine is authorized for changes and publication; main must not be modified.
-- No merge, Sprint 007 closure, release, public distribution, real Numera MX initialization, Sprint 008 planning, or Advanced work.
-- Additional budget USD 0; no permanent dependencies, downloads, services, workflows, external APIs, MCP activation or agent installation.
-- Global implementation readiness remains blocked; no checkpoint or handoff grants permissions.
-- No historical Sprint 005/006 artifact may be rewritten.
+- No merge or sprint closure
+- No release or public package distribution
+- Do not initialize real Numera MX
+- Do not plan or start Sprint 008
+- Global implementation readiness remains blocked
+- Additional budget USD 0
+- No new runtime dependencies, services, workflows, MCP activation or external inference
 
 ## Next action
 
-Implement and validate S007-01 contracts and architecture on the authorized branch, reusing the existing engines and recording truthful blockers.
+Independent architectural review of Draft PR #8 using this branch checkpoint and delivery evidence.
 
 ## Integrity and recovery
 
