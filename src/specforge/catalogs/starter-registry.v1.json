@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "catalog_id": "specforge.starters",
-  "observed_on": "2026-11-28",
+  "observed_on": "2026-11-29",
   "candidates": [
     {
       "id": "astro-framework",
@@ -926,31 +926,40 @@
         "language": "TypeScript",
         "runtime": "Node.js",
         "framework": "Next.js",
-        "package_manager": null
+        "package_manager": "npm"
       },
       "license": {
-        "state": "reported",
+        "state": "verified",
         "identifier": "MIT",
-        "evidence_ref": "openstarterkit-source-identity"
+        "evidence_ref": "openstarterkit-pinned-license"
       },
       "revision": {
-        "kind": "unknown",
-        "value": null,
-        "state": "unknown"
+        "kind": "commit",
+        "value": "0a6534eb9b510c9c91b956165ec18ccd248c0055",
+        "state": "verified"
       },
       "included_features": [
-        "authentication (publisher-reported)",
-        "payments (publisher-reported)",
-        "admin UI (publisher-reported)",
-        "transactional email (publisher-reported)"
+        "authentication (source-present; database-backed behavior not run)",
+        "payments (source-present; no account or transaction used)",
+        "admin UI (source-present; access behavior not independently accepted)",
+        "transactional email (source-present; provider not configured)",
+        "marketing pages and UI components (source-present)"
       ],
-      "required_services": [],
+      "required_services": [
+        "Local PostgreSQL database for database-backed authentication and application data",
+        "Stripe account for payment operations; no account is used in this validation",
+        "Resend account for transactional email; no account is used in this validation"
+      ],
       "dependencies": [
-        "Next.js (publisher-reported)",
-        "Better Auth (publisher-reported)",
-        "Stripe (publisher-reported)",
-        "Prisma (publisher-reported)",
-        "Tailwind CSS (publisher-reported)"
+        "Node.js >=24",
+        "Next.js",
+        "React",
+        "TypeScript",
+        "PostgreSQL via Prisma and pg",
+        "Better Auth",
+        "Stripe",
+        "Resend",
+        "npm package-lock.json"
       ],
       "deployment_profiles": [],
       "maintenance": "unknown",
@@ -960,26 +969,51 @@
         "currency": null,
         "amount": null
       },
-      "import_strategy": "metadata_only",
+      "import_strategy": "local_source_review_required",
       "evidence": [
         {
-          "id": "openstarterkit-source-identity",
-          "claim": "Official GitHub repository and linked project site identify OpenStarterKit and report Next.js, Better Auth, Stripe, Prisma, Tailwind CSS, TypeScript and MIT terms. These are publisher statements, not a pinned source audit.",
-          "state": "reported",
-          "source": "https://github.com/openstarterkit/nextjs-saas-starter-kit",
-          "observed_on": "2026-11-28",
-          "revision": null,
-          "sha256": null,
+          "id": "openstarterkit-pinned-source",
+          "claim": "The authoritative Git repository was checked out at the exact immutable commit recorded in this candidate; package.json and package-lock.json were present and their bytes were hashed. A bounded local inventory/screening pass found no BLOCKED or unresolved NEEDS_REVIEW dispositions at that revision.",
+          "state": "verified",
+          "source": "https://github.com/openstarterkit/nextjs-saas-starter-kit/tree/0a6534eb9b510c9c91b956165ec18ccd248c0055",
+          "observed_on": "2026-11-29",
+          "revision": "0a6534eb9b510c9c91b956165ec18ccd248c0055",
+          "sha256": "68998928d18f05b37ae2635845c823b7c3915205ab90e3480327e0d20e36fec3",
           "limitations": [
-            "No exact commit or release was pinned; the repository page reports main and 45 commits at observation.",
-            "License text, dependency versions, security, maintenance and costs were not independently inspected at an immutable revision.",
-            "Import remains metadata-only; no source acquisition or execution is authorized."
+            "The screening is bounded and does not constitute comprehensive secret detection or an independent security audit.",
+            "Application build, database-backed authentication, billing and email have not yet been validated."
+          ]
+        },
+        {
+          "id": "openstarterkit-pinned-license",
+          "claim": "The LICENSE file at the pinned revision was inspected and contains MIT terms; SHA-256 is recorded in Sprint 007 empirical evidence. README attribution/badge guidance remains preserved with the imported source.",
+          "state": "verified",
+          "source": "https://github.com/openstarterkit/nextjs-saas-starter-kit/blob/0a6534eb9b510c9c91b956165ec18ccd248c0055/LICENSE",
+          "observed_on": "2026-11-29",
+          "revision": "0a6534eb9b510c9c91b956165ec18ccd248c0055",
+          "sha256": "cef4939c6b154e84e53a2df17c3a8bc38374dd96b1f064cad81596635e8f1560",
+          "limitations": [
+            "License classification and file integrity are recorded; this is not legal advice or an independent legal opinion."
+          ]
+        },
+        {
+          "id": "openstarterkit-package-lock",
+          "claim": "Pinned package manifest declares Node.js >=24, npm lockfile v3, runtime/dev dependency groups and a postinstall Prisma generation script. Lifecycle scripts must remain disabled until individually reviewed; package vulnerability scan is not yet recorded.",
+          "state": "verified",
+          "source": "https://github.com/openstarterkit/nextjs-saas-starter-kit/blob/0a6534eb9b510c9c91b956165ec18ccd248c0055/package.json",
+          "observed_on": "2026-11-29",
+          "revision": "0a6534eb9b510c9c91b956165ec18ccd248c0055",
+          "sha256": "2d6251f9a9eacd6f2ecb84d0d3184d9c0d289b8b5f88a6269f3d45a2cff4f3aa",
+          "limitations": [
+            "The dependency graph and lifecycle effects still require isolated validation; package names alone do not prove safety or compatibility."
           ]
         }
       ],
       "limitations": [
-        "Authoritative repository identity was located, but no exact revision was pinned or audited.",
-        "No source downloaded or executed."
+        "A missing database prevents validating database-backed authentication and application data paths without further approved local capability.",
+        "No Stripe or Resend account is configured; billing and transactional email cannot be exercised.",
+        "Security screening is bounded and is not a comprehensive security audit.",
+        "The source import remains gated by project-specific approval and exact file/digest/revision checks."
       ]
     },
     {
@@ -1294,6 +1328,109 @@
       ],
       "limitations": [
         "Official create-vite template path observed; exact commit, package version and license not pinned."
+      ]
+    },
+    {
+      "id": "pilotpirxie-saasy",
+      "classification": "starter",
+      "status": "needs_review",
+      "source": {
+        "url": "https://github.com/pilotpirxie/saasy",
+        "repository_identity": "github.com/pilotpirxie/saasy",
+        "default_branch": "master"
+      },
+      "advisor_candidate_ref": null,
+      "stack": {
+        "language": "TypeScript",
+        "runtime": "Node.js",
+        "framework": "React + Vite / Express",
+        "package_manager": "Yarn v1"
+      },
+      "license": {
+        "state": "verified",
+        "identifier": "MIT",
+        "evidence_ref": "pilotpirxie-saasy-license"
+      },
+      "revision": {
+        "kind": "commit",
+        "value": "951dedc1160ce06eaea784b4eebf3151bc53807b",
+        "state": "verified"
+      },
+      "included_features": [
+        "authentication (README-reported; not behaviorally verified)",
+        "team management and roles (README-reported; tenant isolation not established)",
+        "billing (README-reported; no payment account used)",
+        "React + Vite UI (source present)",
+        "SMTP email (README-reported; no mail service configured)"
+      ],
+      "required_services": [
+        "PostgreSQL for API persistence",
+        "SMTP service for email workflows; not configured for this validation"
+      ],
+      "dependencies": [
+        "Node.js >=18.0.0",
+        "Yarn v1",
+        "React",
+        "Vite",
+        "Express",
+        "TypeScript",
+        "Prisma",
+        "PostgreSQL"
+      ],
+      "deployment_profiles": [],
+      "maintenance": "unknown",
+      "security": "not_assessed",
+      "cost": {
+        "state": "unknown",
+        "currency": null,
+        "amount": null
+      },
+      "import_strategy": "local_source_review_required",
+      "evidence": [
+        {
+          "id": "pilotpirxie-saasy-pinned-source",
+          "claim": "Authoritative repository identity, pinned commit, package manifests and native Yarn v1 lock were inspected. Bounded screening at the pinned revision produced 34 SAFE_REVIEWED findings and no BLOCKED or unresolved NEEDS_REVIEW findings. Inventory digest is recorded in empirical evidence.",
+          "state": "verified",
+          "source": "https://github.com/pilotpirxie/saasy/tree/951dedc1160ce06eaea784b4eebf3151bc53807b",
+          "observed_on": "2026-11-29",
+          "revision": "951dedc1160ce06eaea784b4eebf3151bc53807b",
+          "sha256": "baff15e44be75077a1d389740fc5e6b8b2a08e3aa46303df33fac797f8699068",
+          "limitations": [
+            "Screening is bounded, not comprehensive secret detection or an independent security audit.",
+            "The application still requires local PostgreSQL for API-backed behavior."
+          ]
+        },
+        {
+          "id": "pilotpirxie-saasy-license",
+          "claim": "Pinned LICENSE.md was inspected and contains MIT terms; README attribution and upstream copyright notices must be preserved.",
+          "state": "verified",
+          "source": "https://github.com/pilotpirxie/saasy/blob/951dedc1160ce06eaea784b4eebf3151bc53807b/LICENSE.md",
+          "observed_on": "2026-11-29",
+          "revision": "951dedc1160ce06eaea784b4eebf3151bc53807b",
+          "sha256": "867c0cc5be6783df1c2f63c0f881efa469d9fd1765999eaca618fe41c48c21b4",
+          "limitations": [
+            "License inspection is not legal advice or independent legal acceptance."
+          ]
+        },
+        {
+          "id": "pilotpirxie-saasy-manifests",
+          "claim": "Root and workspace manifests plus yarn.lock declare a Node >=18, React/Vite client and TypeScript/Express/PostgreSQL server. Root/server/client lifecycle hooks were absent; explicit scripts still require per-command review.",
+          "state": "verified",
+          "source": "https://github.com/pilotpirxie/saasy/blob/951dedc1160ce06eaea784b4eebf3151bc53807b/package.json",
+          "observed_on": "2026-11-29",
+          "revision": "951dedc1160ce06eaea784b4eebf3151bc53807b",
+          "sha256": "c0c2c00596c27815d84d64e34d451f34b9352f2d9fe8b27f95399c62bb804aeb",
+          "limitations": [
+            "Dependencies are old enough that compatibility and vulnerability status remain UNKNOWN until isolated validation.",
+            "Database migrations and seeding are outside this authorization and will not be run."
+          ]
+        }
+      ],
+      "limitations": [
+        "Pinned source is relatively old (commit date 2024-02-13; repository latest push reported 2024-04-03); maintenance is UNKNOWN.",
+        "No PostgreSQL or SMTP service is provided; API-backed auth and email cannot be claimed operational without them.",
+        "Billing behavior is reported but will not be tested against a payment provider.",
+        "Security screening does not establish comprehensive security."
       ]
     }
   ]

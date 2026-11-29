@@ -28,13 +28,19 @@
     "source_starter": {"type": ["object", "null"], "additionalProperties": false, "required": ["candidate_id", "path", "expected_commit", "inventory_sha256", "license_evidence", "license_evidence_sha256", "approval_reference"], "properties": {
       "candidate_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{1,79}$"},
       "path": {"type": "string", "minLength": 1, "pattern": "\\S"}, "expected_commit": {"type": "string", "pattern": "^[a-f0-9]{40}$"},
-      "inventory_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}, "license_evidence": {"type": "string", "minLength": 1, "pattern": "\\S"}, "license_evidence_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}, "approval_reference": {"type": "string", "minLength": 1, "pattern": "\\S"}
+      "inventory_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}, "license_evidence": {"type": "string", "minLength": 1, "pattern": "\\S"}, "license_evidence_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}, "approval_reference": {"type": "string", "minLength": 1, "pattern": "\\S"},
+      "screening_reviews": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/screeningReview"}}
     }}
   },
   "$defs": {
     "selection": {"type": "object", "additionalProperties": false, "required": ["state", "candidate_id"], "properties": {
       "state": {"enum": ["selected", "proposed", "approved", "deferred", "not_applicable", "build_own", "undecided"]},
       "candidate_id": {"type": ["string", "null"]}, "approval_reference": {"type": ["string", "null"]}, "rationale": {"type": ["string", "null"]}, "category": {"type": ["string", "null"]}
+    }},
+    "screeningReview": {"type": "object", "additionalProperties": false, "required": ["path", "file_sha256", "finding_category", "disposition", "approval_reference"], "properties": {
+      "path": {"type": "string", "minLength": 1, "pattern": "\\S"}, "file_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+      "finding_category": {"type": "string", "minLength": 1, "pattern": "\\S"}, "disposition": {"const": "SAFE_REVIEWED"},
+      "approval_reference": {"type": "string", "minLength": 1, "pattern": "\\S"}
     }},
     "featureSelection": {"type": "object", "additionalProperties": false, "required": ["state", "candidate_id", "category"], "properties": {
       "state": {"enum": ["INCLUDED", "REUSE", "INSTALL_PLANNED", "BUILD_PLANNED", "DEFERRED", "NOT_APPLICABLE"]},

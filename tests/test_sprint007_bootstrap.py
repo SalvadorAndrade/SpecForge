@@ -15,7 +15,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from specforge.bootstrap import _manifest, _path_key, apply_bootstrap_plan, create_bootstrap_plan, validate_bootstrap_plan
+from specforge.bootstrap import _inventory_external_starter, _manifest, _path_key, _screen_external_file, _screening_review_subject, apply_bootstrap_plan, create_bootstrap_plan, validate_bootstrap_plan
 from specforge.bootstrap_catalogs import load_bootstrap_catalogs, validate_bootstrap_catalogs
 from specforge.cli import _interactive_bootstrap
 from specforge.context.audit import audit_context, restore_context
@@ -387,6 +387,17 @@ class Sprint007BootstrapTests(BootstrapFixture):
             destination = Path(result["destination"])
             package = json.loads((destination / "package.json").read_text(encoding="utf-8"))
             self.assertEqual(package["name"], project_id)
+            self.assertEqual(set(package["dependencies"]), {"react", "react-dom"})
+            self.assertEqual(set(package["devDependencies"]), {"@types/react", "@types/react-dom", "@vitejs/plugin-react", "typescript", "vite"})
+            self.assertEqual(package["scripts"]["typecheck"], "tsc --noEmit")
+            self.assertEqual(package["scripts"]["build"], "tsc -b && vite build")
+            self.assertTrue((destination / "tsconfig.json").is_file())
+            tsconfig = json.loads((destination / "tsconfig.json").read_text(encoding="utf-8"))
+            self.assertIs(tsconfig["compilerOptions"]["strict"], True)
+            dependency_inventory = {item["name"]: item["group"] for item in plan["setup"]["runtime_dependencies"]}
+            self.assertEqual(dependency_inventory["react"], "dependencies")
+            self.assertEqual(dependency_inventory["@types/react"], "devDependencies")
+            self.assertEqual(dependency_inventory["vite"], "devDependencies")
             self.assertFalse((destination / "node_modules").exists())
             self.assertEqual(json.loads((destination / ".specforge/policies/visual-profile.json").read_text(encoding="utf-8"))["implementation_status"], "declarative_only")
             self.assertEqual(local_project_id(destination), project_id)
@@ -402,6 +413,157 @@ class Sprint007BootstrapTests(BootstrapFixture):
             self.assertIn("unverified", (destination / "README.md").read_text(encoding="utf-8").lower())
             lock = read_json(destination / ".specforge/lock.json")
             self.assertEqual(lock["project_id"], project_id)
+
+    def test_external_security_screening_classifies_paths_environment_and_source_without_values(self) -> None:
+        cases = [
+            (".env.example", b"SECRET_KEY=\n", "SAFE_REVIEWED", "environment_example_placeholder"),
+            (".env.example", b"SECRET_KEY=your-secret-key\n", "SAFE_REVIEWED", "environment_example_placeholder"),
+            (".env.example", b"DATABASE_URL=postgresql://user:password@host:5432/app\n", "SAFE_REVIEWED", "environment_example_placeholder"),
+            (".env.example", b"STRIPE_SECRET_KEY=sk_live_abcdefghijklmnop\n", "BLOCKED", "environment_example_credential"),
+            (".env.example", b"STRIPE_SECRET_KEY=staging-value-without-provenance\n", "NEEDS_REVIEW", "environment_example_value"),
+            (".env.example", b'# API_SECRET=unverified-commented-value\n', "NEEDS_REVIEW", "environment_example_value"),
+            (".env", b"TOKEN=\n", "BLOCKED", "credential_or_environment_file"),
+            (".env.production", b"TOKEN=placeholder\n", "BLOCKED", "credential_or_environment_file"),
+            ("keys/server.pem", b"not displayed", "BLOCKED", "credential_or_environment_file"),
+            ("src/private.ts", b"const key = '-----BEGIN PRIVATE KEY-----';\n", "BLOCKED", "private_key_material"),
+            ("src/token.ts", b"const token = 'ghp_abcdefghijklmnopqrstuvwxyz123456789012';\n", "BLOCKED", "recognized_access_token"),
+            ("src/settings.json", b'{"password":"ambiguous-literal-value"}\n', "BLOCKED", "literal_credential"),
+            ("src/schema.json", b'{"properties":{"password":{"type":"string","minLength":8}}}\n', "SAFE_REVIEWED", "schema_or_type_declaration"),
+            ("src/schema.ts", b"password: text('password')\n", "SAFE_REVIEWED", "schema_or_type_declaration"),
+            ("src/types.ts", b"password: string;\n", "SAFE_REVIEWED", "schema_or_type_declaration"),
+            ("src/db.ts", b"const password = process.env.DB_PASSWORD;\n", "SAFE_REVIEWED", "credential_access_expression"),
+            ("src/errorMessages.ts", b'InvalidCredentials: "Invalid credentials."\n', "SAFE_REVIEWED", "credential_error_or_status_label"),
+            ("e2e/login.spec.ts", b'const password = "dummy-test-password";\n', "SAFE_REVIEWED", "test_only_dummy_credential"),
+            ("src/config.ts", b"const password = 'local-value-123';\n", "BLOCKED", "literal_credential"),
+            ("src/config.ts", b"const dbPassword = 'local-value-123';\n", "BLOCKED", "literal_credential"),
+            ("src/config.ts", b"// password = 'commented-unverified-value'\n", "NEEDS_REVIEW", "commented_literal_credential"),
+            ("prisma/seed.ts", b"user: { password: 'seed-pass-123' }\n", "BLOCKED", "default_seed_credential"),
+            (".env.example", b"export SECRET_KEY=$(cat /tmp/key)\n", "BLOCKED", "environment_example_syntax"),
+            (".env.example", b'SECRET_KEY="$(cat /tmp/key)"\n', "BLOCKED", "environment_example_syntax"),
+        ]
+        for path, content, disposition, category in cases:
+            with self.subTest(path=path, category=category):
+                findings = _screen_external_file(path, content)
+                finding = next((item for item in findings if item["disposition"] == disposition and item["category"] == category), None)
+                self.assertIsNotNone(finding, findings)
+                serialized = json.dumps(findings)
+                self.assertNotIn("sk_live_abcdefghijklmnop", serialized)
+                self.assertNotIn("ghp_abcdefghijklmnopqrstuvwxyz123456789012", serialized)
+                self.assertNotIn("local-value-123", serialized)
+                self.assertNotIn("seed-pass-123", serialized)
+
+        package_dependency = _screen_external_file("packages/server/package.json", b'{"dependencies":{"jsonwebtoken":"^9.0.2"},"devDependencies":{"@types/jsonwebtoken":"^9.0.3"}}\n')
+        self.assertFalse(any(item["disposition"] == "BLOCKED" for item in package_dependency), package_dependency)
+
+    def test_external_screening_is_revalidated_before_apply(self) -> None:
+        source_root, source_data, commit = self._reviewable_external_source(env_bytes=b"STRIPE_SECRET_KEY=your-secret-key\n")
+        repo = "https://github.com/nextjs/saas-starter.git"
+        inventory, _files, digest, errors, findings = _inventory_external_starter(
+            self.engine_root, source_data, repo, project_id="screening-revalidation"
+        )
+        self.assertEqual(errors, [])
+        self.assertTrue(inventory)
+        self.profile = self.make_profile(project_id="screening-revalidation", project_type="saas")
+        self.profile["generation_profile_id"] = "external-starter-passthrough"
+        self.profile["selections"]["starter"] = {"state": "selected", "candidate_id": "nextjs-saas-starter"}
+        source_data.update({
+            "inventory_sha256": digest,
+            "license_evidence": ".specforge/evidence/license-review.txt",
+            "license_evidence_sha256": "",
+            "approval_reference": ".specforge/approvals/starter-import.json",
+        })
+        license_path = self.engine_root / source_data["license_evidence"]
+        license_path.write_text("Synthetic pinned MIT review evidence.\n", encoding="utf-8")
+        source_data["license_evidence_sha256"] = sha256_bytes(license_path.read_bytes())
+        source_data["inventory_sha256"] = digest
+        source_data["approval_reference"] = self.approval(
+            approval_id="starter-import",
+            action="bootstrap.starter.import",
+            scope=["component:nextjs-saas-starter", "starter:import"],
+            destination="project:screening-revalidation",
+            subject_digest=digest,
+        )
+        self.profile["source_starter"] = source_data
+        self.write_profile()
+        plan = self.create_plan()
+        self.assertEqual(plan["status"], "PLANNED", plan.get("errors"))
+
+        (source_root / ".env.example").write_bytes(b"STRIPE_SECRET_KEY=sk_live_abcdefghijklmnop\n")
+        _git(source_root, "add", ".env.example")
+        _git(source_root, "commit", "--quiet", "-m", "introduce blocked credential finding")
+        result = self.apply_plan(plan)
+        self.assertIn(result["status"], {"STALE", "BLOCKED"})
+        self.assertFalse(result["write_performed"])
+        self.assertFalse(Path(plan["destination"]).exists())
+        self.assertNotIn("sk_live_abcdefghijklmnop", json.dumps(result))
+
+    def _reviewable_external_source(self, *, env_bytes: bytes = b"STRIPE_SECRET_KEY=unclassified-value\n") -> tuple[Path, dict[str, object], str]:
+        source_root = self.temp_root / "reviewable-upstream"
+        source_root.mkdir()
+        subprocess.run(["git", "-C", str(source_root), "init", "--quiet", "--initial-branch=main"], check=True)
+        _git(source_root, "config", "user.name", "Synthetic upstream")
+        _git(source_root, "config", "user.email", "upstream@example.invalid")
+        _git(source_root, "remote", "add", "origin", "https://github.com/nextjs/saas-starter.git")
+        (source_root / "LICENSE").write_text("Synthetic license fixture.\n", encoding="utf-8")
+        (source_root / "README.md").write_text("Synthetic source review fixture.\n", encoding="utf-8")
+        (source_root / ".env.example").write_bytes(env_bytes)
+        _git(source_root, "add", "--all")
+        _git(source_root, "commit", "--quiet", "-m", "synthetic source revision")
+        commit = _git(source_root, "rev-parse", "HEAD")
+        source_data: dict[str, object] = {"candidate_id": "nextjs-saas-starter", "path": str(source_root), "expected_commit": commit, "inventory_sha256": None}
+        return source_root, source_data, commit
+
+    def _approve_external_finding(self, source_data: dict[str, object], commit: str, finding: dict[str, object], approval_id: str) -> str:
+        binding = _screening_review_subject("https://github.com/nextjs/saas-starter.git", commit, finding, "SAFE_REVIEWED")
+        digest = sha256_bytes(canonical_json(binding))
+        scope = [
+            "component:nextjs-saas-starter",
+            f"source-revision:{commit}",
+            f"finding-path:{finding['path']}",
+            f"finding-category:{finding['category']}",
+            "finding-disposition:SAFE_REVIEWED",
+        ]
+        reference = self.approval(approval_id=approval_id, action="bootstrap.starter.finding.review", scope=scope, destination=f"project:{self.profile['discovery']['project']['id']}", subject_digest=digest)
+        source_data["screening_reviews"] = [{
+            "path": finding["path"], "file_sha256": finding["file_sha256"],
+            "finding_category": finding["category"], "disposition": "SAFE_REVIEWED", "approval_reference": reference,
+        }]
+        return reference
+
+    def test_external_screening_review_is_bound_to_exact_path_digest_and_revision(self) -> None:
+        source_root, source_data, commit = self._reviewable_external_source()
+        repo = "https://github.com/nextjs/saas-starter.git"
+        initial = _inventory_external_starter(self.engine_root, source_data, repo, project_id=self.profile["discovery"]["project"]["id"])
+        self.assertTrue(any("requires exact scoped review" in error for error in initial[3]))
+        finding = next(item for item in initial[4] if item["disposition"] == "NEEDS_REVIEW")
+        self._approve_external_finding(source_data, commit, finding, "exact-screen-review")
+        reviewed = _inventory_external_starter(self.engine_root, source_data, repo, project_id=self.profile["discovery"]["project"]["id"])
+        self.assertEqual(reviewed[3], [])
+        self.assertTrue(any(item["review_status"] == "DECLARATION_VALID_AUTHENTICITY_UNVERIFIED" for item in reviewed[4]))
+
+        (source_root / ".env.example").write_bytes(b"STRIPE_SECRET_KEY=changed-unclassified-value\n")
+        _git(source_root, "add", ".env.example")
+        _git(source_root, "commit", "--quiet", "-m", "change screened environment artifact")
+        source_data["expected_commit"] = _git(source_root, "rev-parse", "HEAD")
+        changed_digest = _inventory_external_starter(self.engine_root, source_data, repo, project_id=self.profile["discovery"]["project"]["id"])
+        self.assertTrue(any("requires exact scoped review" in error for error in changed_digest[3]))
+
+        (source_root / ".env.example").write_bytes(b"STRIPE_SECRET_KEY=unclassified-value\n")
+        (source_root / "README.md").write_text("Changed source revision with original screened bytes.\n", encoding="utf-8")
+        _git(source_root, "add", "--all")
+        _git(source_root, "commit", "--quiet", "-m", "change pinned source revision")
+        source_data["expected_commit"] = _git(source_root, "rev-parse", "HEAD")
+        changed_revision = _inventory_external_starter(self.engine_root, source_data, repo, project_id=self.profile["discovery"]["project"]["id"])
+        self.assertTrue(any("requires exact scoped review" in error for error in changed_revision[3]))
+
+    def test_blocked_source_secret_cannot_be_overridden_by_review_record(self) -> None:
+        source_root, source_data, commit = self._reviewable_external_source(env_bytes=b"TOKEN=ghp_abcdefghijklmnopqrstuvwxyz123456789012\n")
+        result = _inventory_external_starter(self.engine_root, source_data, "https://github.com/nextjs/saas-starter.git", project_id=self.profile["discovery"]["project"]["id"])
+        finding = next(item for item in result[4] if item["disposition"] == "BLOCKED")
+        self._approve_external_finding(source_data, commit, finding, "must-not-override-blocked")
+        result = _inventory_external_starter(self.engine_root, source_data, "https://github.com/nextjs/saas-starter.git", project_id=self.profile["discovery"]["project"]["id"])
+        self.assertTrue(any("blocked sensitive material" in error for error in result[3]))
+        self.assertEqual(next(item for item in result[4] if item["disposition"] == "BLOCKED")["effective_disposition"], "BLOCKED")
 
     def test_cli_catalog_and_plan_commands_are_functional(self) -> None:
         environment = {**os.environ, "PYTHONPATH": str(SOURCE_ROOT / "src")}

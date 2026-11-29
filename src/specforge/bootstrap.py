@@ -20,6 +20,7 @@ from sysconfig import get_path
 import tempfile
 import tomllib
 from typing import Any
+from urllib.parse import parse_qsl, urlsplit
 
 from specforge import __version__
 from specforge.approvals import validate_approval
@@ -43,7 +44,22 @@ _SKIP_COMPONENTS = {".git", "node_modules", "vendor", "dist", "build", "coverage
 _SKIP_PATHS = {".github/workflows", ".agents", ".claude", ".codex"}
 _UPSTREAM_POLICY_FILES = {"agents.md", "claude.md", "gemini.md", "copilot-instructions.md", ".cursorrules"}
 _SECRET_PATH = re.compile(r"(^|/)(\.env(?:\..*)?|[^/]*\.(?:pem|key|p12|pfx)|id_rsa|id_ed25519|credentials(?:\.json)?|secrets?\.json)$", re.I)
-_SECRET_CONTENT = re.compile(r"(?i)(?:AKIA[0-9A-Z]{16}|-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----|(?:api[_-]?key|access[_-]?token|client[_-]?secret|password)\s*[:=]\s*['\"][^'\"]{8,})")
+_EXAMPLE_ENV_NAMES = {".env.example", ".env.sample", ".env.template"}
+_SENSITIVE_ENV_NAME = re.compile(r"(?i)(?:secret|token|password|passwd|credential|private.?key|database.?url|direct.?url|api.?key|stripe.*secret|cron.?secret)")
+_CREDENTIAL_NAME = re.compile(r"(?i)\b(password|passwd|secret|token|api[_-]?key|client[_-]?secret|credential)\b")
+_PRIVATE_KEY_CONTENT = re.compile(r"-----BEGIN (?:RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----", re.I)
+_KNOWN_TOKEN_CONTENT = re.compile(
+    r"(?:\bAKIA[0-9A-Z]{16}\b|\bgithub_pat_[A-Za-z0-9_]{20,}\b|\bgh[pousr]_[A-Za-z0-9]{20,}\b|"
+    r"\bsk_live_[A-Za-z0-9]{12,}\b|\brk_live_[A-Za-z0-9]{12,}\b|\bwhsec_[A-Za-z0-9]{12,}\b|"
+    r"\bsk-proj-[A-Za-z0-9_-]{20,}\b|\bsk-[A-Za-z0-9_-]{32,}\b|\bgsk_[A-Za-z0-9_-]{20,}\b|"
+    r"\bhf_[A-Za-z0-9]{20,}\b|\bglpat-[A-Za-z0-9_-]{20,}\b|\bnpm_[A-Za-z0-9]{20,}\b|"
+    r"\bxox[baprs]-[A-Za-z0-9-]{12,}\b|\bAIza[0-9A-Za-z_-]{30,}\b|"
+    r"\beyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\b)", re.I
+)
+_ENV_ASSIGNMENT = re.compile(r"(?:export\s+)?([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*?)\s*")
+_ENV_REFERENCE = re.compile(r"(?:\$\{[A-Za-z_][A-Za-z0-9_]*\}|\$[A-Za-z_][A-Za-z0-9_]*)")
+_PLACEHOLDER_VALUE = re.compile(r"(?i)^(?:your(?:[_-][a-z0-9_-]+)?|change[_-]?me|replace[_-]?me|placeholder|example|dummy|test|fake|<[^<>]+>|\*{3,})$")
+_CODE_SUFFIXES = {".bash", ".c", ".cc", ".cpp", ".cs", ".envrc", ".go", ".java", ".js", ".json", ".jsx", ".mjs", ".php", ".py", ".rb", ".rs", ".sh", ".sql", ".toml", ".ts", ".tsx", ".yaml", ".yml"}
 
 
 def _resource(path: str) -> bytes:
@@ -379,14 +395,233 @@ def _selected_skills(root: Path, ids: list[str], agents: list[str]) -> tuple[lis
     return chosen, list(dict.fromkeys(errors))
 
 
-def _inventory_external_starter(root: Path, source: dict[str, Any], expected_repository_identity: str) -> tuple[list[dict[str, Any]], dict[str, bytes], str, list[str]]:
+def _screen_external_file(path: str, data: bytes) -> list[dict[str, Any]]:
+    """Apply bounded, redacted screening rules to one pinned source artifact."""
+    digest = sha256_bytes(data)
+    findings: list[dict[str, Any]] = []
+
+    def add(rule: str, category: str, disposition: str, explanation: str, follow_up: str) -> None:
+        findings.append({
+            "path": path,
+            "file_sha256": digest,
+            "rule_id": rule,
+            "category": category,
+            "disposition": disposition,
+            "explanation": explanation,
+            "required_follow_up": follow_up,
+        })
+
+    text = data.decode("utf-8", "replace")
+    if _PRIVATE_KEY_CONTENT.search(text):
+        add("SOURCE-PRIVATE-KEY", "private_key_material", "BLOCKED", "Private key material was detected; content is redacted.", "Remove the key and rotate it at its issuer before using another source revision.")
+    if _KNOWN_TOKEN_CONTENT.search(text):
+        add("SOURCE-KNOWN-TOKEN", "recognized_access_token", "BLOCKED", "A recognizable credential format was detected; content is redacted.", "Revoke the credential and select a clean immutable source revision.")
+
+    name = PurePosixPath(path).name.casefold()
+    if _SECRET_PATH.search(path.casefold()):
+        if name not in _EXAMPLE_ENV_NAMES:
+            add("SOURCE-SENSITIVE-PATH", "credential_or_environment_file", "BLOCKED", "A credential-bearing or environment file path is not importable.", "Use a source revision without this file; path names do not establish safety.")
+        else:
+            try:
+                env_text = data.decode("utf-8")
+            except UnicodeDecodeError:
+                env_text = "\x00"
+            seen: set[str] = set()
+            line_findings: list[tuple[str, str, str, str]] = []
+            for line_number, raw_line in enumerate(env_text.splitlines(), 1):
+                line = raw_line.strip()
+                if not line:
+                    continue
+                commented = line.startswith("#")
+                if commented:
+                    line = line[1:].strip()
+                    if not _ENV_ASSIGNMENT.fullmatch(line):
+                        continue
+                match = _ENV_ASSIGNMENT.fullmatch(line)
+                if not match:
+                    line_findings.append(("environment_example_syntax", "BLOCKED", "Environment example syntax is unsupported; content is redacted.", "Replace executable or unsupported syntax in a new immutable source revision."))
+                    continue
+                key, raw_value = match.groups()
+                folded_key = key.casefold()
+                if folded_key in seen:
+                    line_findings.append(("environment_example_duplicate_key", "NEEDS_REVIEW", "An environment variable is assigned more than once.", "Resolve duplicate assignments in a new reviewed source revision."))
+                    continue
+                seen.add(folded_key)
+                value = raw_value.strip()
+                if value.startswith(("'", '"')):
+                    quote = value[0]
+                    if len(value) < 2 or value[-1] != quote:
+                        line_findings.append(("environment_example_syntax", "BLOCKED", "A quoted environment value is not a single supported literal; content is redacted.", "Replace unsupported syntax in a new immutable source revision."))
+                        continue
+                    value = value[1:-1]
+                if re.search(r"(?:\$\(|`|\||&&|;|\n|\r|\$\{[^}]*[:?+=-])", value):
+                    line_findings.append(("environment_example_syntax", "BLOCKED", "Environment example contains unsupported shell-like syntax; content is redacted.", "Remove executable or ambiguous syntax from a new source revision."))
+                    continue
+                if any(ch in value for ch in "\x00\n\r"):
+                    line_findings.append(("environment_example_syntax", "BLOCKED", "Environment example contains an unsupported control character; content is redacted.", "Replace unsupported syntax in a new immutable source revision."))
+                    continue
+                sensitive = bool(_SENSITIVE_ENV_NAME.search(key))
+                safe_value = not value or bool(_PLACEHOLDER_VALUE.fullmatch(value)) or bool(_ENV_REFERENCE.fullmatch(value))
+                if sensitive and not safe_value:
+                    try:
+                        parsed = urlsplit(value)
+                    except ValueError:
+                        parsed = None
+                    if parsed is None:
+                        safe_value = False
+                    else:
+                        host = (parsed.hostname or "").casefold()
+                        example_host = host in {"host", "example", "example.com", "example.org", "example.net", "example.invalid"}
+                        local_host = host in {"localhost", "127.0.0.1", "::1"}
+                        placeholder_auth = (parsed.username or "").casefold() in {"", "user", "username", "placeholder", "${db_user}", "$db_user"} and (parsed.password or "").casefold() in {"", "password", "placeholder", "your_password", "${db_password}", "$db_password"}
+                        query_pairs = parse_qsl(parsed.query, keep_blank_values=True)
+                        query_safe = all(
+                            not _SENSITIVE_ENV_NAME.search(key) or not item or _PLACEHOLDER_VALUE.fullmatch(item) or _ENV_REFERENCE.fullmatch(item)
+                            for key, item in query_pairs
+                        )
+                        database_url = bool(re.search(r"(?i)(database.?url|direct.?url)", key))
+                        safe_value = bool(parsed.scheme and database_url and (example_host or local_host) and placeholder_auth and query_safe and not parsed.fragment)
+                elif not sensitive and value and not safe_value:
+                    try:
+                        parsed = urlsplit(value)
+                    except ValueError:
+                        parsed = None
+                    safe_url = bool(parsed and parsed.scheme in {"http", "https"} and parsed.hostname in {"localhost", "127.0.0.1", "::1", "example.com", "example.org", "example.net", "example.invalid"} and not parsed.username and not parsed.password)
+                    email_value = value.rsplit("<", 1)[-1][:-1] if "<" in value and value.endswith(">") else value
+                    safe_email = bool(re.fullmatch(r"[^\s@<>]+@[^\s@<>]+\.[A-Za-z]{2,}", email_value, re.I))
+                    safe_scalar = value.casefold() in {"true", "false", "0", "1", "development", "production", "test"}
+                    safe_value = safe_url or safe_email or safe_scalar
+                if _KNOWN_TOKEN_CONTENT.search(value):
+                    line_findings.append(("environment_example_credential", "BLOCKED", "A recognizable credential format appears in an environment example; content is redacted.", "Revoke the credential and remove it from a new immutable source revision."))
+                elif not safe_value:
+                    disposition = "NEEDS_REVIEW" if sensitive else "NEEDS_REVIEW"
+                    line_findings.append(("environment_example_value", disposition, "An environment example value is ambiguous under the conservative policy; content is redacted.", "Provide exact, project-scoped review for this file digest or choose a clean source revision."))
+                elif sensitive:
+                    line_findings.append(("environment_example_placeholder", "SAFE_REVIEWED", "Sensitive variable is empty or uses a recognized placeholder/reference.", "Keep it non-operational; never execute or source this file during screening."))
+            if not line_findings:
+                line_findings.append(("environment_example_policy", "SAFE_REVIEWED", "Environment example contains only supported non-secret settings and placeholders.", "Keep values non-operational and re-screen any changed file digest."))
+            for category, disposition, explanation, follow_up in line_findings:
+                add("SOURCE-ENV-EXAMPLE", category, disposition, explanation, follow_up)
+
+    suffix = PurePosixPath(path).suffix.casefold()
+    if suffix == ".json":
+        try:
+            json_value = json.loads(text)
+        except json.JSONDecodeError:
+            if _CREDENTIAL_NAME.search(text):
+                add("SOURCE-JSON-SENSITIVE-FIELD", "malformed_sensitive_json", "NEEDS_REVIEW", "Malformed JSON contains a credential-related field name; content is redacted.", "Review the exact file or use a clean immutable source revision.")
+        else:
+            test_only = any(part.casefold() in {"test", "tests", "e2e", "__tests__", "spec"} for part in PurePosixPath(path).parts)
+            seed_file = "seed" in PurePosixPath(path).name.casefold() and not test_only
+            schema_keys = {"type", "format", "title", "description", "minlength", "maxlength", "pattern", "writeonly", "readonly", "required", "nullable"}
+
+            def inspect_json(value: Any, parents: tuple[str, ...] = ()) -> None:
+                if isinstance(value, dict):
+                    for key, child in value.items():
+                        key_text = str(key)
+                        if PurePosixPath(path).name.casefold() == "package.json" and parents and parents[-1].casefold() in {"dependencies", "devdependencies", "optionaldependencies", "peerdependencies"}:
+                            continue
+                        if _SENSITIVE_ENV_NAME.search(key_text):
+                            if isinstance(child, str):
+                                if _KNOWN_TOKEN_CONTENT.search(child):
+                                    pass  # The file-wide token finding above is already redacted and blocking.
+                                elif not child or _PLACEHOLDER_VALUE.fullmatch(child) or _ENV_REFERENCE.fullmatch(child):
+                                    add("SOURCE-JSON-CREDENTIAL-PLACEHOLDER", "explicit_placeholder", "SAFE_REVIEWED", "Credential-related JSON value is empty or an explicit placeholder/reference; content is redacted.", "Replace placeholders through a project-specific secret mechanism before use.")
+                                elif test_only:
+                                    add("SOURCE-JSON-TEST-CREDENTIAL", "test_only_dummy_credential", "SAFE_REVIEWED", "Credential-like JSON value is in a test-only path; content is redacted.", "Keep the file test-only and ensure the value is not accepted by deployed services.")
+                                elif seed_file:
+                                    add("SOURCE-JSON-SEED-CREDENTIAL", "default_seed_credential", "BLOCKED", "A seed JSON file contains a literal credential-like value; content is redacted.", "Remove the default credential or use a clean immutable source revision.")
+                                else:
+                                    add("SOURCE-JSON-LITERAL-CREDENTIAL", "literal_credential", "BLOCKED", "A credential-related JSON field contains a literal value; content is redacted.", "Remove or rotate the value and use a clean immutable source revision.")
+                            elif isinstance(child, dict) and "type" in child and set(map(str.casefold, child.keys())) <= schema_keys and not any(item in child for item in ("default", "const", "examples", "enum")):
+                                add("SOURCE-JSON-CREDENTIAL-DECLARATION", "schema_or_type_declaration", "SAFE_REVIEWED", "Credential-related JSON field is a type/schema declaration without a default value.", "Review the surrounding implementation before deployment; this declaration does not prove secure handling.")
+                            elif isinstance(child, (dict, list)):
+                                add("SOURCE-JSON-SENSITIVE-OBJECT", "ambiguous_sensitive_object", "NEEDS_REVIEW", "Credential-related JSON field has a non-literal structure that is not recognized as a schema declaration.", "Review this exact file and revision or choose a clean immutable source revision.")
+                            else:
+                                add("SOURCE-JSON-SENSITIVE-VALUE", "ambiguous_sensitive_value", "NEEDS_REVIEW", "Credential-related JSON field has a value whose safety is not established; content is redacted.", "Review this exact file and revision or choose a clean immutable source revision.")
+                        inspect_json(child, (*parents, key_text))
+                elif isinstance(value, list):
+                    for child in value:
+                        inspect_json(child, parents)
+
+            inspect_json(json_value)
+    elif suffix in _CODE_SUFFIXES:
+        test_only = any(part.casefold() in {"test", "tests", "e2e", "__tests__", "spec"} for part in PurePosixPath(path).parts) or PurePosixPath(path).name.casefold().endswith((".test.ts", ".test.tsx", ".spec.ts", ".spec.tsx", ".test.js", ".spec.js"))
+        seed_file = "seed" in PurePosixPath(path).name.casefold() and not test_only
+        for line in text.splitlines():
+            stripped = line.strip()
+            if not stripped:
+                continue
+            commented = False
+            for marker in ("//", "#", "*", "/*", "--"):
+                if stripped.startswith(marker):
+                    stripped = stripped[len(marker):].strip()
+                    commented = True
+                    break
+            if commented and not (_CREDENTIAL_NAME.search(stripped) or _SENSITIVE_ENV_NAME.search(stripped)):
+                continue
+            line = stripped
+            match = re.search(r"(?i)\b([A-Za-z_$][A-Za-z0-9_$]*(?:password|passwd|secret|token|api[_-]?key|client[_-]?secret|private[_-]?key|credential)[A-Za-z0-9_$]*|password|passwd|secret|token|api[_-]?key|client[_-]?secret|private[_-]?key|credential)\b[\"']?\s*(?:=|:)\s*(.+)$", line)
+            if not match:
+                schema = re.search(r"(?i)\b(password|passwd|secret|token)\b\s*(?::\s*(?:string|number|boolean)\b|:\s*(?:text|varchar|char|z\.|string\s*\()|\s+(?:text|varchar|char)\s*(?:\(|\b))", line)
+                if schema:
+                    add("SOURCE-CREDENTIAL-DECLARATION", "schema_or_type_declaration", "SAFE_REVIEWED", "Credential-related field is declared as a schema/type, without a literal value on the declaration.", "Review the surrounding implementation before deployment; schema declarations do not prove secure handling.")
+                continue
+            _name_match, rhs = match.groups()
+            identifier = _name_match.strip("\"'")
+            if identifier[:1].isupper() and re.match(r"(?i)^(?:invalid|missing|expired|wrong|incorrect|passwordreset)", identifier):
+                add("SOURCE-CREDENTIAL-STATUS-LABEL", "credential_error_or_status_label", "SAFE_REVIEWED", "Credential-related identifier is a status/error label rather than a credential assignment; content is redacted.", "Review literal credential fields separately; this bounded classification is not semantic source analysis.")
+                continue
+            rhs = rhs.strip().rstrip(",;")
+            accessor_rhs = re.sub(r"\.(?:get|has)\(\s*(['\"`])(?:password|passwd|secret|token|credential)\1\s*\)", ".get(CREDENTIAL_FIELD)", rhs, flags=re.I)
+            literal = re.match(r"^(['\"`])([^'\"`]*)\1", accessor_rhs)
+            hashed_literal = re.search(r"(?i)\b(?:hash|hashpassword|bcrypt|scrypt|argon2|encrypt)\s*\(\s*(['\"`])([^'\"`]*)\1", accessor_rhs)
+            credential_reference = bool(re.search(r"(?:process(?:\?\.)?\.env|import\.meta\.env|Deno\.env|\benv\s*\(|\b(?:input|formData|request|body|params)\.[A-Za-z_$]|\.get\(CREDENTIAL_FIELD\))", accessor_rhs))
+            if credential_reference and not literal and not hashed_literal:
+                add("SOURCE-CREDENTIAL-REFERENCE", "credential_access_expression", "SAFE_REVIEWED", "Credential-related value is referenced from an input or environment accessor; no literal value was reported.", "Keep the referenced source scoped and review its runtime configuration separately.")
+            elif literal or hashed_literal:
+                value = (literal or hashed_literal).group(2)
+                if not value:
+                    if test_only:
+                        add("SOURCE-TEST-CREDENTIAL", "test_only_empty_credential_fixture", "SAFE_REVIEWED", "Credential-related test fixture uses an empty value; no secret content is present.", "Keep the file test-only and review its behavior separately.")
+                    else:
+                        add("SOURCE-CREDENTIAL-EMPTY", "empty_credential_assignment", "NEEDS_REVIEW", "Credential-related assignment is empty; runtime behavior needs review.", "Review the exact file digest or remove the empty credential assignment.")
+                elif _PLACEHOLDER_VALUE.fullmatch(value):
+                    add("SOURCE-CREDENTIAL-PLACEHOLDER", "explicit_placeholder", "SAFE_REVIEWED", "Credential-related field uses an explicit placeholder; content is redacted.", "Replace the placeholder through a project-specific secret mechanism before use.")
+                elif test_only:
+                    add("SOURCE-TEST-CREDENTIAL", "test_only_dummy_credential", "SAFE_REVIEWED", "Literal appears in a test-only path and is treated as fixture data; content is redacted.", "Keep the file test-only and ensure the value is not accepted by a deployed service.")
+                elif seed_file:
+                    add("SOURCE-SEED-CREDENTIAL", "default_seed_credential", "BLOCKED", "A seed file assigns a literal credential that could become usable; content is redacted.", "Remove the default credential or select a safely remediated immutable source revision.")
+                elif commented:
+                    add("SOURCE-COMMENTED-CREDENTIAL", "commented_literal_credential", "NEEDS_REVIEW", "A commented credential-like literal was detected; content is redacted and its safety is not inferred.", "Review this exact source file and revision or choose a clean immutable source revision.")
+                else:
+                    add("SOURCE-LITERAL-CREDENTIAL", "literal_credential", "BLOCKED", "A credential-related field is assigned a literal value; content is redacted.", "Remove or rotate the value and use a clean immutable source revision.")
+            elif re.match(r"^(?:text|varchar|char|z\.|string\b|number\b|boolean\b|Date\b|Buffer\b)", rhs, re.I):
+                add("SOURCE-CREDENTIAL-DECLARATION", "schema_or_type_declaration", "SAFE_REVIEWED", "Credential-related field is a declaration, not a literal credential value.", "Review the surrounding implementation before deployment.")
+            else:
+                add("SOURCE-CREDENTIAL-REFERENCE", "credential_handling_expression", "SAFE_REVIEWED", "Credential-related value is derived from code or an input, with no embedded literal on the assignment; content is redacted.", "Review runtime flows separately; this screen does not prove authentication or secret handling is secure.")
+    return findings
+
+
+def _screening_review_subject(repository_identity: str, source_revision: str, finding: dict[str, Any], disposition: str) -> dict[str, str]:
+    return {
+        "repository_identity": _repository_identity_key(repository_identity),
+        "source_revision": source_revision,
+        "path": finding["path"],
+        "file_sha256": finding["file_sha256"],
+        "finding_category": finding["category"],
+        "reviewed_disposition": disposition,
+    }
+
+
+def _inventory_external_starter(root: Path, source: dict[str, Any], expected_repository_identity: str, *, project_id: str | None = None) -> tuple[list[dict[str, Any]], dict[str, bytes], str, list[str], list[dict[str, Any]]]:
     errors: list[str] = []
     try:
         source_root = _secure_absolute_directory(source["path"], allow_missing=False).resolve(strict=True)
         inspector = GitInspector(source_root)
         snapshot = inspector.inspect()
     except (ContextError, GitInspectionError, OSError) as exc:
-        return [], {}, "", [f"external source is not a safe readable Git repository: {exc.__class__.__name__}"]
+        return [], {}, "", [f"external source is not a safe readable Git repository: {exc.__class__.__name__}"], []
     if snapshot.commit != source["expected_commit"]:
         errors.append("external source HEAD differs from the pinned expected commit")
     if _repository_identity_key(snapshot.repository_identity) != _repository_identity_key(expected_repository_identity):
@@ -399,13 +634,17 @@ def _inventory_external_starter(root: Path, source: dict[str, Any], expected_rep
     try:
         result = subprocess.run(["git", "-C", str(source_root), "ls-tree", "-r", "-z", "--full-tree", snapshot.commit], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, check=False, timeout=20, env=env)
     except (OSError, subprocess.TimeoutExpired):
-        return [], {}, "", ["could not read the pinned external source tree"]
+        return [], {}, "", ["could not read the pinned external source tree"], []
     if result.returncode:
-        return [], {}, "", ["could not read the pinned external source tree"]
+        return [], {}, "", ["could not read the pinned external source tree"], []
     files: dict[str, bytes] = {}
     inventory: list[dict[str, Any]] = []
     total = 0
     has_license = False
+    security_findings: list[dict[str, Any]] = []
+    declared_reviews = source.get("screening_reviews", [])
+    if not isinstance(declared_reviews, list):
+        declared_reviews = []
     for raw in result.stdout.split(b"\0"):
         if not raw:
             continue
@@ -431,9 +670,6 @@ def _inventory_external_starter(root: Path, source: dict[str, Any], expected_rep
             continue
         if pure.name.casefold() in _UPSTREAM_POLICY_FILES:
             continue
-        if _SECRET_PATH.search(folded):
-            errors.append(f"external starter contains an excluded credential-like path: {path}")
-            continue
         try:
             data = inspector.read_blob_at_commit(snapshot.commit, path)
         except GitInspectionError:
@@ -443,23 +679,69 @@ def _inventory_external_starter(root: Path, source: dict[str, Any], expected_rep
             errors.append(f"external starter file exceeds the size limit: {path}")
             continue
         total += len(data)
-        if len(files) >= MAX_FILES or total > MAX_TOTAL_BYTES:
+        if len(inventory) >= MAX_FILES or total > MAX_TOTAL_BYTES:
             errors.append("external starter inventory exceeds configured limits")
             break
-        if _SECRET_CONTENT.search(data.decode("utf-8", "ignore")):
-            errors.append(f"external starter content matches a credential screening rule: {path}")
-            continue
+        digest = sha256_bytes(data)
+        inventory.append({"path": path, "size": len(data), "sha256": digest})
+        findings = _screen_external_file(path, data)
+        for finding in findings:
+            finding.update({
+                "source_repository": _repository_identity_key(expected_repository_identity),
+                "source_revision": snapshot.commit,
+                "effective_disposition": finding["disposition"],
+                "review_status": "NOT_REQUIRED" if finding["disposition"] == "SAFE_REVIEWED" else "PENDING",
+                "review_reference": None,
+            })
+            if finding["disposition"] == "NEEDS_REVIEW":
+                binding = _screening_review_subject(expected_repository_identity, snapshot.commit, finding, "SAFE_REVIEWED")
+                binding_digest = _digest(binding)
+                finding["review_binding_sha256"] = binding_digest
+                for review in declared_reviews:
+                    if not isinstance(review, dict) or review.get("path") != finding["path"] or review.get("file_sha256") != finding["file_sha256"] or review.get("finding_category") != finding["category"]:
+                        continue
+                    if review.get("disposition") != "SAFE_REVIEWED":
+                        continue
+                    candidate_id = source.get("candidate_id")
+                    if not project_id or not candidate_id or not isinstance(review.get("approval_reference"), str):
+                        continue
+                    approval = validate_approval(
+                        root, review["approval_reference"],
+                        expected_action="bootstrap.starter.finding.review",
+                        project_id=project_id,
+                        required_role="product_owner",
+                        required_scope=(
+                            f"component:{candidate_id}",
+                            f"source-revision:{snapshot.commit}",
+                            f"finding-path:{finding['path']}",
+                            f"finding-category:{finding['category']}",
+                            "finding-disposition:SAFE_REVIEWED",
+                        ),
+                        expected_destination=f"project:{project_id}",
+                        expected_subject_digest=binding_digest,
+                        as_of=utc_now(),
+                    )
+                    if approval["status"] == "DECLARATION_VALID":
+                        finding["effective_disposition"] = "SAFE_REVIEWED"
+                        finding["review_status"] = "DECLARATION_VALID_AUTHENTICITY_UNVERIFIED"
+                        finding["review_reference"] = review["approval_reference"]
+                        break
+            security_findings.append(finding)
+            if finding["disposition"] == "BLOCKED":
+                errors.append(f"external starter has blocked sensitive material at {path} ({finding['category']}); content redacted")
+            elif finding["disposition"] == "NEEDS_REVIEW" and finding["effective_disposition"] != "SAFE_REVIEWED":
+                errors.append(f"external starter requires exact scoped review at {path} ({finding['category']})")
         if pure.name.lower() in {"license", "license.md", "license.txt", "copying"}:
             has_license = True
-        files[path] = data
-        inventory.append({"path": path, "size": len(data), "sha256": sha256_bytes(data)})
+        if all(finding["effective_disposition"] == "SAFE_REVIEWED" for finding in findings):
+            files[path] = data
     if not has_license:
         errors.append("pinned external starter has no license/attribution file in its importable inventory")
     inventory.sort(key=lambda item: item["path"])
     digest = _digest(inventory)
     if source.get("inventory_sha256") is not None and digest != source["inventory_sha256"]:
         errors.append("external source inventory digest differs from the declared inventory digest")
-    return inventory, files, digest, errors
+    return inventory, files, digest, errors, security_findings
 
 
 def _repository_identity_key(value: str) -> str:
@@ -768,7 +1050,7 @@ def _generation_files(root: Path, profile: dict[str, Any], catalogs: dict[str, A
     starter = next((item for item in catalogs["starters"]["candidates"] if item["id"] == starter_id), None)
     if starter_selection.get("state") not in {"selected", "build_own"}:
         errors.append("starter selection must be explicit; a proposal or undecided value cannot generate files")
-    if starter is not None and starter_id not in {"build-own", generation.get("starter_candidate_ref")}:
+    if starter is not None and starter_id not in {"build-own", generation.get("starter_candidate_ref")} and not (generation.get("profile_id") == "external-starter-passthrough" and starter.get("import_strategy") == "local_source_review_required"):
         errors.append("selected starter does not match the canonical generation profile")
     if profile["selections"]["stack"].get("state") == "approved":
         errors.append("a stack approval must be a project-local canonical decision; profile declarations cannot create one")
@@ -796,7 +1078,10 @@ def _generation_files(root: Path, profile: dict[str, Any], catalogs: dict[str, A
             source = profile["source_starter"]
             if source.get("candidate_id") != starter_id:
                 errors.append("external source candidate does not match the selected Starter Registry identity")
-            inventory, external_files, inventory_digest, source_errors = _inventory_external_starter(root, source, starter["source"]["repository_identity"])
+            inventory, external_files, inventory_digest, source_errors, security_findings = _inventory_external_starter(
+                root, {**source, "candidate_id": starter_id}, starter["source"]["repository_identity"],
+                project_id=profile["discovery"]["project"]["id"],
+            )
             errors.extend(source_errors)
             license_path = profile["source_starter"]["license_evidence"]
             try:
@@ -809,9 +1094,12 @@ def _generation_files(root: Path, profile: dict[str, Any], catalogs: dict[str, A
                 approval = validate_approval(root, source["approval_reference"], expected_action="bootstrap.starter.import", project_id=profile["discovery"]["project"]["id"], required_role="product_owner", required_scope=(f"component:{starter_id}", "starter:import"), expected_destination=f"project:{profile['discovery']['project']['id']}", expected_subject_digest=inventory_digest, as_of=utc_now())
                 if approval["status"] != "DECLARATION_VALID":
                     errors.append("external starter import approval does not validate for this project, revision and inventory")
-            if not source_errors:
-                external_source_review = _external_source_review(external_files)
-                errors.extend(external_source_review["issues"])
+            external_source_review = _external_source_review(external_files)
+            external_source_review["security_findings"] = security_findings
+            external_source_review["screening_policy"] = "bounded_redacted_screening_v1"
+            external_source_review["status"] = "BLOCKED" if source_errors or external_source_review["issues"] else "REVIEW_REQUIRED"
+            external_source_review["issues"] = [*source_errors, *external_source_review["issues"]]
+            if not source_errors and not external_source_review["issues"]:
                 for path, data in external_files.items():
                     target = _path_key(f".specforge/upstream/{starter_id}/{path}")
                     if target in files:

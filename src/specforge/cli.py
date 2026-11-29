@@ -376,7 +376,7 @@ def _interactive_bootstrap_flow(root: Path) -> dict[str, Any]:
     source_starter = None
     selected_starter = next(item for item in catalogs["starters"]["candidates"] if item["id"] == starter_id)
     if selected_starter["import_strategy"] == "local_source_review_required":
-        if starter_id != generation_records.get("external-starter-passthrough", {}).get("starter_candidate_ref") or stack_id != generation_records.get("external-starter-passthrough", {}).get("advisor_stack_ref"):
+        if stack_id != generation_records.get("external-starter-passthrough", {}).get("advisor_stack_ref"):
             return {"status": "NEEDS_REVIEW", "missing": ["the selected external source has no matching supported passthrough composition"], "write_performed": False}
         generation_id = "external-starter-passthrough"
         generation = generation_records[generation_id]
@@ -388,8 +388,10 @@ def _interactive_bootstrap_flow(root: Path) -> dict[str, Any]:
             source_snapshot = SourceGitInspector(Path(source_path)).inspect()
         except (GitInspectionError, OSError, ContextError):
             return {"status": "NEEDS_REVIEW", "missing": ["local starter source is not a readable Git repository"], "write_performed": False}
-        source_data = {"path": source_path, "expected_commit": source_snapshot.commit, "inventory_sha256": None}
-        inventory, _source_files, inventory_digest, source_errors = _inventory_external_starter(root, source_data, selected_starter["source"]["repository_identity"])
+        source_data = {"candidate_id": starter_id, "path": source_path, "expected_commit": source_snapshot.commit, "inventory_sha256": None}
+        inventory, _source_files, inventory_digest, source_errors, _security_findings = _inventory_external_starter(
+            root, source_data, selected_starter["source"]["repository_identity"], project_id=discovery["project"]["id"]
+        )
         if source_errors:
             return {"status": "NEEDS_REVIEW", "missing": source_errors, "write_performed": False}
         license_reference = _wizard_input("Project-relative license review evidence path (must already exist): ")
