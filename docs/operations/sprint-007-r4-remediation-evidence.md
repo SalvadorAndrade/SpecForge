@@ -1,10 +1,10 @@
 # Sprint 007 R4 Remediation and Empirical Evidence
 
-**State:** R4 implementation and bounded empirical execution completed by the implementer; independent architectural review pending. Sprint 007 remains ACTIVE. PR #8 remains open and Draft.  
-**Authorized branch:** `feature/sprint-007-bootstrap-engine`.  
-**Initial HEAD:** `98dc8ddaea74a7483818406dd486c3d30f2feb0d`.  
-**R4 functional commit:** `65a24227dd522ded264e11e8dedf64d4ed9c8cd5`.  
-**Budget:** USD 0. No permanent dependency was added.  
+**State:** R4 implementation and bounded empirical execution completed by the implementer; independent architectural review pending. Sprint 007 remains ACTIVE. PR #8 remains open and Draft.
+**Authorized branch:** `feature/sprint-007-bootstrap-engine`.
+**Initial HEAD:** `98dc8ddaea74a7483818406dd486c3d30f2feb0d`.
+**R4 functional commit:** `65a24227dd522ded264e11e8dedf64d4ed9c8cd5`.
+**Budget:** USD 0. No permanent dependency was added.
 **Scope:** H007-06..H007-08 and the two authorized integration strategies. This record preserves R1..R3 results and does not certify architecture, security, or production readiness.
 
 Machine-readable command, package, fixture and continuity results are in [the R4 empirical evidence record](sprint-007-r4-empirical-evidence.json). The R4 authorization is recorded in [the Product Owner authorization ledger](authorizations/sprint-007-product-owner-approval.md).
