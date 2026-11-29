@@ -1,0 +1,220 @@
+{
+  "acceptance_refs": [
+    "AC-002",
+    "AC-003",
+    "AC-008"
+  ],
+  "authorized_scope": [
+    "Close Sprint 006 and squash-merge existing PR #7 only after all PO-authorized pre-merge and post-merge validations pass; perform closure documentation and Context Engine persistence only for this sprint."
+  ],
+  "blockers": [],
+  "changes": [
+    {
+      "path": "docs/operations/sprint-006-closure-evidence.md",
+      "summary": "Record closure authorization, architectural acceptance, preflight and synthetic validation evidence."
+    },
+    {
+      "path": "docs/operations/evidence/sprint-006-squash-continuity.json",
+      "summary": "Persist the executed isolated squash continuity scenario."
+    },
+    {
+      "path": "framework.yaml",
+      "summary": "Record reported implementation completion and 95% pre-merge acceptance while keeping Sprint 006 active and global readiness blocked."
+    },
+    {
+      "path": "docs/planning/roadmap.md",
+      "summary": "Record gated closure status and keep Sprint 007 not started, unplanned and unauthorized."
+    },
+    {
+      "path": "docs/specifications/traceability.md",
+      "summary": "Distinguish the 95% pre-merge acceptance from pending CA-006-10."
+    }
+  ],
+  "checkpoint_id": "chk-86207606fdc3",
+  "constraints": [
+    "Preserve DC-001..DC-036, CF-001..CF-019, CACCP-001..CACCP-012, Test C/D evidence, AC-002 acceptance, Claude deferral, and original Sprint 006 weights.",
+    "Do not claim the architect ran 249 tests; these tests were executed locally by the implementer.",
+    "Maintain global readiness BLOCKED and global progress UNKNOWN.",
+    "No additional spend, dependencies, services, MCP activation, workflows, agent installs, Claude Code or external APIs.",
+    "No Sprint 007 planning or implementation. Handoff grants no permission."
+  ],
+  "created_at": "2026-11-29T01:58:33Z",
+  "decision_refs": [
+    "DC-029",
+    "DC-030",
+    "DC-031",
+    "DC-032",
+    "DC-033",
+    "DC-034",
+    "DC-035",
+    "DC-036"
+  ],
+  "evidence": [
+    {
+      "kind": "command",
+      "path": "docs/operations/sprint-006-closure-evidence.md",
+      "result": "passed",
+      "summary": "Preflight verified account SalvadorAndrade, repository identity, clean tree, local/remote accepted HEAD before documentary closure changes, Draft PR #7 and unchanged main."
+    },
+    {
+      "kind": "test",
+      "path": "docs/operations/sprint-006-closure-evidence.md",
+      "result": "passed",
+      "summary": "Current audited code suite executed locally: 249 passed, 0 failed, 0 skipped; no code or test files changed afterward."
+    },
+    {
+      "kind": "command",
+      "path": "docs/operations/sprint-006-closure-evidence.md",
+      "result": "passed",
+      "summary": "Compileall, 35 schema meta-validation, 14 skills validation, 28 projections, agent/skill/MCP catalogs, links, secret/path scan and diff-check passed."
+    },
+    {
+      "kind": "test",
+      "path": "docs/operations/evidence/sprint-006-squash-continuity.json",
+      "result": "passed",
+      "summary": "Synthetic squash continuity passed: original feature commit not ancestor, historical checkpoint STALE with COMMIT_NOT_ANCESTOR, old hashes unchanged, and fresh synthetic-main context READY/READY/VALID with no operations."
+    },
+    {
+      "kind": "review",
+      "path": "docs/operations/authorizations/sprint-006-product-owner-approval.md",
+      "result": "informational",
+      "summary": "Architect accepted H006-01..04 and CA-006-01..09 at 95% on audited HEAD; review was static/cryptographic, not a local test execution."
+    }
+  ],
+  "git": {
+    "branch": "feature/sprint-006-agent-adapters-skills",
+    "context_commit": "d1d0a712a38cf5836780a2b3c0ed97b521f734d0",
+    "detached": false,
+    "unpersisted_paths": [],
+    "working_tree": "clean"
+  },
+  "next_action": "Commit and publish the pre-merge closure documents and this checkpoint/handoff, recheck PR #7 and effective repository permission, then proceed only through the authorized squash closure gate.",
+  "non_persisted_information": [],
+  "objective": "Complete the authorized Sprint 006 closure procedure after static acceptance and H006 remediation, subject to synthetic and post-merge continuity checks.",
+  "pending": [
+    {
+      "owner": "implementer",
+      "phase": "pre-merge closure",
+      "summary": "Persist the pre-merge checkpoint and handoff, publish the documentary closure candidate to the existing branch, and verify PR/head/permissions before merge."
+    },
+    {
+      "owner": "implementer",
+      "phase": "authorized integration",
+      "summary": "After successful pre-merge checks and explicit PO authorization, squash-merge PR #7, verify merge/closed state and synchronize main by fast-forward."
+    },
+    {
+      "owner": "implementer",
+      "phase": "post-merge closure",
+      "summary": "On main, record final closure, create new checkpoint/handoff and verify all post-merge hashes and READY/READY/VALID statuses."
+    },
+    {
+      "owner": "Product Owner and architect",
+      "phase": "future empirical availability; not a Sprint 007 authorization",
+      "summary": "Claude-dependent Test A receiver and Test B remain DEFERRED_UNAVAILABLE; AC-003 stays partial."
+    }
+  ],
+  "persistence": {
+    "revision": 1,
+    "state": "local"
+  },
+  "project": {
+    "id": "specforge",
+    "repository_identity": "https://github.com/SalvadorAndrade/SpecForge.git"
+  },
+  "references": [
+    {
+      "path": "AGENTS.md",
+      "purpose": "Repository work policy and CACCP entrypoint",
+      "sha256": "5188ea178d0ea6e061b2d590b5e58a6185499f52e97782aebea2c7842fc5e2e0"
+    },
+    {
+      "path": "context/protocols/continuity.md",
+      "purpose": "Canonical CACCP rules",
+      "sha256": "93949bcdd8f4a723181c55f9701fdf9f09c4828858f663a5320f43310ddd4601"
+    },
+    {
+      "path": "framework.yaml",
+      "purpose": "Global readiness and current sprint state",
+      "sha256": "2882df4823922c5310fbd172efa2087a4846cc822bb5a2063cbeb9863ba47466"
+    },
+    {
+      "path": "README.md",
+      "purpose": "Project summary and current sprint status",
+      "sha256": "b0ef90ced4c00f92c86120175debf376e293076a3803e4a41042c59945800fe7"
+    },
+    {
+      "path": "docs/planning/roadmap.md",
+      "purpose": "Sprint sequence and authorization status",
+      "sha256": "81a7d59b293b2d2dcea8b787788ad0e5db1e01d91a96601f159564bbf47c9cb7"
+    },
+    {
+      "path": "docs/planning/sprints/sprint-006.md",
+      "purpose": "Sprint scope, weights and closure decision",
+      "sha256": "f94c0656bc552e562e8220e575a40da8a8d6b224ff9e5be888f86a4ae2e19baa"
+    },
+    {
+      "path": "docs/operations/authorizations/sprint-006-product-owner-approval.md",
+      "purpose": "PO closure authorization and architect acceptance record",
+      "sha256": "14614a9485fa5a0a1da493281f46a873efeca606275b5f86c7a11e3d8e8026bd"
+    },
+    {
+      "path": "docs/operations/sprint-006-closure-evidence.md",
+      "purpose": "Pre-merge validations and synthetic squash result",
+      "sha256": "8a9c8913efea778cc3b52af1f0390e9c57280707b666ca0592fd066e71677962"
+    },
+    {
+      "path": "docs/operations/evidence/sprint-006-squash-continuity.json",
+      "purpose": "Machine-readable synthetic continuity evidence",
+      "sha256": "ef6c8624a46cba5fe4a4da96bec8d6014cf68d7e22f569c4aaf7251cf064b732"
+    },
+    {
+      "path": "docs/operations/sprint-006-delivery-evidence.md",
+      "purpose": "Sprint delivery and H006 evidence history",
+      "sha256": "4d7806caa1e49dc7a0bf4bc8efc142710ed5af0bc31f42998a072107190fae53"
+    },
+    {
+      "path": "docs/operations/sprint-006-remediation-evidence.md",
+      "purpose": "Architect-accepted H006 correction matrix",
+      "sha256": "e74e0146f4c6db0e327b2c42f2bd71615a3e1b7257f0a2dda2809ee2e63d2d72"
+    },
+    {
+      "path": "docs/specifications/acceptance.md",
+      "purpose": "Global AC status and Sprint 006 acceptance distinction",
+      "sha256": "72dcb9737becb58df964168fce38bda6bac670212b284b802042ac6a1c955929"
+    },
+    {
+      "path": "docs/specifications/traceability.md",
+      "purpose": "Global AC traceability and Sprint 006 pre-merge acceptance",
+      "sha256": "2cd24bf7d8eea7f025c0804e39439e40ec5adfbfc387ccf560ebdcb8d88f5597"
+    },
+    {
+      "path": "docs/architecture/module-contracts.md",
+      "purpose": "Canonical Core module contract state",
+      "sha256": "c003a850c3e6e63b7037aa2ee9f33da729a2e5f18413800083be231d04435f59"
+    },
+    {
+      "path": "src/specforge/interop.py",
+      "purpose": "Accepted Sprint 006 adapter, skill, and MCP behavior",
+      "sha256": "a1def699a6388b806134b7741fb5400a185354b9be3af5f656374624a0084240"
+    },
+    {
+      "path": "src/specforge/cli.py",
+      "purpose": "Accepted Sprint 006 CLI behavior",
+      "sha256": "bec95096d9d0a964f242d262975622bc35b5d70342d4ecaed953e9a6a0ce3287"
+    },
+    {
+      "path": "tests/test_sprint006_interop.py",
+      "purpose": "H006 and prior Sprint 006 regressions",
+      "sha256": "23c85fef50024ba79464dd3a6159ec651d30275755dc3e4f21bd2d21599cc6cf"
+    }
+  ],
+  "schema_version": "1.0",
+  "session": {
+    "actor_role": "implementer",
+    "session_id": "sprint-006-authorized-closure-premerge"
+  },
+  "sprint": {
+    "id": "S006",
+    "task_id": null
+  }
+}
