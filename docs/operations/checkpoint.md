@@ -4,70 +4,57 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 
 ## Identity and Git
 
-- Checkpoint: `chk-28ca99f0e48e` (schema 1.0).
-- Created (UTC): `2026-11-28T23:44:45Z`.
+- Checkpoint: `chk-fddb77ff3f2d` (schema 1.0).
+- Created (UTC): `2026-11-29T01:15:07Z`.
 - Project: `specforge`; repository: `https://github.com/SalvadorAndrade/SpecForge.git`.
-- Branch: `feature/sprint-006-agent-adapters-skills`; context commit: `80a2dbd573e677e004c277f6d9e422bbfe9fe406`.
-- Working tree at capture: `clean`.
+- Branch: `feature/sprint-006-agent-adapters-skills`; context commit: `32c738dbf676f2faadb81827cf1410a2524e9f64`.
+- Working tree at capture: `dirty`.
 - Commit containing this checkpoint is derived from Git after the artifact is committed; it is not embedded here.
 - Persistence: `local`; local revision `1`.
 
 ## Session and goal
 
-- Session: `codex-sprint006-final-empirical-consolidation`; role: `implementer`.
-- Sprint/task: `S006` / `S006-08`.
-- Objective: Persist the PO-approved DC-036 and revised acceptance criteria, consolidate reported Test C and Test D evidence, and leave Sprint 006 ready for final independent architectural review.
+- Session: `sprint-006-h006-final-remediation`; role: `implementer`.
+- Sprint/task: `S006` / `unspecified`.
+- Objective: Persist the authorized H006-01 through H006-04 remediation and its verified evidence for independent review.
 
 ## Authorized scope and references
 
-- Documentation and portable evidence consolidation on feature/sprint-006-agent-adapters-skills and PR #7 only.
-- Inspect the existing local synthetic Test D repository read-only; do not alter its files or history.
-- Generate and verify current Context Engine checkpoint and handoff, publish this authorized feature branch, and update the existing Draft PR.
-- Decisions: DC-001, DC-002, DC-003, DC-004, DC-005, DC-006, DC-007, DC-008, DC-009, DC-010, DC-011, DC-012, DC-013, DC-014, DC-015, DC-016, DC-017, DC-018, DC-019, DC-020, DC-021, DC-022, DC-023, DC-024, DC-025, DC-026, DC-027, DC-028, DC-029, DC-030, DC-031, DC-032, DC-033, DC-034, DC-035, DC-036.
+- Implement the four PO-authorized H006 corrections on feature/sprint-006-agent-adapters-skills and update PR #7 evidence only.
+- Decisions: DC-029, DC-030, DC-031, DC-032, DC-033, DC-034, DC-035, DC-036.
 - Acceptance: AC-002, AC-003, AC-008.
 
 ## Evidence
 
-- [informational/artifact] Test D receiver result is reported PASS; the local bytes, hashes, Git state and historical context digests were inspected. Native catalog discovery and receiver session remain reported, not firsthand observations. (`docs/operations/evidence/sprint-006-test-d-codex-to-codex.json`)
-- [informational/review] Test C is Product Owner reported EXECUTED_WITH_LIMITATIONS and architect accepted for AC-002 functional scope. (`docs/specifications/traceability.md`)
-- [informational/decision] DC-036 and CA-006-03/08 amendments were explicitly approved by the Product Owner; other criteria and original weights remain unchanged. (`docs/architecture/adr/0001-approved-baseline.md`)
-- [pending/artifact] Claude-dependent phases A receiver and B remain DEFERRED_UNAVAILABLE, not PASS; AC-003 remains partial. (`docs/operations/sprint-006-empirical-tests.md`)
-- [informational/command] The previously executed 235-test suite was not rerun because this consolidation changes only documentation and evidence; functional code and tests are unchanged. (`docs/operations/sprint-006-delivery-evidence.md`)
+- [passed/test] Full repository unittest suite executed after final code changes: 249 passed, 0 failed, 0 skipped; original 235 retained with 14 H006 regressions. (`docs/operations/sprint-006-remediation-evidence.md`)
+- [passed/command] compileall, all 35 Draft 2020-12 schemas, functional CLI output contracts, Markdown links, scoped secret/personal-path scan and git diff --check passed. (`docs/operations/sprint-006-remediation-evidence.md`)
+- [informational/artifact] Changes committed locally as 32c738dbf676f2faadb81827cf1410a2524e9f64; publication and final continuity verification remain pending. (`docs/operations/sprint-006-remediation-evidence.md`)
 
 ## Changes and unpersisted information
 
-- `README.md` — Updated Sprint 006 decision and empirical summary.
-- `docs/architecture/adr/0001-approved-baseline.md` — Registered approved DC-036 without changing prior decisions.
-- `docs/architecture/agent-adapters-and-skills.md` — Updated provider compatibility evidence limits.
-- `docs/architecture/proposals/dc-036-empirical-validation-availability.md` — Recorded formal approval and amended CA-006-03/08.
-- `docs/operations/authorizations/sprint-006-product-owner-approval.md` — Recorded PO approval addendum.
-- `docs/operations/sprint-006-delivery-evidence.md` — Consolidated Test C/D status and validation.
-- `docs/operations/sprint-006-empirical-tests.md` — Recorded final empirical matrix and Test D artifact inspection.
-- `docs/operations/evidence/sprint-006-test-d-codex-to-codex.json` — Added portable, schema-validated receiver evidence summary.
-- `docs/planning/roadmap.md` — Kept Sprint 006 active and recorded DC-036 status.
-- `docs/planning/sprints/sprint-006.md` — Updated only CA-006-03/08 wording; retained original weights.
-- `docs/specifications/acceptance.md` — Updated approved criteria adjustment status.
-- `docs/specifications/traceability.md` — Recorded AC-002 acceptance limits and AC-003 partial status.
+- `src/specforge/interop.py` — Implement H006-01 through H006-04 behavior.
+- `src/specforge/cli.py` — Treat NOT_APPLICABLE adapter audit as a successful non-required local audit.
+- `tests/test_sprint006_interop.py` — Add focused adversarial and functional CLI regressions.
+- `docs/operations/sprint-006-remediation-evidence.md` — Record H006 finding-level evidence and limitations.
+- At capture, unpersisted paths: `.specforge/context/checkpoints/chk-2a7217354596.json`, `.specforge/context/current.json`, `docs/operations/checkpoint.md`.
 
 ## Blockers and pending work
 
 - No active implementation blockers recorded.
-- Final independent architectural review of PR #7 and remaining Sprint 006 criteria. (owner: Architect / independent reviewer; phase: Sprint 006 final review)
-- Claude empirical phases A receiver and B remain deferred; reopen only if authorized access becomes available within the approved budget. (owner: Product Owner; phase: Sprint 006 empirical availability)
+- Publish the existing authorized branch, update Draft PR #7 and verify final checkpoint/handoff integrity and remote HEAD. (owner: implementer; phase: publication and continuity verification)
+- Independent architectural review of H006 and remaining Sprint 006 acceptance. (owner: architect; phase: Sprint 006 review)
+- Claude-dependent Test A receiver and Test B remain DEFERRED_UNAVAILABLE; AC-003 remains partial and provider parity is unproven. (owner: Product Owner and architect; phase: empirical compatibility, subject to authorized agent availability)
 
 ## Constraints
 
-- DC-001..DC-036 and CACCP-001..CACCP-012 remain in force.
-- Only CA-006-03 and CA-006-08 changed; both retain their original 10% weights.
-- AC-003 remains partially satisfied; Test D does not establish Codex/Claude parity.
-- No additional spend, subscriptions, dependencies, agents, MCP, services, APIs, workflows or infrastructure.
-- Do not modify main, merge, close Sprint 006 or plan/start Sprint 007.
-- Do not modify original Test A evidence or historical Test D checkpoint/handoff.
-- No checkpoint or handoff grants permissions; global implementation readiness remains blocked.
+- Preserve DC-001..DC-036, CACCP-001..CACCP-012, original Sprint 006 criteria/weights, Test C/D evidence, AC-002 functional acceptance, and Claude Code deferral.
+- No additional spend, new dependencies, agent/skill/MCP installation, MCP activation, global configuration changes or external services.
+- Do not modify main, merge, close Sprint 006, or plan or start Sprint 007.
+- H006 implementation is not independent architectural acceptance; this checkpoint grants no permissions.
 
 ## Next action
 
-Perform the final independent architectural review of the published Draft PR #7, including DC-036, amended CA-006-03/08, Test C limitations and the portable Test D evidence. Keep the PR Draft; do not merge, close Sprint 006 or plan/start Sprint 007.
+Publish only feature/sprint-006-agent-adapters-skills, update Draft PR #7 with the H006 matrix and final continuity artifacts, verify restore/audit/handoff and remote HEAD, then stop for independent architectural review.
 
 ## Integrity and recovery
 
