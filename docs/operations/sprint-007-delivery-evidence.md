@@ -178,3 +178,25 @@ Sprint 007 remains ACTIVE, global readiness remains `blocked`, and global progre
 Context Engine persisted checkpoint `chk-9366261b8752` with SHA-256 `cf3bcd745b31ed39cfeb403142710b4d1dc0e2dda0e03c0e8cbe0c7c17e8449b` and pointer SHA-256 `11909a58c059c34f180c3c263840ec2a34cf52169943dbd7572e8e36aa270734`. It is bound to context commit `f63451f4f21c5f03770c3586a6a591e9729fe44a`; all ten linked reference hashes match. Handoff `hof-7cd13a463b2a` has file SHA-256 `c0544296719358c31d371ecee3f791cbc56b35f328e067aea59e27dabcd71b5b` and canonical digest `1b9de69ce221358dc08ab28b7d0db2277944b4dc6344af1a70f7c6a6b0fc3c41`; it references this exact checkpoint, has `allowed_operations: []` and `permission_grant: false`.
 
 Post-persistence Context Engine results are restore `BLOCKED` and context-audit `BLOCKED` with `ACTIVE_BLOCKER`, because the checkpoint explicitly records the current CA-007-11 SaaS server-build blocker; this is the truthful state and not a reference/hash failure. `handoff show` is `VALID`. The checkpoint and handoff histories were preserved. The independent architect should read the checkpoint, H007 evidence and machine record before review.
+
+## Authorized R3 remediation and alternative empirical validation — 2026-11-29
+
+This addendum is the current implementer evidence. Earlier sections remain contemporaneous historical records, including the earlier Saasy backend failure, initial blocked CA-007-11, previous React runs and earlier wheel digests; they are not overwritten.
+
+Functional remediation commit: 233faa10b8d828f61072a59082b9380736dd74ea. Full suite: 275 passed, 0 failed, 0 skipped (272-test baseline preserved, three regression methods added). Compileall passed. Five files changed: src/specforge/bootstrap.py, tests/test_sprint007_bootstrap.py, src/specforge/templates/python-local-automation/README.md, src/specforge/catalogs/starter-registry.v1.json and docs/operations/authorizations/sprint-007-product-owner-approval.md. No permanent dependency was added.
+
+H007-03..05 are resolved by the implementer and submitted for independent review. V007-06 compared five candidates and selected mickasmt/next-saas-stripe-starter at immutable revision c6df229ae73c207e87356d5e592779c511a9b56d. No canonical Starter Advisor recommendation exists: its registry entry is needs_review and advisor_candidate_ref is null.
+
+The remediated wheel specforge-0.0.1.dev0-py3-none-any.whl has SHA-256 226ad3f468cea9be465191deb103814b8bd2a0b83fc2dcd477c3d63d52d40630. It was installed into a fresh isolated Python 3.12.13 environment outside the checkout, without PYTHONPATH, editable install, borrowed system/user sites or checkout import. Six pinned runtime packages came from the verified local wheelhouse. 121 packaged payloads matched canonical resources; 44 Draft 2020-12 checks passed; catalog and CLI checks passed; Bootstrap plan/validate/apply ran from this distribution.
+
+The new SaaS fixture, sprint007-mickasmt-saas, uses local Git identity git-local:ae8fd2774491c3cca7bc6dd5d2ae1f0e8e2c968c7d9801e77aa904bc2470807c and commit 52da9035029b64e04846f7662b506981da544d0e. Bootstrap imported the exact upstream revision as .specforge/upstream/mickasmt-next-saas-starter; source was not patched or manually reassembled. MIT attribution was preserved. Frozen pnpm install from the existing cache with lifecycle scripts disabled passed; typecheck/build passed; loopback startup, expected content on /, /docs and /blog, browser navigation and controlled shutdown were observed. Authentication, database, billing and payment behavior were not exercised. Outbound requests were not instrumented and a package vulnerability audit was not run.
+
+The independent React fixture passed frozen dependency install, strict TypeScript typecheck, production build, loopback preview and initial browser render. The Python fixture passed its unit test and deterministic documented CLI. All three have distinct project/Git identities, manifests, locks, ownership inventories, checkpoints and handoffs; no remotes or implicit permissions were present. See sprint-007-r3-empirical-evidence.json for identifiers and digests.
+
+| Criterion | Implementer submission | Independent acceptance |
+|---|---|---|
+| CA-007-10 | EMPIRICALLY_SATISFIED for remediated isolated distribution. | Pending. |
+| CA-007-11 | EMPIRICALLY_SATISFIED_FOR_TESTED_SCOPE: alternative real SaaS app imported and public behavior executed; independent React and Python projects validated. | Pending. Authentication, database, billing and payments were not verified; no waiver claimed. |
+| Sprint 007 / PR #8 | ACTIVE; PR open Draft. | Await independent review. |
+
+Additional budget: USD 0. No merge, closure, release, Numera MX or Sprint 008 work occurred.

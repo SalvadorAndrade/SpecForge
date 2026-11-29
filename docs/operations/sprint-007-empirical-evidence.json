@@ -735,5 +735,450 @@
     "global_progress": "UNKNOWN",
     "merge_authorized": false,
     "sprint_closure_authorized": false
+  },
+  "r3_revalidation": {
+    "schema_version": "1.0",
+    "record_type": "sprint-007-r3-remediation-and-empirical-evidence",
+    "observed_on": "2026-11-29",
+    "actor": {
+      "logical_id": "Codex",
+      "role": "implementer",
+      "identity_authentication": "not verified by this record"
+    },
+    "repository": {
+      "identity": "SalvadorAndrade/SpecForge",
+      "branch": "feature/sprint-007-bootstrap-engine",
+      "pull_request": 8,
+      "pull_request_state": "OPEN_DRAFT",
+      "initial_head": "d84a0ddf874a2277ae6d33a9e68a2b7109593018",
+      "main_base": "6b75f56b8f0cca4a0c417c8eb9646142a58cb176",
+      "functional_remediation_commit": "233faa10b8d828f61072a59082b9380736dd74ea"
+    },
+    "authorization": {
+      "source": "docs/operations/authorizations/sprint-007-product-owner-approval.md",
+      "scope": [
+        "H007-03",
+        "H007-04",
+        "H007-05",
+        "bounded alternative starter selection",
+        "affected empirical revalidation"
+      ],
+      "additional_budget_usd": 0,
+      "merge_or_closure_authorized": false
+    },
+    "regression_suite": {
+      "command": "python3.12 -m unittest discover -s tests -v",
+      "previous_suite_preserved": 272,
+      "current_run": {
+        "passed": 275,
+        "failed": 0,
+        "skipped": 0,
+        "duration_seconds": 423.467,
+        "exit_code": 0
+      },
+      "added_regression_methods": 3,
+      "compileall": {
+        "command": "python3.12 -m compileall -q src tests",
+        "exit_code": 0
+      },
+      "permanent_dependencies_added": []
+    },
+    "remediations": {
+      "H007-03": {
+        "status": "IMPLEMENTER_RESOLVED_SUBMITTED_FOR_REVIEW",
+        "cause": "Test path alone allowed literal credentials to be treated as safe.",
+        "correction": "Test context is metadata only. Arbitrary test-path JSON credentials remain NEEDS_REVIEW; ambiguous source literals remain NEEDS_REVIEW or BLOCKED; tokens and private keys remain BLOCKED independent of path.",
+        "regressions": [
+          "JSON/source test literals",
+          "nested and misleading test paths",
+          "token/private key",
+          "ambiguous fixture password",
+          "explicit placeholder",
+          "empty credential",
+          "seed default",
+          "changed digest/revision after exact review"
+        ],
+        "files": [
+          "src/specforge/bootstrap.py",
+          "tests/test_sprint007_bootstrap.py"
+        ],
+        "limitation": "Bounded detector; not comprehensive secret scanning or a security certification."
+      },
+      "H007-04": {
+        "status": "IMPLEMENTER_RESOLVED_SUBMITTED_FOR_REVIEW",
+        "cause": "Broad source expression recognition could label unsupported credential expressions safe.",
+        "correction": "SAFE_REVIEWED requires an explicit bounded lexical safe pattern or exact scoped review; ambiguous/unsupported fallbacks, conditionals, concatenation, templates, calls, hashes, declarations with defaults, comments and multiline forms remain NEEDS_REVIEW or BLOCKED.",
+        "regressions": [
+          "environment accessor",
+          "empty/env fallback",
+          "conditional",
+          "concatenation",
+          "template",
+          "function/hash call",
+          "schema/type declaration with/without default",
+          "status/error label",
+          "unrecognized multiline expression",
+          "commented credential"
+        ],
+        "files": [
+          "src/specforge/bootstrap.py",
+          "tests/test_sprint007_bootstrap.py"
+        ],
+        "limitation": "No TypeScript parser/general semantic analyzer; authenticity remains unverified."
+      },
+      "H007-05": {
+        "status": "IMPLEMENTER_RESOLVED_SUBMITTED_FOR_REVIEW",
+        "correction": "Canonical Python README uses PYTHONPATH=src python -m <normalized_package>.cli. The generated name 'Billing Data Lab + API!' normalized to billing_data_lab_api; README CLI and test commands executed successfully.",
+        "files": [
+          "src/specforge/templates/python-local-automation/README.md",
+          "tests/test_sprint007_bootstrap.py"
+        ]
+      }
+    },
+    "bounded_candidate_evaluation": {
+      "maximum_metadata_reviews": 5,
+      "maximum_full_install_build_attempts": 2,
+      "evaluated_count": 5,
+      "advisor_result": "No canonical Advisor candidate exists for mickasmt; the Starter Registry entry has advisor_candidate_ref null, remains needs_review, and is not a general Advisor recommendation.",
+      "candidates": [
+        {
+          "repository": "https://github.com/mailkite/saas-startup",
+          "revision": null,
+          "result": "REJECTED_AT_PRELIMINARY_SCREEN",
+          "reason": "Default/test seed credential risk; no pin/install/build."
+        },
+        {
+          "repository": "https://github.com/MuathHassoun/multitenant-starter",
+          "revision": null,
+          "result": "REJECTED_AT_PRELIMINARY_SCREEN",
+          "reason": "Default/test seed credential risk; no pin/install/build."
+        },
+        {
+          "repository": "https://github.com/devloadout/saas-starter-kit",
+          "revision": null,
+          "result": "REJECTED_AT_PRELIMINARY_SCREEN",
+          "reason": "License not verified; no pin/install/build."
+        },
+        {
+          "repository": "https://github.com/lunny111/nextjs-saas-starter",
+          "revision": null,
+          "result": "REJECTED_AT_PRELIMINARY_SCREEN",
+          "reason": "Postgres/Docker and seed credential concerns; no pin/install/build."
+        },
+        {
+          "repository": "https://github.com/mickasmt/next-saas-stripe-starter",
+          "revision": "c6df229ae73c207e87356d5e592779c511a9b56d",
+          "result": "SELECTED_FOR_BOUNDED_EMPIRICAL_TEST",
+          "reason": "Pinned MIT React/Node/TypeScript SaaS, native pnpm lock, no install lifecycle scripts, local public content routes."
+        }
+      ],
+      "prior_candidates_preserved": [
+        {
+          "repository": "https://github.com/nextjs/saas-starter",
+          "revision": "6e33e58b1e553a41fe22e6b941a7229a002de361",
+          "result": "BLOCKED_BEFORE_APPLY; no install/build/apply."
+        },
+        {
+          "repository": "https://github.com/pilotpirxie/saasy",
+          "revision": "951dedc1160ce06eaea784b4eebf3151bc53807b",
+          "result": "historical import/client build passed; server TS2345 failure retained; not patched."
+        }
+      ]
+    },
+    "isolated_specforge_distribution": {
+      "status": "EXECUTED_VERIFIED_BY_IMPLEMENTER; ARCHITECTURAL_ACCEPTANCE_PENDING",
+      "build": {
+        "command": "uv build --wheel --no-build-isolation --no-index",
+        "uv_version": "0.11.2",
+        "exit_code": 0
+      },
+      "wheel": {
+        "filename": "specforge-0.0.1.dev0-py3-none-any.whl",
+        "sha256": "226ad3f468cea9be465191deb103814b8bd2a0b83fc2dcd477c3d63d52d40630"
+      },
+      "environment": {
+        "python": "3.12.13",
+        "PYTHONPATH": null,
+        "borrowed_site_packages": false,
+        "editable_install": false,
+        "checkout_import": false,
+        "module_origin": "fresh virtual environment site-packages"
+      },
+      "runtime_lock_sha256": "4ed9ab8cd7abbd5e502f86696094c3555823cd23d44abf82ad7a8d7944ffa90d",
+      "installed_packages": {
+        "jsonschema": "4.26.0",
+        "attrs": "26.1.0",
+        "jsonschema-specifications": "2025.9.1",
+        "referencing": "0.37.0",
+        "rpds-py": "2026.9.1",
+        "typing-extensions": "4.16.0"
+      },
+      "payload_files_compared": 121,
+      "payload_mismatches": 0,
+      "draft_2020_12_schema_meta_validations": 44,
+      "catalog_status": "VALID",
+      "installed_cli_version": "specforge 0.0.1.dev0",
+      "bootstrap_plan_validate_apply": "executed with final isolated wheel for all 3 fixtures",
+      "permanent_specforge_dependencies_added": []
+    },
+    "selected_starter": {
+      "repository": "https://github.com/mickasmt/next-saas-stripe-starter",
+      "revision": "c6df229ae73c207e87356d5e592779c511a9b56d",
+      "license": {
+        "id": "MIT",
+        "file": "LICENSE.md",
+        "sha256": "93cd3561be70fbc975f5a6345bed41fccd14033c85e3b6caafc530fe1d7dd007",
+        "attribution_preserved": true
+      },
+      "package_manifest_sha256": "f786ddbcd5a64c9a3cb60b63b42d03a3127ac11f5d6f758a204c45a5eedb23f8",
+      "pnpm_lock_sha256": "617c5f80051dd4712cdf2b0e073ad6b4f3b79d84bbf7f57f3297235b3bc97392",
+      "inventory": {
+        "files": 221,
+        "sha256": "f0c7cdfde2ea934ec0d7a8ee3f67b7151a81e3eb8a946aafa01ad41ae18a38d6",
+        "safe_reviewed_findings": 30,
+        "blocked": 0,
+        "unresolved_needs_review": 0,
+        "limitation": "bounded screen, not comprehensive audit"
+      },
+      "bootstrap": {
+        "profile": "external-starter-passthrough",
+        "plan_digest": "5b399d77581d0fd344bb0cc884acd7a431df06142483145b66dbb06cc000ebb0",
+        "status": "APPLIED_LOCAL",
+        "imported_to": ".specforge/upstream/mickasmt-next-saas-stripe-starter",
+        "project_id": "sprint007-mickasmt-saas",
+        "integrated_at_project_root": false,
+        "source_modified": false,
+        "license_preserved": true,
+        "upstream_git_workflows_agent_instructions_excluded": true,
+        "env_example_executed_or_sourced": false
+      },
+      "runtime": {
+        "node": "v25.7.0",
+        "pnpm": "12.15.0",
+        "upstream_ci_reference": "Node 22 / pnpm 10",
+        "package_audit": "NOT_RUN"
+      },
+      "commands": [
+        {
+          "command": "pnpm install --frozen-lockfile --ignore-scripts --offline --reporter append-only",
+          "exit_code": 0
+        },
+        {
+          "command": "pnpm run typecheck",
+          "exit_code": 0
+        },
+        {
+          "command": "pnpm run build",
+          "exit_code": 0
+        },
+        {
+          "command": "pnpm run start --hostname 127.0.0.1 --port 43827",
+          "result": "Ready in 155ms; controlled SIGINT shutdown"
+        }
+      ],
+      "http": [
+        {
+          "path": "/",
+          "status": 200,
+          "bytes": 193123,
+          "assertion": "Home and Pricing marker"
+        },
+        {
+          "path": "/docs",
+          "status": 200,
+          "bytes": 41457,
+          "assertion": "Documentation content"
+        },
+        {
+          "path": "/blog",
+          "status": 200,
+          "bytes": 74728,
+          "assertion": "Blog content"
+        }
+      ],
+      "browser": {
+        "status": "VERIFIED",
+        "assertions": [
+          "home title/module descriptions rendered",
+          "Docs opens Introduction",
+          "Installation opens its instructions"
+        ]
+      },
+      "service_features_not_tested": [
+        "authentication",
+        "database",
+        "billing",
+        "payments"
+      ],
+      "network_limit": "Source uses a public GitHub repo metadata endpoint and optional GITHUB_TOKEN. GITHUB_TOKEN and GH_TOKEN were absent in observed launch environment; outbound requests were not instrumented."
+    },
+    "fixtures": [
+      {
+        "type": "real_external_saas",
+        "project_id": "sprint007-mickasmt-saas",
+        "repository_identity": "git-local:ae8fd2774491c3cca7bc6dd5d2ae1f0e8e2c968c7d9801e77aa904bc2470807c",
+        "branch": "main",
+        "head": "52da9035029b64e04846f7662b506981da544d0e",
+        "manifest_sha256": "31e18acb7d63788eed9dc85230578bc9efd03b3844874c32dfde27d323c89d59",
+        "specforge_lock_sha256": "bf5dcc98162317c87ee012033fc8b3eb452a1e586f5f233dad2ea6467ebea42a",
+        "ownership_entries": 246,
+        "ownership_inventory_sha256": "204ae23003f31897a13b92dd3aef64ee72a15812925af4088229d714ecc8a187",
+        "checkpoint": {
+          "id": "chk-8d09dcd036f6",
+          "sha256": "f2ef8cfc8a27bbe614b27fb3ca267d9c4a22107d8183b8ef79889e25f4428bf2",
+          "pointer_matches": true
+        },
+        "handoff": {
+          "id": "hof-648588944cb8",
+          "file_sha256": "8e942bcb6d8d52f22c8e449920bdea1e85dca9044d898ef52698444447bce466",
+          "canonical_digest": "f50fc397524d99a1373c040605458de3e9378a2a7dce6dd4e4f0a6a9cc621fe7",
+          "status": "VALID",
+          "allowed_operations": [],
+          "permission_grant": false
+        },
+        "context": {
+          "restore": "READY",
+          "audit": "READY"
+        },
+        "stages": {
+          "STRUCTURALLY_GENERATED": "VERIFIED",
+          "DEPENDENCIES_INSTALLED": "EXECUTED_PASS",
+          "TYPE_CHECKED": "EXECUTED_PASS",
+          "BUILT": "EXECUTED_PASS",
+          "STARTED": "EXECUTED_PASS",
+          "HTTP_VERIFIED": "EXECUTED_PASS",
+          "FUNCTIONALLY_VERIFIED": "EXECUTED_PASS_PUBLIC_CONTENT_NAVIGATION",
+          "service_features": "BLOCKED_NOT_TESTED"
+        },
+        "remote": null,
+        "working_tree": "clean"
+      },
+      {
+        "type": "react_vite_typescript",
+        "project_id": "sprint007-react-r3",
+        "repository_identity": "git-local:c5b39402b901c099fa7771356419a80af3838fad559730be59184ebeb799469a",
+        "branch": "main",
+        "head": "2af31803b3f9385a48f9585d1b1995aa1eb96911",
+        "manifest_sha256": "06b0e4546fb7211c0bf0b5155c3b558387a8707ffc857c38cdcacde1ddc1199d",
+        "specforge_lock_sha256": "43bcb1672500c9f5c926e4ce00382208d54ae8fd2773f36c92c2d1279938e2dc",
+        "package_lock_sha256": "2f0028bd59061c04834fd390b3fd84b15349a7a518a82cb61aa897e2d655cff1",
+        "ownership_entries": 32,
+        "ownership_inventory_sha256": "9ae0467c1378f63d0a6a9be301b9dd89d8ddca17fa5ae937124d347c6fc7ab2f",
+        "checkpoint": {
+          "id": "chk-6c0032b89f8d",
+          "sha256": "35e54f5f0e72c9f0292153950c1d6b26a84436ae093b273075ca5954918123c0",
+          "pointer_matches": true
+        },
+        "handoff": {
+          "id": "hof-eb037e981020",
+          "file_sha256": "de718adc41abc04cd97909cc015cc12da43d4d47c3581864f160c8ae8497eac2",
+          "canonical_digest": "455c68c5b9a069282d91bb37873540c300dba71b023c8a6e0f5a1413b95298e8",
+          "status": "VALID",
+          "allowed_operations": [],
+          "permission_grant": false
+        },
+        "context": {
+          "restore": "READY",
+          "audit": "READY"
+        },
+        "stages": {
+          "STRUCTURALLY_GENERATED": "VERIFIED",
+          "DEPENDENCIES_INSTALLED": "EXECUTED_PASS",
+          "TYPE_CHECKED": "EXECUTED_PASS",
+          "BUILT": "EXECUTED_PASS",
+          "STARTED": "EXECUTED_PASS",
+          "HTTP_VERIFIED": "EXECUTED_PASS",
+          "FUNCTIONALLY_VERIFIED": "EXECUTED_PASS_INITIAL_BROWSER_RENDER"
+        },
+        "remote": null,
+        "working_tree": "clean"
+      },
+      {
+        "type": "python_local_automation",
+        "project_id": "forecast-ops-lab-r3",
+        "repository_identity": "git-local:a01ab2de005890ec60ab358875956d8d12f0b9ec6852fd84536df60d27c20e4d",
+        "branch": "main",
+        "head": "7d6948eeac7734f3b744199480ef98c68f20589d",
+        "manifest_sha256": "140f2f34dbf6e2202c4c80f804a48773468b7db0f2dd2f104140d3a10fee16ea",
+        "specforge_lock_sha256": "b9419c0ef0c3be6d98aab7e9c72f2d3c35a917241ff509f4570c09d98a4c052c",
+        "ownership_entries": 30,
+        "ownership_inventory_sha256": "45949be7457cb04ba17dd7ed7a2675420820cdc586cb2a8e974b60e7faa9dfd8",
+        "checkpoint": {
+          "id": "chk-264335a91a38",
+          "sha256": "f8890b8b7e0ce9c497d7828118cfe1792a0a0166aed5d8bc4e280d939943736c",
+          "pointer_matches": true
+        },
+        "handoff": {
+          "id": "hof-70408a158ee2",
+          "file_sha256": "b1f2a2a19016d4675d3eedd9ae134d80540922ed46045b61a96bef4752c0d97e",
+          "canonical_digest": "d94811da5e69b68b69e801a6114faef924c01f4655f227313b9fc39ff4f2eded",
+          "status": "VALID",
+          "allowed_operations": [],
+          "permission_grant": false
+        },
+        "context": {
+          "restore": "READY",
+          "audit": "READY"
+        },
+        "stages": {
+          "STRUCTURALLY_GENERATED": "VERIFIED",
+          "DEPENDENCIES_INSTALLED": "NOT_APPLICABLE_STANDARD_LIBRARY_ONLY",
+          "TYPE_CHECKED": "NOT_APPLICABLE",
+          "BUILT": "NOT_APPLICABLE",
+          "STARTED": "NOT_APPLICABLE",
+          "HTTP_VERIFIED": "NOT_APPLICABLE",
+          "FUNCTIONALLY_VERIFIED": "EXECUTED_PASS_DETERMINISTIC_CLI_AND_UNIT_TEST"
+        },
+        "functional": {
+          "readme_cli_runs": 2,
+          "unit_tests_passed": 1,
+          "output_bytes": 28,
+          "output_sha256": "98bb05d018abecae5ee60010c590f8f3a590893162c46621f8ea49b4db959ed5"
+        },
+        "remote": null,
+        "working_tree": "clean"
+      }
+    ],
+    "independence": {
+      "distinct_project_ids": true,
+      "distinct_repository_identities": true,
+      "distinct_manifests_locks_checkpoints_handoffs_ownership": true,
+      "no_remotes": true,
+      "clean_trees": true,
+      "master_history_private_repo_or_identity_matches": [],
+      "imported_git_history_or_active_workflows": false
+    },
+    "criteria": {
+      "CA-007-10": {
+        "implementer_submission": "EMPIRICALLY_SATISFIED",
+        "independent_acceptance": "PENDING"
+      },
+      "CA-007-11": {
+        "implementer_submission": "EMPIRICALLY_SATISFIED_FOR_TESTED_SCOPE",
+        "independent_acceptance": "PENDING",
+        "service_features_not_tested": [
+          "authentication",
+          "database",
+          "billing",
+          "payments"
+        ]
+      }
+    },
+    "project_state": {
+      "sprint_007": "ACTIVE",
+      "global_readiness": "BLOCKED",
+      "global_progress": "UNKNOWN",
+      "merge_authorized": false,
+      "closure_authorized": false,
+      "release_authorized": false,
+      "additional_budget_usd": 0
+    },
+    "limitations": [
+      "Bootstrap passthrough archives the upstream app under .specforge/upstream; evidence runs from that source directory, with no integration at the generated project root.",
+      "Authentication, database and billing were not exercised; no services/accounts were provisioned.",
+      "Source contains an optional public GitHub metadata endpoint; launch environment had no GITHUB_TOKEN or GH_TOKEN; outbound requests were not instrumented.",
+      "No dependency audit or comprehensive security review was performed.",
+      "No canonical Starter Advisor candidate exists for mickasmt; this test is not a reusable Advisor recommendation."
+    ]
   }
 }
