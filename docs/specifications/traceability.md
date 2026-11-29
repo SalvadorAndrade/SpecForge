@@ -2,6 +2,10 @@
 
 Se preservan íntegros los [AC originales](acceptance.md). Los estados distinguen implementación local, evidencia validada y aceptación independiente; ningún componente local acredita por sí solo el producto Core completo. Las DC remiten al [registro canónico](../architecture/adr/0001-approved-baseline.md). La fase Core/piloto/Advanced indica responsabilidad y no implica trabajo fuera de un sprint expresamente autorizado.
 
+## Estado de aceptación de Sprint 006
+
+En HEAD auditado `fa7f7959c121ef33de29a8047e9a51470481d012`, el arquitecto acepta H006-01..04 y CA-006-01..09; la aceptación ponderada pre-merge es 95%. La revisión fue estática y criptográfica: el arquitecto no ejecutó las 249 pruebas ni inspeccionó el working tree local. CA-006-10 permanece condicionada a la prueba sintética previa y a la continuidad post-squash. La autorización explícita del PO permite continuar con el merge solo si se superan todas las validaciones. AC-002 conserva su aceptación funcional con limitaciones; AC-003 permanece parcial, con Test A-receiver y Test B `DEFERRED_UNAVAILABLE`. Véase la [evidencia de cierre](../operations/sprint-006-closure-evidence.md).
+
 | AC | Clasificación | DC | Fase / sprint previsto | Evidencia requerida | Método de validación | Estado | Dependencias |
 |---|---|---|---|---|---|---|---|
 | AC-001 | Obligatorio Core | 003,009,010 | Core 004/007 | Tres fixtures sintéticos con requisitos distintos y manifiestos/proyectos independientes; inicialización real futura | Comparar recomendaciones sin stack universal; demostrar inicialización sin stack hardcodeado | Continúa parcialmente validado: Sprint 004 fue aceptado con tres fixtures sintéticos diferenciados; inicialización real y comparación contra manifiestos en repositorios independientes siguen pendientes de Sprint 007 | Runtime 001; selección 004; bootstrap 007 |

@@ -1,10 +1,10 @@
 # Sprint 006 — Agent Adapters, Skills Registry & Empirical Compatibility
 
-**State:** ACTIVE (implementation and evidence gathering)
+**State:** ACTIVE (closure candidate; awaiting CA-006-10 continuity verification)
 **Branch:** `feature/sprint-006-agent-adapters-skills`
 **Budget:** USD 0 additional
 **Global implementation readiness:** remains `blocked`
-**Independent acceptance:** pending; no merge or closure authorized
+**Independent acceptance:** CA-006-01..09 and H006-01..04 accepted at 95% before merge; CA-006-10 pending post-squash continuity checks
 
 ## Goal and approved scope
 
@@ -36,7 +36,13 @@ The Product Owner approved DC-036 and amended only CA-006-03 and CA-006-08. Thei
 
 The Product Owner authorized H006-01..H006-04 for the existing PR #7 branch at audited HEAD `015e1bf35d375fae75b57daf122c6803cc617bf1`. The four findings address: (1) `agent doctor` reporting global readiness without executable/adapter checks; (2) skill selection omitting transitive dependencies; (3) MCP plans listing candidates whose required effects are undocumented; and (4) empty ChatGPT projections incorrectly auditing as `MATCH`. The authorized corrections and evidence are tracked in the [H006 remediation record](../../operations/sprint-006-remediation-evidence.md).
 
-This remediation does not change the sprint's ten tasks, weights, or acceptance criteria and does not revisit Test C/Test D or any Claude Code phase. The original weights remain intact; independent architectural acceptance remains pending.
+This remediation does not change the sprint's ten tasks, weights, or acceptance criteria and does not revisit Test C/Test D or any Claude Code phase. The original weights remain intact; at this stage acceptance remained pending. The later architect dictamen is recorded in the closure section below.
+
+## Authorized closure candidate — 2026-11-28
+
+The architect independently accepted H006-01..H006-04 and CA-006-01..CA-006-09 on audited HEAD `fa7f7959c121ef33de29a8047e9a51470481d012`; weighted pre-merge acceptance is 95%. The review verified GitHub metadata and exact checkpoint/reference/handoff digests but was static: the architect did not execute the 249 tests or inspect the local working tree. CA-006-10 (5%) remains conditional on the pre-merge synthetic squash scenario and post-merge continuity evidence.
+
+The Product Owner explicitly authorized Sprint 006 closure and PR #7 squash merge only if all preflight, regression, synthetic continuity, and post-merge validation conditions pass. This is authorization to perform the gated procedure, not evidence that merge or closure has occurred. Until post-merge checks pass, Sprint 006 remains `ACTIVE`, the PR remains Draft/under review, and `framework.yaml` global implementation readiness remains `blocked`. Sprint 007 remains `NOT_STARTED`, `next_planned: false`, and `next_authorized: false`. See [closure evidence](../../operations/sprint-006-closure-evidence.md) and [approval record](../../operations/authorizations/sprint-006-product-owner-approval.md).
 
 ## Dependencies and contracts
 
@@ -59,7 +65,7 @@ Preserve and run the full existing `unittest` suite; `compileall`; Draft 2020-12
 
 ## Required evidence and exclusions
 
-Persist per-task and CA-006-01..10 evidence, DC-029..035, official documentation snapshot dates and URLs, agent versions actually observed, fixture outputs, remaining UNKNOWN values, and an implementer/architect acceptance distinction. No agent installation, login, global config edits, MCP activation, service, paid usage, dependency, workflow, bootstrap, Sprint 007 work, merge or Sprint 006 closure.
+Persist per-task and CA-006-01..10 evidence, DC-029..036, official documentation snapshot dates and URLs, agent versions actually observed, fixture outputs, remaining UNKNOWN values, and an implementer/architect acceptance distinction. No agent installation, login, global config edits, MCP activation, service, paid usage, dependency, workflow, bootstrap, or Sprint 007 work. A closure/squash merge is permitted only under the separate explicit PO authorization and only after all stated preconditions pass.
 
 ## Decision record
 

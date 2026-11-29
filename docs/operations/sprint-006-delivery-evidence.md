@@ -178,7 +178,7 @@ The Product Owner reports that authorized Claude Code account access ended with 
 
 DC-036 and the revised CA-006-03 / CA-006-08 are approved by the Product Owner and recorded in the [canonical ADR](../architecture/adr/0001-approved-baseline.md). Only those two criteria changed; their original weights are preserved. No other acceptance is self-certified. Claude-dependent phases remain `DEFERRED_UNAVAILABLE`, not PASS.
 
-Test C and D results and their provenance are recorded in [empirical procedures](sprint-006-empirical-tests.md) and [portable Test D evidence](evidence/sprint-006-test-d-codex-to-codex.json). Sprint 006 remains active pending final independent review.
+At the time of this earlier evidence snapshot, Test C and D results and their provenance were recorded in [empirical procedures](sprint-006-empirical-tests.md) and [portable Test D evidence](evidence/sprint-006-test-d-codex-to-codex.json); the later closure authorization and acceptance are recorded below.
 
 ## Final publication and continuity record
 
@@ -198,4 +198,8 @@ The full repository `unittest` suite was executed on the H006 delivery code: **2
 
 The H006 delta documentation check found zero broken links in five changed Markdown files. The scoped secret/personal-path scan found no matches in twelve H006 delta files, and `git diff --check` passed. Final checkpoint, handoff, complete reference hashes and post-persistence doctor state are verified after persistence and summarized in the PR description.
 
-H006 changed the local diagnostic result, skill-selection result, MCP plan resolution, and adapter audit result contracts. New result schemas cover agent doctor and adapter audit. Adapter audit `NOT_APPLICABLE` is an additive contract status and has CLI exit 0. Full Markdown links, canonical references, secret scan, `git diff --check`, current checkpoint/handoff integrity, publication HEAD and Draft PR status are recorded after final persistence below. These findings remain subject to independent architectural acceptance; Sprint 006 is not closed.
+H006 changed the local diagnostic result, skill-selection result, MCP plan resolution, and adapter audit result contracts. New result schemas cover agent doctor and adapter audit. Adapter audit `NOT_APPLICABLE` is an additive contract status and has CLI exit 0. At the time of this original delivery entry, independent architectural acceptance was pending. The subsequent dictamen and gated close procedure are recorded below; Sprint 006 remains open until post-merge validation succeeds.
+
+## Closure authorization and architectural acceptance
+
+On 2026-11-28 the Product Owner authorized a gated closure and squash merge of PR #7. The architect accepted H006-01..04 and CA-006-01..09 on audited HEAD `fa7f7959c121ef33de29a8047e9a51470481d012` at 95% weighted acceptance. The review was static/cryptographic through GitHub and did not execute the 249 tests or inspect the local working tree. CA-006-10 remains conditional on final continuity. Sprint 006 is still ACTIVE at this pre-merge point; acceptance is not yet 100% and no merge is yet recorded. Full preflight, synthetic-squash and post-merge evidence will be appended only after those steps actually pass.

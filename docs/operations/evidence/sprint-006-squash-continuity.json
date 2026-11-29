@@ -1,0 +1,48 @@
+{
+  "scenario": "independent local synthetic feature checkpoint/handoff, squash merge, then fresh main checkpoint/handoff",
+  "remote_configured": false,
+  "main_initial": "6b575128b0433c21df3d2dc75d5e899d03370022",
+  "feature_context_commit": "ac54db5e87550e4061ceccb9b7b3477a07de1a19",
+  "feature_persistence_commit": "59121e64a99ca3f95df23747e119bbcbeacfe1c6",
+  "pre_squash": {
+    "restore": "READY",
+    "context_audit": "READY",
+    "handoff": "VALID",
+    "permission_grant": false,
+    "allowed_operations": []
+  },
+  "squash_merge_commit": "5eec5b5c9989938eef85cee51e8c2732ddae9442",
+  "feature_context_is_ancestor_of_synthetic_main": false,
+  "historical_feature_checkpoint": "chk-b3f62b5299ea",
+  "historical_feature_checkpoint_sha256_before": "09d9d01671f7c61c890db0fd6f3728e91717c4e72246ba269542e0eddb53d1d0",
+  "historical_feature_checkpoint_sha256_after": "09d9d01671f7c61c890db0fd6f3728e91717c4e72246ba269542e0eddb53d1d0",
+  "historical_feature_restore": "STALE",
+  "historical_feature_audit": "STALE",
+  "historical_audit_issue_codes": [
+    "COMMIT_NOT_ANCESTOR",
+    "BRANCH_CHANGED",
+    "HANDOFF_BRANCH_CHANGED"
+  ],
+  "historical_feature_handoff": "hof-692b63e06c16",
+  "historical_handoff_show": "BLOCKED",
+  "historical_handoff_permission_grant": false,
+  "historical_handoff_allowed_operations": [],
+  "historical_handoff_sha256_before": "8a6c3dcef1bd4188997ad7b7e9dd50d0a46eab601e139aab9d1bf5ad8753ec9e",
+  "historical_handoff_sha256_after": "8a6c3dcef1bd4188997ad7b7e9dd50d0a46eab601e139aab9d1bf5ad8753ec9e",
+  "history_unchanged": true,
+  "fresh_main_checkpoint": "chk-acf8ecf34603",
+  "fresh_main_checkpoint_sha256": "170767a36baff113fb4ba384e387a18cfe9979d4c92365b01f50c904557ac4e2",
+  "fresh_main_handoff": "hof-87d75a8ae0b1",
+  "fresh_main_handoff_sha256": "02adc3eadd3500a17345f344b1bc57b1c386b2dc8bdf1719f5899e6040913188",
+  "fresh_main_handoff_canonical_sha256": "6d35b8d4dc2f5b1323e0ea2f8a15cbb3c2d54cea37e00b24a81098147301622a",
+  "synthetic_main_final": "ebd7a55c9ab0088d8af40f32ccc51c17a8829045",
+  "final_branch": "main",
+  "post_squash_main": {
+    "restore": "READY",
+    "context_audit": "READY",
+    "handoff": "VALID",
+    "permission_grant": false,
+    "allowed_operations": [],
+    "working_tree_clean": true
+  }
+}

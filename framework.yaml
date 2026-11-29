@@ -58,11 +58,12 @@ sprint:
   current: "006"
   current_branch: "feature/sprint-006-agent-adapters-skills"
   state: active
-  implementation: in_progress
-  acceptance: pending_independent_review
+  implementation: complete_reported
+  acceptance: "95_percent_architecturally_accepted_pre_merge_CA-006-01_to_CA-006-09; CA-006-10_pending_post_merge_continuity"
   scoped_readiness: ready_with_limitations_manual
   readiness_reference: "docs/operations/readiness-sprint-006.md"
   authorization_reference: "docs/operations/authorizations/sprint-006-product-owner-approval.md"
+  closure_evidence_reference: "docs/operations/sprint-006-closure-evidence.md"
   additional_budget_usd: 0
   next: "007"
   next_state: not_started
