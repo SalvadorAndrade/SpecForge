@@ -2628,7 +2628,7 @@ def _generated_context(
         raise ContextError("Context Engine postconditions failed after exact-tree commit")
     return {
         "checkpoint_id": checkpoint["checkpoint_id"], "checkpoint_sha256": pointer["checkpoint_sha256"],
-        "handoff_id": handoff["handoff_id"], "handoff_path": handoff_path,
+        "handoff_id": handoff["handoff_id"], "handoff_path": handoff_path.relative_to(destination).as_posix(),
         "handoff_sha256": sha256_bytes(canonical_json(handoff)), "context_commit": baseline.commit,
         "final_head": final_snapshot.commit, "restore_status": restored.get("status"),
         "audit_status": audited.get("status"), "handoff_status": "VALID" if shown else "BLOCKED",

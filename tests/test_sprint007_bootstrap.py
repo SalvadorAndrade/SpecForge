@@ -170,6 +170,66 @@ class BootstrapFixture(unittest.TestCase):
 
 
 class Sprint007BootstrapTests(BootstrapFixture):
+    def test_bootstrap_apply_cli_emits_json_after_successful_materialization(self) -> None:
+        plan = self.create_plan()
+        plan_path = self.temp_root / "bootstrap-plan.json"
+        plan_path.write_bytes(canonical_json(plan))
+
+        missing_approval = subprocess.run(
+            [sys.executable, "-m", "specforge", "bootstrap", "apply", "--input", str(plan_path), "--approval", ".specforge/approvals/not-present.json", "--json"],
+            cwd=self.engine_root,
+            env={**os.environ, "PYTHONPATH": os.pathsep.join(filter(None, [str(SOURCE_ROOT / "src"), os.environ.get("PYTHONPATH", "")]))},
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, check=False, timeout=60,
+        )
+        self.assertEqual(5, missing_approval.returncode, missing_approval.stderr + missing_approval.stdout)
+        blocked_report = json.loads(missing_approval.stdout)
+        self.assertEqual("BLOCKED", blocked_report["status"])
+        self.assertFalse(Path(plan["destination"]).exists())
+
+        approval = self.approval(
+            approval_id="bootstrap-cli-json",
+            action="bootstrap.apply",
+            scope=["bootstrap:apply"],
+            destination=plan["destination"],
+            subject_digest=plan["plan_digest"],
+        )
+        applied = subprocess.run(
+            [sys.executable, "-m", "specforge", "bootstrap", "apply", "--input", str(plan_path), "--approval", approval, "--json"],
+            cwd=self.engine_root,
+            env={**os.environ, "PYTHONPATH": os.pathsep.join(filter(None, [str(SOURCE_ROOT / "src"), os.environ.get("PYTHONPATH", "")]))},
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, check=False, timeout=60,
+        )
+        self.assertEqual(0, applied.returncode, applied.stderr + applied.stdout)
+        self.assertEqual("", applied.stderr)
+        report = json.loads(applied.stdout)
+        self.assertEqual("APPLIED_LOCAL", report["status"])
+        self.assertEqual("sample-automation", report["project_id"])
+        self.assertFalse(report["execution_authorized"])
+        self.assertFalse(report["apply_authorized"])
+
+        destination = Path(plan["destination"])
+        handoff_id = report["git"]["handoff_id"]
+        handoff_path = report["git"]["handoff_path"]
+        self.assertIsInstance(handoff_path, str)
+        self.assertEqual(f".specforge/context/handoffs/{handoff_id}.json", handoff_path)
+        self.assertFalse(Path(handoff_path).is_absolute())
+        self.assertTrue((destination / handoff_path).is_file())
+
+        journal_path = next(item["path"] for item in plan["derived_artifacts"] if item["generator"] == "bootstrap-operation-journal-v1")
+        self.assertEqual("COMPLETE", read_json(destination / journal_path)["state"])
+        commits = _git(destination, "rev-list", "--reverse", "HEAD").splitlines()
+        self.assertEqual(4, len(commits))
+        expected_baseline_paths = {item["path"] for item in plan["file_operations"] if item["action"] == "create"}
+        baseline_paths = set(_git(destination, "ls-tree", "-r", "--name-only", commits[0]).splitlines())
+        self.assertEqual(expected_baseline_paths, baseline_paths)
+        self.assertEqual(_git(destination, "rev-parse", "HEAD^{tree}"), _git(destination, "write-tree"))
+        self.assertEqual("", _git(destination, "status", "--porcelain"))
+        self.assertEqual("READY", restore_context(destination)["status"])
+        self.assertEqual("READY", audit_context(destination)["status"])
+        saved_handoff = ContextStore(destination).read_handoff(handoff_id)
+        self.assertIsNotNone(saved_handoff)
+        self.assertEqual([], saved_handoff["allowed_operations"])
+
     def test_catalogs_and_packaged_sources_validate(self) -> None:
         report = validate_bootstrap_catalogs()
         self.assertEqual(report["status"], "VALID", report["errors"])
