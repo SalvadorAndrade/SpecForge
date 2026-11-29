@@ -16,7 +16,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from specforge.bootstrap import _inventory_external_starter, _manifest, _path_key, _screen_external_file, _screening_review_subject, apply_bootstrap_plan, create_bootstrap_plan, validate_bootstrap_plan
+from specforge.bootstrap import _inventory_external_starter, _manifest, _path_key, _screen_external_file, _screening_review_subject, _setup_summary, apply_bootstrap_plan, create_bootstrap_plan, validate_bootstrap_plan
 from specforge.bootstrap_catalogs import load_bootstrap_catalogs, validate_bootstrap_catalogs
 from specforge.cli import _interactive_bootstrap
 from specforge.context.audit import audit_context, restore_context
@@ -150,6 +150,23 @@ class BootstrapFixture(unittest.TestCase):
             subject_digest=plan["plan_digest"],
         )
         return apply_bootstrap_plan(self.engine_root, plan, reference, fault_after=fault_after)
+
+    def existing_project_plan(self, *, approval_id: str) -> tuple[dict, Path, str]:
+        destination = Path(self.profile["destination"])
+        destination.mkdir(parents=True)
+        (destination / "user-data.txt").write_text("preserve user data\n", encoding="utf-8")
+        subprocess.run(["git", "-C", str(destination), "init", "--quiet", "--initial-branch=main"], check=True)
+        _git(destination, "config", "user.name", "Existing Project")
+        _git(destination, "config", "user.email", "existing@example.invalid")
+        _git(destination, "add", "--all")
+        _git(destination, "commit", "--quiet", "-m", "existing project baseline")
+        self.profile["existing_project"] = True
+        self.profile["destination_policy"] = "EXISTING_ADDITIVE"
+        self.profile["initial_git_baseline"] = False
+        self.write_profile()
+        plan = self.create_plan()
+        approval = self.approval(approval_id=approval_id, action="bootstrap.apply", scope=["bootstrap:apply"], destination=plan["destination"], subject_digest=plan["plan_digest"])
+        return plan, destination, approval
 
 
 class Sprint007BootstrapTests(BootstrapFixture):
@@ -404,10 +421,10 @@ class Sprint007BootstrapTests(BootstrapFixture):
             self.assertTrue((destination / "tsconfig.json").is_file())
             tsconfig = json.loads((destination / "tsconfig.json").read_text(encoding="utf-8"))
             self.assertIs(tsconfig["compilerOptions"]["strict"], True)
-            dependency_inventory = {item["name"]: item["group"] for item in plan["setup"]["runtime_dependencies"]}
-            self.assertEqual(dependency_inventory["react"], "dependencies")
-            self.assertEqual(dependency_inventory["@types/react"], "devDependencies")
-            self.assertEqual(dependency_inventory["vite"], "devDependencies")
+            dependency_inventory = {item["name"]: item["group"] for item in plan["setup"]["dependencies"]}
+            self.assertEqual(dependency_inventory["react"], "runtime")
+            self.assertEqual(dependency_inventory["@types/react"], "development")
+            self.assertEqual(dependency_inventory["vite"], "development")
             self.assertFalse((destination / "node_modules").exists())
             self.assertEqual(json.loads((destination / ".specforge/policies/visual-profile.json").read_text(encoding="utf-8"))["implementation_status"], "declarative_only")
             self.assertEqual(local_project_id(destination), project_id)
@@ -731,6 +748,8 @@ class Sprint007BootstrapTests(BootstrapFixture):
         plan = self.create_plan()
         self.assertEqual(plan["status"], "PLANNED", plan.get("errors"))
         self.assertEqual(plan["source_digests"]["starter_inventory"], inventory_digest)
+        self.assertEqual(plan["integration_strategy"], "ARCHIVE")
+        self.assertEqual(plan["setup"]["application_root"], ".specforge/upstream/nextjs-saas-starter")
         archive_path = ".specforge/upstream/nextjs-saas-starter/LICENSE"
         self.assertIn(archive_path, {item["path"] for item in plan["file_operations"]})
         self.assertEqual(next(item for item in plan["file_operations"] if item["path"] == archive_path)["ownership"], "upstream_derived")
@@ -749,6 +768,397 @@ class Sprint007BootstrapTests(BootstrapFixture):
         self.assertIn("agent instructions and CI workflows were excluded", (destination / "THIRD_PARTY_NOTICES.md").read_text(encoding="utf-8"))
         self.assertFalse((destination / ".specforge/upstream/nextjs-saas-starter/AGENTS.md").exists())
         self.assertFalse((destination / ".specforge/upstream/nextjs-saas-starter/.github/workflows/build.yml").exists())
+
+    def test_project_root_strategy_preserves_upstream_files_and_records_nested_dependencies(self) -> None:
+        source_root, source_data, _ = self._reviewable_external_source(env_bytes=b"TOKEN=\n")
+        (source_root / "package.json").write_text(json.dumps({"name": "external-saas", "dependencies": {"react": "19.0.0"}, "devDependencies": {"typescript": "5.8.0"}}) + "\n", encoding="utf-8")
+        (source_root / "pnpm-lock.yaml").write_text("lockfileVersion: '9.0'\n", encoding="utf-8")
+        (source_root / ".gitignore").write_text("*.upstream-local\n.env*\n!.env.example\n.env.*\n", encoding="utf-8")
+        (source_root / ".env.example").write_text("DATABASE_URL=\n", encoding="utf-8")
+        (source_root / "THIRD_PARTY_NOTICES.md").write_text("Upstream attribution notice.\n", encoding="utf-8")
+        _git(source_root, "add", "--all")
+        _git(source_root, "commit", "--quiet", "-m", "add root package inventory")
+        commit = _git(source_root, "rev-parse", "HEAD")
+        source_data["expected_commit"] = commit
+        inventory_result = _inventory_external_starter(self.engine_root, source_data, "https://github.com/nextjs/saas-starter.git", project_id="synthetic-project-root")
+        self.assertEqual(inventory_result[3], [])
+        source_data["inventory_sha256"] = inventory_result[2]
+
+        self.profile = self.make_profile(project_id="synthetic-project-root", project_type="saas")
+        self.profile["schema_version"] = "1.1.0"
+        self.profile["destination_policy"] = "ABSENT_NEW"
+        self.profile["generation_profile_id"] = "external-starter-passthrough"
+        self.profile["selections"]["starter"] = {"state": "selected", "candidate_id": "nextjs-saas-starter"}
+        self.profile["source_starter"] = {
+            **source_data, "integration_strategy": "PROJECT_ROOT",
+            "license_evidence": ".specforge/evidence/project-root-license.txt",
+            "license_evidence_sha256": "0" * 64,
+            "approval_reference": ".specforge/approvals/project-root-import.json",
+        }
+        self.profile["destination"] = str(self.temp_root / "project-root-output")
+        license_evidence = self.engine_root / ".specforge/evidence/project-root-license.txt"
+        license_evidence.write_text("Synthetic license review reference.\n", encoding="utf-8")
+        self.profile["source_starter"]["license_evidence_sha256"] = sha256_bytes(license_evidence.read_bytes())
+        self.write_profile()
+        import_approval = self.approval(
+            approval_id="project-root-import", action="bootstrap.starter.import",
+            scope=["component:nextjs-saas-starter", "starter:import"],
+            destination="project:synthetic-project-root", subject_digest=inventory_result[2],
+        )
+        self.profile["source_starter"]["approval_reference"] = import_approval
+        self.write_profile()
+        plan = self.create_plan()
+        self.assertEqual(plan["status"], "PLANNED", plan.get("errors"))
+        self.assertEqual(plan["integration_strategy"], "PROJECT_ROOT")
+        self.assertEqual(plan["setup"]["application_root"], "project_root")
+        self.assertIn("pnpm-lock.yaml", [item["path"] for item in plan["setup"]["native_lockfiles"]])
+        result = self.apply_plan(plan)
+        self.assertEqual(result["status"], "APPLIED_LOCAL", result.get("errors"))
+        destination = Path(result["destination"])
+        self.assertEqual((destination / "README.md").read_text(encoding="utf-8"), "Synthetic source review fixture.\n")
+        self.assertEqual(json.loads((destination / "package.json").read_text(encoding="utf-8"))["name"], "external-saas")
+        self.assertTrue((destination / "LICENSE").is_file())
+        self.assertEqual((destination / "THIRD_PARTY_NOTICES.md").read_text(encoding="utf-8"), "Upstream attribution notice.\n")
+        project_ignore = (destination / ".gitignore").read_text(encoding="utf-8").splitlines()
+        self.assertIn("*.upstream-local", project_ignore)
+        self.assertIn("node_modules/", project_ignore)
+        self.assertEqual(len(project_ignore), len(set(project_ignore)))
+        self.assertEqual((destination / ".env.example").read_text(encoding="utf-8"), "DATABASE_URL=\n")
+        tracked = subprocess.check_output(["git", "-C", str(destination), "ls-files", "--error-unmatch", ".env.example"], text=True).strip()
+        self.assertEqual(tracked, ".env.example")
+        self.assertTrue((destination / "docs/specforge/README.md").is_file())
+        self.assertTrue((destination / "docs/specforge/THIRD_PARTY_NOTICES.md").is_file())
+        self.assertTrue((destination / "AGENTS.md").is_file())
+        self.assertFalse((destination / ".specforge/upstream/nextjs-saas-starter").exists())
+        self.assertFalse((destination / ".git/config").read_text(encoding="utf-8").find("nextjs/saas-starter") >= 0)
+        lock = read_json(destination / ".specforge/lock.json")
+        self.assertEqual(lock["integration_strategy"], "PROJECT_ROOT")
+        self.assertEqual(lock["source_inventory_sha256"], inventory_result[2])
+        self.assertTrue(any(item["kind"] == "ui" and item["state"] == "SELECTED" for item in lock["components"]))
+        self.assertFalse(lock["dependency_inventory"]["installed"])
+        self.assertEqual(lock["dependency_inventory"]["resolved_versions"], "UNKNOWN")
+        self.assertTrue(any(item["path"] == "package.json" and item["sha256"] == sha256_bytes((destination / "package.json").read_bytes()) for item in lock["dependency_inventory"]["manifest_inventory"]))
+        self.assertEqual(lock["dependency_inventory"]["native_lockfiles"][0]["sha256"], sha256_bytes((destination / "pnpm-lock.yaml").read_bytes()))
+        journal_path = next(item["path"] for item in plan["derived_artifacts"] if item["generator"] == "bootstrap-operation-journal-v1")
+        journal = read_json(destination / journal_path)
+        self.assertEqual(journal["state"], "COMPLETE")
+        self.assertFalse(journal["pending_stages"])
+
+    def test_dependency_inventory_is_bounded_and_disambiguates_workspaces(self) -> None:
+        files = {
+            "package.json": json.dumps({"workspaces": ["apps/*"], "dependencies": {"react": "^19"}}).encode(),
+            "apps/web/package.json": json.dumps({"name": "web", "dependencies": {"shared": "workspace:*"}, "devDependencies": {"vite": "^6"}}).encode(),
+            "apps/admin/package.json": json.dumps({"name": "admin", "dependencies": {"shared": "workspace:*", "react": "^19"}}).encode(),
+            "pnpm-lock.yaml": b"lockfileVersion: '9.0'\n",
+            "node_modules/ignored/package.json": b"{}",
+        }
+        summary = _setup_summary(files, integration_strategy="PROJECT_ROOT")
+        react = [item for item in summary["dependencies"] if item["name"] == "react"]
+        self.assertEqual({item["manifest_path"] for item in react}, {"package.json", "apps/admin/package.json"})
+        self.assertEqual(len(summary["workspace_declarations"]), 1)
+        self.assertEqual(summary["native_lockfiles"][0]["path"], "pnpm-lock.yaml")
+        self.assertNotIn("node_modules/ignored/package.json", summary["dependency_manifests"])
+        self.assertFalse(summary["installed"])
+        self.assertEqual({item["state"] for item in summary["dependencies"]}, {"DECLARED"})
+
+    def test_approval_stage_input_mutation_returns_stale_without_materializing(self) -> None:
+        plan = self.create_plan()
+        reference = self.approval(approval_id="mutation-after-approval", action="bootstrap.apply", scope=["bootstrap:apply"], destination=plan["destination"], subject_digest=plan["plan_digest"])
+        from specforge import bootstrap as bootstrap_module
+        original = bootstrap_module.validate_approval
+        calls = 0
+        def mutate_after_first(*args, **kwargs):
+            nonlocal calls
+            result = original(*args, **kwargs)
+            calls += 1
+            if calls == 1:
+                self.profile["discovery"]["project"]["objective"] = "mutated between validations"
+                self.write_profile()
+            return result
+        with patch("specforge.bootstrap.validate_approval", side_effect=mutate_after_first):
+            result = apply_bootstrap_plan(self.engine_root, plan, reference)
+        self.assertEqual(result["status"], "STALE")
+        self.assertFalse(result["write_performed"])
+        self.assertFalse(Path(plan["destination"]).exists())
+
+    def test_discovery_and_manifest_mutations_during_staging_are_stale(self) -> None:
+        for changed_input in ("discovery", "manifest"):
+            with self.subTest(changed_input=changed_input):
+                self.profile = self.make_profile(project_id=f"mutated-{changed_input}")
+                self.write_profile()
+                plan = self.create_plan()
+                reference = self.approval(approval_id=f"mutation-{changed_input}", action="bootstrap.apply", scope=["bootstrap:apply"], destination=plan["destination"], subject_digest=plan["plan_digest"])
+                from specforge import bootstrap as bootstrap_module
+                original = bootstrap_module._write_file_at
+                mutated = False
+
+                def mutate_after_stage_write(root_fd, relative, data, created_files, created_dirs):
+                    nonlocal mutated
+                    result = original(root_fd, relative, data, created_files, created_dirs)
+                    if not mutated:
+                        if changed_input == "discovery":
+                            self.profile["discovery"]["project"]["objective"] = "changed during staging"
+                        else:
+                            self.profile["manifest"] = {"schema_version": "1.0.0", "project": {"id": "different-project"}}
+                        self.write_profile()
+                        mutated = True
+                    return result
+
+                with patch("specforge.bootstrap._write_file_at", side_effect=mutate_after_stage_write):
+                    result = apply_bootstrap_plan(self.engine_root, plan, reference)
+                self.assertEqual(result["status"], "STALE")
+                self.assertFalse(result["write_performed"])
+                self.assertFalse(Path(plan["destination"]).exists())
+
+    def test_catalog_digest_change_during_staging_is_stale(self) -> None:
+        plan = self.create_plan()
+        reference = self.approval(approval_id="catalog-race", action="bootstrap.apply", scope=["bootstrap:apply"], destination=plan["destination"], subject_digest=plan["plan_digest"])
+        from specforge import bootstrap as bootstrap_module
+        from specforge import bootstrap_catalogs as bootstrap_catalogs_module
+        original_write = bootstrap_module._write_file_at
+        original_read = bootstrap_catalogs_module._read_resource
+        changed = False
+
+        def trigger_change(root_fd, relative, data, created_files, created_dirs):
+            nonlocal changed
+            result = original_write(root_fd, relative, data, created_files, created_dirs)
+            changed = True
+            return result
+
+        def changed_catalog(path):
+            value, raw = original_read(path)
+            return value, raw + b" " if changed and path == "catalogs/generation-profiles.v1.json" else raw
+
+        with patch("specforge.bootstrap._write_file_at", side_effect=trigger_change), patch("specforge.bootstrap_catalogs._read_resource", side_effect=changed_catalog):
+            result = apply_bootstrap_plan(self.engine_root, plan, reference)
+        self.assertEqual(result["status"], "STALE")
+        self.assertFalse(result["write_performed"])
+        self.assertFalse(Path(plan["destination"]).exists())
+
+    def test_approval_revocation_during_staging_blocks_publication(self) -> None:
+        plan = self.create_plan()
+        reference = self.approval(approval_id="revoked-during-stage", action="bootstrap.apply", scope=["bootstrap:apply"], destination=plan["destination"], subject_digest=plan["plan_digest"])
+        from specforge import bootstrap as bootstrap_module
+        original = bootstrap_module.validate_approval
+        calls = 0
+
+        def revoke_before_publication(*args, **kwargs):
+            nonlocal calls
+            calls += 1
+            result = original(*args, **kwargs)
+            return {**result, "status": "REVOKED"} if calls >= 3 else result
+
+        with patch("specforge.bootstrap.validate_approval", side_effect=revoke_before_publication):
+            result = apply_bootstrap_plan(self.engine_root, plan, reference)
+        self.assertEqual(result["status"], "BLOCKED")
+        self.assertFalse(result["write_performed"])
+        self.assertFalse(Path(plan["destination"]).exists())
+
+    def test_destination_created_before_atomic_publication_is_never_adopted(self) -> None:
+        plan = self.create_plan()
+        reference = self.approval(approval_id="destination-race", action="bootstrap.apply", scope=["bootstrap:apply"], destination=plan["destination"], subject_digest=plan["plan_digest"])
+        from specforge import bootstrap as bootstrap_module
+        original = bootstrap_module._rename_directory_noreplace
+        destination = Path(plan["destination"])
+        def race(source, target, **kwargs):
+            destination.mkdir()
+            (destination / "user.txt").write_text("concurrent owner\n", encoding="utf-8")
+            return original(source, target, **kwargs)
+        with patch("specforge.bootstrap._rename_directory_noreplace", side_effect=race):
+            result = apply_bootstrap_plan(self.engine_root, plan, reference)
+        self.assertEqual(result["status"], "BLOCKED")
+        self.assertFalse(result["write_performed"])
+        self.assertEqual((destination / "user.txt").read_text(encoding="utf-8"), "concurrent owner\n")
+        self.assertFalse((destination / ".specforge").exists())
+
+    def test_publication_parent_replaced_with_symlink_fails_closed(self) -> None:
+        plan = self.create_plan()
+        reference = self.approval(approval_id="parent-symlink-race", action="bootstrap.apply", scope=["bootstrap:apply"], destination=plan["destination"], subject_digest=plan["plan_digest"])
+        from specforge import bootstrap as bootstrap_module
+        original = bootstrap_module._rename_directory_noreplace
+        destination = Path(plan["destination"])
+        parent = destination.parent
+        parked = parent.with_name(parent.name + "-parked")
+
+        def replace_parent(source, target, **kwargs):
+            parent.rename(parked)
+            parent.symlink_to(parked, target_is_directory=True)
+            return original(source, target, **kwargs)
+
+        with patch("specforge.bootstrap._rename_directory_noreplace", side_effect=replace_parent):
+            result = apply_bootstrap_plan(self.engine_root, plan, reference)
+        self.assertEqual(result["status"], "BLOCKED")
+        self.assertFalse(result["write_performed"])
+        self.assertFalse(destination.exists())
+        self.assertTrue(parent.is_symlink())
+        self.assertFalse(any(parked.glob(".specforge-bootstrap-stage-*")))
+
+    def test_staging_mutation_before_publication_is_rejected_and_preserved(self) -> None:
+        plan = self.create_plan()
+        reference = self.approval(approval_id="stage-content-race", action="bootstrap.apply", scope=["bootstrap:apply"], destination=plan["destination"], subject_digest=plan["plan_digest"])
+        from specforge import bootstrap as bootstrap_module
+        original = bootstrap_module._rename_directory_noreplace
+        destination = Path(plan["destination"])
+        stage_paths: list[Path] = []
+
+        def mutate_before_publish(source, target, **kwargs):
+            stage_paths.append(Path(source))
+            (Path(source) / "README.md").write_text("unapproved concurrent content\n", encoding="utf-8")
+            return original(source, target, **kwargs)
+
+        with patch("specforge.bootstrap._rename_directory_noreplace", side_effect=mutate_before_publish):
+            result = apply_bootstrap_plan(self.engine_root, plan, reference)
+        self.assertEqual(result["status"], "PARTIAL_ROLLBACK")
+        self.assertFalse(result["write_performed"])
+        self.assertTrue(result["recovery_required"])
+        self.assertFalse(destination.exists())
+        self.assertEqual(len(stage_paths), 1)
+        self.assertTrue((stage_paths[0] / "README.md").is_file())
+        self.assertEqual((stage_paths[0] / "README.md").read_text(encoding="utf-8"), "unapproved concurrent content\n")
+
+    def test_template_mutation_after_plan_makes_materialization_stale(self) -> None:
+        plan = self.create_plan()
+        from specforge import bootstrap as bootstrap_module
+        original = bootstrap_module._resource
+        def changed(path):
+            value = original(path)
+            if path == "templates/python-local-automation/README.md":
+                return value + b"\nUnapproved content mutation.\n"
+            return value
+        with patch("specforge.bootstrap._resource", side_effect=changed):
+            result = validate_bootstrap_plan(self.engine_root, plan)
+        self.assertEqual(result["status"], "STALE")
+        self.assertFalse(Path(plan["destination"]).exists())
+
+    def test_revoked_apply_approval_after_first_check_blocks_without_writes(self) -> None:
+        plan = self.create_plan()
+        reference = self.approval(approval_id="revoked-before-stage", action="bootstrap.apply", scope=["bootstrap:apply"], destination=plan["destination"], subject_digest=plan["plan_digest"])
+        from specforge import bootstrap as bootstrap_module
+        original = bootstrap_module.validate_approval
+        calls = 0
+        def revoke_on_second(*args, **kwargs):
+            nonlocal calls
+            calls += 1
+            result = original(*args, **kwargs)
+            if calls >= 2:
+                return {**result, "status": "REVOKED"}
+            return result
+        with patch("specforge.bootstrap.validate_approval", side_effect=revoke_on_second):
+            result = apply_bootstrap_plan(self.engine_root, plan, reference)
+        self.assertEqual(result["status"], "BLOCKED")
+        self.assertFalse(result["write_performed"])
+        self.assertFalse(Path(plan["destination"]).exists())
+
+    def test_tampered_planned_file_digest_is_invalid_even_with_recomputed_plan_digest(self) -> None:
+        plan = self.create_plan()
+        plan["file_operations"][0]["sha256"] = "0" * 64
+        plan["plan_digest"] = sha256_bytes(canonical_json({key: value for key, value in plan.items() if key != "plan_digest"}))
+        result = validate_bootstrap_plan(self.engine_root, plan)
+        self.assertEqual(result["status"], "STALE")
+        self.assertFalse(Path(plan["destination"]).exists())
+
+        strategy_plan = self.create_plan()
+        strategy_plan["integration_strategy"] = "PROJECT_ROOT"
+        strategy_plan["plan_digest"] = sha256_bytes(canonical_json({key: value for key, value in strategy_plan.items() if key != "plan_digest"}))
+        self.assertEqual(validate_bootstrap_plan(self.engine_root, strategy_plan)["status"], "STALE")
+
+    def test_concurrent_identical_file_is_not_adopted_or_overwritten(self) -> None:
+        plan, destination, approval = self.existing_project_plan(approval_id="concurrent-identical")
+        self.assertEqual(plan["status"], "PLANNED", plan.get("errors"))
+        from specforge import bootstrap as bootstrap_module
+        original = bootstrap_module._write_file_at
+        destination_info = destination.stat()
+        injected = False
+        injected_data = b""
+        def create_identical(root_fd, relative, data, created_files, created_dirs):
+            nonlocal injected, injected_data
+            info = os.fstat(root_fd)
+            if not injected and (info.st_dev, info.st_ino) == (destination_info.st_dev, destination_info.st_ino) and relative == ".gitignore":
+                (destination / relative).write_bytes(data)
+                injected_data = data
+                injected = True
+            return original(root_fd, relative, data, created_files, created_dirs)
+        with patch("specforge.bootstrap._write_file_at", side_effect=create_identical):
+            result = apply_bootstrap_plan(self.engine_root, plan, approval)
+        self.assertIn(result["status"], {"ROLLED_BACK", "PARTIAL_ROLLBACK"})
+        self.assertTrue(injected)
+        self.assertEqual((destination / ".gitignore").read_bytes(), injected_data)
+        self.assertEqual((destination / "user-data.txt").read_text(encoding="utf-8"), "preserve user data\n")
+
+    def test_rollback_preserves_concurrently_modified_created_file(self) -> None:
+        plan, destination, approval = self.existing_project_plan(approval_id="concurrent-modified")
+        from specforge import bootstrap as bootstrap_module
+        original = bootstrap_module._write_file_at
+        destination_info = destination.stat()
+        def create_then_modify(root_fd, relative, data, created_files, created_dirs):
+            info = os.fstat(root_fd)
+            result = original(root_fd, relative, data, created_files, created_dirs)
+            if (info.st_dev, info.st_ino) == (destination_info.st_dev, destination_info.st_ino) and relative.endswith(".json") and "/operations/bootstrap/" in relative:
+                target = destination / relative
+                target.write_text("concurrent modification\n", encoding="utf-8")
+                raise OSError("injected failure after concurrent journal modification")
+            return result
+        with patch("specforge.bootstrap._write_file_at", side_effect=create_then_modify):
+            result = apply_bootstrap_plan(self.engine_root, plan, approval)
+        self.assertEqual(result["status"], "PARTIAL_ROLLBACK")
+        journal_paths = list(destination.glob(".specforge/operations/bootstrap/*.json"))
+        self.assertEqual(len(journal_paths), 1)
+        self.assertEqual(journal_paths[0].read_text(encoding="utf-8"), "concurrent modification\n")
+        self.assertTrue(result["write_performed"])
+        self.assertTrue(result["recovery_required"])
+
+    def test_rollback_preserves_concurrent_symlink_replacement(self) -> None:
+        plan, destination, approval = self.existing_project_plan(approval_id="concurrent-symlink")
+        outside = self.temp_root / "outside-sentinel.txt"
+        outside.write_text("preserve external target\n", encoding="utf-8")
+        from specforge import bootstrap as bootstrap_module
+        original = bootstrap_module._write_file_at
+        destination_info = destination.stat()
+        def replace_with_symlink(root_fd, relative, data, created_files, created_dirs):
+            info = os.fstat(root_fd)
+            result = original(root_fd, relative, data, created_files, created_dirs)
+            if (info.st_dev, info.st_ino) == (destination_info.st_dev, destination_info.st_ino) and relative.endswith(".json") and "/operations/bootstrap/" in relative:
+                target = destination / relative
+                target.unlink()
+                target.symlink_to(outside)
+                raise OSError("injected symlink replacement")
+            return result
+        with patch("specforge.bootstrap._write_file_at", side_effect=replace_with_symlink):
+            result = apply_bootstrap_plan(self.engine_root, plan, approval)
+        self.assertEqual(result["status"], "PARTIAL_ROLLBACK")
+        journal = next(destination.glob(".specforge/operations/bootstrap/*.json"))
+        self.assertTrue(journal.is_symlink())
+        self.assertEqual(outside.read_text(encoding="utf-8"), "preserve external target\n")
+
+    def test_unsupported_no_replace_primitive_fails_before_publication(self) -> None:
+        plan = self.create_plan()
+        reference = self.approval(approval_id="unsupported-publish", action="bootstrap.apply", scope=["bootstrap:apply"], destination=plan["destination"], subject_digest=plan["plan_digest"])
+        with patch("specforge.bootstrap._rename_directory_noreplace", side_effect=ContextError("unsupported primitive")):
+            result = apply_bootstrap_plan(self.engine_root, plan, reference)
+        self.assertEqual(result["status"], "BLOCKED")
+        self.assertFalse(result["write_performed"])
+        self.assertFalse(Path(plan["destination"]).exists())
+
+    def test_failure_after_publication_preserves_recovery_journal_and_partial_project(self) -> None:
+        plan = self.create_plan()
+        approval = self.approval(approval_id="partial-after-publication", action="bootstrap.apply", scope=["bootstrap:apply"], destination=plan["destination"], subject_digest=plan["plan_digest"])
+        from specforge import bootstrap as bootstrap_module
+        original = bootstrap_module._git_run
+        def fail_commit(root, arguments, **kwargs):
+            if "commit" in arguments:
+                raise ContextError("injected Git commit failure")
+            return original(root, arguments, **kwargs)
+        with patch("specforge.bootstrap._git_run", side_effect=fail_commit):
+            result = apply_bootstrap_plan(self.engine_root, plan, approval)
+        self.assertEqual(result["status"], "PARTIAL_INITIALIZATION")
+        self.assertTrue(result["write_performed"])
+        self.assertTrue(result["recovery_required"])
+        destination = Path(plan["destination"])
+        self.assertTrue((destination / ".git").is_dir())
+        journal_path = next(item["path"] for item in plan["derived_artifacts"] if item["generator"] == "bootstrap-operation-journal-v1")
+        journal = read_json(destination / journal_path)
+        self.assertEqual(journal["state"], "FILES_MATERIALIZED")
+        self.assertIn("local_git_baseline", journal["pending_stages"])
 
 
 if __name__ == "__main__":

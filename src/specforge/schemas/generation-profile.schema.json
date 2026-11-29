@@ -1,15 +1,137 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:specforge:schema:generation-profile:1.0.0",
+  "$id": "urn:specforge:schema:generation-profile:1.1.0",
   "title": "SpecForge owned generation profile",
-  "type": "object", "additionalProperties": false,
-  "required": ["schema_version", "profile_id", "stack", "advisor_stack_ref", "starter_candidate_ref", "project_types", "template_root", "files", "limitations"],
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "profile_id",
+    "stack",
+    "advisor_stack_ref",
+    "starter_candidate_ref",
+    "project_types",
+    "template_root",
+    "files",
+    "limitations"
+  ],
   "properties": {
-    "schema_version": {"const": "1.0.0"}, "profile_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{1,63}$"},
-    "stack": {"type": "object", "additionalProperties": false, "required": ["language", "runtime", "framework"], "properties": {"language": {"type": "string"}, "runtime": {"type": "string"}, "framework": {"type": ["string", "null"]}}},
-    "advisor_stack_ref": {"type": "string", "minLength": 1, "pattern": "\\S"}, "starter_candidate_ref": {"type": "string", "minLength": 1, "pattern": "\\S"},
-    "project_types": {"type": "array", "items": {"type": "string"}, "uniqueItems": true}, "template_root": {"type": "string", "pattern": "^[a-z0-9._/-]+$"},
-    "files": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["source", "destination", "ownership"], "properties": {"source": {"type": "string"}, "destination": {"type": "string"}, "ownership": {"enum": ["framework_generated"]}}}},
-    "limitations": {"type": "array", "items": {"type": "string", "minLength": 1, "pattern": "\\S"}}
-  }
+    "schema_version": {
+      "enum": [
+        "1.0.0",
+        "1.1.0"
+      ]
+    },
+    "profile_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]{1,63}$"
+    },
+    "stack": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "language",
+        "runtime",
+        "framework"
+      ],
+      "properties": {
+        "language": {
+          "type": "string"
+        },
+        "runtime": {
+          "type": "string"
+        },
+        "framework": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "advisor_stack_ref": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "starter_candidate_ref": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "project_types": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "template_root": {
+      "type": "string",
+      "pattern": "^[a-z0-9._/-]+$"
+    },
+    "files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "source",
+          "destination",
+          "ownership"
+        ],
+        "properties": {
+          "source": {
+            "type": "string"
+          },
+          "destination": {
+            "type": "string"
+          },
+          "ownership": {
+            "enum": [
+              "framework_generated"
+            ]
+          }
+        }
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "\\S"
+      }
+    },
+    "supported_integration_strategies": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "ARCHIVE",
+          "PROJECT_ROOT"
+        ]
+      },
+      "uniqueItems": true,
+      "minItems": 1
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "schema_version": {
+            "const": "1.1.0"
+          }
+        },
+        "required": [
+          "schema_version"
+        ]
+      },
+      "then": {
+        "required": [
+          "supported_integration_strategies"
+        ]
+      }
+    }
+  ]
 }

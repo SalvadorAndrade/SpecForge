@@ -3,7 +3,7 @@
   "catalog_id": "specforge.generation-profiles",
   "profiles": [
     {
-      "schema_version": "1.0.0",
+      "schema_version": "1.1.0",
       "profile_id": "external-starter-passthrough",
       "stack": {
         "language": "TypeScript",
@@ -20,8 +20,12 @@
       "template_root": "templates/external-starter",
       "files": [],
       "limitations": [
-        "Pinned external source is archived under .specforge/upstream after project-specific approval. No source script is executed and no dependency is installed.",
-        "Integration into the project root, build, runtime and deployment remain unverified."
+        "ARCHIVE preserves the pinned source under .specforge/upstream/<candidate>; application instructions identify that archive as the application root.",
+        "PROJECT_ROOT copies the approved pinned source to the generated root for a new project; deterministic governance overlays are planned separately. Neither strategy executes source scripts or installs dependencies."
+      ],
+      "supported_integration_strategies": [
+        "ARCHIVE",
+        "PROJECT_ROOT"
       ]
     },
     {
