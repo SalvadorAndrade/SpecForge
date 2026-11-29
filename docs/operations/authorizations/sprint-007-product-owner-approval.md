@@ -91,3 +91,14 @@ The existing Archive strategy and all security controls and historical evidence 
 The Product Owner authorizes only H007-09 remediation (approved materialization versus Git baseline integrity), its focused regression tests, validation of affected functionality, and documentation/continuity updates. Feature Freeze is effective. No criteria, task weights, decisions DC-001..DC-044, or historical evidence may be changed. No new features, starters, providers, infrastructure, permanent dependencies, merge, Sprint 007 closure, release, Numera MX initialization, or Advanced work is authorized.
 
 The independent architecture baseline is reported as: H007-01..08 accepted within bounded Core scope; H007-09 remains the sole identified blocking finding; CA-007-01..06 accepted; CA-007-07/08 conditional on H007-09; CA-007-09..11 accepted for reviewed scope and functional revision; CA-007-12 pending independent final review and separately authorized closure. Weighted acceptance is 73% before H007-09 and is expected to become 95% after successful remediation and independent review. The final 5% remains conditional on authorized closure and post-merge continuity. This is an authorization and reported review baseline, not implementer acceptance.
+
+## R6 authorization and independent H007-09 acceptance — H007-10 only
+
+**Recorded:** 2026-11-29
+**Authorized by:** Product Owner, explicit R6 instruction
+**Authorized branch:** `feature/sprint-007-bootstrap-engine`; Draft PR #8
+**Additional budget:** USD 0
+
+The Product Owner authorizes only H007-10 JSON serialization correction, focused CLI regression tests, validation of affected functionality, and documentation/continuity updates. Feature Freeze remains effective. No acceptance criteria, weights, decisions DC-001..DC-044 or historical evidence are changed. No new feature, starter, infrastructure, permanent dependency, merge, Sprint 007 closure, release, Numera MX initialization or Advanced work is authorized.
+
+The Product Owner reports the architect independently accepts H007-09 and CA-007-07/08 within the approved Core scope, and accepts H007-01..09 within their reviewed scope. The architectural acceptance reference is 95%, conditioned on resolving H007-10 and completing CA-007-12. The architect did not independently rerun the 299 R5 tests or recalculate the latest R5 continuity digests. This review is recorded as reported authorization context; it does not accept H007-10, grant closure, or constitute unconditional release acceptance.

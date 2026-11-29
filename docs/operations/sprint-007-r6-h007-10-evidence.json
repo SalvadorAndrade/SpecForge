@@ -1,0 +1,191 @@
+{
+  "schema_version": "1.0.0",
+  "evidence_id": "S007-R6-H007-10",
+  "recorded_on": "2026-11-29",
+  "status": "IMPLEMENTED_SUBMITTED_FOR_INDEPENDENT_VERIFICATION",
+  "project": {
+    "repository": "SalvadorAndrade/SpecForge",
+    "pull_request": 8,
+    "branch": "feature/sprint-007-bootstrap-engine",
+    "starting_remote_head": "ca516740c119b9914e2beddb563f4c767713f10b",
+    "base_main": "6b75f56b8f0cca4a0c417c8eb9646142a58cb176",
+    "functional_commit": "fa2d9662f37733d74e18cffac450d65c3f6dca2f"
+  },
+  "authorization": {
+    "scope": [
+      "H007-10 JSON serialization correction",
+      "Focused CLI regression tests",
+      "Affected-functionality validation",
+      "Documentation and continuity updates"
+    ],
+    "feature_freeze": true,
+    "additional_budget_usd": 0,
+    "acceptance_criteria_or_weights_changed": false,
+    "merge_or_sprint_closure_authorized": false
+  },
+  "architectural_review_reported_by_product_owner": {
+    "H007-09": "ACCEPTED_WITHIN_APPROVED_CORE_SCOPE",
+    "CA-007-07": "ACCEPTED_WITH_RESPECT_TO_H007-09",
+    "CA-007-08": "ACCEPTED_WITH_RESPECT_TO_H007-09",
+    "H007-01_through_H007-09": "ACCEPTED_WITHIN_REVIEWED_SCOPE",
+    "weighted_reference": "95%, conditional on H007-10 resolution and CA-007-12",
+    "architect_reran_299_R5_tests": false,
+    "architect_recalculated_latest_R5_continuity_digests": false,
+    "independent_H007-10_acceptance": "PENDING"
+  },
+  "finding": {
+    "id": "H007-10",
+    "severity": "HIGH",
+    "root_cause": "The successful Bootstrap Apply result returned pathlib.Path in git.handoff_path; strict json.dumps in the CLI cannot serialize it, so output failed after materialization had completed.",
+    "prior_materialization_outcome": "R5-reported successful materialization, COMPLETE journal and valid Git/Context Engine postconditions followed by JSON serialization failure and exit 1."
+  },
+  "correction": {
+    "functional_files": [
+      "src/specforge/bootstrap.py",
+      "tests/test_sprint007_bootstrap.py"
+    ],
+    "field": "git.handoff_path",
+    "public_type": "string",
+    "format": "POSIX project-relative path",
+    "normalization_boundary": "Bootstrap structured result boundary",
+    "filesystem_path_retained_for_internal_operations": true,
+    "generic_json_default_string_fallback_added": false,
+    "materialization_git_approval_filesystem_or_context_semantics_changed": false
+  },
+  "regression": {
+    "new_test_methods": 1,
+    "cases": [
+      {
+        "case": "Missing scoped approval",
+        "exit_code": 5,
+        "json_status": "BLOCKED",
+        "valid_json": true,
+        "destination_created": false
+      },
+      {
+        "case": "Approved local apply",
+        "exit_code": 0,
+        "json_status": "APPLIED_LOCAL",
+        "valid_json": true,
+        "stderr_empty": true,
+        "handoff_path_relative_string": true,
+        "journal": "COMPLETE",
+        "planned_initial_git_path_inventory_matches": true,
+        "git_tree_equals_index": true,
+        "restore": "READY",
+        "context_audit": "READY",
+        "handoff": "VALID",
+        "allowed_operations": [],
+        "permission_grant": false
+      }
+    ]
+  },
+  "full_validation": {
+    "command": "python -m unittest discover -v",
+    "run_after_final_functional_correction": true,
+    "previous_baseline": 299,
+    "passed": 300,
+    "failed": 0,
+    "skipped": 0,
+    "compileall": "PASS",
+    "draft_2020_12_schema_meta_validation": {
+      "count": 44,
+      "result": "PASS"
+    },
+    "bootstrap_catalog_validation": "VALID",
+    "skills_validation": "VALID",
+    "git_diff_check": "PASS"
+  },
+  "installed_distribution": {
+    "python": "3.12.13",
+    "specforge_version": "0.0.1.dev0",
+    "wheel_sha256": "2935622f46d3d721cfa0a5c82917f5cbdfeb49a6f58f7249cd99d5ba917c28aa",
+    "build_backend": {
+      "name": "setuptools",
+      "version": "84.2.1",
+      "wheel_sha256": "ca140b45d5325a9478f880e351484f62fef15f336462e449ca0c03c873d589c2",
+      "use": "Temporary build environment only; no permanent dependency change"
+    },
+    "runtime_dependencies": {
+      "jsonschema": "4.26.0",
+      "attrs": "26.1.0",
+      "jsonschema-specifications": "2025.9.1",
+      "referencing": "0.37.0",
+      "rpds-py": "2026.9.1",
+      "typing-extensions": "4.16.0"
+    },
+    "fresh_virtual_environment": true,
+    "include_system_site_packages": false,
+    "offline_hash_verified_runtime_wheelhouse": true,
+    "editable_install": false,
+    "checkout_import": false,
+    "pythonpath_dependency": false,
+    "packaged_resource_files_compared": 122,
+    "resource_digest_mismatches": 0,
+    "packaged_schema_meta_validation_count": 44,
+    "catalog": "VALID",
+    "installed_cli_version": "PASS"
+  },
+  "installed_cli_fixture": {
+    "project_id": "r6-installed-cli-python",
+    "generation_profile": "python-local-automation",
+    "repository_identity": "git-local:c1d5599a984327f28ba93cc4dcc8a7dc3a3c6eeb20012a92ee6f39dbfdf66678",
+    "plan_status": "PLANNED",
+    "plan_digest": "e96b91970de4a85f38319d73bf641e572e44bb297217dd1f538052028e0fb881",
+    "generation_bundle_sha256": "31b6b3e3b47b9c13981b1e3a0f6eabaa09377f0c310a054f8a51adccbf04f14c",
+    "validate_status": "VALID",
+    "apply_exit_code": 0,
+    "apply_json_status": "APPLIED_LOCAL",
+    "apply_json_stdout_sha256": "e65b897df9ce7f7f3c4030200e7ce1b1901b514ceddb3bb489039e03b79582a3",
+    "stderr_empty": true,
+    "handoff_id": "hof-a6c958c83afd",
+    "handoff_path": ".specforge/context/handoffs/hof-a6c958c83afd.json",
+    "handoff_path_type": "string",
+    "journal": "COMPLETE",
+    "planned_scaffold_paths": 33,
+    "baseline_path_inventory_matches": true,
+    "git_tree_equals_index": true,
+    "generated_head": "4cc433ac3ba354a59796dad4e5c76a8acd1732af",
+    "manifest_sha256": "5d39188d41a20d09eb0595c3bc9bd82c655c2ec0d8aa763184ea7bae8d602d4d",
+    "lock_sha256": "9d436b7a7c792c3a4cccdf44705d665f85bc88fb12c2822082850dc5ea30464e",
+    "checkpoint_id": "chk-6f6857626e09",
+    "checkpoint_sha256": "eba862f19319a729e6454770aa4a58344f9faa4db0133c112e5b1ca71ee3117e",
+    "pointer_sha256": "27e741ce4b42abbd2b5e0c06f1ba6814b7c85a79abfdc3b363cd568274ed4a8d",
+    "context_commit": "e97c1439d69446946a06d7d1ac1d3da20f95e6d6",
+    "context_commit_ancestor_of_head": true,
+    "handoff_file_sha256": "2c280bb743dde6c0abf2399132bc00d9b85b18da92f9e0758703ed5964d31203",
+    "handoff_canonical_digest": "d5f312b8bfea363a888d54d91ce3974456efa1c02e394543d40b5dda2cf1bcc4",
+    "handoff_source_checkpoint_matches": true,
+    "restore": "READY",
+    "context_audit": "READY",
+    "handoff": "VALID",
+    "allowed_operations": [],
+    "permission_grant": false,
+    "local_git_commits": 4,
+    "remote_absent": true,
+    "approval_directory_absent": true
+  },
+  "temporary_artifact_policy": {
+    "environments_and_generated_project_trees_committed_to_specforge": false,
+    "classification": "Reproducible validation artifacts, not indispensable project context",
+    "commands_versions_and_relevant_digests_persisted": true
+  },
+  "preserved_historical_evidence": {
+    "R4_R5_application_build_and_browser_results_repeated": false,
+    "R5_evidence_modified_or_rewritten": false
+  },
+  "acceptance": {
+    "H007-10": "IMPLEMENTED_SUBMITTED_FOR_INDEPENDENT_REVIEW",
+    "CA-007-12": "PENDING_INDEPENDENT_FINAL_REVIEW_AND_SEPARATE_CLOSURE_AUTHORIZATION",
+    "sprint_007": "ACTIVE",
+    "global_readiness": "blocked",
+    "global_progress": "UNKNOWN",
+    "self_acceptance_claimed": false
+  },
+  "limitations": [
+    "The architect has not independently run the R6 tests, installed wheel or CLI fixture.",
+    "R4/R5 application builds and browser checks were historical evidence and were not repeated because application source and dependency inputs were unchanged.",
+    "No independent architectural acceptance of H007-10 is claimed."
+  ],
+  "additional_budget_usd": 0
+}

@@ -1,6 +1,6 @@
 # Bootstrap Engine — Sprint 007 contract
 
-**State:** Sprint 007 implementation candidate; code and local fixtures are present on `feature/sprint-007-bootstrap-engine`. Independent architectural acceptance, real external-starter validation and authorized closure remain pending. The wheel was installed and exercised in a fresh venv outside the checkout using existing local dependencies; an isolated offline dependency-wheel installation was not performed. This document reports the current implemented Core subset, not a release claim.
+**State:** Sprint 007 remains ACTIVE on `feature/sprint-007-bootstrap-engine`. The Product Owner reports the architect accepts H007-01..09 and the reviewed CA-007-07/08 scope; R6's H007-10 JSON correction is submitted for independent review, and CA-007-12 plus separate closure authorization remain pending. The R6 installed wheel used a fresh isolated environment and the verified offline runtime wheelhouse. This document describes the implemented Core subset and does not claim release acceptance.
 
 ## Boundaries
 
@@ -73,3 +73,7 @@ Bootstrap materialization binds each staged path to the approved operation recor
 Before each commit, the index entry map and `write-tree` result must equal the expected baseline tree plus only that stage's declared paths. Commit postconditions verify the actual tree, exact parent and branch ref, then recheck the index. The scaffold commit contains the approved materialization; journal commits contain only the supported journal transition; the Context Engine commit contains only the plan-declared checkpoint, pointer, handoff and generated checkpoint Markdown paths. The one planned replacement of the initial generated `docs/operations/checkpoint.md` projection is permitted only after verifying the baseline file and is included in the Context Engine-derived path set. These checks do not promise immunity to every same-user, kernel or filesystem race.
 
 If staging or commit postconditions differ, Bootstrap returns `PARTIAL_INITIALIZATION`/recovery required, records observable Git head/tree/index state, preserves modified user content and does not reset, amend or rewrite history. Operation journal changes are compared with the exact supported state recipe; checkpoint and handoff paths are checked against the plan and their generated identities. A commit tree is accepted only when its actual blob inventory and parent match the verified values.
+
+## R6 — Apply JSON result
+
+The successful `bootstrap apply --json` result exposes `git.handoff_path` as a POSIX project-relative string such as `.specforge/context/handoffs/<handoff-id>.json`. Bootstrap retains the filesystem `Path` internally while reading and verifying the handoff, then normalizes this single public result field. Other result fields are not implicitly stringified. This keeps the handoff location usable without emitting a redundant absolute path. R6's end-to-end CLI regression verifies both successful JSON apply and a blocked apply with its nonzero exit code; see [R6 evidence](../operations/sprint-007-r6-h007-10-evidence.md).
