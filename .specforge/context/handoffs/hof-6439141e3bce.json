@@ -1,0 +1,71 @@
+{
+  "allowed_operations": [],
+  "authorized_scope": [
+    "Implement the approved local Bootstrap Core scope",
+    "Commit and publish only feature/sprint-007-bootstrap-engine",
+    "Maintain Draft PR #8 targeting main",
+    "Persist branch-bound checkpoint and handoff"
+  ],
+  "blockers": [],
+  "completed": [
+    "Published the Sprint 007 implementation and delivery report on the authorized feature branch.",
+    "Executed 268 tests with 0 failures and 0 skips; verified catalog, schema, skills and wheel smoke.",
+    "Persisted the current branch checkpoint with criteria limitations recorded as pending review items."
+  ],
+  "constraints": [
+    "No merge, closure, release or public distribution.",
+    "Do not initialize Numera MX.",
+    "Do not plan or start Sprint 008.",
+    "Additional budget USD 0.",
+    "This handoff grants no permissions."
+  ],
+  "created_at": "2026-11-29T05:49:53Z",
+  "evidence": [
+    {
+      "reference": "docs/operations/sprint-007-delivery-evidence.md",
+      "summary": "Sprint 007 delivery matrix and validation results."
+    },
+    {
+      "reference": "https://github.com/SalvadorAndrade/SpecForge/pull/8",
+      "summary": "Draft PR #8 publication and description."
+    },
+    {
+      "reference": "docs/operations/bootstrap-packaging.md",
+      "summary": "Packaging smoke details and dependency limitation."
+    }
+  ],
+  "expires_at": null,
+  "git": {
+    "branch": "feature/sprint-007-bootstrap-engine",
+    "context_commit": "718fa2895413f500d95b4dcf9a4c5d77169181a5"
+  },
+  "handoff_id": "hof-6439141e3bce",
+  "integrity": {
+    "algorithm": "sha256",
+    "digest": "52bcb2b0c098ce8f2ed33abc0bbf87964b4e855c62d93f75447334f4b5bf17d0"
+  },
+  "next_action": "Review Draft PR #8 independently; do not infer acceptance or authorization from this handoff.",
+  "pending": [
+    "Architectural review and acceptance remain pending.",
+    "CA-007-10: fully isolated offline dependency installation not demonstrated.",
+    "CA-007-11: real external starter source unavailable; React runtime/build not executed."
+  ],
+  "project": {
+    "id": "specforge",
+    "repository_identity": "https://github.com/SalvadorAndrade/SpecForge.git"
+  },
+  "recipient": {
+    "logical_id": "independent-architect-review",
+    "role": "architect"
+  },
+  "schema_version": "1.1",
+  "sender": {
+    "logical_id": "codex-sprint-007-implementer",
+    "role": "implementer"
+  },
+  "source_checkpoint": {
+    "checkpoint_id": "chk-1ab99fd6a548",
+    "sha256": "b435795ab642a309051e015f1b67c63f2805a21fc46b57909b27b929b7a1a70c"
+  },
+  "task": "Independently review the Sprint 007 Bootstrap Engine candidate in Draft PR #8."
+}

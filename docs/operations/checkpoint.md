@@ -4,19 +4,19 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 
 ## Identity and Git
 
-- Checkpoint: `chk-f5cd3a0c3d41` (schema 1.0).
-- Created (UTC): `2026-11-29T05:45:39Z`.
+- Checkpoint: `chk-1ab99fd6a548` (schema 1.0).
+- Created (UTC): `2026-11-29T05:49:40Z`.
 - Project: `specforge`; repository: `https://github.com/SalvadorAndrade/SpecForge.git`.
-- Branch: `feature/sprint-007-bootstrap-engine`; context commit: `8e0799fad2beada2d1acc1572991bfa581236712`.
+- Branch: `feature/sprint-007-bootstrap-engine`; context commit: `718fa2895413f500d95b4dcf9a4c5d77169181a5`.
 - Working tree at capture: `clean`.
 - Commit containing this checkpoint is derived from Git after the artifact is committed; it is not embedded here.
 - Persistence: `local`; local revision `1`.
 
 ## Session and goal
 
-- Session: `codex-s007-delivery-2026-11-28`; role: `implementer`.
+- Session: `codex-s007-final-review-2026-11-28`; role: `implementer`.
 - Sprint/task: `S007` / `unspecified`.
-- Objective: Prepare the authorized Sprint 007 Bootstrap Engine implementation candidate for independent architectural review.
+- Objective: Persist the Sprint 007 implementation candidate and its independent-review handoff without treating acceptance limitations as missing context.
 
 ## Authorized scope and references
 
@@ -30,28 +30,23 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 ## Evidence
 
 - [passed/test] Full regression suite: 268 passed, 0 failed, 0 skipped; baseline 249 retained and 19 Sprint 007 tests added. (`docs/operations/sprint-007-delivery-evidence.md`)
-- [passed/test] 44 Draft 2020-12 schemas meta-valid; catalogs VALID with 21 starters, 12 UI/UX records, 33 features and three profiles; 14 skills VALID. (`docs/operations/sprint-007-delivery-evidence.md`)
-- [passed/test] Wheel from local setuptools installed into a fresh venv; 116 package resources matched; plan/apply and generated project restore/audit/handoff passed using existing local jsonschema packages. (`docs/operations/bootstrap-packaging.md`)
-- [informational/artifact] Python fixture tests executed; React fixtures structural only; no approved real external starter was locally available. (`docs/operations/sprint-007-delivery-evidence.md`)
-- [pending/review] Draft PR #8 is open toward main and remains Draft; independent architectural acceptance is pending. (`docs/operations/sprint-007-delivery-evidence.md`)
+- [passed/test] 44 Draft 2020-12 schemas meta-valid; catalog and all 14 Core Skills validators return VALID. (`docs/operations/sprint-007-delivery-evidence.md`)
+- [passed/test] Local wheel installed into a fresh venv; 116 packaged resources matched; installed plan/apply and generated restore/audit/handoff passed using existing local jsonschema packages. (`docs/operations/bootstrap-packaging.md`)
+- [informational/artifact] Python fixture ran tests; React fixtures structural only; no approved real external starter was locally available. (`docs/operations/sprint-007-delivery-evidence.md`)
+- [pending/review] Draft PR #8 is open toward main and remains Draft; independent architectural acceptance pending. (`docs/operations/sprint-007-delivery-evidence.md`)
 
 ## Changes and unpersisted information
 
-- `src/specforge/bootstrap.py` — Add deterministic plan validation and explicit safe local generation/apply.
+- `src/specforge/bootstrap.py` — Implement deterministic plan validation and explicit safe local generation/apply.
 - `src/specforge/catalogs/starter-registry.v1.json` — Add versioned starter candidate catalog with conservative evidence states.
-- `docs/operations/sprint-007-delivery-evidence.md` — Record Sprint 007 matrices, executed evidence, limitations and Draft PR #8.
-- Not persisted: No complete isolated dependency-wheel installation was run.
-- Not persisted: No real external starter was imported.
-- Not persisted: No React build, startup or browser behavior was observed.
+- `docs/operations/sprint-007-delivery-evidence.md` — Record task/acceptance matrices, executed results, limitations and Draft PR #8.
 
 ## Blockers and pending work
 
-- CA-007-10 — A fully isolated dependency-wheel installation was not demonstrated; jsonschema dependencies were reused from the existing local site-packages path. (owner: implementer/Product Owner; recovery: Review local wheel availability and request a bounded installation authorization if unavailable.)
-- CA-007-11 — No already-local approved external starter source was available; synthetic passthrough is not real-starter evidence. (owner: Product Owner; recovery: Provide an already available source with pinned revision, license evidence and required scoped approval, or retain the criterion as pending.)
-- CA-007-11-react — React generation was structurally inspected; Node dependency resolution, build, startup and browser behavior were not run. (owner: Product Owner; recovery: Provide approved local package artifacts or bounded authorization before runtime validation.)
-- CA-007-review — Independent architectural review and acceptance remain pending. (owner: architect; recovery: Review Draft PR #8 and the persisted delivery evidence.)
+- No active implementation blockers recorded.
 - Independent architectural review of the published Sprint 007 candidate. (owner: architect; phase: Sprint 007 acceptance)
-- Resolve or formally retain CA-007-10 and CA-007-11 limitations without acquiring sources or dependencies automatically. (owner: Product Owner; phase: Sprint 007 acceptance)
+- CA-007-10: full offline dependency installation remains unverified; jsonschema packages were reused from the existing local environment. (owner: Product Owner; phase: Sprint 007 acceptance)
+- CA-007-11: no approved local real starter source; React dependency resolution/build/startup were not executed. (owner: Product Owner; phase: Sprint 007 acceptance)
 
 ## Constraints
 
@@ -65,7 +60,7 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 
 ## Next action
 
-Independent architectural review of Draft PR #8 using this branch checkpoint and delivery evidence.
+Independent architectural review of Draft PR #8 using the published branch and this checkpoint.
 
 ## Integrity and recovery
 
