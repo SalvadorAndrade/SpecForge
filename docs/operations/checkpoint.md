@@ -4,60 +4,61 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 
 ## Identity and Git
 
-- Checkpoint: `chk-f74ca6931073` (schema 1.0).
-- Created (UTC): `2026-11-29T22:49:34Z`.
+- Checkpoint: `chk-121f862310c1` (schema 1.0).
+- Created (UTC): `2026-11-29T23:53:24Z`.
 - Project: `specforge`; repository: `https://github.com/SalvadorAndrade/SpecForge.git`.
-- Branch: `feature/sprint-007-bootstrap-engine`; context commit: `52534e76d26c3d66d000c1ee0bb42d29d5ffbfca`.
+- Branch: `feature/sprint-007-bootstrap-engine`; context commit: `0e778bcdbe162ce5406c804dd006300214004c96`.
 - Working tree at capture: `clean`.
 - Commit containing this checkpoint is derived from Git after the artifact is committed; it is not embedded here.
 - Persistence: `local`; local revision `1`.
 
 ## Session and goal
 
-- Session: `sprint-007-r5-h007-09-remediation`; role: `implementer`.
-- Sprint/task: `S007` / `S007-09`.
-- Objective: Submit the authorized H007-09 Git baseline integrity correction and affected validation for independent architectural review while keeping Sprint 007 active.
+- Session: `sprint-007-r6-h007-10-remediation`; role: `implementer`.
+- Sprint/task: `S007` / `unspecified`.
+- Objective: Submit the authorized H007-10 Bootstrap Apply JSON correction and affected evidence for independent architectural verification while keeping Sprint 007 active.
 
 ## Authorized scope and references
 
-- H007-09 remediation only under the Product Owner R5 authorization
-- Focused regression tests and affected functionality validation
+- H007-10 JSON serialization correction
+- Focused CLI regression tests and affected-functionality validation
 - Documentation and Context Engine continuity updates
-- No merge, sprint closure, release, Numera MX initialization or Advanced work
+- No merge, sprint closure, release, Numera MX initialization, new features or Advanced work
 - Decisions: (none recorded).
-- Acceptance: AC-007, AC-011.
+- Acceptance: AC-007, AC-011, AC-012.
 
 ## Evidence
 
-- [passed/test] Full unittest suite: 299 passed, 0 failed, 0 skipped; 292 prior methods retained and 7 focused R5 methods added. Compileall, 44-schema meta-validation, catalog and skills validation passed. (`docs/operations/sprint-007-r5-h007-09-evidence.md`)
-- [passed/artifact] Fresh isolated Python 3.12.13 installation from the R5 wheelhouse; 121 package payload digests and the Project Manifest schema matched canonical sources; wheel SHA-256 is recorded in machine evidence. (`docs/operations/sprint-007-r5-h007-09-evidence.json`)
-- [passed/artifact] Four independent installed-distribution fixtures verified exact initial Git path/blob inventory, expected modes, journal/context commit recipes, clean restore/audit/handoff, no remotes and no implicit permissions. (`docs/operations/sprint-007-r5-h007-09-evidence.json`)
-- [informational/artifact] Installed CLI bootstrap apply --json completed the React materialization but exited 1 while serializing a pathlib.Path in its output; the resulting COMPLETE journal, four-commit tree and Context Engine postconditions were verified. Separate CLI-reporting backlog is disclosed and unchanged under the R5 scope boundary. (`docs/operations/sprint-007-r5-h007-09-evidence.md`)
+- [passed/test] The full unittest suite ran after the final functional change: 300 passed, 0 failed, 0 skipped; the 299-test baseline is preserved and one end-to-end CLI method was added. (`docs/operations/sprint-007-r6-h007-10-evidence.md`)
+- [passed/artifact] Fresh isolated wheel installation and installed owned-profile CLI apply returned valid APPLIED_LOCAL JSON with exit 0; journal COMPLETE, exact initial Git inventory, clean tree, restore/audit READY and handoff VALID. (`docs/operations/sprint-007-r6-h007-10-evidence.json`)
+- [passed/command] End-to-end CLI regression confirmed successful apply exits 0 and emits parseable JSON; missing scoped approval exits 5 with parseable BLOCKED JSON. (`docs/operations/sprint-007-r6-h007-10-evidence.md`)
 
 ## Changes and unpersisted information
 
-- `src/specforge/bootstrap.py` — Verifies exact staged Git paths, modes, blobs and commit trees against approved materialization and declared derived-artifact recipes.
-- `tests/test_sprint007_bootstrap.py` — Adds controlled mutation tests for stage/index/tree changes and successful scaffold/journal/context commit recipes.
-- `docs/operations/sprint-007-r5-h007-09-evidence.md` — Persists R5 authorization, Feature Freeze, implementation guarantees, regression results, installed distribution and fixture evidence.
-- Not persisted: Temporary validation environments and generated project trees were not published; their portable hashes and status summaries are recorded in the R5 machine evidence.
+- `src/specforge/bootstrap.py` — Returns git.handoff_path as a project-relative POSIX string in the public result while retaining Path for internal filesystem checks.
+- `tests/test_sprint007_bootstrap.py` — Adds a real CLI apply regression covering success, blocked output, journal, Git tree and Context Engine postconditions.
+- `docs/operations/sprint-007-r6-h007-10-evidence.md` — Records R6 authorization, cause, correction, validation evidence and residual review status.
+- `docs/operations/sprint-007-r6-h007-10-evidence.json` — Stores portable structured validation and digest evidence.
 
 ## Blockers and pending work
 
-- H007-09-ARCHITECT-REVIEW — H007-09 and conditional CA-007-07/08 await independent architectural verification; CA-007-12 and separately authorized closure remain pending. (owner: architect; recovery: Independently inspect approved-bundle versus Git-tree evidence, review regressions and determine acceptance without inferring it from implementer results.)
-- Independently verify H007-09, the conditional acceptance criteria and the submitted evidence; do not infer acceptance from this checkpoint. (owner: architect; phase: independent review)
-- Assess the separately disclosed bootstrap apply JSON serialization issue if a later authorization includes it. (owner: product_owner; phase: separate backlog)
+- H007-10-ARCHITECT-REVIEW — Independent architectural verification of the H007-10 correction and evidence is pending. (owner: architect; recovery: Review the field-specific structured-result normalization, end-to-end CLI regression and installed-distribution evidence; report acceptance or a specific correction.)
+- CA-007-12-CLOSURE — CA-007-12 and separate Sprint 007 closure authorization remain pending. (owner: product_owner; recovery: Proceed only after independent review and a separate explicit Product Owner closure authorization.)
+- Independently verify H007-10 and the submitted R6 evidence; do not infer acceptance from implementer tests. (owner: architect; phase: independent review)
+- Provide separate closure authorization only after the architectural review; keep PR #8 open and Draft meanwhile. (owner: product_owner; phase: separate authorization)
 
 ## Constraints
 
-- Feature Freeze; no new features or scope expansion
+- Feature Freeze; H007-10 only
 - Additional budget USD 0
-- Preserve DC-001..DC-044, CACCP-001..CACCP-012, all acceptance criteria, weights and historical artifacts
+- Preserve DC-001..DC-044, acceptance criteria, weights and historical evidence
 - Do not modify main, merge PR #8, close Sprint 007, release, initialize Numera MX or start Advanced/Sprint 008
+- No new features, starters, providers, infrastructure or permanent dependencies
 - Checkpoint and handoff do not grant permissions
 
 ## Next action
 
-Independent architectural verification of H007-09 and conditional CA-007-07/08; keep PR #8 open and Draft.
+Independent architectural verification of H007-10; preserve PR #8 as open and Draft, then await separate Product Owner closure authorization.
 
 ## Integrity and recovery
 

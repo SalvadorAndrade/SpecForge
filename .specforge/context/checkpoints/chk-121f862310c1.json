@@ -1,0 +1,157 @@
+{
+  "acceptance_refs": [
+    "AC-007",
+    "AC-011",
+    "AC-012"
+  ],
+  "authorized_scope": [
+    "H007-10 JSON serialization correction",
+    "Focused CLI regression tests and affected-functionality validation",
+    "Documentation and Context Engine continuity updates",
+    "No merge, sprint closure, release, Numera MX initialization, new features or Advanced work"
+  ],
+  "blockers": [
+    {
+      "id": "H007-10-ARCHITECT-REVIEW",
+      "owner": "architect",
+      "recovery": "Review the field-specific structured-result normalization, end-to-end CLI regression and installed-distribution evidence; report acceptance or a specific correction.",
+      "summary": "Independent architectural verification of the H007-10 correction and evidence is pending."
+    },
+    {
+      "id": "CA-007-12-CLOSURE",
+      "owner": "product_owner",
+      "recovery": "Proceed only after independent review and a separate explicit Product Owner closure authorization.",
+      "summary": "CA-007-12 and separate Sprint 007 closure authorization remain pending."
+    }
+  ],
+  "changes": [
+    {
+      "path": "src/specforge/bootstrap.py",
+      "summary": "Returns git.handoff_path as a project-relative POSIX string in the public result while retaining Path for internal filesystem checks."
+    },
+    {
+      "path": "tests/test_sprint007_bootstrap.py",
+      "summary": "Adds a real CLI apply regression covering success, blocked output, journal, Git tree and Context Engine postconditions."
+    },
+    {
+      "path": "docs/operations/sprint-007-r6-h007-10-evidence.md",
+      "summary": "Records R6 authorization, cause, correction, validation evidence and residual review status."
+    },
+    {
+      "path": "docs/operations/sprint-007-r6-h007-10-evidence.json",
+      "summary": "Stores portable structured validation and digest evidence."
+    }
+  ],
+  "checkpoint_id": "chk-121f862310c1",
+  "constraints": [
+    "Feature Freeze; H007-10 only",
+    "Additional budget USD 0",
+    "Preserve DC-001..DC-044, acceptance criteria, weights and historical evidence",
+    "Do not modify main, merge PR #8, close Sprint 007, release, initialize Numera MX or start Advanced/Sprint 008",
+    "No new features, starters, providers, infrastructure or permanent dependencies",
+    "Checkpoint and handoff do not grant permissions"
+  ],
+  "created_at": "2026-11-29T23:53:24Z",
+  "decision_refs": [],
+  "evidence": [
+    {
+      "kind": "test",
+      "path": "docs/operations/sprint-007-r6-h007-10-evidence.md",
+      "result": "passed",
+      "summary": "The full unittest suite ran after the final functional change: 300 passed, 0 failed, 0 skipped; the 299-test baseline is preserved and one end-to-end CLI method was added."
+    },
+    {
+      "kind": "artifact",
+      "path": "docs/operations/sprint-007-r6-h007-10-evidence.json",
+      "result": "passed",
+      "summary": "Fresh isolated wheel installation and installed owned-profile CLI apply returned valid APPLIED_LOCAL JSON with exit 0; journal COMPLETE, exact initial Git inventory, clean tree, restore/audit READY and handoff VALID."
+    },
+    {
+      "kind": "command",
+      "path": "docs/operations/sprint-007-r6-h007-10-evidence.md",
+      "result": "passed",
+      "summary": "End-to-end CLI regression confirmed successful apply exits 0 and emits parseable JSON; missing scoped approval exits 5 with parseable BLOCKED JSON."
+    }
+  ],
+  "git": {
+    "branch": "feature/sprint-007-bootstrap-engine",
+    "context_commit": "0e778bcdbe162ce5406c804dd006300214004c96",
+    "detached": false,
+    "unpersisted_paths": [],
+    "working_tree": "clean"
+  },
+  "next_action": "Independent architectural verification of H007-10; preserve PR #8 as open and Draft, then await separate Product Owner closure authorization.",
+  "non_persisted_information": [],
+  "objective": "Submit the authorized H007-10 Bootstrap Apply JSON correction and affected evidence for independent architectural verification while keeping Sprint 007 active.",
+  "pending": [
+    {
+      "owner": "architect",
+      "phase": "independent review",
+      "summary": "Independently verify H007-10 and the submitted R6 evidence; do not infer acceptance from implementer tests."
+    },
+    {
+      "owner": "product_owner",
+      "phase": "separate authorization",
+      "summary": "Provide separate closure authorization only after the architectural review; keep PR #8 open and Draft meanwhile."
+    }
+  ],
+  "persistence": {
+    "revision": 1,
+    "state": "local"
+  },
+  "project": {
+    "id": "specforge",
+    "repository_identity": "https://github.com/SalvadorAndrade/SpecForge.git"
+  },
+  "references": [
+    {
+      "path": "src/specforge/bootstrap.py",
+      "purpose": "H007-10 field normalization at Bootstrap structured-result boundary",
+      "sha256": "47e8ca81b763da82012b15fcec8336bde8340c5fb98ae1428de3c02323050ce0"
+    },
+    {
+      "path": "tests/test_sprint007_bootstrap.py",
+      "purpose": "End-to-end success and blocked CLI JSON regressions",
+      "sha256": "fe4bee82ef647ef3bded134e2204b2f8f0f5ed2070794b891284b0f5ddc627f5"
+    },
+    {
+      "path": "docs/operations/sprint-007-r6-h007-10-evidence.md",
+      "purpose": "R6 cause, correction, validation, package and limitations report",
+      "sha256": "508cfc85bf68a3cba7a11021479d6df8e97e04451664f982acf5db329b1b2986"
+    },
+    {
+      "path": "docs/operations/sprint-007-r6-h007-10-evidence.json",
+      "purpose": "Machine-readable R6 evidence and digests",
+      "sha256": "2d002be3709d84a02bf9fe131add3f096bdde55f769adc567c59229ecccafad9"
+    },
+    {
+      "path": "docs/operations/authorizations/sprint-007-product-owner-approval.md",
+      "purpose": "R6 authorization and reported architectural baseline",
+      "sha256": "e49dde57028a87b52fdeb50049091d33d79e78e9be5ba95d71eaba83230fc735"
+    },
+    {
+      "path": "docs/architecture/bootstrap-engine.md",
+      "purpose": "Bootstrap output contract and active acceptance state",
+      "sha256": "b7a2420382b0d104b78056f4fceb1091406fee38e8634c40410cdff8eb7ab8ee"
+    },
+    {
+      "path": "docs/operations/bootstrap-guide.md",
+      "purpose": "CLI operator result semantics",
+      "sha256": "e9c574f776d0f7b0bbb517d1b601b61b0bc31a75ac52a3fb4c6a233a91c3ebab"
+    },
+    {
+      "path": "docs/operations/sprint-007-delivery-evidence.md",
+      "purpose": "Sprint evidence ledger",
+      "sha256": "ebdbdd7a1e293bb4863a8748cc843610e0d33a3daaabd9c2f1059601c5690f97"
+    }
+  ],
+  "schema_version": "1.0",
+  "session": {
+    "actor_role": "implementer",
+    "session_id": "sprint-007-r6-h007-10-remediation"
+  },
+  "sprint": {
+    "id": "S007",
+    "task_id": null
+  }
+}
