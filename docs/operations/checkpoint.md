@@ -1,60 +1,64 @@
-# Checkpoint — S006 context persisted
+# Checkpoint — S007 context persisted
 
 This file is generated from the structured checkpoint; JSON is authoritative.
 
 ## Identity and Git
 
-- Checkpoint: `chk-4f23ec09c4d3` (schema 1.0).
-- Created (UTC): `2026-11-29T02:15:11Z`.
+- Checkpoint: `chk-c80b32a41086` (schema 1.0).
+- Created (UTC): `2026-11-29T03:08:24Z`.
 - Project: `specforge`; repository: `https://github.com/SalvadorAndrade/SpecForge.git`.
-- Branch: `main`; context commit: `ee1da5d017d75eb2a43dae6449bd8961be1344b8`.
+- Branch: `feature/sprint-007-bootstrap-engine`; context commit: `3f0b3753caeecb0696b74efde6e7732763c81df8`.
 - Working tree at capture: `clean`.
 - Commit containing this checkpoint is derived from Git after the artifact is committed; it is not embedded here.
 - Persistence: `local`; local revision `1`.
 
 ## Session and goal
 
-- Session: `sprint-006-final-closure-review-handoff-v2`; role: `implementer`.
-- Sprint/task: `S006` / `unspecified`.
-- Objective: Persist the final Sprint 006 closure context on main and prepare a bounded read-only independent review handoff.
+- Session: `sprint-007-plan-ready`; role: `implementer`.
+- Sprint/task: `S007` / `unspecified`.
+- Objective: Recover the authorized Sprint 007 context and begin Bootstrap Engine work from a verified feature-branch checkpoint.
 
 ## Authorized scope and references
 
-- Record and persist the explicitly authorized Sprint 006 closure on main after PR #7 squash merge and post-squash checks.
-- Read-only independent verification of Sprint 006 closure records and current main-bound checkpoint/handoff.
-- Decisions: DC-029, DC-030, DC-031, DC-032, DC-033, DC-034, DC-035, DC-036.
-- Acceptance: AC-002, AC-003, AC-008.
+- Implement the locally authorized Sprint 007 Core scope on feature/sprint-007-bootstrap-engine.
+- Commit and publish only the authorized feature branch and create or update one Draft PR toward main.
+- Use bounded local tests and synthetic projects; no real pilot initialization or external service activity.
+- Decisions: DC-001, DC-002, DC-003, DC-004, DC-005, DC-006, DC-007, DC-008, DC-009, DC-010, DC-011, DC-012, DC-013, DC-014, DC-015, DC-016, DC-017, DC-018, DC-019, DC-020, DC-021, DC-022, DC-023, DC-024, DC-025, DC-026, DC-027, DC-028, DC-029, DC-030, DC-031, DC-032, DC-033, DC-034, DC-035, DC-036, DC-037, DC-038, DC-039, DC-040, DC-041, DC-042, DC-043, DC-044.
+- Acceptance: AC-001, AC-002, AC-003, AC-004, AC-005, AC-006, AC-007, AC-008, AC-009, AC-010, AC-011.
 
 ## Evidence
 
-- [passed/review] PR #7 closed and merged by squash; GitHub reported merge SHA 4851cc50d8a28075fe9e24aa1de5ad6ef629ece8. (`docs/operations/sprint-006-closure-evidence.md`)
-- [passed/test] 249 unit tests passed before merge; compileall, 35 schemas, 14 skills, 28 projections and catalogs passed. (`docs/operations/sprint-006-closure-evidence.md`)
-- [passed/test] Synthetic squash continuity verified expected ancestry loss, historical immutability, and fresh recovery without permissions. (`docs/operations/evidence/sprint-006-squash-continuity.json`)
-- [passed/command] Historical feature checkpoint returned STALE with COMMIT_NOT_ANCESTOR on main; source artifact remains preserved. (`docs/operations/sprint-006-closure-evidence.md`)
-- [passed/decision] Sprint 006 is recorded CLOSED administratively; no real G3 READY is claimed. (`docs/planning/sprints/sprint-006.md`)
+- [passed/review] Manual sprint-scoped readiness is READY_WITH_LIMITATIONS_MANUAL; global implementation readiness remains blocked. (`docs/operations/readiness-sprint-007.md`)
+- [passed/test] Before implementation, all 249 pre-existing unittest cases passed using the existing Python 3.12.13 virtual environment. (`docs/operations/sprint-007-delivery-evidence.md`)
+- [passed/command] Repository, synchronized main, authorized feature branch and initial HEAD were verified. (`docs/operations/sprint-007-delivery-evidence.md`)
+- [informational/artifact] The Product Owner reports Sprint 006 final architect acceptance; this is recorded as reported evidence because PR #7 has no formal review event. (`docs/operations/sprint-007-product-owner-approval.md`)
 
 ## Changes and unpersisted information
 
-- `framework.yaml` — Records Sprint 006 closed, overall readiness blocked, and no next sprint authorization.
-- `docs/planning/roadmap.md` — Records 7/8 Core sprints closed by count only; Sprint 007 remains unplanned and unauthorized.
-- `docs/operations/sprint-006-closure-evidence.md` — Records authorized squash merge, validation stages and administrative closure.
+- `docs/planning/sprints/sprint-007.md` — Recorded the approved twelve-task plan, weights, criteria, dependencies, risks and boundaries before implementation.
+- `docs/operations/readiness-sprint-007.md` — Recorded manual scoped readiness and retained global implementation readiness blocked.
+- `docs/operations/sprint-007-delivery-evidence.md` — Recorded preflight, 249-test baseline and initial official-source research.
+- `framework.yaml` — Set Sprint 007 active and kept global readiness blocked.
 
 ## Blockers and pending work
 
 - No active implementation blockers recorded.
-- Independent architect verifies the final published closure artifacts and their hashes. (owner: architect; phase: independent closure review)
+- Implement S007-01 versioned contracts and architecture, then continue catalog and engine work. (owner: implementer; phase: Sprint 007)
+- A real external starter source is not yet available locally with pinned revision and complete rights review; no download or import is authorized. (owner: implementer; phase: S007-02/S007-08; acceptance evidence)
+- Clean isolated installation and generated-project validations are pending and must use existing local artifacts without downloading dependencies. (owner: implementer; phase: S007-10/S007-11)
+- Independent architect review and separate closure authorization remain pending. (owner: architect and Product Owner; phase: after Draft PR delivery)
 
 ## Constraints
 
-- Global implementation readiness remains BLOCKED and global progress remains UNKNOWN.
-- AC-002 is accepted functionally with limitations; AC-003 remains partial and Claude tests A-receiver and B remain DEFERRED_UNAVAILABLE.
-- No Sprint 007 planning, branch, PR or implementation.
-- Additional budget USD 0.
-- The checkpoint and handoff grant no permissions.
+- Only feature/sprint-007-bootstrap-engine is authorized for changes and publication; main must not be modified.
+- No merge, Sprint 007 closure, release, public distribution, real Numera MX initialization, Sprint 008 planning, or Advanced work.
+- Additional budget USD 0; no permanent dependencies, downloads, services, workflows, external APIs, MCP activation or agent installation.
+- Global implementation readiness remains blocked; no checkpoint or handoff grants permissions.
+- No historical Sprint 005/006 artifact may be rewritten.
 
 ## Next action
 
-The architect independently verifies the final published checkpoint, handoff and closure evidence; then wait for a separate Product Owner authorization before any future sprint activity.
+Implement and validate S007-01 contracts and architecture on the authorized branch, reusing the existing engines and recording truthful blockers.
 
 ## Integrity and recovery
 
