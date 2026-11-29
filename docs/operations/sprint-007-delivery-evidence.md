@@ -19,7 +19,7 @@ This file is an append/updateable delivery ledger, not acceptance. It distinguis
 | Initial tree | Clean on `main`; authorized branch `feature/sprint-007-bootstrap-engine` created from that exact HEAD. No prior local or remote branch existed. |
 | Sprint 006 checkpoint | `chk-4f23ec09c4d3`; SHA-256 matched `fbcc59313e0e6eaf80a01800bde499870502462b2809f72b7a4829ecd544d90e`; all 14 linked reference hashes matched. |
 | Sprint 006 handoff | `hof-98d1b676c6ba`; file SHA-256 matched `8be4773480fd4466b4077d7582ee3917f63a38985db27e2cd918f37c302a705836`; canonical digest matched `16cbf9c8c786ce014a9ce7fe5ec63fe36fbaa3a52badfe92261be12cb87bf924`; source checkpoint matched and `allowed_operations` was empty. |
-| Branch-specific recovery | On synchronized `main`, restore/audit/handoff had been verified as ready/ready/valid. After switching to the authorized feature branch, the old main-bound checkpoint and handoff correctly returned `NEEDS_REVIEW`/`BRANCH_CHANGED`; this is a context-scope change, not an integrity failure or permission. A Sprint 007 branch-bound checkpoint is pending. |
+| Branch-specific recovery | On synchronized `main`, restore/audit/handoff had been verified as ready/ready/valid. After switching to the authorized feature branch, the old main-bound checkpoint and handoff correctly returned `NEEDS_REVIEW`/`BRANCH_CHANGED`; this was a context-scope change, not an integrity failure or permission. A branch-bound Sprint 007 checkpoint and handoff were subsequently persisted and verified; see the final continuity section and Draft PR description. |
 | Previous Sprint 006 final acceptance | The Product Owner reports independent architect verification and CA-006-10 acceptance. The queried PR #7 review/comment timeline returned no formal review submission. The report is therefore retained as PO-reported; this implementer independently recomputed the listed hashes and ancestry. The architect's earlier 249-test non-execution limitation is preserved. |
 | Scoped readiness | Manual `READY_WITH_LIMITATIONS_MANUAL` for starting local Sprint 007 implementation; global readiness remains blocked. See [manual readiness](readiness-sprint-007.md). |
 
@@ -109,7 +109,7 @@ The authorized branch now contains the local Bootstrap implementation and suppor
 - Staged `git diff --cached --check`: passed.
 - `framework.yaml`: parsed successfully; Sprint 007 is `active`, implementation candidate prepared for independent review, acceptance pending, global readiness `blocked`, Sprint 008 `not_started`, `next_planned: false`, `next_authorized: false`.
 - GitHub account: `SalvadorAndrade`. `main` remains at the authorized base `6b75f56b8f0cca4a0c417c8eb9646142a58cb176`; remote feature branch was newly published. PR #8 is open, Draft, targets `main`, and GitHub reported `mergeable: true` at the first publication check. The PR head and remote branch are rechecked after final continuity commits.
-- A final branch-bound checkpoint and handoff are being persisted in a follow-on Context Engine commit. Their digests and final PR/remote HEAD will be recorded in the Draft PR description after verification; no permission is implied.
+- The final branch-bound checkpoint and handoff are persisted and verified. Their identifiers and digests, plus the final PR/remote HEAD, are recorded in the Draft PR description; no permission is implied.
 
 ## Known limitations and blockers
 
@@ -122,4 +122,4 @@ The authorized branch now contains the local Bootstrap implementation and suppor
 
 ## Final validation and continuity
 
-The final Draft PR URL, published branch HEAD, checkpoint and handoff identifiers and digests will be recorded in the PR description after publication. No merge or sprint closure is permitted by this authorization.
+The final Draft PR URL, published branch HEAD, checkpoint and handoff identifiers and digests are recorded in the PR description. The published branch was rechecked clean and synchronized; no merge or sprint closure is permitted by this authorization.
