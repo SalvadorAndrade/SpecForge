@@ -4,17 +4,17 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 
 ## Identity and Git
 
-- Checkpoint: `chk-7a5cdeaa9eff` (schema 1.0).
-- Created (UTC): `2026-11-29T01:15:56Z`.
+- Checkpoint: `chk-49dad0ae76fd` (schema 1.0).
+- Created (UTC): `2026-11-29T01:18:28Z`.
 - Project: `specforge`; repository: `https://github.com/SalvadorAndrade/SpecForge.git`.
-- Branch: `feature/sprint-006-agent-adapters-skills`; context commit: `737ff646f16d87255e1b4bccfde5a911748f0ba5`.
+- Branch: `feature/sprint-006-agent-adapters-skills`; context commit: `eda4ba17b6a44258ce879afaf00ea6dc9460eea7`.
 - Working tree at capture: `clean`.
 - Commit containing this checkpoint is derived from Git after the artifact is committed; it is not embedded here.
 - Persistence: `local`; local revision `1`.
 
 ## Session and goal
 
-- Session: `sprint-006-h006-final-remediation`; role: `implementer`.
+- Session: `sprint-006-h006-independent-review-handoff`; role: `implementer`.
 - Sprint/task: `S006` / `unspecified`.
 - Objective: Persist the authorized H006-01 through H006-04 remediation and its verified evidence for independent review.
 
@@ -28,23 +28,22 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 
 - [passed/test] Full repository unittest suite executed after final code changes: 249 passed, 0 failed, 0 skipped; original 235 retained with 14 H006 regressions. (`docs/operations/sprint-006-remediation-evidence.md`)
 - [passed/command] compileall, all 35 Draft 2020-12 schemas, functional CLI output contracts, Markdown links, scoped secret/personal-path scan and git diff --check passed. (`docs/operations/sprint-006-remediation-evidence.md`)
-- [informational/artifact] Implementation, regressions and H006 documentation committed as 32c738dbf676f2faadb81827cf1410a2524e9f64; current checkpoint will bind to checkpoint-persistence commit 737ff646f16d87255e1b4bccfde5a911748f0ba5 before handoff creation and publication. (`docs/operations/sprint-006-remediation-evidence.md`)
+- [informational/artifact] Implementation, H006 evidence, prior checkpoint and handoff are committed locally; current HEAD before this final review checkpoint is eda4ba17b6a44258ce879afaf00ea6dc9460eea7. (`docs/operations/sprint-006-remediation-evidence.md`)
 
 ## Changes and unpersisted information
 
-- `src/specforge/interop.py` — Implement H006-01 through H006-04 behavior.
-- `src/specforge/cli.py` — Treat NOT_APPLICABLE adapter audit as a successful non-required local audit.
-- `tests/test_sprint006_interop.py` — Add focused adversarial and functional CLI regressions.
-- `docs/operations/sprint-006-remediation-evidence.md` — Record H006 finding-level evidence and limitations.
-- `.specforge/context/current.json` — Persist the current Context Engine pointer and immutable H006 checkpoint records.
-- `docs/operations/checkpoint.md` — Refresh the generated human-readable checkpoint projection.
+- `src/specforge/interop.py` — Implement the four authorized H006 corrections.
+- `src/specforge/cli.py` — Use success exit code for NOT_APPLICABLE local adapter projection audits.
+- `tests/test_sprint006_interop.py` — Add 14 H006 regression cases while retaining the prior test suite.
+- `docs/operations/sprint-006-remediation-evidence.md` — Record causes, fixes, files, test evidence, outcomes and limits for H006.
+- `.specforge/context/current.json` — Point to the final H006 review checkpoint.
+- `docs/operations/checkpoint.md` — Generated readable view of the final H006 checkpoint.
 
 ## Blockers and pending work
 
 - No active implementation blockers recorded.
-- Publish the existing authorized branch, update Draft PR #7 and verify final checkpoint/handoff integrity and remote HEAD. (owner: implementer; phase: publication and continuity verification)
-- Independent architectural review of H006 and remaining Sprint 006 acceptance. (owner: architect; phase: Sprint 006 review)
-- Claude-dependent Test A receiver and Test B remain DEFERRED_UNAVAILABLE; AC-003 remains partial and provider parity is unproven. (owner: Product Owner and architect; phase: empirical compatibility, subject to authorized agent availability)
+- Independent architectural review of H006 and remaining Sprint 006 acceptance; keep PR #7 Draft and Sprint 006 open. (owner: architect; phase: Sprint 006 final review)
+- Claude-dependent Test A receiver and Test B remain DEFERRED_UNAVAILABLE; AC-003 remains partial and provider parity unproven. (owner: Product Owner and architect; phase: empirical compatibility, only if authorized agent access becomes available)
 
 ## Constraints
 
@@ -55,7 +54,7 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 
 ## Next action
 
-Publish only feature/sprint-006-agent-adapters-skills, update Draft PR #7 with the H006 matrix and final continuity artifacts, verify restore/audit/handoff and remote HEAD, then stop for independent architectural review.
+Independently review the published Draft PR #7 and the H006 matrix from GitHub, then report acceptance or remaining findings without merging or closing Sprint 006.
 
 ## Integrity and recovery
 
