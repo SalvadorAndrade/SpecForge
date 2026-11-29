@@ -4,53 +4,58 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 
 ## Identity and Git
 
-- Checkpoint: `chk-9366261b8752` (schema 1.0).
-- Created (UTC): `2026-11-29T16:41:19Z`.
+- Checkpoint: `chk-dd557296edcb` (schema 1.0).
+- Created (UTC): `2026-11-29T18:40:22Z`.
 - Project: `specforge`; repository: `https://github.com/SalvadorAndrade/SpecForge.git`.
-- Branch: `feature/sprint-007-bootstrap-engine`; context commit: `f63451f4f21c5f03770c3586a6a591e9729fe44a`.
+- Branch: `feature/sprint-007-bootstrap-engine`; context commit: `a0d1df6bac7f5c68f83e74407ccc18934dd36d8c`.
 - Working tree at capture: `clean`.
 - Commit containing this checkpoint is derived from Git after the artifact is committed; it is not embedded here.
 - Persistence: `local`; local revision `1`.
 
 ## Session and goal
 
-- Session: `s007-h007-final-revalidation`; role: `implementer`.
+- Session: `s007-r3-alternative-validation`; role: `implementer`.
 - Sprint/task: `S007` / `S007-12`.
-- Objective: Persist the authorized H007 remediation and affected empirical revalidation for independent architectural review.
+- Objective: Persist the authorized H007-03..05 remediation, bounded alternative SaaS validation and current empirical submission for independent architectural review.
 
 ## Authorized scope and references
 
-- Read the Sprint 007 H007 remediation evidence and inspect its linked empirical records.
+- Apply CACCP; finish R3 evidence consolidation; publish only feature/sprint-007-bootstrap-engine and update Draft PR #8; create verified checkpoint and handoff.
 - Decisions: DC-037, DC-038, DC-039, DC-040, DC-041, DC-042, DC-043, DC-044.
 - Acceptance: AC-001, AC-009, AC-011.
 
 ## Evidence
 
-- [passed/test] Full post-remediation unittest suite: 272 passed, 0 failed, 0 skipped; original 268-test baseline preserved. (`tests/test_sprint007_bootstrap.py`)
-- [passed/artifact] H007-01 and H007-02 implemented and revalidated; pending independent architectural review. (`docs/operations/sprint-007-h007-remediation-evidence.md`)
-- [failed/test] CA-007-11 remains blocked because the pinned Saasy server build fails upstream TypeScript compilation; server behavior is unverified. (`docs/operations/sprint-007-empirical-evidence.json`)
+- [passed/test] Full suite after functional remediation: 275 passed, 0 failed, 0 skipped; 272-test baseline retained; 3 regression methods added. (`tests/test_sprint007_bootstrap.py`)
+- [passed/artifact] Remediated wheel installed in fresh isolated Python 3.12.13 environment; 121 payload hashes matched, 44 Draft 2020-12 schema meta-checks passed. (`docs/operations/sprint-007-r3-empirical-evidence.json`)
+- [passed/artifact] H007-03, H007-04, H007-05 and V007-06 documented; independent architectural acceptance is pending. (`docs/operations/sprint-007-r3-remediation-evidence.md`)
+- [passed/artifact] Three independent project fixtures verified for their recorded scope; external SaaS public routes/navigation exercised. Authentication, database, billing and payment behavior not tested. (`docs/operations/sprint-007-r3-empirical-evidence.json`)
 
 ## Changes and unpersisted information
 
-- `docs/operations/sprint-007-h007-remediation-evidence.md` — Published H007 correction matrix and current empirical revalidation results.
-- `docs/operations/sprint-007-empirical-evidence.json` — Recorded the remediated distribution, three independent fixtures, hashes and current acceptance limits.
+- `src/specforge/bootstrap.py` — Conservative credential screening remediation committed as 233faa10.
+- `src/specforge/templates/python-local-automation/README.md` — Generated Python README commands now use the normalized module entry point.
+- `docs/operations/sprint-007-r3-remediation-evidence.md` — New durable R3 remediation and empirical report.
+- `docs/operations/sprint-007-r3-empirical-evidence.json` — New machine-readable R3 evidence with three fixture identities and digests.
+- `docs/operations/sprint-007-delivery-evidence.md` — Current delivery status appended; prior empirical failures retained.
 
 ## Blockers and pending work
 
-- CA-007-11-SAAS-SERVER-BUILD — Pinned Saasy server production build fails upstream TypeScript TS2345; server startup and database, authentication and billing behavior remain unverified. (owner: independent_architect; recovery: Review the recorded reproduction and decide whether a separately authorized upstream revision or alternative empirical source is needed.)
-- Review H007-01/H007-02 corrections, remediated CA-007-10 evidence and the CA-007-11 SaaS server-build blocker. (owner: independent_architect; phase: Sprint 007 independent review)
-- Provide any further narrowly scoped authorization required; no merge or closure is authorized by this checkpoint. (owner: product_owner; phase: after independent review)
+- No active implementation blockers recorded.
+- Review H007-03..05, alternative starter provenance/import semantics, CA-007-10/CA-007-11 evidence and service-backed limitations. (owner: independent_architect; phase: Sprint 007 review)
+- Provide any new authorization only if requested; no merge, sprint closure, release, Numera MX initialization or Sprint 008 is authorized. (owner: product_owner; phase: after independent review)
 
 ## Constraints
 
 - Additional budget USD 0.
 - Do not modify main, merge PR #8, close Sprint 007, release Core, initialize Numera MX, or start Sprint 008.
-- No external service, infrastructure, MCP, permanent dependency, global configuration change or unreviewed source execution.
+- No new permanent dependencies, infrastructure, paid services, MCP activation, global configuration changes, Claude Code execution or publication of temporary projects/dependency caches.
+- No upstream source patch; no historical evidence overwrite.
 - Checkpoint and handoff grant no permissions.
 
 ## Next action
 
-Independent architectural review of the published H007 evidence and the recorded CA-007-11 blocker.
+Independent architectural review of the published R3 remediation and empirical evidence.
 
 ## Integrity and recovery
 

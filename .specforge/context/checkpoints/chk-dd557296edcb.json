@@ -1,0 +1,189 @@
+{
+  "acceptance_refs": [
+    "AC-001",
+    "AC-009",
+    "AC-011"
+  ],
+  "authorized_scope": [
+    "Apply CACCP; finish R3 evidence consolidation; publish only feature/sprint-007-bootstrap-engine and update Draft PR #8; create verified checkpoint and handoff."
+  ],
+  "blockers": [],
+  "changes": [
+    {
+      "path": "src/specforge/bootstrap.py",
+      "summary": "Conservative credential screening remediation committed as 233faa10."
+    },
+    {
+      "path": "src/specforge/templates/python-local-automation/README.md",
+      "summary": "Generated Python README commands now use the normalized module entry point."
+    },
+    {
+      "path": "docs/operations/sprint-007-r3-remediation-evidence.md",
+      "summary": "New durable R3 remediation and empirical report."
+    },
+    {
+      "path": "docs/operations/sprint-007-r3-empirical-evidence.json",
+      "summary": "New machine-readable R3 evidence with three fixture identities and digests."
+    },
+    {
+      "path": "docs/operations/sprint-007-delivery-evidence.md",
+      "summary": "Current delivery status appended; prior empirical failures retained."
+    }
+  ],
+  "checkpoint_id": "chk-dd557296edcb",
+  "constraints": [
+    "Additional budget USD 0.",
+    "Do not modify main, merge PR #8, close Sprint 007, release Core, initialize Numera MX, or start Sprint 008.",
+    "No new permanent dependencies, infrastructure, paid services, MCP activation, global configuration changes, Claude Code execution or publication of temporary projects/dependency caches.",
+    "No upstream source patch; no historical evidence overwrite.",
+    "Checkpoint and handoff grant no permissions."
+  ],
+  "created_at": "2026-11-29T18:40:22Z",
+  "decision_refs": [
+    "DC-037",
+    "DC-038",
+    "DC-039",
+    "DC-040",
+    "DC-041",
+    "DC-042",
+    "DC-043",
+    "DC-044"
+  ],
+  "evidence": [
+    {
+      "kind": "test",
+      "path": "tests/test_sprint007_bootstrap.py",
+      "result": "passed",
+      "summary": "Full suite after functional remediation: 275 passed, 0 failed, 0 skipped; 272-test baseline retained; 3 regression methods added."
+    },
+    {
+      "kind": "artifact",
+      "path": "docs/operations/sprint-007-r3-empirical-evidence.json",
+      "result": "passed",
+      "summary": "Remediated wheel installed in fresh isolated Python 3.12.13 environment; 121 payload hashes matched, 44 Draft 2020-12 schema meta-checks passed."
+    },
+    {
+      "kind": "artifact",
+      "path": "docs/operations/sprint-007-r3-remediation-evidence.md",
+      "result": "passed",
+      "summary": "H007-03, H007-04, H007-05 and V007-06 documented; independent architectural acceptance is pending."
+    },
+    {
+      "kind": "artifact",
+      "path": "docs/operations/sprint-007-r3-empirical-evidence.json",
+      "result": "passed",
+      "summary": "Three independent project fixtures verified for their recorded scope; external SaaS public routes/navigation exercised. Authentication, database, billing and payment behavior not tested."
+    }
+  ],
+  "git": {
+    "branch": "feature/sprint-007-bootstrap-engine",
+    "context_commit": "a0d1df6bac7f5c68f83e74407ccc18934dd36d8c",
+    "detached": false,
+    "unpersisted_paths": [],
+    "working_tree": "clean"
+  },
+  "next_action": "Independent architectural review of the published R3 remediation and empirical evidence.",
+  "non_persisted_information": [],
+  "objective": "Persist the authorized H007-03..05 remediation, bounded alternative SaaS validation and current empirical submission for independent architectural review.",
+  "pending": [
+    {
+      "owner": "independent_architect",
+      "phase": "Sprint 007 review",
+      "summary": "Review H007-03..05, alternative starter provenance/import semantics, CA-007-10/CA-007-11 evidence and service-backed limitations."
+    },
+    {
+      "owner": "product_owner",
+      "phase": "after independent review",
+      "summary": "Provide any new authorization only if requested; no merge, sprint closure, release, Numera MX initialization or Sprint 008 is authorized."
+    }
+  ],
+  "persistence": {
+    "revision": 1,
+    "state": "local"
+  },
+  "project": {
+    "id": "specforge",
+    "repository_identity": "https://github.com/SalvadorAndrade/SpecForge.git"
+  },
+  "references": [
+    {
+      "path": "docs/operations/sprint-007-r3-remediation-evidence.md",
+      "purpose": "H007-03..05 corrections and alternative starter empirical report",
+      "sha256": "e0950257aaf1e56bd30a2f40a7561dcc13d1aa8bf1b5dcae1af74da547bc4f62"
+    },
+    {
+      "path": "docs/operations/sprint-007-r3-empirical-evidence.json",
+      "purpose": "R3 regression, source, fixture, hash and stage evidence",
+      "sha256": "0281851144a42c274c912ae6959c44ba88e212e2be1fe4cc3ff900c0e7d45e50"
+    },
+    {
+      "path": "docs/operations/sprint-007-h007-remediation-evidence.md",
+      "purpose": "prior H007 history and R3 addendum",
+      "sha256": "c21db23300eb9259e28360f3c339ff7f63549f527a623d0937d360d4540600a5"
+    },
+    {
+      "path": "docs/operations/sprint-007-empirical-evidence.json",
+      "purpose": "historical empirical record with appended R3 record",
+      "sha256": "fb67a8183d6012b201d6fe64fe60674bac5d7f81c7cb52656c76476d5da60c1f"
+    },
+    {
+      "path": "docs/operations/sprint-007-delivery-evidence.md",
+      "purpose": "implementation delivery ledger and R3 result",
+      "sha256": "816e347baf0478bb59c2e4860d4dffdb2e26efcf97e2a5ebef5aaf64765289ef"
+    },
+    {
+      "path": "docs/operations/authorizations/sprint-007-product-owner-approval.md",
+      "purpose": "explicit PO authorization for H007-03..05 and empirical revalidation",
+      "sha256": "33454234c4db0f9a00e80e489f4874bfa2ee44985950f710fb927098fb800c15"
+    },
+    {
+      "path": "docs/planning/sprints/sprint-007.md",
+      "purpose": "approved scope, weights and R3 evidence addendum",
+      "sha256": "eadfb306712f204a3afad943909c3506aba79db0f1bd560650dd9c604073c48b"
+    },
+    {
+      "path": "docs/specifications/acceptance.md",
+      "purpose": "acceptance submission and historical status",
+      "sha256": "b83255904048b836c17c6fa89f553028a925d32e0a6c037eca90a72dba671c47"
+    },
+    {
+      "path": "docs/specifications/traceability.md",
+      "purpose": "AC-011 status and evidence",
+      "sha256": "8cfba27ecf6d8b551c003462b7c8c014506376308dfb8b73fb9caff535adf948"
+    },
+    {
+      "path": "src/specforge/bootstrap.py",
+      "purpose": "bounded external-source credential screening implementation",
+      "sha256": "64efb2698763fbad26aa1d5ca8cee9db53fc5b9b2a9a71e1d8a5062c30d72c88"
+    },
+    {
+      "path": "src/specforge/templates/python-local-automation/README.md",
+      "purpose": "canonical generated Python command instructions",
+      "sha256": "c1a6199cecb109c7d37818f7a8c2bd48ed08fed5578e12cf8325abb73337761a"
+    },
+    {
+      "path": "tests/test_sprint007_bootstrap.py",
+      "purpose": "H007 regressions and Python README command regression",
+      "sha256": "0de40e2b619aa6000f50411b31488c30af4286338b91481b8b9ac2a6c455cdcd"
+    },
+    {
+      "path": "src/specforge/catalogs/starter-registry.v1.json",
+      "purpose": "pinned empirical candidate remains needs_review and is not a universal recommendation",
+      "sha256": "51eff860e5a5a98e51e97688df39a9a56dbf4d6e0eef0c9f96eaea602bf9a3cd"
+    },
+    {
+      "path": "docs/operations/bootstrap-packaging.md",
+      "purpose": "isolated installed distribution verification",
+      "sha256": "3a87e4dab357716b9db37a46cf4b813e7aae4d56b91f826507e3feae0629d9a5"
+    }
+  ],
+  "schema_version": "1.0",
+  "session": {
+    "actor_role": "implementer",
+    "session_id": "s007-r3-alternative-validation"
+  },
+  "sprint": {
+    "id": "S007",
+    "task_id": "S007-12"
+  }
+}
