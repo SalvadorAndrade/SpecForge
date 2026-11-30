@@ -1,7 +1,8 @@
 # Sprint 007 — Modular Bootstrap Engine & Independent Project Initialization
 
-**State:** ACTIVE — implementation candidate prepared for independent architectural review; acceptance pending.
-**Branch:** `feature/sprint-007-bootstrap-engine`
+**State:** CLOSED administratively on 2026-11-30 after authorized PR #8 squash merge and post-merge continuity validation.
+**Merged branch:** `feature/sprint-007-bootstrap-engine` (`3ab30a12a9b806c82332dbec531109da767b1679`)
+**Merge commit:** `8421662ea79d76adf2e53e4466c4e1683d29a649`
 **Starting main HEAD:** `6b75f56b8f0cca4a0c417c8eb9646142a58cb176`
 **Budget:** USD 0 additional.
 **Global readiness:** `blocked` (unchanged).
@@ -114,4 +115,12 @@ Implementation and affected empirical validation are complete for R4 on function
 
 On 2026-11-29 the Product Owner authorized the bounded R5 correction for H007-09, focused regressions, affected functionality validation, and documentation/continuity updates. Feature Freeze is effective. The authorization preserves DC-001..DC-044, all CA-007 criteria and weights, historical evidence, and the existing R1..R4 implementation. It does not authorize feature work, new starters/providers, dependencies, infrastructure, merge, sprint closure, release, Numera MX, Advanced or Sprint 008.
 
-H007-09 requires the Git index and every Bootstrap commit tree to match the approved materialization inventory plus the exact permitted journal and Context Engine recipes. Any mismatch must stop with recovery required; committed history is preserved. See the [R5 evidence](../../operations/sprint-007-r5-h007-09-evidence.md) and [Product Owner authorization](../../operations/authorizations/sprint-007-product-owner-approval.md). Sprint 007 remains ACTIVE and independent review remains pending.
+H007-09 requires the Git index and every Bootstrap commit tree to match the approved materialization inventory plus the exact permitted journal and Context Engine recipes. Any mismatch must stop with recovery required; committed history is preserved. See the [R5 evidence](../../operations/sprint-007-r5-h007-09-evidence.md) and [Product Owner authorization](../../operations/authorizations/sprint-007-product-owner-approval.md). This sentence records R5 state at that point; current closure status is recorded below.
+
+## Authorized merge and administrative closure — 2026-11-30
+
+The Product Owner authorized a final documentation-only README improvement, squash merge of PR #8, post-merge continuity validation and administrative closure. The Spanish root README was redesigned before merge. The pre-merge README commit was `3ab30a12a9b806c82332dbec531109da767b1679`; the final documentation pass changed only `README.md`. The optional `README.en.md` was deferred to keep closure focused.
+
+PR #8 was squash-merged into `main` as `8421662ea79d76adf2e53e4466c4e1683d29a649`. Sprint 007 is CLOSED administratively under the explicit Product Owner authorization, subject to the recorded post-merge continuity result. The prior R6 checkpoint remains intact and now reports `COMMIT_NOT_ANCESTOR` after the squash; a new checkpoint and handoff are generated from `main` for the post-merge state.
+
+R6's 300-test suite and isolated installed-distribution CLI evidence remain the executed functional evidence; broad functional tests were not rerun for the README-only pass. The merge and administrative closure do not assert `G3 READY`, release readiness, global progress, or a new independent architectural acceptance of H007-10. The prior 95% architectural acceptance reference is retained as pre-merge history and was not recalculated here. Global implementation readiness remains `blocked`, global progress remains `UNKNOWN`, Core v0.1.0 is not released, and Sprint 008 remains NOT_STARTED and unauthorized. See the [closure evidence](../../operations/sprint-007-closure-evidence.md).

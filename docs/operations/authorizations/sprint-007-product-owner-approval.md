@@ -102,3 +102,10 @@ The independent architecture baseline is reported as: H007-01..08 accepted withi
 The Product Owner authorizes only H007-10 JSON serialization correction, focused CLI regression tests, validation of affected functionality, and documentation/continuity updates. Feature Freeze remains effective. No acceptance criteria, weights, decisions DC-001..DC-044 or historical evidence are changed. No new feature, starter, infrastructure, permanent dependency, merge, Sprint 007 closure, release, Numera MX initialization or Advanced work is authorized.
 
 The Product Owner reports the architect independently accepts H007-09 and CA-007-07/08 within the approved Core scope, and accepts H007-01..09 within their reviewed scope. The architectural acceptance reference is 95%, conditioned on resolving H007-10 and completing CA-007-12. The architect did not independently rerun the 299 R5 tests or recalculate the latest R5 continuity digests. This review is recorded as reported authorization context; it does not accept H007-10, grant closure, or constitute unconditional release acceptance.
+
+
+## Final documentation, merge and administrative closure authorization — 2026-11-30
+
+The Product Owner explicitly authorizes the Spanish root README improvement, optional English version only if it does not delay closure, squash merge of PR #8 after the documentation update, post-merge continuity validation and administrative Sprint 007 closure. Feature Freeze remains effective. No functional changes, new features, starters, providers, infrastructure, permanent dependencies, release, Numera MX initialization, Sprint 008 or Advanced work is authorized. Budget remains USD 0.
+
+The merge and closure are subject to the recorded continuity results. This authorization does not modify acceptance criteria or weights and is not itself an independent architectural review. Preserve the R6 H007-10 result and its submitted acceptance state without claiming an architect re-ran the 300-test suite.

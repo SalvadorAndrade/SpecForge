@@ -170,7 +170,7 @@ Git y los artefactos versionados son la fuente de verdad. Los handoffs no trasla
 
 ## Estado actual
 
-SpecForge sigue siendo **pre-alpha y privado**. Sprint 007 se encuentra en el proceso autorizado de merge y validación de continuidad; el cierre administrativo se registra después de completar esas comprobaciones. La readiness global de implementación permanece bloqueada, el progreso global permanece `UNKNOWN` sin baseline aprobado, y Core v0.1.0 no está publicado. Las limitaciones de validación empírica se mantienen visibles en la evidencia del sprint.
+SpecForge sigue siendo **pre-alpha y privado**. Sprint 007 quedó **cerrado administrativamente** el 2026-11-30 tras el squash merge autorizado del PR #8 y la validación de continuidad post-merge. El cierre no afirma G3 `READY` ni una nueva aceptación arquitectónica independiente de H007-10. La readiness global de implementación permanece bloqueada, el progreso global permanece `UNKNOWN` sin baseline aprobado, y Core v0.1.0 no está publicado. Las limitaciones empíricas se mantienen en la [evidencia de cierre](docs/operations/sprint-007-closure-evidence.md).
 
 ## Creado por
 

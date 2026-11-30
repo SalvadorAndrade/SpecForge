@@ -1,6 +1,6 @@
 name: SpecForge
 version: 0.0.1-dev
-status: sprint-active
+status: sprint-closed-administratively
 visibility: private
 agents:
   implementer: codex
@@ -47,11 +47,11 @@ runtime:
     additional_services: false
 
 sprint:
-  previous: "006"
+  previous: "007"
   previous_state: closed_administratively
-  previous_completion: "100_percent_adjusted_core_scope_after_CA-006-10_continuity"
-  previous_merge_commit: "4851cc50d8a28075fe9e24aa1de5ad6ef629ece8"
-  previous_closure_date: "2026-11-29"
+  previous_completion: "Product Owner authorized administrative closure after PR-8 squash and post-merge continuity; no new H007-10 architectural acceptance or weighted percentage claimed"
+  previous_merge_commit: "8421662ea79d76adf2e53e4466c4e1683d29a649"
+  previous_closure_date: "2026-11-30"
   history:
     "005":
       state: closed_administratively
@@ -68,11 +68,23 @@ sprint:
       merge_commit: "4851cc50d8a28075fe9e24aa1de5ad6ef629ece8"
       squash_feature_head: "7de7252828d187bb443b261d3609ad31b8f153ec"
       closure_date: "2026-11-29"
+    "007":
+      state: closed_administratively
+      closure_basis: "Explicit Product Owner authorization after final Spanish README update, PR-8 squash merge, and post-merge continuity validation"
+      pull_request: 8
+      squash_feature_head: "3ab30a12a9b806c82332dbec531109da767b1679"
+      merge_commit: "8421662ea79d76adf2e53e4466c4e1683d29a649"
+      closure_date: "2026-11-30"
+      H007_10: "R6 correction implemented, tested, and merged; no new independent architectural review is claimed by this closure record"
+      architectural_acceptance: "Prior 95 percent reference was pre-merge; no updated weighted acceptance percentage calculated"
+      CA_007_12: "Administrative closure and continuity completed under explicit Product Owner authorization; independent H007-10 acceptance not inferred"
+      historical_checkpoint: "chk-121f862310c1 is preserved; COMMIT_NOT_ANCESTOR is expected after squash"
+      final_checkpoint: "See .specforge/context/current.json and generated checkpoint report"
   current: "007"
-  current_branch: "feature/sprint-007-bootstrap-engine"
-  state: active
-  implementation: implementation_candidate_prepared_for_independent_review
-  acceptance: pending_independent_architectural_review
+  current_branch: "main"
+  state: closed_administratively
+  implementation: completed_with_documented_empirical_limitations
+  acceptance: "Administrative closure authorized; no new H007-10 architectural acceptance claimed"
   scoped_readiness: ready_with_limitations_manual
   readiness_reference: "docs/operations/readiness-sprint-007.md"
   authorization_reference: "docs/operations/authorizations/sprint-007-product-owner-approval.md"
