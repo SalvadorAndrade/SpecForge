@@ -4,10 +4,10 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 
 ## Identity and Git
 
-- Checkpoint: `chk-0e7d500dd877` (schema 1.0).
-- Created (UTC): `2026-11-30T01:28:43Z`.
+- Checkpoint: `chk-ff17050f6fb8` (schema 1.0).
+- Created (UTC): `2026-11-30T01:32:10Z`.
 - Project: `specforge`; repository: `https://github.com/SalvadorAndrade/SpecForge.git`.
-- Branch: `main`; context commit: `fcebb18df1a46e4ba645a8605b20114e569442ce`.
+- Branch: `main`; context commit: `12c6bc28bc5aaaecf8221883f331841b92677c33`.
 - Working tree at capture: `clean`.
 - Commit containing this checkpoint is derived from Git after the artifact is committed; it is not embedded here.
 - Persistence: `local`; local revision `1`.
@@ -43,7 +43,6 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 - `docs/operations/releases/v0.1.0-evidence.md` — Records final release artifacts, actual validations, provenance and retained limitations.
 - `docs/operations/releases/v0.1.0-evidence.json` — Machine-readable release validation and publication evidence.
 - `.specforge/context/current.json` — Will be replaced only by the Context Engine after persisting the new checkpoint.
-- Not persisted: Temporary virtual environments, package caches and synthetic generated project trees are omitted; the portable release report records commands, hashes, results and project-context checks.
 
 ## Blockers and pending work
 
