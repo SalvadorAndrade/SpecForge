@@ -31,7 +31,7 @@ class CliTests(unittest.TestCase):
         version = self.run_cli("--version")
         help_result = self.run_cli("--help")
         self.assertEqual(0, version.returncode)
-        self.assertIn("0.0.1.dev0", version.stdout)
+        self.assertIn("0.1.0", version.stdout)
         self.assertEqual(0, help_result.returncode)
         for command in ("checkpoint", "restore", "handoff", "context-audit"):
             self.assertIn(command, help_result.stdout)

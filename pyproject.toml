@@ -4,7 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "specforge"
-version = "0.0.1.dev0"
+version = "0.1.0"
+readme = "README.md"
 description = "Local-first, deterministic project context and technical evaluation engine for SpecForge"
 requires-python = ">=3.12"
 dependencies = [

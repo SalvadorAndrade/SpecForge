@@ -17,7 +17,7 @@ Secuencia aprobada por [DC-010](../architecture/adr/0001-approved-baseline.md), 
 | 006 | [Adaptadores, skills y compatibilidad empírica — `CLOSED` administrativamente; alcance ajustado aceptado al 100% tras continuidad post-squash](sprints/sprint-006.md) |
 | 007 | [Bootstrap de proyectos independientes — cerrado administrativamente tras PR #8 y continuidad post-merge](sprints/sprint-007.md) |
 
-Hito posterior al Sprint 007: SpecForge Core v0.1.0 e inicialización de Numera MX. Requiere evidencia de aceptación y autorización; no es compromiso de fecha. Core debe rechazar sobrescrituras accidentales de archivos personalizados desde bootstrap.
+Hito posterior al Sprint 007: primera release privada y pre-alpha de SpecForge Core v0.1.0, sujeta a verificación independiente de la evidencia publicada. Numera MX es una actividad posterior y requiere autorización expresa separada; esta release no inicializa el piloto ni habilita Sprint 008/Advanced.
 
 ## SpecForge Advanced
 

@@ -105,7 +105,7 @@ El CLI es local. Los comandos de inspección y planificación no escriben proyec
 | `specforge checkpoint --input SEED.json --json` | Persistir un checkpoint local explícito. |
 | `specforge handoff create --input SEED.json --json` | Crear un handoff neutral ligado a un checkpoint. |
 
-La sintaxis exacta y los contratos están en [operaciones del Context Engine](docs/operations/context-engine.md), la [guía de Bootstrap](docs/operations/bootstrap-guide.md) y las referencias de arquitectura. Un checkpoint o handoff transmite contexto; no concede permisos.
+La sintaxis exacta y los contratos están en [operaciones del Context Engine](docs/operations/context-engine.md), la [guía de Bootstrap](docs/operations/bootstrap-guide.md) y las referencias de arquitectura. Un checkpoint o handoff transmite contexto; no concede permisos. Para instalar el CLI desde la release privada v0.1.0, consulta la [guía de instalación](docs/installation.md) y las [notas de release](docs/releases/v0.1.0.md).
 
 ## Inicio rápido
 
@@ -123,6 +123,10 @@ python3.12 -m venv .venv
 ```
 
 Para preparar un proyecto, comienza con Discovery y revisa el perfil antes de generar un plan. Aplica únicamente después de validar el plan y preparar aprobación específica para ese proyecto y destino. La [guía de Bootstrap](docs/operations/bootstrap-guide.md) describe el flujo y sus límites.
+
+## Instalación de la release privada
+
+SpecForge Core v0.1.0 es una release privada y acotada, distribuida desde GitHub para cuentas autorizadas en la [página de release](https://github.com/SalvadorAndrade/SpecForge/releases/tag/v0.1.0). El wheel declara `jsonschema==4.26.0`; no incluye dependencias dentro del archivo. Revisa los hashes y sigue la [guía de instalación](docs/installation.md). La release no autoriza a instalar dependencias de proyectos generados ni a ejecutar infraestructura.
 
 ## Arquitectura
 
@@ -170,7 +174,7 @@ Git y los artefactos versionados son la fuente de verdad. Los handoffs no trasla
 
 ## Estado actual
 
-SpecForge sigue siendo **pre-alpha y privado**. Sprint 007 quedó **cerrado administrativamente** el 2026-11-30 tras el squash merge autorizado del PR #8 y la validación de continuidad post-merge. El cierre no afirma G3 `READY` ni una nueva aceptación arquitectónica independiente de H007-10. La readiness global de implementación permanece bloqueada, el progreso global permanece `UNKNOWN` sin baseline aprobado, y Core v0.1.0 no está publicado. Las limitaciones empíricas se mantienen en la [evidencia de cierre](docs/operations/sprint-007-closure-evidence.md).
+SpecForge Core v0.1.0 es la primera release **privada, pre-alpha y acotada**. Sprint 007 quedó cerrado administrativamente tras el PR #8. El Product Owner reporta que el arquitecto aceptó H007-01..10 y CA-007-01..11 al 95% antes del merge; la evidencia post-merge de CA-007-12 está verificada por el implementador y se presenta para confirmación independiente final. Esta release no equivale a readiness general: la readiness global de implementación sigue bloqueada y el progreso global `UNKNOWN` sin baseline aprobado. No se declara G3, G4 ni G5 `READY`. Consulta las [notas de release](docs/releases/v0.1.0.md) para las limitaciones. Numera MX no se ha inicializado y requiere autorización separada.
 
 ## Creado por
 
