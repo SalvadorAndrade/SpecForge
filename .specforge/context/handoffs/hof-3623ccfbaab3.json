@@ -1,0 +1,68 @@
+{
+  "allowed_operations": [],
+  "authorized_scope": [
+    "Verify H007-10 and CA-007-12 post-merge continuity evidence"
+  ],
+  "blockers": [],
+  "completed": [
+    "Reconciled the obsolete H007-10 checkpoint blocker using the Product Owner-reported preceding architectural acceptance, while preserving the 95% pre-merge reference and not claiming final acceptance.",
+    "Built and published the private pre-alpha wheel and source distribution from the exact v0.1.0 tagged source commit.",
+    "Downloaded the private release assets and verified all SHA256SUMS entries.",
+    "Executed the full 300-test suite on the tagged source and checked the isolated installed CLI Bootstrap fixture."
+  ],
+  "constraints": [
+    "Repository and release are private; no public registry or redistribution.",
+    "Global implementation readiness remains BLOCKED; global progress remains UNKNOWN.",
+    "Final independent release acceptance and CA-007-12 confirmation remain pending.",
+    "Sprint 007 remains CLOSED administratively; do not reopen implementation.",
+    "Do not initialize Numera MX, start Sprint 008 or Advanced, deploy, or incur cost.",
+    "This handoff conveys context only and grants no permissions."
+  ],
+  "created_at": "2026-11-30T01:29:31Z",
+  "evidence": [
+    {
+      "reference": "docs/operations/releases/v0.1.0-evidence.md",
+      "summary": "Release identity, artifacts, hashes, tests, isolated install, Bootstrap fixture and limitations."
+    },
+    {
+      "reference": "docs/operations/releases/v0.1.0-evidence.json",
+      "summary": "Machine-readable release and validation evidence."
+    },
+    {
+      "reference": "docs/operations/sprint-007-closure-evidence.md",
+      "summary": "Administrative closure, Product Owner-reported pre-merge decision and post-merge continuity evidence."
+    }
+  ],
+  "expires_at": null,
+  "git": {
+    "branch": "main",
+    "context_commit": "fcebb18df1a46e4ba645a8605b20114e569442ce"
+  },
+  "handoff_id": "hof-3623ccfbaab3",
+  "integrity": {
+    "algorithm": "sha256",
+    "digest": "6dad8d152c03ee176aa6b1bc7d56b4411e7bc0a9a31b48ee4fcd225cda6d6df7"
+  },
+  "next_action": "Review the exact tagged commit and published assets, independently validate CA-007-12 continuity and the new checkpoint/handoff, then report acceptance or precise blockers.",
+  "pending": [
+    "Independently verify the release publication and confirm or reject CA-007-12 and final acceptance."
+  ],
+  "project": {
+    "id": "specforge",
+    "repository_identity": "https://github.com/SalvadorAndrade/SpecForge.git"
+  },
+  "recipient": {
+    "logical_id": "independent-release-reviewer",
+    "role": "architect"
+  },
+  "schema_version": "1.1",
+  "sender": {
+    "logical_id": "codex-specforge-core-v0.1.0-release",
+    "role": "implementer"
+  },
+  "source_checkpoint": {
+    "checkpoint_id": "chk-0e7d500dd877",
+    "sha256": "c130e3ae0d1812fd0b0c1837d2b378e45e59176232bbfa16dd953c8e419c1e0a"
+  },
+  "task": "Independently verify the published private SpecForge Core v0.1.0 release, CA-007-12 continuity completion evidence and final Context Engine artifacts."
+}

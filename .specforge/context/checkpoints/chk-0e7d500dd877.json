@@ -1,0 +1,256 @@
+{
+  "acceptance_refs": [
+    "AC-007",
+    "AC-008",
+    "AC-011"
+  ],
+  "authorized_scope": [
+    "Reconcile Sprint 007 architectural acceptance records using the Product Owner-reported independent decision",
+    "Verify H007-10 and CA-007-12 post-merge continuity evidence",
+    "Prepare and publish the private SpecForge Core v0.1.0 pre-release",
+    "Build and validate wheel and source distribution",
+    "Persist release evidence, checkpoint and handoff"
+  ],
+  "blockers": [],
+  "changes": [
+    {
+      "path": "pyproject.toml",
+      "summary": "Package version set to 0.1.0 in the release source."
+    },
+    {
+      "path": "src/specforge/__init__.py",
+      "summary": "CLI package version set to 0.1.0; no runtime behavior changed."
+    },
+    {
+      "path": "docs/operations/releases/v0.1.0-evidence.md",
+      "summary": "Records final release artifacts, actual validations, provenance and retained limitations."
+    },
+    {
+      "path": "docs/operations/releases/v0.1.0-evidence.json",
+      "summary": "Machine-readable release validation and publication evidence."
+    },
+    {
+      "path": ".specforge/context/current.json",
+      "summary": "Will be replaced only by the Context Engine after persisting the new checkpoint."
+    }
+  ],
+  "checkpoint_id": "chk-0e7d500dd877",
+  "constraints": [
+    "Additional budget USD 0; Feature Freeze remains effective.",
+    "Repository remains private; no public package registry or public redistribution.",
+    "Global implementation readiness remains BLOCKED; global progress remains UNKNOWN without approved baseline.",
+    "Sprint 007 remains administratively CLOSED; preserve the reported 95% pre-merge acceptance separately from final independent acceptance.",
+    "CA-007-12 completion evidence is submitted for independent confirmation; no 100% architectural acceptance is self-certified.",
+    "Historical Sprint 005 G3 and dogfooding limitations remain; G4/G5 are not implemented or READY.",
+    "Claude Code validation remains deferred; cross-provider evidence is partial; SaaS auth/database/billing/payment behavior remains unverified.",
+    "No Numera MX initialization, Sprint 008, Advanced work, infrastructure, deployment or paid activity is authorized.",
+    "Checkpoint and handoff convey context only and grant no permissions."
+  ],
+  "created_at": "2026-11-30T01:28:43Z",
+  "decision_refs": [
+    "DC-001",
+    "DC-002",
+    "DC-003",
+    "DC-004",
+    "DC-005",
+    "DC-006",
+    "DC-007",
+    "DC-008",
+    "DC-009",
+    "DC-010",
+    "DC-011",
+    "DC-012",
+    "DC-013",
+    "DC-014",
+    "DC-015",
+    "DC-016",
+    "DC-017",
+    "DC-018",
+    "DC-019",
+    "DC-020",
+    "DC-021",
+    "DC-022",
+    "DC-023",
+    "DC-024",
+    "DC-025",
+    "DC-026",
+    "DC-027",
+    "DC-028",
+    "DC-029",
+    "DC-030",
+    "DC-031",
+    "DC-032",
+    "DC-033",
+    "DC-034",
+    "DC-035",
+    "DC-036",
+    "DC-037",
+    "DC-038",
+    "DC-039",
+    "DC-040",
+    "DC-041",
+    "DC-042",
+    "DC-043",
+    "DC-044"
+  ],
+  "evidence": [
+    {
+      "kind": "review",
+      "path": "docs/operations/authorizations/sprint-007-product-owner-approval.md",
+      "result": "informational",
+      "summary": "The Product Owner reports the architect accepted H007-01..H007-10 and CA-007-01..CA-007-11 at 95% before merge; CA-007-12 was conditional. Codex did not perform that review."
+    },
+    {
+      "kind": "artifact",
+      "path": "docs/operations/releases/v0.1.0-evidence.json",
+      "result": "passed",
+      "summary": "Annotated tag v0.1.0 points to source commit 3129e4f6f0ff7c98617d803f8213039d31a9cb95; private GitHub release assets uploaded and downloaded hashes matched."
+    },
+    {
+      "kind": "test",
+      "path": "docs/operations/releases/v0.1.0-evidence.md",
+      "result": "passed",
+      "summary": "Full suite on tagged source: 300 passed, 0 failed, 0 skipped; compileall, 44 Draft 2020-12 schemas, catalogs, 14 skills, links and scoped scans passed."
+    },
+    {
+      "kind": "command",
+      "path": "docs/operations/releases/v0.1.0-evidence.json",
+      "result": "passed",
+      "summary": "Fresh isolated installed wheel reported 0.1.0 and completed synthetic profile plan/validate/apply; restore READY, context-audit READY, handoff VALID, empty allowed operations and no permission grant."
+    },
+    {
+      "kind": "artifact",
+      "path": "docs/operations/sprint-007-closure-evidence.md",
+      "result": "passed",
+      "summary": "PR #8 squash ancestry, post-merge checkpoint and 16 reference hashes, context ancestry, handoff raw/canonical digests and absence of permissions were verified. CA-007-12 completion is submitted for final independent confirmation."
+    }
+  ],
+  "git": {
+    "branch": "main",
+    "context_commit": "fcebb18df1a46e4ba645a8605b20114e569442ce",
+    "detached": false,
+    "unpersisted_paths": [],
+    "working_tree": "clean"
+  },
+  "next_action": "Independent architect verification of the private v0.1.0 release and CA-007-12 continuity submission; wait for separate Product Owner direction before any new project activity.",
+  "non_persisted_information": [
+    "Temporary virtual environments, package caches and synthetic generated project trees are omitted; the portable release report records commands, hashes, results and project-context checks."
+  ],
+  "objective": "Persist the authorized private SpecForge Core v0.1.0 release, its independently reviewable build/install evidence and post-merge continuity submission without self-certifying architectural acceptance.",
+  "pending": [
+    {
+      "owner": "architect",
+      "phase": "independent final verification",
+      "summary": "Verify the published private release, CA-007-12 post-merge continuity evidence and final release checkpoint/handoff; no final independent acceptance is yet claimed."
+    }
+  ],
+  "persistence": {
+    "revision": 1,
+    "state": "local"
+  },
+  "project": {
+    "id": "specforge",
+    "repository_identity": "https://github.com/SalvadorAndrade/SpecForge.git"
+  },
+  "references": [
+    {
+      "path": "pyproject.toml",
+      "purpose": "Product version, package metadata and setuptools build configuration",
+      "sha256": "428ee3bce9479aa9dc05858318f758372111e1023215d4f6cf5565c52c661c10"
+    },
+    {
+      "path": "src/specforge/__init__.py",
+      "purpose": "Canonical CLI package version",
+      "sha256": "4ade3d5a66328870c169c787bd73ce774e2763bd11d35aeabe5a16a18bdd74c6"
+    },
+    {
+      "path": "tests/test_cli.py",
+      "purpose": "CLI version regression for v0.1.0",
+      "sha256": "509562349d27f6ec528457b976d3c05831f3c721ff857d1d6e05a5850d16edc9"
+    },
+    {
+      "path": "framework.yaml",
+      "purpose": "Current framework release version and preserved global readiness",
+      "sha256": "ba52e611d77d609d35ff7bdc805ba37a8840f6f663f065c43a10627baea698b1"
+    },
+    {
+      "path": "README.md",
+      "purpose": "Spanish-first private release landing page and limitations",
+      "sha256": "76b0c82b889a3d39d239fd486125bb5530f56da7b06f246f890df772c295d8fb"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "purpose": "v0.1.0 release entry",
+      "sha256": "d4580814bfcc64536f53f61825cddc89ab5d7dc87229cb5a1086e2707bd526a3"
+    },
+    {
+      "path": "docs/installation.md",
+      "purpose": "Private wheel and tagged-source installation guide",
+      "sha256": "9f25c9fee2346b016879eff97677df94d37d69b91dda3db29abc44c8673bbe6c"
+    },
+    {
+      "path": "requirements-lock.txt",
+      "purpose": "Pinned runtime and build dependency versions",
+      "sha256": "64946d40406c42bcb6f1287edeaac4b20dd27dd0ef198390b60c969361037762"
+    },
+    {
+      "path": "docs/releases/v0.1.0.md",
+      "purpose": "Private pre-alpha release notes and known limitations",
+      "sha256": "46c2dc58cb5e1d927b0398a2e68973589ab7c896b1eb4ba2a2e7c1b77dfd2237"
+    },
+    {
+      "path": "docs/operations/releases/v0.1.0-evidence.md",
+      "purpose": "Release validation, publication and acceptance provenance",
+      "sha256": "738bd83ba42620cd52a8553f36b5da5ad9fad968aab53a6acced4c7d89902fb5"
+    },
+    {
+      "path": "docs/operations/releases/v0.1.0-evidence.json",
+      "purpose": "Machine-readable release verification record",
+      "sha256": "48edf6437f3b1f28388882c50b13eec22e72de272f3837037f939305b498874a"
+    },
+    {
+      "path": "docs/operations/authorizations/sprint-007-product-owner-approval.md",
+      "purpose": "Declared Product Owner release authorization and reported architectural decision",
+      "sha256": "334a705ee0cc59176f352bcd5f532f3aea2968e9958305957cd6300fc8c9200e"
+    },
+    {
+      "path": "docs/operations/sprint-007-closure-evidence.md",
+      "purpose": "Administrative Sprint 007 closure and CA-007-12 continuity evidence",
+      "sha256": "1696e58561834d7a219cc8dc53b3a1c5870f2ba449547516241a786d0f2f1b4a"
+    },
+    {
+      "path": "docs/planning/sprints/sprint-007.md",
+      "purpose": "Sprint scope, weights and closure status",
+      "sha256": "765b4609153b5011b60732fc9e662d97e04d5e5d160db8426545c3bb7d6c0f59"
+    },
+    {
+      "path": "docs/specifications/acceptance.md",
+      "purpose": "Acceptance state and CA-007-12 submission",
+      "sha256": "45f9b8130b0898a0498e6c09e932ee747fdfdd78c4dc7ee8a69962f59700f095"
+    },
+    {
+      "path": "docs/specifications/traceability.md",
+      "purpose": "Global criteria status and release traceability",
+      "sha256": "26f7002d80994129933f384c06d0a0c68c223cff3f3bc44254731a715a7603be"
+    },
+    {
+      "path": ".specforge/context/checkpoints/chk-3638fe9b3524.json",
+      "purpose": "Immutable prior closure checkpoint with obsolete H007-10 review blocker; retained as historical artifact",
+      "sha256": "c80b09c64e03ef1aa4cbac95e3d6b19f99bcd5ce80fefe3338e68f718b036f8f"
+    },
+    {
+      "path": ".specforge/context/handoffs/hof-8e2075d80548.json",
+      "purpose": "Immutable prior closure handoff; replaced as current context without rewriting history",
+      "sha256": "17c78407e8a28d6d770285beb058723e921fa374fa9cf9075c514b7d682d34ef"
+    }
+  ],
+  "schema_version": "1.0",
+  "session": {
+    "actor_role": "implementer",
+    "session_id": "specforge-core-v0.1.0-private-release"
+  },
+  "sprint": {
+    "id": "S007",
+    "task_id": null
+  }
+}
