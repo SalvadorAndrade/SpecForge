@@ -1,140 +1,185 @@
 # SpecForge
 
-AI-native, spec-driven software engineering framework for reusable project initialization with Claude Code and Codex.
+> **Una base reutilizable para iniciar proyectos y mantener su contexto, evidencia y ejecución bajo control.**
+>
+> Framework local-first, guiado por especificaciones y compatible con distintos stacks, destinos y agentes de desarrollo.
 
-**Status:** private, pre-alpha. Sprint 002 closed after authorized PR #3 merge and continuity recovery; Sprint 003 closed after PR #4 and CA-003-10; Sprint 004 closed after PR #5 and CA-004-10. Sprint 005 was administratively closed after the authorized PR #6 squash merge (`6ffe2f2dd58c0a3009d5af6207588db1efb72c0c`) and post-merge continuity; its real-project G3 and dogfooding remain blocked, AC-005 partial, and global progress `UNKNOWN` without an approved denominator. Sprint 006 is **CLOSED administratively** for its adjusted Core scope after authorized PR #7 squash merge (`4851cc50d8a28075fe9e24aa1de5ad6ef629ece8`). The Product Owner reports the architect accepted CA-006-10 after final artifact verification; the current implementer independently recalculated the checkpoint, its 14 reference hashes, and both handoff digests. The PR #7 GitHub review timeline has no formal review submission, so this final acceptance is recorded as PO-reported evidence. Sprint 006 remains administratively closed, not real-G3 closed. AC-002 is accepted functionally with limitations; AC-003 remains partial because Claude Code phases A-receiver and B are `DEFERRED_UNAVAILABLE`; no Claude compatibility is claimed. Sprint 007 is **ACTIVE** on `feature/sprint-007-bootstrap-engine`; its 12 tasks and 100% weight plan are authorized, while acceptance remains pending independent review. Global implementation readiness stays `blocked`, global progress stays `UNKNOWN`, and additional budget is USD 0.
+SpecForge es un framework reutilizable para inicializar proyectos web y relacionados. Ayuda a convertir una idea en un proyecto preparado para trabajar: reúne Discovery, manifiesto, readiness, bootstrap explícito, continuidad entre sesiones y gobernanza del trabajo. Está pensado especialmente para equipos que desarrollan de forma iterativa con agentes de programación basados en IA.
 
-## Purpose and audience
-For solo developers, founders, architects and small teams who want repeatable, cost-aware development without rebuilding authentication, deployment, documentation or agent workflows for every product. Supports SaaS, internal systems, websites, APIs, mobile apps and libraries; no mandatory language or cloud provider.
+## Por qué existe
 
-## Local context CLI (Sprint 002)
-Requires Git, Python 3.12+ and authorized access to this private repository. The package is for local installation only; it is not published. An isolated installation with pinned dependencies is documented in [Context Engine operations](docs/operations/context-engine.md). Install Claude Code or Codex separately using their official instructions.
+Cada proyecto vuelve a necesitar decisiones, estructura, documentación, controles y acuerdos de trabajo. Repetir esa preparación consume tiempo; reconstruir después lo decidido consume aún más.
+
+SpecForge se creó para iniciar proyectos más rápido, reducir la configuración repetida, conservar continuidad entre sesiones y agentes, y hacer trazables las decisiones y la evidencia. Su intención es servir como una base reutilizable para proyectos reales, por ejemplo Numera MX, sin que eso implique que Numera MX ya se haya inicializado.
+
+## Para quién
+
+- Personas que construyen productos por su cuenta.
+- Product managers técnicos y arquitectos.
+- Equipos pequeños que necesitan un proceso repetible.
+- Desarrolladores que trabajan con Codex, Claude Code u otros agentes.
+- Personas que quieren una base de proyecto gobernada en vez de volver a empezar desde cero.
+
+## Capacidades principales
+
+| Capacidad | Qué aporta |
+|---|---|
+| Discovery y Project Manifest | Registra propósito, alcance, restricciones, contexto y decisiones del proyecto. |
+| Readiness | Evalúa gates y explica faltantes antes de avanzar; `READY` no concede permisos. |
+| Bootstrap | Prepara un plan reproducible y, con aprobación explícita, materializa perfiles locales o importa un starter revisado. |
+| Especificaciones y sprints | Relaciona requisitos, criterios, tareas, validaciones y evidencia; conserva transiciones e historial. |
+| Asesores y gobernanza | Compara stacks y opciones de despliegue; estima costos CI/CD e IA con incertidumbre visible. |
+| Skills y adaptadores | Describe capacidades de agentes y ofrece instrucciones reutilizables sin acoplar el Core a un proveedor. |
+| Continuidad | Persiste checkpoints y handoffs verificables mediante Git y Context Engine. |
+
+SpecForge es local-first, stack-agnostic, deployment-agnostic y agent-agnostic. JSON versionado es el formato estructurado canónico; Git y el filesystem local son la persistencia. El bootstrap no despliega, activa MCP ni ejecuta automáticamente el código importado.
+
+## Cómo funciona
+
+```mermaid
+flowchart TD
+    A[Idea del proyecto] --> B[Discovery]
+    B --> C[Project Manifest]
+    C --> D[Readiness Gates]
+    D --> E[Bootstrap Plan]
+    E --> F[Approval]
+    F --> G[Bootstrap Apply]
+    G --> H[Proyecto generado]
+    H --> I[Checkpoint y Handoff]
+    I --> J[Trabajo por sprints]
+```
+
+El plan es una propuesta verificable, no una autorización. `Bootstrap Apply` requiere aprobación declarativa ligada al plan y permisos locales efectivos. Las operaciones fuera del alcance aprobado quedan pendientes o bloqueadas.
+
+## Metodología
+
+SpecForge combina:
+
+1. **Spec-Driven Development:** requisitos, especificaciones y criterios de aceptación explícitos.
+2. **Ejecución por sprints:** tareas acotadas, dependencias, evidencias y revisiones.
+3. **Decisiones de arquitectura (ADR):** las decisiones aprobadas conservan identidad y trazabilidad.
+4. **Readiness gates:** comprobaciones progresivas antes de decisiones de implementación o cierre.
+5. **CACCP:** protocolo de recuperación de contexto entre sesiones, conversaciones y agentes.
+6. **Checkpoints y handoffs:** registro verificable de estado, restricciones, evidencia y siguiente acción.
+7. **Feature freeze:** control del alcance mientras se revisa y cierra una entrega.
+
+Los porcentajes de progreso no sustituyen la evidencia ni la aceptación independiente. Una recomendación tampoco equivale a aprobación o permiso.
+
+## Proyectos y validación observada
+
+| Tipo o flujo | Alcance demostrado | Límite importante |
+|---|---|---|
+| React + Vite + TypeScript | Perfil generado; dependencias instaladas con lockfile, typecheck, build de producción, preview local y comprobación inicial en navegador. | Validación acotada al fixture y a las versiones registradas en la evidencia de Sprint 007. |
+| Automatización Python / CLI | Perfil generado; CLI y pruebas locales con datos sintéticos, sin servicios obligatorios. | No implica que una aplicación de otro proyecto haya sido inicializada. |
+| Starter SaaS con `PROJECT_ROOT` | Se importó el starter `mickasmt/next-saas-stripe-starter` en su revisión fijada; typecheck, build, inicio local y rutas públicas comprobados. | Autenticación, base de datos, billing y pagos no se verificaron. No es una recomendación universal de starter. |
+| Estrategia `ARCHIVE` | Conserva una fuente externa revisada bajo `.specforge/upstream/` para inspección acotada. | Archivar no integra la aplicación en la raíz ni certifica que funcione. Un fixture histórico Saasy tuvo un fallo de build en backend. |
+| Inicialización con agentes | Core incluye adaptadores y skills; se observó el descubrimiento nativo de una skill en Codex. | Claude Code no estuvo disponible para prueba empírica; no se afirma paridad entre proveedores ni activación de skills. |
+
+Los resultados detallados, revisiones de origen y limitaciones están en [evidencia de entrega de Sprint 007](docs/operations/sprint-007-delivery-evidence.md), [evidencia R6](docs/operations/sprint-007-r6-h007-10-evidence.md) y la [investigación de catálogo](docs/research/sprint-007-catalog-research.md).
+
+## Comandos principales
+
+El CLI es local. Los comandos de inspección y planificación no escriben proyectos; `apply` es una operación local separada que requiere una aprobación válida.
+
+| Comando | Uso |
+|---|---|
+| `specforge --version` | Ver la versión instalada. |
+| `specforge discover --input BRIEF.json --json` | Validar Discovery y mostrar datos faltantes. |
+| `specforge manifest validate --input MANIFEST.json --json` | Validar el Project Manifest canónico. |
+| `specforge readiness evaluate --gate G0 --profile PROFILE.json --discovery BRIEF.json --json` | Evaluar readiness para un gate. |
+| `specforge bootstrap catalog validate --json` | Validar catálogos locales de Bootstrap. |
+| `specforge init --json` | Preparar interactivamente un perfil y plan de Bootstrap. |
+| `specforge bootstrap plan --input PROFILE.json --json` | Generar un plan de solo lectura. |
+| `specforge bootstrap validate --input PLAN.json --json` | Revalidar un plan y sus entradas. |
+| `specforge bootstrap apply --input PLAN.json --approval APPROVAL.json --json` | Aplicar localmente un plan aprobado. |
+| `specforge spec validate --input RECORDS.json --json` | Validar requisitos, especificaciones y criterios. |
+| `specforge trace audit --input BUNDLE.json --json` | Auditar relaciones y cobertura de trazabilidad. |
+| `specforge sprint status --input BUNDLE.json --json` | Consultar estado derivado de un sprint. |
+| `specforge sprint next --input BUNDLE.json --json` | Identificar la siguiente tarea disponible sin ejecutarla. |
+| `specforge progress --input BUNDLE.json --json` | Calcular progreso reportado, verificado y aceptado. |
+| `specforge skills list --json` | Consultar el registro local de skills. |
+| `specforge agent doctor --agent codex --json` | Inspeccionar capacidades observables sin iniciar una sesión. |
+| `specforge context status --json` | Ver la rama, Git y el checkpoint actual. |
+| `specforge restore --json` | Recuperar el informe de contexto actual en modo de solo lectura. |
+| `specforge context-audit --json` | Auditar integridad, referencias, historial y estado del checkpoint. |
+| `specforge checkpoint --input SEED.json --json` | Persistir un checkpoint local explícito. |
+| `specforge handoff create --input SEED.json --json` | Crear un handoff neutral ligado a un checkpoint. |
+
+La sintaxis exacta y los contratos están en [operaciones del Context Engine](docs/operations/context-engine.md), la [guía de Bootstrap](docs/operations/bootstrap-guide.md) y las referencias de arquitectura. Un checkpoint o handoff transmite contexto; no concede permisos.
+
+## Inicio rápido
+
+Requisitos: Git y Python 3.12 o posterior. El repositorio es privado; accede con una cuenta autorizada.
 
 ```sh
 git clone https://github.com/SalvadorAndrade/SpecForge.git
 cd SpecForge
-```
-Open your chosen agent in this directory and ask it to read AGENTS.md and run `specforge restore --json`. The context engine reads local Git/filesystem state only; it does not fetch remote state or restore files. A local Bootstrap Engine implementation is under independent review on the authorized Sprint 007 feature branch; it is not yet accepted or released.
-
-## Intended usage
-Clone once; initialize independent projects in separate directories and repositories. Choose name, slug, objective, audience, MVP scope, maturity, budget, visibility, implementer/reviewer, deployment and starter. Evaluate stack and reusable features before approval. Run readiness gate before coding; plan sprint, implement, validate, record evidence, checkpoint and repeat. Upgrade generated projects explicitly using a versioned manifest; never overwrite customizations silently.
-
-Deployment options: local workstation, on-premise, VPS/self-hosted, PaaS, serverless, managed cloud or hybrid. SaaS starters such as [Open SaaS](https://github.com/wasp-lang/open-saas) are candidates, not mandatory dependencies.
-
-## Context engine commands
-
-The initial agent-neutral CLI is available through the console script or `python -m specforge`:
-
-```sh
-specforge --version
-specforge context status --json
-specforge checkpoint --input checkpoint-seed.json --json
-specforge restore --json
-specforge handoff create --input handoff-seed.json --json
-specforge context-audit --json
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -r requirements-lock.txt
+.venv/bin/python -m pip install --no-build-isolation --no-deps -e .
+.venv/bin/specforge --version
+.venv/bin/specforge context status --json
+.venv/bin/specforge bootstrap catalog validate --json
 ```
 
-Checkpoint and handoff writes are explicit local operations. Reads do not mutate Git. See the [command and contract reference](docs/operations/context-engine.md).
+Para preparar un proyecto, comienza con Discovery y revisa el perfil antes de generar un plan. Aplica únicamente después de validar el plan y preparar aprobación específica para ese proyecto y destino. La [guía de Bootstrap](docs/operations/bootstrap-guide.md) describe el flujo y sus límites.
 
-## Local advisors (Sprint 004)
+## Arquitectura
 
-Sprint 004 added local, deterministic evaluation commands. Inputs use versioned JSON contracts and fixed local catalogs. Recommendations require separate approval and readiness; unknown account costs or component metadata remain unknown. These commands do not provision or connect services, install starters, activate workflows, grant permissions or run remote work.
+El Core conserva los contratos y reglas compartidas; los motores especializados los reutilizan. Los adaptadores de agentes traducen capacidades e instrucciones sin reemplazar la lógica canónica.
 
-```sh
-specforge advise stack --input evaluation.json --json
-specforge advise deployment --input evaluation.json --json
-specforge advise starter --input evaluation.json --json
-specforge advise architecture --input evaluation.json --json
-specforge cicd estimate --input cicd-plan.json --json
-specforge cicd audit --input cicd-plan.json --json
-specforge ai plan --input ai-task.json --json
+```mermaid
+flowchart LR
+    A[SpecForge Core] --> B[Bootstrap Engine]
+    A --> C[Context Engine]
+    A --> D[Discovery y Readiness]
+    A --> E[Starter Registry]
+    A --> F[UI/UX Registry]
+    A --> G[Feature Registry]
+    A --> H[Skills y Agent Adapters]
 ```
 
-See [advisor and cost governance contracts](docs/architecture/advisors-and-cost-governance.md) and the [Sprint 004 fixtures](tests/fixtures/sprint-004/).
+El repositorio contiene contratos, catálogos versionados, esquemas JSON, plantillas y documentación operativa. La arquitectura evita convertir un candidato de catálogo en una dependencia, selección, aprobación o permiso implícitos.
 
-## Local specifications and progress (Sprint 005)
+## Continuidad entre agentes y CACCP
 
-Sprint 005 delivered local validation and audit commands on `main`. They read versioned JSON contracts; preview is the default for transitions and immutable record writes require `--apply`. Reports do not authenticate people, grant readiness, authorize work, or perform external operations. CA-005-01..10 are accepted for the delivered Core scope after post-merge continuity; real-project G3 remains blocked by historical evidence and transition ancestry constraints.
+[CACCP](context/protocols/continuity.md) es el protocolo canónico para recuperar y transferir contexto. Comprueba repositorio, rama, HEAD, checkpoint, hashes de referencias, estado del árbol y handoff antes de continuar.
 
-```sh
-specforge spec validate --input spec-records.json --json
-specforge trace audit --input evaluation-bundle.json --json
-specforge sprint validate --input sprint-plan.json --json
-specforge sprint status --input evaluation-bundle.json --json
-specforge sprint next --input evaluation-bundle.json --json
-specforge sprint transition --input transition-payload.json --json
-specforge evidence validate --kind evidence --input evidence-record.json --json
-specforge progress --input evaluation-bundle.json --json
-specforge readiness evaluate --gate G3 --input evaluation-bundle.json --stage pre_close --json
+```mermaid
+sequenceDiagram
+    participant U as Usuario
+    participant A as Agente actual
+    participant R as Repositorio
+    participant B as Otro agente
+    U->>A: Solicita trabajo
+    A->>R: Lee checkpoint y handoff
+    A->>R: Actualiza evidencia y contexto
+    B->>R: Recupera contexto
+    B->>U: Continúa el trabajo
 ```
 
-See [Spec Engine, Sprint and Progress contract](docs/architecture/spec-engine.md) for record paths, acceptance semantics, G3 and limitations. Sprint 005 Core scope is accepted; real-project G3 and dogfooding remain blocked by historical evidence limitations.
+Git y los artefactos versionados son la fuente de verdad. Los handoffs no trasladan memoria privada de una conversación ni dan permiso para realizar operaciones. Para reglas, estados y recuperación, consulta el [protocolo CACCP](context/protocols/continuity.md) y [Context Engine](docs/operations/context-engine.md).
 
-## Agent interoperability (Sprint 006)
+## Ejemplos de uso
 
-Sprint 006 adds provider-neutral capability records, a single JSON skills catalog, fourteen Core Agent Skills, read-only adapter plans, and inactive MCP candidate evaluation. Canonical skill text is in `skills/core/`; hash-checked project copies are under `.agents/skills/` and `.claude/skills/`. Existing user files are preserved and reported as conflicts. MCP servers are not configured or activated.
+- Preparar una automatización local que procesa archivos y conserva su trabajo sin depender de cloud.
+- Evaluar una base SaaS y sus componentes antes de aceptar servicios o costos.
+- Generar una aplicación React y gestionar sus dependencias fuera del proceso de Bootstrap.
+- Continuar una implementación por sprints y recuperar sus decisiones en otra sesión.
+- Preparar una futura base repetible para proyectos como Numera MX; la inicialización real de Numera MX no se ha realizado.
 
-```sh
-specforge agent describe --agent codex --json
-specforge agent doctor --agent claude-code --json
-specforge adapter plan --input adapter-request.json --json
-specforge adapter audit --input adapter-request.json --json
-specforge skills list --json
-specforge skills validate --json
-specforge skills recommend --input skill-needs.json --json
-specforge mcp list --json
-specforge mcp evaluate --input mcp-needs.json --json
-specforge mcp plan --input mcp-needs.json --json
-```
+## Estado actual
 
-`adapter plan`, `adapter audit` and diagnostics are read-only. The repository-only projection helper requires explicit `--apply`, writes only missing project-scope skill files, and never edits global settings. See [adapter, skills and MCP contract](docs/architecture/agent-adapters-and-skills.md), the [empirical continuity procedures](docs/operations/sprint-006-empirical-tests.md), and [Sprint 006 fixtures](tests/fixtures/sprint-006/). The architect accepted AC-002 for its functional recovery scope after the Product Owner-reported favorable new-ChatGPT recovery on 2026-11-28, with limitations in independent cryptographic verification. DC-036 and revised CA-006-03/08 are PO-approved. Test D's Codex receiver evidence supports same-agent session continuity; Claude-dependent phases A/B remain `DEFERRED_UNAVAILABLE`, and AC-003 remains partial. The architect accepted CA-006-01..09 at 95% before merge; the authorized post-squash continuity condition CA-006-10 was satisfied, completing 100% acceptance for the adjusted Sprint 006 Core scope. Claude Code empirical phases A-receiver and B remain `DEFERRED_UNAVAILABLE`; AC-003 remains partial and no provider parity is claimed. See [Sprint 006 closure evidence](docs/operations/sprint-006-closure-evidence.md).
+SpecForge sigue siendo **pre-alpha y privado**. Sprint 007 se encuentra en el proceso autorizado de merge y validación de continuidad; el cierre administrativo se registra después de completar esas comprobaciones. La readiness global de implementación permanece bloqueada, el progreso global permanece `UNKNOWN` sin baseline aprobado, y Core v0.1.0 no está publicado. Las limitaciones de validación empírica se mantienen visibles en la evidencia del sprint.
 
-## Local project bootstrap (Sprint 007 candidate)
+## Creado por
 
-The authorized feature branch adds read-only project planning and an explicit, approval-bound local apply. Implemented generators cover Python local automation and React/Vite/TypeScript; a third path archives, but does not integrate or execute, a pinned Next.js SaaS source that is already present locally. Catalog-only stacks and providers do not have generation adapters. The React fixtures are structurally validated only; no Node packages were installed, no build or browser startup was run, and no external starter was available for the empirical fixture. Sprint 007 remains active and acceptance is pending independent architectural review.
+**Salvador Martínez Andrade**
 
-```sh
-specforge bootstrap catalog validate --json
-specforge bootstrap catalog list --json
-specforge init --json
-specforge init --profile .specforge/bootstrap/profiles/example.json --json
-specforge bootstrap plan --input .specforge/bootstrap/profiles/example.json --json
-specforge bootstrap validate --input .specforge/bootstrap/plans/example.json --json
-specforge bootstrap apply --input .specforge/bootstrap/plans/example.json --approval .specforge/approvals/bootstrap-apply.json --json
-```
+SpecForge nació para evitar repetir la preparación y configuración de cada proyecto, conservar continuidad entre sesiones y agentes, mejorar la gobernanza y trazabilidad, y ofrecer una base reutilizable para productos reales.
 
-The wizard, catalogs, plan and validation are read-only; `apply` is a separate local write requiring an approval declaration tied to the exact plan, project and destination plus effective filesystem permission. Bootstrap does not download, install, execute starter code, configure or activate MCP, create remotes, deploy, or publish. See the [operator guide](docs/operations/bootstrap-guide.md), [generated-project guide](docs/operations/generated-project-guide.md), [architecture and limitations](docs/architecture/bootstrap-engine.md), [catalog research](docs/research/sprint-007-catalog-research.md), and [delivery evidence](docs/operations/sprint-007-delivery-evidence.md).
+## Repositorio y licencia
 
-## Planned framework commands (not implemented)
-| Command | Purpose |
-|---|---|
-| /specforge-init | Initialize a named independent project |
-| /discover | Define product and requirements |
-| /stack-evaluate | Compare stack, deployment and starters |
-| /doctor | Check environment and connections |
-| /readiness | Validate gates and blockers |
-| /cicd-plan | Define proportional testing and budget |
-| /cicd-estimate | Estimate CI consumption |
-| /cicd-audit | Audit workflows and costs |
-| /spec-create | Create traceable specification |
-| /sprint-plan | Plan sprint |
-| /sprint-run | Execute bounded sprint |
-| /sprint-close | Validate evidence and close sprint |
-| /status | Show verified progress and blockers |
-| /next | Show next action |
-| /checkpoint | Framework command wrapper; the standalone CLI command is implemented in Sprint 002 |
-| /handoff | Framework command wrapper; the standalone CLI command is implemented in Sprint 002 |
-| /restore | Framework command wrapper; the standalone CLI command is implemented in Sprint 002 |
-| /agent-switch | Switch implementer with handoff |
-| /context-audit | Detect stale context |
-| /drift-audit | Compare specs, code and evidence |
-| /release | Prepare controlled release |
+Este repositorio de GitHub es **privado**. No contiene una licencia pública raíz; no asumas permiso para redistribuir el código o los materiales. Algunas dependencias y starters externos tienen licencias propias y su atribución se conserva en sus respectivos proyectos.
 
-The slash-prefixed framework commands above remain documentary candidates. Local Context, advisor, Spec, Sprint, Evidence/Review, Progress and G3 operations are delivered on `main` for the Sprint 005 Core scope, with real-project G3 limits documented. Sprint 006 adapter, skills and inactive MCP-selection capabilities are delivered on `main` for the adjusted accepted Core scope. The Sprint 007 Bootstrap implementation is prepared on the authorized feature branch as a candidate for independent review; it is not accepted or released. Its wheel smoke used a fresh venv but reused local dependency packages, the real external-starter fixture remains unavailable, and React projects were inspected structurally without installing or building Node packages. Cross-agent Claude compatibility is not claimed.
-
-## Design principles
-Git is authoritative; session memory is replaceable. No coding before applicable gates pass. Progress is weighted and evidence-based. Agent roles are configurable. CI/CD complexity and cost must match risk and maturity. Reuse before build. Local-first capability; remote memory and vector search are optional. No secrets in Git. No paid services or production changes without approval.
-
-## Roadmap and continuity
-See [official roadmap](docs/planning/roadmap.md), [approved decisions](docs/architecture/adr/0001-approved-baseline.md), [Sprint 002 plan](docs/planning/sprints/sprint-002.md), [Sprint 003 plan](docs/planning/sprints/sprint-003.md), [Sprint 003 closure evidence](docs/operations/sprint-003-delivery-evidence.md), the [Sprint 004 plan](docs/planning/sprints/sprint-004.md), [scoped readiness](docs/operations/readiness-sprint-004.md) and [delivery evidence](docs/operations/sprint-004-delivery-evidence.md), the [Sprint 005 plan](docs/planning/sprints/sprint-005.md), [Spec Engine contract](docs/architecture/spec-engine.md), and the generated [checkpoint](docs/operations/checkpoint.md). Sprint 002 closed with 95% weighted architectural acceptance and its post-merge continuity condition satisfied. For Sprint 003, 95% is the architect-reported pre-merge weighted acceptance of CA-003-01..09; the remaining CA-003-10 continuity condition was subsequently verified, completing the sprint's defined criteria. Public distribution is not authorized.
-See [official roadmap](docs/planning/roadmap.md), [approved decisions](docs/architecture/adr/0001-approved-baseline.md), [Sprint 002 plan](docs/planning/sprints/sprint-002.md), [Sprint 003 plan](docs/planning/sprints/sprint-003.md), [Sprint 003 closure evidence](docs/operations/sprint-003-delivery-evidence.md), the [Sprint 004 plan](docs/planning/sprints/sprint-004.md), [scoped readiness](docs/operations/readiness-sprint-004.md) and [delivery evidence](docs/operations/sprint-004-delivery-evidence.md), the [Sprint 005 plan](docs/planning/sprints/sprint-005.md), [Spec Engine contract](docs/architecture/spec-engine.md), the [Sprint 007 plan](docs/planning/sprints/sprint-007.md), [manual readiness](docs/operations/readiness-sprint-007.md), and the generated [checkpoint](docs/operations/checkpoint.md). Sprint 007 is authorized and active on its feature branch. Public distribution is not authorized.
+---
