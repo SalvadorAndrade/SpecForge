@@ -4,19 +4,19 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 
 ## Identity and Git
 
-- Checkpoint: `chk-cdd0a5d6bf64` (schema 1.0).
-- Created (UTC): `2026-11-30T00:21:43Z`.
+- Checkpoint: `chk-3638fe9b3524` (schema 1.0).
+- Created (UTC): `2026-11-30T00:28:50Z`.
 - Project: `specforge`; repository: `https://github.com/SalvadorAndrade/SpecForge.git`.
-- Branch: `main`; context commit: `de5cfaa76340d6c79b84e9cea0434271d0b09f31`.
+- Branch: `main`; context commit: `90779c69afa156a4ebd533db2f1cf703fe66e65b`.
 - Working tree at capture: `clean`.
 - Commit containing this checkpoint is derived from Git after the artifact is committed; it is not embedded here.
 - Persistence: `local`; local revision `1`.
 
 ## Session and goal
 
-- Session: `sprint-007-authorized-closure`; role: `implementer`.
+- Session: `sprint-007-final-closure-context`; role: `implementer`.
 - Sprint/task: `S007` / `unspecified`.
-- Objective: Persist the authorized Sprint 007 administrative closure from main after the PR #8 squash and post-merge continuity validation.
+- Objective: Persist the finalized Spanish README merge, authorized administrative Sprint 007 closure, and truthful post-merge continuity state.
 
 ## Authorized scope and references
 
@@ -29,17 +29,17 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 
 ## Evidence
 
-- [passed/artifact] PR #8 was squash-merged as 8421662ea79d76adf2e53e4466c4e1683d29a649; the prior checkpoint reports expected COMMIT_NOT_ANCESTOR on main, with historical artifacts preserved. (`docs/operations/sprint-007-closure-evidence.md`)
-- [passed/artifact] Pre-merge Spanish README structure, links, Mermaid blocks, CLI help surfaces and diff-check were validated; only README.md changed in that documentation pass. (`docs/operations/sprint-007-closure-evidence.md`)
-- [informational/test] The R6 full unittest suite result remains 300 passed, 0 failed, 0 skipped from its prior execution; functional tests were not rerun for documentation-only closure. (`docs/operations/sprint-007-r6-h007-10-evidence.md`)
-- [informational/artifact] Global readiness remains BLOCKED, global progress remains UNKNOWN, no G3 READY or new independent H007-10 architectural acceptance is claimed. (`docs/operations/sprint-007-closure-evidence.md`)
+- [passed/artifact] PR #8 was squash-merged as 8421662ea79d76adf2e53e4466c4e1683d29a649; main contains the approved README and administrative closure records. (`docs/operations/sprint-007-closure-evidence.md`)
+- [passed/artifact] The Spanish README passed its documented structure, Mermaid, local-link and CLI-surface checks; the pre-merge commit changed only README.md. (`docs/operations/sprint-007-closure-evidence.md`)
+- [informational/test] The complete R6 suite result remains 300 passed, 0 failed, 0 skipped from its prior execution; it was not rerun for this documentation-only closure. (`docs/operations/sprint-007-r6-h007-10-evidence.md`)
+- [informational/artifact] Historical R6 checkpoint is unchanged. Its audit on main reports expected COMMIT_NOT_ANCESTOR, BRANCH_CHANGED, two REFERENCE_CHANGED closure addenda, and preserved ACTIVE_BLOCKER. (`.specforge/context/checkpoints/chk-121f862310c1.json`)
+- [informational/artifact] Sprint 007 is administratively closed; no G3 READY, new independent H007-10 acceptance, release readiness, or global progress value is claimed. (`docs/operations/sprint-007-closure-evidence.md`)
 
 ## Changes and unpersisted information
 
-- `README.md` — Spanish primary README redesigned before merge; current status reflects administrative Sprint 007 closure.
-- `docs/operations/sprint-007-closure-evidence.md` — Records authorized merge and administrative closure boundaries, prior checkpoint staleness and preserved empirical limitations.
-- `framework.yaml` — Records Sprint 007 administrative closure while preserving global blocked readiness and Sprint 008 NOT_STARTED/unauthorized.
-- `docs/specifications/traceability.md` — Records criterion-level closure status without changing criteria, weights or inferring a new H007-10 independent acceptance.
+- `README.md` — Spanish primary GitHub README delivered in the approved pre-merge documentation-only commit; English README deferred.
+- `docs/operations/sprint-007-closure-evidence.md` — Records the squash merge, administrative closure, README validation, preserved limitations, and expected historical checkpoint staleness.
+- `framework.yaml` — Records Sprint 007 administrative closure, global readiness BLOCKED, and Sprint 008 not started or authorized.
 
 ## Blockers and pending work
 
