@@ -1,0 +1,65 @@
+{
+  "allowed_operations": [],
+  "authorized_scope": [
+    "No functional changes, release, Numera MX initialization, Sprint 008 or Advanced work"
+  ],
+  "blockers": [
+    "The prior 95% architectural acceptance reference is pre-merge; no new H007-10 architectural acceptance or weighted percentage is inferred.",
+    "Global implementation readiness remains blocked and global progress remains UNKNOWN."
+  ],
+  "completed": [
+    "Redesigned the Spanish root README before merge and validated its structure, Mermaid diagrams, command surfaces, links and diff",
+    "Squash-merged PR #8 to main as 8421662ea79d76adf2e53e4466c4e1683d29a649",
+    "Recorded administrative Sprint 007 closure and post-merge continuity, preserving expected historical checkpoint staleness"
+  ],
+  "constraints": [
+    "Sprint 007 is CLOSED administratively under explicit Product Owner authorization",
+    "No G3 READY or release readiness is claimed",
+    "Core v0.1.0 is not released and Numera MX is not initialized",
+    "The handoff grants no permissions; allowed_operations is empty"
+  ],
+  "created_at": "2026-11-30T00:22:00Z",
+  "evidence": [
+    {
+      "reference": "docs/operations/sprint-007-closure-evidence.md",
+      "summary": "Administrative closure, merge identity, historical checkpoint behavior and retained limitations"
+    },
+    {
+      "reference": "docs/operations/checkpoint.md",
+      "summary": "Generated final main checkpoint with the actual observed recovery state"
+    }
+  ],
+  "expires_at": null,
+  "git": {
+    "branch": "main",
+    "context_commit": "de5cfaa76340d6c79b84e9cea0434271d0b09f31"
+  },
+  "handoff_id": "hof-2d905f8f4989",
+  "integrity": {
+    "algorithm": "sha256",
+    "digest": "d1cde99f5898e372df5bd57f03ee54066141a64826a4b2f49c7cc478988793e9"
+  },
+  "next_action": "No further work under this authorization; await a separate Product Owner instruction before any new activity.",
+  "pending": [
+    "No new independent architectural acceptance of H007-10 was recorded in this closure",
+    "Sprint 008 remains NOT_STARTED and unauthorized"
+  ],
+  "project": {
+    "id": "specforge",
+    "repository_identity": "https://github.com/SalvadorAndrade/SpecForge.git"
+  },
+  "recipient": {
+    "logical_id": "authorized-product-owner",
+    "role": "product_owner"
+  },
+  "schema_version": "1.1",
+  "sender": {
+    "logical_id": "codex-sprint-007-closure",
+    "role": "implementer"
+  },
+  "source_checkpoint": {
+    "checkpoint_id": "chk-cdd0a5d6bf64",
+    "sha256": "45ae8e3762bd17c1ca6a586587a31bfbafd8e1c8b821b6c49c7ba556dd34d731"
+  },
+  "task": "Recover the Sprint 007 administrative closure and preserve its explicit limitations; no further work is authorized by this handoff."
+}
