@@ -1,0 +1,129 @@
+{
+  "schema_version": "1.0",
+  "release_id": "specforge-core-v0.1.0",
+  "evidence_state": "SUBMITTED_FOR_INDEPENDENT_CONFIRMATION",
+  "recorded_at": "2026-11-30T01:10:59Z",
+  "repository": {
+    "identity": "SalvadorAndrade/SpecForge",
+    "visibility": "private",
+    "branch": "main",
+    "tag": "v0.1.0",
+    "tag_object": "f588975b8c4f7f904d9e13ef8277ca4da9641a95",
+    "tagged_source_commit": "3129e4f6f0ff7c98617d803f8213039d31a9cb95",
+    "release_url": "https://github.com/SalvadorAndrade/SpecForge/releases/tag/v0.1.0",
+    "release_kind": "private_prerelease"
+  },
+  "acceptance": {
+    "sprint_007": "CLOSED_ADMINISTRATIVELY",
+    "pre_merge_weighted_architectural_acceptance": "95%, reported by Product Owner",
+    "H007-01..H007-10": "accepted within reviewed Core scope, reported by Product Owner",
+    "CA-007-01..CA-007-11": "accepted within reviewed Core scope, reported by Product Owner",
+    "CA-007-12": "post-merge continuity evidence verified by implementer and submitted for final independent confirmation",
+    "final_independent_acceptance": "PENDING",
+    "formal_github_architectural_review_event": "NOT_ASSERTED"
+  },
+  "tests": {
+    "command": "python -m unittest discover -s tests -q",
+    "source_commit": "3129e4f6f0ff7c98617d803f8213039d31a9cb95",
+    "passed": 300,
+    "failed": 0,
+    "skipped": 0,
+    "duration_seconds": 540.919,
+    "compileall": "PASSED",
+    "draft_2020_12_schemas": {"count": 44, "status": "PASSED"},
+    "bootstrap_catalogs": "VALID",
+    "skills": {"count": 14, "status": "VALID"},
+    "documentation_links": "PASSED",
+    "git_diff_check": "PASSED",
+    "scoped_secret_and_personal_path_scan": "NO_FINDINGS"
+  },
+  "build": {
+    "command": "uv build <tagged-source-archive> --wheel --sdist --no-build-isolation --no-index",
+    "python": "3.12.13",
+    "uv": "0.11.2",
+    "setuptools": "84.2.1",
+    "runtime_requirement": "jsonschema==4.26.0",
+    "packaged_resources_compared": 121,
+    "resource_mismatches": 0
+  },
+  "artifacts": [
+    {
+      "name": "specforge-0.1.0-py3-none-any.whl",
+      "size_bytes": 289870,
+      "sha256": "932bb4f54ea8118461c68a94a283b4144f6dffbe5942116a97fca52146551775",
+      "upload": "VERIFIED",
+      "download_hash_check": "MATCH"
+    },
+    {
+      "name": "specforge-0.1.0.tar.gz",
+      "size_bytes": 302893,
+      "sha256": "c498e7c81e896237caeec54d489227bc1e9c38dd97cc1748a1c2b4b4b673d52a",
+      "upload": "VERIFIED",
+      "download_hash_check": "MATCH"
+    },
+    {
+      "name": "requirements-lock.txt",
+      "size_bytes": 325,
+      "sha256": "64946d40406c42bcb6f1287edeaac4b20dd27dd0ef198390b60c969361037762",
+      "upload": "VERIFIED",
+      "download_hash_check": "MATCH",
+      "contains_per_requirement_hashes": false
+    },
+    {
+      "name": "SHA256SUMS",
+      "size_bytes": 276,
+      "sha256": "1db7cf77d4fa67b98cdc72e0d34a2b5630a0ed238514354b3246130920086aa2",
+      "upload": "VERIFIED",
+      "download_hash_check": "MATCH",
+      "self_hash_included": false
+    }
+  ],
+  "isolated_install": {
+    "status": "VERIFIED",
+    "python": "3.12.13",
+    "include_system_site_packages": false,
+    "user_site_enabled": false,
+    "editable": false,
+    "checkout_import": false,
+    "module_origin": "fresh virtualenv site-packages",
+    "cli_version": "0.1.0",
+    "runtime_versions": {
+      "jsonschema": "4.26.0",
+      "attrs": "26.1.0",
+      "jsonschema-specifications": "2025.9.1",
+      "referencing": "0.37.0",
+      "rpds-py": "2026.9.1",
+      "typing-extensions": "4.16.0"
+    },
+    "missing_wheel_from_local_wheelhouse": "rpds-py",
+    "fallback_source": "official PyPI with previously verified hashes"
+  },
+  "installed_cli_fixture": {
+    "project_id": "v010-release-validation",
+    "type": "synthetic_owned_profile",
+    "plan_digest": "e2eb7e12da93bee25fce7c60d08efff0659af827aa32af89adf5b70b538812b0",
+    "plan": "PLANNED",
+    "validate": "VALID",
+    "apply_exit_code": 0,
+    "apply": "APPLIED_LOCAL",
+    "journal": "COMPLETE",
+    "baseline_inventory_matches_plan": true,
+    "head_tree_matches_index": true,
+    "restore": "READY",
+    "context_audit": "READY",
+    "handoff": "VALID",
+    "allowed_operations": [],
+    "permission_grant": false,
+    "remote_configured": false
+  },
+  "preserved_global_state": {
+    "implementation_readiness": "BLOCKED",
+    "global_progress": "UNKNOWN",
+    "G4": "NOT_IMPLEMENTED/BLOCKED",
+    "G5": "NOT_IMPLEMENTED/BLOCKED",
+    "numera_mx": "NOT_INITIALIZED",
+    "sprint_008": "NOT_STARTED"
+  },
+  "budget_additional_usd": 0,
+  "next_action": "Independent architect verification of the private release and CA-007-12 continuity evidence"
+}

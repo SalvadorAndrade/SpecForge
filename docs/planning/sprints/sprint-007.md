@@ -129,3 +129,7 @@ R6's 300-test suite and isolated installed-distribution CLI evidence remain the 
 ## Post-closure acceptance reconciliation — 2026-11-29
 
 The Product Owner reports that the architect accepted H007-01..H007-10 and CA-007-01..CA-007-11 at 95% weighted pre-merge acceptance and considered CA-007-12 conditional on authorized merge and post-merge continuity. The authorized merge was completed. The current implementer verified continuity evidence and submits CA-007-12 for independent confirmation; no final percentage is self-calculated. Sprint 007 remains closed administratively. This documentary reconciliation does not reopen implementation or change any original criteria or weights.
+
+## Subsequent private Core release — 2026-11-30
+
+The separately authorized SpecForge Core v0.1.0 private pre-release was published after Sprint 007's administrative closure. This is a release activity, not a reopening of Sprint 007. The Product Owner-reported 95% pre-merge acceptance, implementer-verified CA-007-12 continuity evidence, administrative closure and pending final independent confirmation remain distinct; see [release evidence](../../operations/releases/v0.1.0-evidence.md). Global implementation readiness remains `blocked`, global progress remains `UNKNOWN`, and Sprint 008/Numera MX remain unauthorized.
