@@ -21,7 +21,7 @@ Before merge, the documentation check confirmed all required README sections, th
 
 PR #8 was marked ready for review and squash-merged from the authorized feature branch. The local main was synchronized by fast-forward to the GitHub squash commit. The merge preserved the feature history through the PR but, as expected for squash, the old R6 context commit 0e778bcdbe162ce5406c804dd006300214004c96 is not an ancestor of the new main history.
 
-Historical checkpoint chk-121f862310c1 and handoff hof-d5b7c7fe322a remain unchanged. On main, the historical checkpoint reports COMMIT_NOT_ANCESTOR; the historical handoff reports a branch change. These are expected historical states, not digest corruption. No history was rewritten.
+Historical checkpoint chk-121f862310c1 and handoff hof-d5b7c7fe322a remain unchanged. On main, the historical checkpoint reports COMMIT_NOT_ANCESTOR and REFERENCE_CHANGED for the authorization and delivery evidence files, which received the authorized closure addenda; the old checkpoint bytes and digest remain unchanged. The historical handoff reports a branch change. These are expected historical states, not artifact mutation or digest corruption. No history was rewritten.
 
 ## Validation evidence and acceptance boundary
 
@@ -31,7 +31,7 @@ CA-007-12 documentation, review handoff and post-merge continuity were completed
 
 ## Post-merge continuity
 
-A new checkpoint and handoff were generated through the existing Context Engine from main after the closure records were committed. The canonical IDs, hashes, reference checks and observed restore/audit/handoff states are available from [the current pointer](../../.specforge/context/current.json), the generated [checkpoint report](checkpoint.md), and the active handoff artifact in .specforge/context/handoffs/. Any BLOCKED result caused by the explicitly recorded H007-10 independent-acceptance limitation is preserved rather than changed to READY.
+A post-merge checkpoint chk-cdd0a5d6bf64 and handoff hof-2d905f8f4989 were first generated through the existing Context Engine. Verification then found two expected stale-reference reports on the historical R6 checkpoint after the closure addenda changed the authorization and delivery documents. The closure report and framework entry were corrected to name those references, and a final post-merge checkpoint/handoff pair was generated from the resulting main commit. The earlier post-merge artifacts remain intact as history; [the current pointer](../../.specforge/context/current.json), generated [checkpoint report](checkpoint.md), and the latest handoff artifact in .specforge/context/handoffs/ identify the final pair. Restore/audit results caused by the explicitly recorded H007-10 independent-acceptance limitation are preserved rather than changed to READY.
 
 The Context Engine does not query GitHub directly. Local/remote main correspondence was checked separately against git ls-remote. The closing checkpoint and handoff carry no operations or permissions.
 

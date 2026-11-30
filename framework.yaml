@@ -78,7 +78,7 @@ sprint:
       H007_10: "R6 correction implemented, tested, and merged; no new independent architectural review is claimed by this closure record"
       architectural_acceptance: "Prior 95 percent reference was pre-merge; no updated weighted acceptance percentage calculated"
       CA_007_12: "Administrative closure and continuity completed under explicit Product Owner authorization; independent H007-10 acceptance not inferred"
-      historical_checkpoint: "chk-121f862310c1 is preserved; COMMIT_NOT_ANCESTOR is expected after squash"
+      historical_checkpoint: "chk-121f862310c1 is preserved; after squash it reports COMMIT_NOT_ANCESTOR and REFERENCE_CHANGED for the authorized authorization/delivery closure addenda; historical bytes remain intact"
       final_checkpoint: "See .specforge/context/current.json and generated checkpoint report"
   current: "007"
   current_branch: "main"
