@@ -1,0 +1,200 @@
+{
+  "schema_version": "1.0.0",
+  "catalog_id": "specforge.generation-profiles",
+  "profiles": [
+    {
+      "schema_version": "1.1.0",
+      "profile_id": "external-starter-passthrough",
+      "stack": {
+        "language": "TypeScript",
+        "runtime": "Node.js",
+        "framework": null
+      },
+      "advisor_stack_ref": "stack-typescript-node-web",
+      "starter_candidate_ref": "nextjs-saas-starter",
+      "project_types": [
+        "web",
+        "saas",
+        "internal"
+      ],
+      "template_root": "templates/external-starter",
+      "files": [],
+      "limitations": [
+        "ARCHIVE preserves the pinned source under .specforge/upstream/<candidate>; application instructions identify that archive as the application root.",
+        "PROJECT_ROOT copies the approved pinned source to the generated root for a new project; deterministic governance overlays are planned separately. Neither strategy executes source scripts or installs dependencies."
+      ],
+      "supported_integration_strategies": [
+        "ARCHIVE",
+        "PROJECT_ROOT"
+      ]
+    },
+    {
+      "schema_version": "1.0.0",
+      "profile_id": "python-local-automation",
+      "stack": {
+        "language": "Python",
+        "runtime": "Python 3.12+",
+        "framework": null
+      },
+      "advisor_stack_ref": "stack-python-local-automation",
+      "project_types": [
+        "automation",
+        "cli"
+      ],
+      "template_root": "templates/python-local-automation",
+      "files": [
+        {
+          "source": "README.md",
+          "destination": "README.md",
+          "ownership": "framework_generated"
+        },
+        {
+          "source": "AGENTS.md",
+          "destination": "AGENTS.md",
+          "ownership": "framework_generated"
+        },
+        {
+          "source": ".gitignore",
+          "destination": ".gitignore",
+          "ownership": "framework_generated"
+        },
+        {
+          "source": "pyproject.toml",
+          "destination": "pyproject.toml",
+          "ownership": "framework_generated"
+        },
+        {
+          "source": "src/project_package/__init__.py",
+          "destination": "src/{{project.package}}/__init__.py",
+          "ownership": "framework_generated"
+        },
+        {
+          "source": "src/project_package/cli.py",
+          "destination": "src/{{project.package}}/cli.py",
+          "ownership": "framework_generated"
+        },
+        {
+          "source": "tests/test_cli.py",
+          "destination": "tests/test_cli.py",
+          "ownership": "framework_generated"
+        },
+        {
+          "source": "data/input.csv",
+          "destination": "data/input.csv",
+          "ownership": "framework_generated"
+        },
+        {
+          "source": "docs/product/vision.md",
+          "destination": "docs/product/vision.md",
+          "ownership": "framework_generated"
+        },
+        {
+          "source": "docs/architecture/overview.md",
+          "destination": "docs/architecture/overview.md",
+          "ownership": "framework_generated"
+        },
+        {
+          "source": "docs/planning/roadmap.md",
+          "destination": "docs/planning/roadmap.md",
+          "ownership": "framework_generated"
+        },
+        {
+          "source": "docs/quality/validation-strategy.md",
+          "destination": "docs/quality/validation-strategy.md",
+          "ownership": "framework_generated"
+        }
+      ],
+      "limitations": [
+        "No network, database, deployment, third-party dependency or package manager is required."
+      ],
+      "starter_candidate_ref": "python-local-automation-own"
+    },
+    {
+      "schema_version": "1.0.0",
+      "profile_id": "react-vite-typescript-minimal",
+      "stack": {
+        "language": "TypeScript",
+        "runtime": "Node.js",
+        "framework": "React + Vite"
+      },
+      "advisor_stack_ref": "stack-typescript-node-web",
+      "project_types": [
+        "web",
+        "saas",
+        "internal"
+      ],
+      "template_root": "templates/react-vite-typescript-minimal",
+      "files": [
+        {
+          "source": "README.md",
+          "destination": "README.md",
+          "ownership": "framework_generated"
+        },
+        {
+          "source": "AGENTS.md",
+          "destination": "AGENTS.md",
+          "ownership": "framework_generated"
+        },
+        {
+          "source": ".gitignore",
+          "destination": ".gitignore",
+          "ownership": "framework_generated"
+        },
+        {
+          "source": "package.json",
+          "destination": "package.json",
+          "ownership": "framework_generated"
+        },
+        {
+          "source": "index.html",
+          "destination": "index.html",
+          "ownership": "framework_generated"
+        },
+        {
+          "source": "tsconfig.json",
+          "destination": "tsconfig.json",
+          "ownership": "framework_generated"
+        },
+        {
+          "source": "vite.config.ts",
+          "destination": "vite.config.ts",
+          "ownership": "framework_generated"
+        },
+        {
+          "source": "src/main.tsx",
+          "destination": "src/main.tsx",
+          "ownership": "framework_generated"
+        },
+        {
+          "source": "src/App.tsx",
+          "destination": "src/App.tsx",
+          "ownership": "framework_generated"
+        },
+        {
+          "source": "docs/product/vision.md",
+          "destination": "docs/product/vision.md",
+          "ownership": "framework_generated"
+        },
+        {
+          "source": "docs/architecture/overview.md",
+          "destination": "docs/architecture/overview.md",
+          "ownership": "framework_generated"
+        },
+        {
+          "source": "docs/planning/roadmap.md",
+          "destination": "docs/planning/roadmap.md",
+          "ownership": "framework_generated"
+        },
+        {
+          "source": "docs/quality/validation-strategy.md",
+          "destination": "docs/quality/validation-strategy.md",
+          "ownership": "framework_generated"
+        }
+      ],
+      "limitations": [
+        "Structural template only. Dependencies are recorded but never installed; compilation and runtime are unverified."
+      ],
+      "starter_candidate_ref": "owned-react-vite-typescript-minimal"
+    }
+  ]
+}

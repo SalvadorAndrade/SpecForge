@@ -1,0 +1,1555 @@
+{
+  "schema_version": "1.0.0",
+  "catalog_id": "specforge.starters",
+  "observed_on": "2026-11-29",
+  "candidates": [
+    {
+      "id": "astro-framework",
+      "classification": "framework",
+      "status": "needs_review",
+      "source": {
+        "url": "https://github.com/withastro/astro",
+        "repository_identity": "github.com/withastro/astro",
+        "default_branch": null
+      },
+      "advisor_candidate_ref": null,
+      "stack": {
+        "language": "TypeScript",
+        "runtime": "Node.js",
+        "framework": "Astro",
+        "package_manager": null
+      },
+      "license": {
+        "state": "unknown",
+        "identifier": null,
+        "evidence_ref": null
+      },
+      "revision": {
+        "kind": "unknown",
+        "value": null,
+        "state": "unknown"
+      },
+      "included_features": [],
+      "required_services": [],
+      "dependencies": [],
+      "deployment_profiles": [],
+      "maintenance": "unknown",
+      "security": "unknown",
+      "cost": {
+        "state": "unknown",
+        "currency": null,
+        "amount": null
+      },
+      "import_strategy": "metadata_only",
+      "evidence": [
+        {
+          "id": "astro-framework-source",
+          "claim": "Official repository or documentation identity recorded for follow-up; no pinned artifact or independent technical verification is asserted.",
+          "state": "reported",
+          "source": "https://github.com/withastro/astro",
+          "observed_on": "2026-11-28",
+          "revision": null,
+          "sha256": null,
+          "limitations": [
+            "Framework metadata only; no project starter revision pinned."
+          ]
+        }
+      ],
+      "limitations": [
+        "Framework metadata only; no project starter revision pinned."
+      ]
+    },
+    {
+      "id": "berry-free-react-admin",
+      "classification": "template",
+      "status": "needs_review",
+      "source": {
+        "url": "https://github.com/codedthemes/berry-free-react-admin-template",
+        "repository_identity": "github.com/codedthemes/berry-free-react-admin-template",
+        "default_branch": "master"
+      },
+      "advisor_candidate_ref": null,
+      "stack": {
+        "language": "TypeScript",
+        "runtime": "Node.js",
+        "framework": "React",
+        "package_manager": "unknown"
+      },
+      "license": {
+        "state": "reported",
+        "identifier": "MIT",
+        "evidence_ref": "berry-license"
+      },
+      "revision": {
+        "kind": "unknown",
+        "value": null,
+        "state": "unknown"
+      },
+      "included_features": [
+        "ui"
+      ],
+      "required_services": [],
+      "dependencies": [
+        "React",
+        "MUI"
+      ],
+      "deployment_profiles": [
+        "static"
+      ],
+      "maintenance": "reported",
+      "security": "not_assessed",
+      "cost": {
+        "state": "unknown",
+        "currency": null,
+        "amount": null
+      },
+      "import_strategy": "metadata_only",
+      "evidence": [
+        {
+          "id": "berry-license",
+          "claim": "Official repository license page declares MIT",
+          "state": "reported",
+          "source": "https://github.com/codedthemes/berry-free-react-admin-template",
+          "observed_on": "2026-11-28",
+          "revision": null,
+          "sha256": null,
+          "limitations": [
+            "Exact revision and included third-party asset rights not checked."
+          ]
+        }
+      ],
+      "limitations": [
+        "No source downloaded or executed."
+      ]
+    },
+    {
+      "id": "build-own",
+      "classification": "build_own",
+      "status": "cataloged",
+      "source": {
+        "url": "https://github.com/SalvadorAndrade/SpecForge",
+        "repository_identity": "SpecForge-owned minimal generation option",
+        "default_branch": null
+      },
+      "advisor_candidate_ref": null,
+      "stack": {
+        "language": null,
+        "runtime": null,
+        "framework": null,
+        "package_manager": null
+      },
+      "license": {
+        "state": "unknown",
+        "identifier": null,
+        "evidence_ref": null
+      },
+      "revision": {
+        "kind": "unknown",
+        "value": null,
+        "state": "unknown"
+      },
+      "included_features": [],
+      "required_services": [],
+      "dependencies": [],
+      "deployment_profiles": [],
+      "maintenance": "unknown",
+      "security": "unknown",
+      "cost": {
+        "state": "unknown",
+        "currency": null,
+        "amount": null
+      },
+      "import_strategy": "owned_template",
+      "evidence": [
+        {
+          "id": "build-own-source",
+          "claim": "Official repository or documentation identity recorded for follow-up; no pinned artifact or independent technical verification is asserted.",
+          "state": "reported",
+          "source": "https://github.com/SalvadorAndrade/SpecForge",
+          "observed_on": "2026-11-28",
+          "revision": null,
+          "sha256": null,
+          "limitations": [
+            "Generic build-own choice requires a separate compatible generation profile; no universal project template is implied."
+          ]
+        }
+      ],
+      "limitations": [
+        "Generic build-own choice requires a separate compatible generation profile; no universal project template is implied."
+      ]
+    },
+    {
+      "id": "expo-framework",
+      "classification": "framework",
+      "status": "needs_review",
+      "source": {
+        "url": "https://github.com/expo/expo",
+        "repository_identity": "github.com/expo/expo",
+        "default_branch": null
+      },
+      "advisor_candidate_ref": null,
+      "stack": {
+        "language": "TypeScript",
+        "runtime": "Node.js",
+        "framework": "Expo / React Native",
+        "package_manager": null
+      },
+      "license": {
+        "state": "unknown",
+        "identifier": null,
+        "evidence_ref": null
+      },
+      "revision": {
+        "kind": "unknown",
+        "value": null,
+        "state": "unknown"
+      },
+      "included_features": [],
+      "required_services": [],
+      "dependencies": [],
+      "deployment_profiles": [],
+      "maintenance": "unknown",
+      "security": "unknown",
+      "cost": {
+        "state": "unknown",
+        "currency": null,
+        "amount": null
+      },
+      "import_strategy": "metadata_only",
+      "evidence": [
+        {
+          "id": "expo-framework-source",
+          "claim": "Official repository or documentation identity recorded for follow-up; no pinned artifact or independent technical verification is asserted.",
+          "state": "reported",
+          "source": "https://github.com/expo/expo",
+          "observed_on": "2026-11-28",
+          "revision": null,
+          "sha256": null,
+          "limitations": [
+            "Framework metadata only; mobile SDK and native toolchain compatibility unknown."
+          ]
+        }
+      ],
+      "limitations": [
+        "Framework metadata only; mobile SDK and native toolchain compatibility unknown."
+      ]
+    },
+    {
+      "id": "fastapi-framework",
+      "classification": "framework",
+      "status": "needs_review",
+      "source": {
+        "url": "https://github.com/fastapi/fastapi",
+        "repository_identity": "github.com/fastapi/fastapi",
+        "default_branch": null
+      },
+      "advisor_candidate_ref": null,
+      "stack": {
+        "language": "Python",
+        "runtime": "Python",
+        "framework": "FastAPI",
+        "package_manager": null
+      },
+      "license": {
+        "state": "unknown",
+        "identifier": null,
+        "evidence_ref": null
+      },
+      "revision": {
+        "kind": "unknown",
+        "value": null,
+        "state": "unknown"
+      },
+      "included_features": [],
+      "required_services": [],
+      "dependencies": [],
+      "deployment_profiles": [],
+      "maintenance": "unknown",
+      "security": "unknown",
+      "cost": {
+        "state": "unknown",
+        "currency": null,
+        "amount": null
+      },
+      "import_strategy": "metadata_only",
+      "evidence": [
+        {
+          "id": "fastapi-framework-source",
+          "claim": "Official repository or documentation identity recorded for follow-up; no pinned artifact or independent technical verification is asserted.",
+          "state": "reported",
+          "source": "https://github.com/fastapi/fastapi",
+          "observed_on": "2026-11-28",
+          "revision": null,
+          "sha256": null,
+          "limitations": [
+            "Framework metadata only; no project starter revision pinned."
+          ]
+        }
+      ],
+      "limitations": [
+        "Framework metadata only; no project starter revision pinned."
+      ]
+    },
+    {
+      "id": "fastify-framework",
+      "classification": "framework",
+      "status": "needs_review",
+      "source": {
+        "url": "https://github.com/fastify/fastify",
+        "repository_identity": "github.com/fastify/fastify",
+        "default_branch": null
+      },
+      "advisor_candidate_ref": null,
+      "stack": {
+        "language": "TypeScript",
+        "runtime": "Node.js",
+        "framework": "Fastify",
+        "package_manager": null
+      },
+      "license": {
+        "state": "unknown",
+        "identifier": null,
+        "evidence_ref": null
+      },
+      "revision": {
+        "kind": "unknown",
+        "value": null,
+        "state": "unknown"
+      },
+      "included_features": [],
+      "required_services": [],
+      "dependencies": [],
+      "deployment_profiles": [],
+      "maintenance": "unknown",
+      "security": "unknown",
+      "cost": {
+        "state": "unknown",
+        "currency": null,
+        "amount": null
+      },
+      "import_strategy": "metadata_only",
+      "evidence": [
+        {
+          "id": "fastify-framework-source",
+          "claim": "Official repository or documentation identity recorded for follow-up; no pinned artifact or independent technical verification is asserted.",
+          "state": "reported",
+          "source": "https://github.com/fastify/fastify",
+          "observed_on": "2026-11-28",
+          "revision": null,
+          "sha256": null,
+          "limitations": [
+            "Framework metadata only; no project starter revision pinned."
+          ]
+        }
+      ],
+      "limitations": [
+        "Framework metadata only; no project starter revision pinned."
+      ]
+    },
+    {
+      "id": "laravel-framework",
+      "classification": "framework",
+      "status": "needs_review",
+      "source": {
+        "url": "https://github.com/laravel/laravel",
+        "repository_identity": "github.com/laravel/laravel",
+        "default_branch": null
+      },
+      "advisor_candidate_ref": null,
+      "stack": {
+        "language": "PHP",
+        "runtime": "PHP",
+        "framework": "Laravel",
+        "package_manager": null
+      },
+      "license": {
+        "state": "unknown",
+        "identifier": null,
+        "evidence_ref": null
+      },
+      "revision": {
+        "kind": "unknown",
+        "value": null,
+        "state": "unknown"
+      },
+      "included_features": [],
+      "required_services": [],
+      "dependencies": [],
+      "deployment_profiles": [],
+      "maintenance": "unknown",
+      "security": "unknown",
+      "cost": {
+        "state": "unknown",
+        "currency": null,
+        "amount": null
+      },
+      "import_strategy": "metadata_only",
+      "evidence": [
+        {
+          "id": "laravel-framework-source",
+          "claim": "Official repository or documentation identity recorded for follow-up; no pinned artifact or independent technical verification is asserted.",
+          "state": "reported",
+          "source": "https://github.com/laravel/laravel",
+          "observed_on": "2026-11-28",
+          "revision": null,
+          "sha256": null,
+          "limitations": [
+            "Framework metadata only; no project starter revision pinned."
+          ]
+        }
+      ],
+      "limitations": [
+        "Framework metadata only; no project starter revision pinned."
+      ]
+    },
+    {
+      "id": "mantis-free-react-admin",
+      "classification": "template",
+      "status": "needs_review",
+      "source": {
+        "url": "https://github.com/codedthemes/mantis-free-react-admin-template",
+        "repository_identity": "github.com/codedthemes/mantis-free-react-admin-template",
+        "default_branch": "master"
+      },
+      "advisor_candidate_ref": null,
+      "stack": {
+        "language": "TypeScript",
+        "runtime": "Node.js",
+        "framework": "React",
+        "package_manager": "unknown"
+      },
+      "license": {
+        "state": "reported",
+        "identifier": "MIT",
+        "evidence_ref": "mantis-license"
+      },
+      "revision": {
+        "kind": "release",
+        "value": "2.2.0",
+        "state": "reported"
+      },
+      "included_features": [
+        "ui"
+      ],
+      "required_services": [],
+      "dependencies": [
+        "React",
+        "MUI",
+        "Ant Design principles"
+      ],
+      "deployment_profiles": [
+        "static"
+      ],
+      "maintenance": "reported",
+      "security": "not_assessed",
+      "cost": {
+        "state": "unknown",
+        "currency": null,
+        "amount": null
+      },
+      "import_strategy": "metadata_only",
+      "evidence": [
+        {
+          "id": "mantis-license",
+          "claim": "Official repository license page and release index report MIT and v2.2.0",
+          "state": "reported",
+          "source": "https://github.com/codedthemes/mantis-free-react-admin-template",
+          "observed_on": "2026-11-28",
+          "revision": "v2.2.0",
+          "sha256": null,
+          "limitations": [
+            "Exact release commit and complete license/asset inventory not pinned."
+          ]
+        }
+      ],
+      "limitations": [
+        "No source downloaded or executed."
+      ]
+    },
+    {
+      "id": "materio-free",
+      "classification": "template",
+      "status": "needs_review",
+      "source": {
+        "url": "https://github.com/themeselection/materio-mui-nextjs-admin-template-free",
+        "repository_identity": "github.com/themeselection/materio-mui-nextjs-admin-template-free",
+        "default_branch": null
+      },
+      "advisor_candidate_ref": null,
+      "stack": {
+        "language": "React",
+        "runtime": "Node.js",
+        "framework": "Next.js",
+        "package_manager": null
+      },
+      "license": {
+        "state": "unknown",
+        "identifier": null,
+        "evidence_ref": null
+      },
+      "revision": {
+        "kind": "unknown",
+        "value": null,
+        "state": "unknown"
+      },
+      "included_features": [],
+      "required_services": [],
+      "dependencies": [],
+      "deployment_profiles": [],
+      "maintenance": "unknown",
+      "security": "unknown",
+      "cost": {
+        "state": "unknown",
+        "currency": null,
+        "amount": null
+      },
+      "import_strategy": "metadata_only",
+      "evidence": [
+        {
+          "id": "materio-free-source",
+          "claim": "Official repository or documentation identity recorded for follow-up; no pinned artifact or independent technical verification is asserted.",
+          "state": "reported",
+          "source": "https://github.com/themeselection/materio-mui-nextjs-admin-template-free",
+          "observed_on": "2026-11-28",
+          "revision": null,
+          "sha256": null,
+          "limitations": [
+            "No pinned revision, verified license, asset inventory or security assessment."
+          ]
+        }
+      ],
+      "limitations": [
+        "No pinned revision, verified license, asset inventory or security assessment."
+      ]
+    },
+    {
+      "id": "modernize-free",
+      "classification": "template",
+      "status": "needs_review",
+      "source": {
+        "url": "https://github.com/adminmart/Modernize-Nextjs-Free",
+        "repository_identity": "github.com/adminmart/Modernize-Nextjs-Free",
+        "default_branch": null
+      },
+      "advisor_candidate_ref": null,
+      "stack": {
+        "language": "React",
+        "runtime": "Node.js",
+        "framework": "Next.js",
+        "package_manager": null
+      },
+      "license": {
+        "state": "unknown",
+        "identifier": null,
+        "evidence_ref": null
+      },
+      "revision": {
+        "kind": "unknown",
+        "value": null,
+        "state": "unknown"
+      },
+      "included_features": [],
+      "required_services": [],
+      "dependencies": [],
+      "deployment_profiles": [],
+      "maintenance": "unknown",
+      "security": "unknown",
+      "cost": {
+        "state": "unknown",
+        "currency": null,
+        "amount": null
+      },
+      "import_strategy": "metadata_only",
+      "evidence": [
+        {
+          "id": "modernize-free-source",
+          "claim": "Official repository or documentation identity recorded for follow-up; no pinned artifact or independent technical verification is asserted.",
+          "state": "reported",
+          "source": "https://github.com/adminmart/Modernize-Nextjs-Free",
+          "observed_on": "2026-11-28",
+          "revision": null,
+          "sha256": null,
+          "limitations": [
+            "No pinned revision, verified license, asset inventory or security assessment."
+          ]
+        }
+      ],
+      "limitations": [
+        "No pinned revision, verified license, asset inventory or security assessment."
+      ]
+    },
+    {
+      "id": "nestjs-framework",
+      "classification": "framework",
+      "status": "needs_review",
+      "source": {
+        "url": "https://github.com/nestjs/nest",
+        "repository_identity": "github.com/nestjs/nest",
+        "default_branch": null
+      },
+      "advisor_candidate_ref": null,
+      "stack": {
+        "language": "TypeScript",
+        "runtime": "Node.js",
+        "framework": "NestJS",
+        "package_manager": null
+      },
+      "license": {
+        "state": "unknown",
+        "identifier": null,
+        "evidence_ref": null
+      },
+      "revision": {
+        "kind": "unknown",
+        "value": null,
+        "state": "unknown"
+      },
+      "included_features": [],
+      "required_services": [],
+      "dependencies": [],
+      "deployment_profiles": [],
+      "maintenance": "unknown",
+      "security": "unknown",
+      "cost": {
+        "state": "unknown",
+        "currency": null,
+        "amount": null
+      },
+      "import_strategy": "metadata_only",
+      "evidence": [
+        {
+          "id": "nestjs-framework-source",
+          "claim": "Official repository or documentation identity recorded for follow-up; no pinned artifact or independent technical verification is asserted.",
+          "state": "reported",
+          "source": "https://github.com/nestjs/nest",
+          "observed_on": "2026-11-28",
+          "revision": null,
+          "sha256": null,
+          "limitations": [
+            "Framework metadata only; no project starter revision pinned."
+          ]
+        }
+      ],
+      "limitations": [
+        "Framework metadata only; no project starter revision pinned."
+      ]
+    },
+    {
+      "id": "nextjs-minimal-official",
+      "classification": "minimal",
+      "status": "needs_review",
+      "source": {
+        "url": "https://nextjs.org/docs/app/getting-started/installation",
+        "repository_identity": "github.com/vercel/next.js",
+        "default_branch": null
+      },
+      "advisor_candidate_ref": null,
+      "stack": {
+        "language": "TypeScript",
+        "runtime": "Node.js",
+        "framework": "Next.js",
+        "package_manager": null
+      },
+      "license": {
+        "state": "unknown",
+        "identifier": null,
+        "evidence_ref": null
+      },
+      "revision": {
+        "kind": "unknown",
+        "value": null,
+        "state": "unknown"
+      },
+      "included_features": [],
+      "required_services": [],
+      "dependencies": [],
+      "deployment_profiles": [],
+      "maintenance": "unknown",
+      "security": "unknown",
+      "cost": {
+        "state": "unknown",
+        "currency": null,
+        "amount": null
+      },
+      "import_strategy": "metadata_only",
+      "evidence": [
+        {
+          "id": "nextjs-minimal-official-source",
+          "claim": "Official repository or documentation identity recorded for follow-up; no pinned artifact or independent technical verification is asserted.",
+          "state": "reported",
+          "source": "https://nextjs.org/docs/app/getting-started/installation",
+          "observed_on": "2026-11-28",
+          "revision": null,
+          "sha256": null,
+          "limitations": [
+            "Official documentation describes project creation; this catalog does not pin a template commit."
+          ]
+        }
+      ],
+      "limitations": [
+        "Official documentation describes project creation; this catalog does not pin a template commit."
+      ]
+    },
+    {
+      "id": "nextjs-saas-starter",
+      "classification": "starter",
+      "status": "needs_review",
+      "source": {
+        "url": "https://github.com/nextjs/saas-starter",
+        "repository_identity": "github.com/nextjs/saas-starter",
+        "default_branch": "main"
+      },
+      "advisor_candidate_ref": "starter-nextjs-saas",
+      "stack": {
+        "language": "TypeScript",
+        "runtime": "Node.js",
+        "framework": "Next.js",
+        "package_manager": "unknown"
+      },
+      "license": {
+        "state": "reported",
+        "identifier": "MIT",
+        "evidence_ref": "nextjs-saas-license"
+      },
+      "revision": {
+        "kind": "unknown",
+        "value": null,
+        "state": "unknown"
+      },
+      "included_features": [
+        "authentication",
+        "billing",
+        "ui",
+        "testing"
+      ],
+      "required_services": [
+        "database",
+        "payment-provider"
+      ],
+      "dependencies": [
+        "Next.js",
+        "PostgreSQL",
+        "Stripe"
+      ],
+      "deployment_profiles": [
+        "managed-cloud"
+      ],
+      "maintenance": "reported",
+      "security": "not_assessed",
+      "cost": {
+        "state": "unknown",
+        "currency": null,
+        "amount": null
+      },
+      "import_strategy": "local_source_review_required",
+      "evidence": [
+        {
+          "id": "nextjs-saas-source",
+          "claim": "Official repository identity and advertised stack/features",
+          "state": "reported",
+          "source": "https://github.com/nextjs/saas-starter",
+          "observed_on": "2026-11-28",
+          "revision": null,
+          "sha256": null,
+          "limitations": [
+            "Exact commit, dependencies, scripts, security and runtime behavior were not inspected."
+          ]
+        },
+        {
+          "id": "nextjs-saas-license",
+          "claim": "Repository index reports MIT; exact pinned revision license not independently inspected",
+          "state": "reported",
+          "source": "https://github.com/nextjs/saas-starter",
+          "observed_on": "2026-11-28",
+          "revision": null,
+          "sha256": null,
+          "limitations": [
+            "Do not import until exact source revision and license file are checked."
+          ]
+        }
+      ],
+      "limitations": [
+        "Catalog metadata only; no source downloaded or executed."
+      ]
+    },
+    {
+      "id": "mickasmt-next-saas-stripe-starter",
+      "classification": "starter",
+      "status": "needs_review",
+      "source": {
+        "url": "https://github.com/mickasmt/next-saas-stripe-starter",
+        "repository_identity": "github.com/mickasmt/next-saas-stripe-starter",
+        "default_branch": "main"
+      },
+      "advisor_candidate_ref": null,
+      "stack": {
+        "language": "TypeScript",
+        "runtime": "Node.js",
+        "framework": "Next.js 16 / React 19",
+        "package_manager": "pnpm; lockfile v9; pinned upstream CI setup uses pnpm 10"
+      },
+      "license": {
+        "state": "verified",
+        "identifier": "MIT",
+        "evidence_ref": "mickasmt-alternative-license"
+      },
+      "revision": {
+        "kind": "commit",
+        "value": "c6df229ae73c207e87356d5e592779c511a9b56d",
+        "state": "verified"
+      },
+      "included_features": [
+        "authentication (Better Auth; database-dependent behavior not run)",
+        "organizations (source-present)",
+        "billing (Stripe integration; no account or transactions used)",
+        "admin UI (source-present)",
+        "docs",
+        "blog",
+        "changelog"
+      ],
+      "required_services": [
+        "Neon PostgreSQL for database-backed application and authentication",
+        "Stripe account for billing only; not configured",
+        "Google OAuth credentials optional; not configured"
+      ],
+      "dependencies": [
+        "Node.js",
+        "Next.js 16.3.4",
+        "React 19.2.8",
+        "TypeScript",
+        "pnpm lockfile v9",
+        "Better Auth",
+        "Drizzle ORM",
+        "Neon serverless driver",
+        "Stripe"
+      ],
+      "deployment_profiles": [],
+      "maintenance": "reported",
+      "security": "not_assessed",
+      "cost": {
+        "state": "unknown",
+        "currency": null,
+        "amount": null
+      },
+      "import_strategy": "local_source_review_required",
+      "evidence": [
+        {
+          "id": "mickasmt-alternative-source",
+          "claim": "The authoritative repository was fetched at the exact immutable commit recorded here. Its pinned package manifest, lockfile and source inventory were hashed; the bounded scanner returned no BLOCKED or unresolved NEEDS_REVIEW findings for the 221-record screened inventory.",
+          "state": "verified",
+          "source": "https://github.com/mickasmt/next-saas-stripe-starter/tree/c6df229ae73c207e87356d5e592779c511a9b56d",
+          "observed_on": "2026-11-29",
+          "revision": "c6df229ae73c207e87356d5e592779c511a9b56d",
+          "sha256": "f0c7cdfde2ea934ec0d7a8ee3f67b7151a81e3eb8a946aafa01ad41ae18a38d6",
+          "limitations": [
+            "Screening is bounded and is not comprehensive secret detection, malware analysis or a security audit.",
+            "Build, startup and feature verification remain pending until local empirical validation."
+          ]
+        },
+        {
+          "id": "mickasmt-alternative-license",
+          "claim": "The LICENSE.md at the pinned commit contains MIT terms; its exact bytes match the recorded SHA-256. Required copyright and permission notice must be preserved in copies or substantial portions.",
+          "state": "verified",
+          "source": "https://github.com/mickasmt/next-saas-stripe-starter/blob/c6df229ae73c207e87356d5e592779c511a9b56d/LICENSE.md",
+          "observed_on": "2026-11-29",
+          "revision": "c6df229ae73c207e87356d5e592779c511a9b56d",
+          "sha256": "93cd3561be70fbc975f5a6345bed41fccd14033c85e3b6caafc530fe1d7dd007",
+          "limitations": [
+            "This is a record of the upstream license text and hash, not legal advice or a complete third-party license audit."
+          ]
+        },
+        {
+          "id": "mickasmt-alternative-package-manifest",
+          "claim": "Pinned package.json declares Next.js 16.3.4, React/React DOM 19.2.8, TypeScript and application scripts; package.json contains no install lifecycle scripts or explicit engines/packageManager fields.",
+          "state": "verified",
+          "source": "https://github.com/mickasmt/next-saas-stripe-starter/blob/c6df229ae73c207e87356d5e592779c511a9b56d/package.json",
+          "observed_on": "2026-11-29",
+          "revision": "c6df229ae73c207e87356d5e592779c511a9b56d",
+          "sha256": "f786ddbcd5a64c9a3cb60b63b42d03a3127ac11f5d6f758a204c45a5eedb23f8",
+          "limitations": [
+            "The installed local environment uses Node.js 25.7.0 and pnpm 12.15.0; these are observed host versions, not upstream compatibility guarantees."
+          ]
+        },
+        {
+          "id": "mickasmt-alternative-lockfile",
+          "claim": "Pinned source contains pnpm-lock.yaml lockfile version 9.0; upstream prune workflow configures Node 22 and pnpm 10. No upstream workflow was executed.",
+          "state": "verified",
+          "source": "https://github.com/mickasmt/next-saas-stripe-starter/blob/c6df229ae73c207e87356d5e592779c511a9b56d/pnpm-lock.yaml",
+          "observed_on": "2026-11-29",
+          "revision": "c6df229ae73c207e87356d5e592779c511a9b56d",
+          "sha256": "617c5f80051dd4712cdf2b0e073ad6b4f3b79d84bbf7f57f3297235b3bc97392",
+          "limitations": [
+            "Local dependency resolution and build remain pending; package metadata is not proof of runtime success."
+          ]
+        }
+      ],
+      "limitations": [
+        "No canonical Advisor candidate exists for this empirical source, so no Advisor recommendation is claimed.",
+        "README states auth and billing modules depend on database/provider configuration; no provider account, payment, database or infrastructure is authorized.",
+        "Starter remains needs_review until project-specific composition and local empirical outcomes are independently reviewed.",
+        "Bounded source screening does not constitute comprehensive security review."
+      ]
+    },
+    {
+      "id": "node-typescript-minimal",
+      "classification": "minimal",
+      "status": "needs_review",
+      "source": {
+        "url": "https://nodejs.org/en/learn/typescript/introduction",
+        "repository_identity": "github.com/nodejs/node",
+        "default_branch": null
+      },
+      "advisor_candidate_ref": null,
+      "stack": {
+        "language": "TypeScript",
+        "runtime": "Node.js",
+        "framework": "Node.js",
+        "package_manager": null
+      },
+      "license": {
+        "state": "unknown",
+        "identifier": null,
+        "evidence_ref": null
+      },
+      "revision": {
+        "kind": "unknown",
+        "value": null,
+        "state": "unknown"
+      },
+      "included_features": [],
+      "required_services": [],
+      "dependencies": [],
+      "deployment_profiles": [],
+      "maintenance": "unknown",
+      "security": "unknown",
+      "cost": {
+        "state": "unknown",
+        "currency": null,
+        "amount": null
+      },
+      "import_strategy": "metadata_only",
+      "evidence": [
+        {
+          "id": "node-typescript-minimal-source",
+          "claim": "Official repository or documentation identity recorded for follow-up; no pinned artifact or independent technical verification is asserted.",
+          "state": "reported",
+          "source": "https://nodejs.org/en/learn/typescript/introduction",
+          "observed_on": "2026-11-28",
+          "revision": null,
+          "sha256": null,
+          "limitations": [
+            "Official runtime documentation is not itself a starter template; generation/import is unsupported."
+          ]
+        }
+      ],
+      "limitations": [
+        "Official runtime documentation is not itself a starter template; generation/import is unsupported."
+      ]
+    },
+    {
+      "id": "open-saas",
+      "classification": "starter",
+      "status": "needs_review",
+      "source": {
+        "url": "https://github.com/wasp-lang/open-saas",
+        "repository_identity": "github.com/wasp-lang/open-saas",
+        "default_branch": "main"
+      },
+      "advisor_candidate_ref": "starter-wasp-open-saas",
+      "stack": {
+        "language": "TypeScript",
+        "runtime": "Node.js",
+        "framework": "Wasp",
+        "package_manager": "unknown"
+      },
+      "license": {
+        "state": "reported",
+        "identifier": "MIT",
+        "evidence_ref": "open-saas-license"
+      },
+      "revision": {
+        "kind": "unknown",
+        "value": null,
+        "state": "unknown"
+      },
+      "included_features": [
+        "authentication",
+        "authorization",
+        "billing",
+        "email",
+        "storage",
+        "ui"
+      ],
+      "required_services": [
+        "database",
+        "payment-provider"
+      ],
+      "dependencies": [
+        "Wasp",
+        "React",
+        "Node.js"
+      ],
+      "deployment_profiles": [
+        "managed-cloud"
+      ],
+      "maintenance": "reported",
+      "security": "not_assessed",
+      "cost": {
+        "state": "unknown",
+        "currency": null,
+        "amount": null
+      },
+      "import_strategy": "metadata_only",
+      "evidence": [
+        {
+          "id": "open-saas-source",
+          "claim": "Official repository describes Wasp-based SaaS capabilities",
+          "state": "reported",
+          "source": "https://github.com/wasp-lang/open-saas",
+          "observed_on": "2026-11-28",
+          "revision": null,
+          "sha256": null,
+          "limitations": [
+            "Exact source revision, scripts and dependency inventory were not inspected."
+          ]
+        },
+        {
+          "id": "open-saas-license",
+          "claim": "Repository index reports MIT; exact pinned revision license not independently inspected",
+          "state": "reported",
+          "source": "https://github.com/wasp-lang/open-saas",
+          "observed_on": "2026-11-28",
+          "revision": null,
+          "sha256": null,
+          "limitations": [
+            "Do not import until exact source revision and license file are checked."
+          ]
+        }
+      ],
+      "limitations": [
+        "Metadata only; no acquisition or installation authorized."
+      ]
+    },
+    {
+      "id": "openstarterkit-nextjs-saas-starter-kit",
+      "classification": "starter",
+      "status": "needs_review",
+      "source": {
+        "url": "https://github.com/openstarterkit/nextjs-saas-starter-kit",
+        "repository_identity": "github.com/openstarterkit/nextjs-saas-starter-kit",
+        "default_branch": "main"
+      },
+      "advisor_candidate_ref": null,
+      "stack": {
+        "language": "TypeScript",
+        "runtime": "Node.js",
+        "framework": "Next.js",
+        "package_manager": "npm"
+      },
+      "license": {
+        "state": "verified",
+        "identifier": "MIT",
+        "evidence_ref": "openstarterkit-pinned-license"
+      },
+      "revision": {
+        "kind": "commit",
+        "value": "0a6534eb9b510c9c91b956165ec18ccd248c0055",
+        "state": "verified"
+      },
+      "included_features": [
+        "authentication (source-present; database-backed behavior not run)",
+        "payments (source-present; no account or transaction used)",
+        "admin UI (source-present; access behavior not independently accepted)",
+        "transactional email (source-present; provider not configured)",
+        "marketing pages and UI components (source-present)"
+      ],
+      "required_services": [
+        "Local PostgreSQL database for database-backed authentication and application data",
+        "Stripe account for payment operations; no account is used in this validation",
+        "Resend account for transactional email; no account is used in this validation"
+      ],
+      "dependencies": [
+        "Node.js >=24",
+        "Next.js",
+        "React",
+        "TypeScript",
+        "PostgreSQL via Prisma and pg",
+        "Better Auth",
+        "Stripe",
+        "Resend",
+        "npm package-lock.json"
+      ],
+      "deployment_profiles": [],
+      "maintenance": "unknown",
+      "security": "unknown",
+      "cost": {
+        "state": "unknown",
+        "currency": null,
+        "amount": null
+      },
+      "import_strategy": "local_source_review_required",
+      "evidence": [
+        {
+          "id": "openstarterkit-pinned-source",
+          "claim": "The authoritative Git repository was checked out at the exact immutable commit recorded in this candidate; package.json and package-lock.json were present and their bytes were hashed. A bounded local inventory/screening pass found no BLOCKED or unresolved NEEDS_REVIEW dispositions at that revision.",
+          "state": "verified",
+          "source": "https://github.com/openstarterkit/nextjs-saas-starter-kit/tree/0a6534eb9b510c9c91b956165ec18ccd248c0055",
+          "observed_on": "2026-11-29",
+          "revision": "0a6534eb9b510c9c91b956165ec18ccd248c0055",
+          "sha256": "68998928d18f05b37ae2635845c823b7c3915205ab90e3480327e0d20e36fec3",
+          "limitations": [
+            "The screening is bounded and does not constitute comprehensive secret detection or an independent security audit.",
+            "Application build, database-backed authentication, billing and email have not yet been validated."
+          ]
+        },
+        {
+          "id": "openstarterkit-pinned-license",
+          "claim": "The LICENSE file at the pinned revision was inspected and contains MIT terms; SHA-256 is recorded in Sprint 007 empirical evidence. README attribution/badge guidance remains preserved with the imported source.",
+          "state": "verified",
+          "source": "https://github.com/openstarterkit/nextjs-saas-starter-kit/blob/0a6534eb9b510c9c91b956165ec18ccd248c0055/LICENSE",
+          "observed_on": "2026-11-29",
+          "revision": "0a6534eb9b510c9c91b956165ec18ccd248c0055",
+          "sha256": "cef4939c6b154e84e53a2df17c3a8bc38374dd96b1f064cad81596635e8f1560",
+          "limitations": [
+            "License classification and file integrity are recorded; this is not legal advice or an independent legal opinion."
+          ]
+        },
+        {
+          "id": "openstarterkit-package-lock",
+          "claim": "Pinned package manifest declares Node.js >=24, npm lockfile v3, runtime/dev dependency groups and a postinstall Prisma generation script. Lifecycle scripts must remain disabled until individually reviewed; package vulnerability scan is not yet recorded.",
+          "state": "verified",
+          "source": "https://github.com/openstarterkit/nextjs-saas-starter-kit/blob/0a6534eb9b510c9c91b956165ec18ccd248c0055/package.json",
+          "observed_on": "2026-11-29",
+          "revision": "0a6534eb9b510c9c91b956165ec18ccd248c0055",
+          "sha256": "2d6251f9a9eacd6f2ecb84d0d3184d9c0d289b8b5f88a6269f3d45a2cff4f3aa",
+          "limitations": [
+            "The dependency graph and lifecycle effects still require isolated validation; package names alone do not prove safety or compatibility."
+          ]
+        }
+      ],
+      "limitations": [
+        "A missing database prevents validating database-backed authentication and application data paths without further approved local capability.",
+        "No Stripe or Resend account is configured; billing and transactional email cannot be exercised.",
+        "Security screening is bounded and is not a comprehensive security audit.",
+        "The source import remains gated by project-specific approval and exact file/digest/revision checks."
+      ]
+    },
+    {
+      "id": "owned-react-vite-typescript-minimal",
+      "classification": "minimal",
+      "status": "cataloged",
+      "source": {
+        "url": "https://github.com/SalvadorAndrade/SpecForge",
+        "repository_identity": "SpecForge-owned minimal React template",
+        "default_branch": null
+      },
+      "advisor_candidate_ref": null,
+      "stack": {
+        "language": "TypeScript",
+        "runtime": "Node.js",
+        "framework": "Vite React",
+        "package_manager": "npm-or-compatible"
+      },
+      "license": {
+        "state": "unknown",
+        "identifier": null,
+        "evidence_ref": "owned-react-template-license-review"
+      },
+      "revision": {
+        "kind": "unknown",
+        "value": null,
+        "state": "unknown"
+      },
+      "included_features": [
+        "ui",
+        "testing"
+      ],
+      "required_services": [],
+      "dependencies": [
+        "React",
+        "Vite",
+        "TypeScript"
+      ],
+      "deployment_profiles": [
+        "static"
+      ],
+      "maintenance": "reported",
+      "security": "not_assessed",
+      "cost": {
+        "state": "unknown",
+        "currency": null,
+        "amount": null
+      },
+      "import_strategy": "owned_template",
+      "evidence": [
+        {
+          "id": "owned-react-template-license-review",
+          "claim": "Private repository template may be used only within separately authorized project scope; public license is deferred",
+          "state": "unknown",
+          "source": "https://github.com/SalvadorAndrade/SpecForge",
+          "observed_on": "2026-11-28",
+          "revision": null,
+          "sha256": null,
+          "limitations": [
+            "No public distribution or license grant is implied."
+          ]
+        }
+      ],
+      "limitations": [
+        "Owned structural template; dependencies are described but not installed."
+      ]
+    },
+    {
+      "id": "python-local-automation-own",
+      "classification": "build_own",
+      "status": "cataloged",
+      "source": {
+        "url": "https://github.com/SalvadorAndrade/SpecForge",
+        "repository_identity": "owned SpecForge template",
+        "default_branch": null
+      },
+      "advisor_candidate_ref": null,
+      "stack": {
+        "language": "Python",
+        "runtime": "Python 3.12+",
+        "framework": null,
+        "package_manager": "stdlib"
+      },
+      "license": {
+        "state": "unknown",
+        "identifier": null,
+        "evidence_ref": "owned-template-license-review"
+      },
+      "revision": {
+        "kind": "unknown",
+        "value": null,
+        "state": "unknown"
+      },
+      "included_features": [
+        "cli",
+        "local-files",
+        "offline"
+      ],
+      "required_services": [],
+      "dependencies": [],
+      "deployment_profiles": [
+        "local"
+      ],
+      "maintenance": "unknown",
+      "security": "not_assessed",
+      "cost": {
+        "state": "known",
+        "currency": "USD",
+        "amount": 0
+      },
+      "import_strategy": "owned_template",
+      "evidence": [
+        {
+          "id": "owned-template-license-review",
+          "claim": "Private repository template may be used only within separately authorized project scope; public license is deferred",
+          "state": "unknown",
+          "source": "https://github.com/SalvadorAndrade/SpecForge",
+          "observed_on": "2026-11-28",
+          "revision": null,
+          "sha256": null,
+          "limitations": [
+            "No public distribution or license grant is implied."
+          ]
+        }
+      ],
+      "limitations": [
+        "Owned minimal structural starter; no deployment, database, authentication or external service."
+      ]
+    },
+    {
+      "id": "refine-framework",
+      "classification": "framework",
+      "status": "needs_review",
+      "source": {
+        "url": "https://github.com/refinedev/refine",
+        "repository_identity": "github.com/refinedev/refine",
+        "default_branch": "master"
+      },
+      "advisor_candidate_ref": null,
+      "stack": {
+        "language": "TypeScript",
+        "runtime": "Node.js",
+        "framework": "Refine",
+        "package_manager": "unknown"
+      },
+      "license": {
+        "state": "unknown",
+        "identifier": null,
+        "evidence_ref": "refine-unknown"
+      },
+      "revision": {
+        "kind": "unknown",
+        "value": null,
+        "state": "unknown"
+      },
+      "included_features": [
+        "ui",
+        "data_fetching",
+        "admin"
+      ],
+      "required_services": [],
+      "dependencies": [
+        "React"
+      ],
+      "deployment_profiles": [
+        "static",
+        "managed-cloud"
+      ],
+      "maintenance": "reported",
+      "security": "not_assessed",
+      "cost": {
+        "state": "unknown",
+        "currency": null,
+        "amount": null
+      },
+      "import_strategy": "metadata_only",
+      "evidence": [
+        {
+          "id": "refine-unknown",
+          "claim": "Exact package/repository licensing and revision were not resolved for this evaluation",
+          "state": "unknown",
+          "source": "https://github.com/refinedev/refine",
+          "observed_on": "2026-11-28",
+          "revision": null,
+          "sha256": null,
+          "limitations": [
+            "Review exact packages and release license before project selection."
+          ]
+        }
+      ],
+      "limitations": [
+        "Framework metadata only."
+      ]
+    },
+    {
+      "id": "shadcn-admin",
+      "classification": "starter",
+      "status": "needs_review",
+      "source": {
+        "url": "https://github.com/satnaing/shadcn-admin",
+        "repository_identity": "github.com/satnaing/shadcn-admin",
+        "default_branch": "main"
+      },
+      "advisor_candidate_ref": null,
+      "stack": {
+        "language": "TypeScript",
+        "runtime": "Node.js",
+        "framework": "Vite React",
+        "package_manager": "unknown"
+      },
+      "license": {
+        "state": "reported",
+        "identifier": "MIT",
+        "evidence_ref": "shadcn-admin-license"
+      },
+      "revision": {
+        "kind": "release",
+        "value": "2.2.1",
+        "state": "reported"
+      },
+      "included_features": [
+        "ui",
+        "testing"
+      ],
+      "required_services": [],
+      "dependencies": [
+        "React",
+        "Vite",
+        "Tailwind CSS"
+      ],
+      "deployment_profiles": [
+        "static",
+        "managed-cloud"
+      ],
+      "maintenance": "reported",
+      "security": "not_assessed",
+      "cost": {
+        "state": "unknown",
+        "currency": null,
+        "amount": null
+      },
+      "import_strategy": "metadata_only",
+      "evidence": [
+        {
+          "id": "shadcn-admin-license",
+          "claim": "Repository describes MIT licensing",
+          "state": "reported",
+          "source": "https://github.com/satnaing/shadcn-admin",
+          "observed_on": "2026-11-28",
+          "revision": "v2.2.1",
+          "sha256": null,
+          "limitations": [
+            "Pinned commit, complete dependency inventory and security review not captured."
+          ]
+        }
+      ],
+      "limitations": [
+        "No local source copy inspected; version reported from release index."
+      ]
+    },
+    {
+      "id": "vite-react-typescript-official",
+      "classification": "minimal",
+      "status": "needs_review",
+      "source": {
+        "url": "https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts",
+        "repository_identity": "github.com/vitejs/vite",
+        "default_branch": null
+      },
+      "advisor_candidate_ref": null,
+      "stack": {
+        "language": "TypeScript",
+        "runtime": "Node.js",
+        "framework": "React + Vite",
+        "package_manager": null
+      },
+      "license": {
+        "state": "unknown",
+        "identifier": null,
+        "evidence_ref": null
+      },
+      "revision": {
+        "kind": "unknown",
+        "value": null,
+        "state": "unknown"
+      },
+      "included_features": [],
+      "required_services": [],
+      "dependencies": [],
+      "deployment_profiles": [],
+      "maintenance": "unknown",
+      "security": "unknown",
+      "cost": {
+        "state": "unknown",
+        "currency": null,
+        "amount": null
+      },
+      "import_strategy": "metadata_only",
+      "evidence": [
+        {
+          "id": "vite-react-typescript-official-source",
+          "claim": "Official repository or documentation identity recorded for follow-up; no pinned artifact or independent technical verification is asserted.",
+          "state": "reported",
+          "source": "https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts",
+          "observed_on": "2026-11-28",
+          "revision": null,
+          "sha256": null,
+          "limitations": [
+            "Official create-vite template path observed; exact commit, package version and license not pinned."
+          ]
+        }
+      ],
+      "limitations": [
+        "Official create-vite template path observed; exact commit, package version and license not pinned."
+      ]
+    },
+    {
+      "id": "pilotpirxie-saasy",
+      "classification": "starter",
+      "status": "needs_review",
+      "source": {
+        "url": "https://github.com/pilotpirxie/saasy",
+        "repository_identity": "github.com/pilotpirxie/saasy",
+        "default_branch": "master"
+      },
+      "advisor_candidate_ref": null,
+      "stack": {
+        "language": "TypeScript",
+        "runtime": "Node.js",
+        "framework": "React + Vite / Express",
+        "package_manager": "Yarn v1"
+      },
+      "license": {
+        "state": "verified",
+        "identifier": "MIT",
+        "evidence_ref": "pilotpirxie-saasy-license"
+      },
+      "revision": {
+        "kind": "commit",
+        "value": "951dedc1160ce06eaea784b4eebf3151bc53807b",
+        "state": "verified"
+      },
+      "included_features": [
+        "authentication (README-reported; not behaviorally verified)",
+        "team management and roles (README-reported; tenant isolation not established)",
+        "billing (README-reported; no payment account used)",
+        "React + Vite UI (source present)",
+        "SMTP email (README-reported; no mail service configured)"
+      ],
+      "required_services": [
+        "PostgreSQL for API persistence",
+        "SMTP service for email workflows; not configured for this validation"
+      ],
+      "dependencies": [
+        "Node.js >=18.0.0",
+        "Yarn v1",
+        "React",
+        "Vite",
+        "Express",
+        "TypeScript",
+        "Prisma",
+        "PostgreSQL"
+      ],
+      "deployment_profiles": [],
+      "maintenance": "unknown",
+      "security": "not_assessed",
+      "cost": {
+        "state": "unknown",
+        "currency": null,
+        "amount": null
+      },
+      "import_strategy": "local_source_review_required",
+      "evidence": [
+        {
+          "id": "pilotpirxie-saasy-pinned-source",
+          "claim": "Authoritative repository identity, pinned commit, package manifests and native Yarn v1 lock were inspected. Bounded screening at the pinned revision produced 34 SAFE_REVIEWED findings and no BLOCKED or unresolved NEEDS_REVIEW findings. Inventory digest is recorded in empirical evidence.",
+          "state": "verified",
+          "source": "https://github.com/pilotpirxie/saasy/tree/951dedc1160ce06eaea784b4eebf3151bc53807b",
+          "observed_on": "2026-11-29",
+          "revision": "951dedc1160ce06eaea784b4eebf3151bc53807b",
+          "sha256": "baff15e44be75077a1d389740fc5e6b8b2a08e3aa46303df33fac797f8699068",
+          "limitations": [
+            "Screening is bounded, not comprehensive secret detection or an independent security audit.",
+            "The application still requires local PostgreSQL for API-backed behavior."
+          ]
+        },
+        {
+          "id": "pilotpirxie-saasy-license",
+          "claim": "Pinned LICENSE.md was inspected and contains MIT terms; README attribution and upstream copyright notices must be preserved.",
+          "state": "verified",
+          "source": "https://github.com/pilotpirxie/saasy/blob/951dedc1160ce06eaea784b4eebf3151bc53807b/LICENSE.md",
+          "observed_on": "2026-11-29",
+          "revision": "951dedc1160ce06eaea784b4eebf3151bc53807b",
+          "sha256": "867c0cc5be6783df1c2f63c0f881efa469d9fd1765999eaca618fe41c48c21b4",
+          "limitations": [
+            "License inspection is not legal advice or independent legal acceptance."
+          ]
+        },
+        {
+          "id": "pilotpirxie-saasy-manifests",
+          "claim": "Root and workspace manifests plus yarn.lock declare a Node >=18, React/Vite client and TypeScript/Express/PostgreSQL server. Root/server/client lifecycle hooks were absent; explicit scripts still require per-command review.",
+          "state": "verified",
+          "source": "https://github.com/pilotpirxie/saasy/blob/951dedc1160ce06eaea784b4eebf3151bc53807b/package.json",
+          "observed_on": "2026-11-29",
+          "revision": "951dedc1160ce06eaea784b4eebf3151bc53807b",
+          "sha256": "c0c2c00596c27815d84d64e34d451f34b9352f2d9fe8b27f95399c62bb804aeb",
+          "limitations": [
+            "Dependencies are old enough that compatibility and vulnerability status remain UNKNOWN until isolated validation.",
+            "Database migrations and seeding are outside this authorization and will not be run."
+          ]
+        }
+      ],
+      "limitations": [
+        "Pinned source is relatively old (commit date 2024-02-13; repository latest push reported 2024-04-03); maintenance is UNKNOWN.",
+        "No PostgreSQL or SMTP service is provided; API-backed auth and email cannot be claimed operational without them.",
+        "Billing behavior is reported but will not be tested against a payment provider.",
+        "Security screening does not establish comprehensive security."
+      ]
+    }
+  ]
+}

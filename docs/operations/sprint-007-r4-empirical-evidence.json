@@ -1,0 +1,291 @@
+{
+  "schema_version": "1.0",
+  "sprint": "S007",
+  "remediation": "R4",
+  "repository": "SalvadorAndrade/SpecForge",
+  "branch": "feature/sprint-007-bootstrap-engine",
+  "pull_request": {
+    "number": 8,
+    "url": "https://github.com/SalvadorAndrade/SpecForge/pull/8",
+    "state": "OPEN",
+    "draft": true
+  },
+  "initial_head": "98dc8ddaea74a7483818406dd486c3d30f2feb0d",
+  "functional_revision": "65a24227dd522ded264e11e8dedf64d4ed9c8cd5",
+  "authorization": {
+    "additional_budget_usd": 0,
+    "merge_authorized": false,
+    "sprint_closure_authorized": false,
+    "release_authorized": false,
+    "numera_mx_initialization_authorized": false
+  },
+  "implementation": {
+    "h007_06": {
+      "status": "IMPLEMENTED_TESTED_SUBMITTED_FOR_REVIEW",
+      "plan_schema": "1.1",
+      "shared_generation_bundle": true,
+      "planned_operations_bind_content_digest_ownership_and_destination": true,
+      "pre_materialization_revalidation": true,
+      "mutation_regressions": [
+        "test_approval_stage_input_mutation_returns_stale_without_materializing",
+        "test_discovery_and_manifest_mutations_during_staging_are_stale",
+        "test_catalog_digest_change_during_staging_is_stale",
+        "test_approval_revocation_during_staging_blocks_publication",
+        "test_staging_mutation_before_publication_is_rejected_and_preserved",
+        "test_template_mutation_after_plan_makes_materialization_stale",
+        "test_revoked_apply_approval_after_first_check_blocks_without_writes",
+        "test_tampered_planned_file_digest_is_invalid_even_with_recomputed_plan_digest"
+      ],
+      "residual_limit": "Narrows TOCTOU windows and verifies the approved bytes; does not claim elimination of all hostile OS, kernel or same-user filesystem races."
+    },
+    "h007_07": {
+      "status": "IMPLEMENTED_TESTED_SUBMITTED_FOR_REVIEW",
+      "new_project_publication": "Same-filesystem staging and supported atomic no-replace publication on macOS/Linux; unsupported primitive fails closed.",
+      "existing_project_mode": "Additive exclusive/no-follow writes against a clean identified repository; never adopts or overwrites concurrent paths.",
+      "rollback": "Removes only operation-created files whose recorded identity and digest still match; preserves ambiguous and user-owned artifacts.",
+      "recovery": "Bounded operation journal records identity, destination, owned artifacts, completed/pending stages and recovery instructions.",
+      "regressions": [
+        "test_destination_created_before_atomic_publication_is_never_adopted",
+        "test_publication_parent_replaced_with_symlink_fails_closed",
+        "test_concurrent_identical_file_is_not_adopted_or_overwritten",
+        "test_rollback_preserves_concurrently_modified_created_file",
+        "test_rollback_preserves_concurrent_symlink_replacement",
+        "test_unsupported_no_replace_primitive_fails_before_publication",
+        "test_failure_after_publication_preserves_recovery_journal_and_partial_project"
+      ],
+      "observed_recovery": "The first empirical Project Root apply stopped with a retained partial journal when upstream .gitignore omitted .env.example from the local Git baseline. The operation was not deleted. Apply now force-adds only exact approved materialized paths; a fresh fixture passed with .env.example tracked.",
+      "residual_limit": "No universal multi-file transaction is claimed; ambiguous partial operations require explicit recovery."
+    },
+    "h007_08": {
+      "status": "IMPLEMENTED_TESTED_SUBMITTED_FOR_REVIEW",
+      "lock_schema": "1.1.0",
+      "inventory": [
+        "components and lifecycle states",
+        "source identity, pinned revision, source inventory and license reference",
+        "generated file hashes, ownership, source and transformation provenance",
+        "application-root, nested and workspace dependency manifests",
+        "native lockfile paths and digests",
+        "declared dependency groups and UNKNOWN resolution states"
+      ],
+      "regressions": [
+        "test_project_root_strategy_preserves_upstream_files_and_records_nested_dependencies",
+        "test_dependency_inventory_is_bounded_and_disambiguates_workspaces"
+      ],
+      "residual_limit": "No general dependency resolver; declared ranges do not imply resolved or installed versions; historical lockfiles were not rewritten."
+    },
+    "integration_strategies": {
+      "ARCHIVE": "Preserved under .specforge/upstream/<starter-id>; existing regression passed. R3 Archive empirical result remains historical.",
+      "PROJECT_ROOT": "Imports the pinned reviewed source as the new project's actual application root; upstream tree is not duplicated under .specforge/upstream.",
+      "collision_policy": "Upstream README, package manifest, native lock and license are preserved; .gitignore is additive; unsupported collisions block; user-owned content is not overwritten.",
+      "advisor_limit": "No canonical Starter Advisor candidate exists for the selected mickasmt source. It is an authorized empirical fixture, not a general Advisor recommendation."
+    }
+  },
+  "regression_validation": {
+    "prior_test_baseline": 275,
+    "new_test_methods": 17,
+    "total": 292,
+    "passed": 292,
+    "failed": 0,
+    "skipped": 0,
+    "execution": "Full unittest suite executed after the final functional source change.",
+    "compileall": "PASS",
+    "draft_2020_12_meta_validation": {
+      "source_schemas": 43,
+      "status": "PASS"
+    },
+    "packaged_schemas": {
+      "specforge_schemas": 43,
+      "project_manifest_schema": 1,
+      "status": "PASS"
+    },
+    "catalog_validation": {
+      "status": "VALID",
+      "network_access": false
+    },
+    "git_diff_check": "PASS"
+  },
+  "packaging": {
+    "builder": "uv 0.11.2 / existing setuptools PEP 517 baseline",
+    "wheel": "specforge-0.0.1.dev0-py3-none-any.whl",
+    "wheel_sha256": "a21e7593b27190b874e1b7bbdc05f4aac89c35a37baab2c146ec748a4b077b82",
+    "fresh_python": "3.12.13",
+    "isolated_environment": true,
+    "editable_install": false,
+    "checkout_import": false,
+    "pythonpath_checkout_dependency": false,
+    "user_site_or_global_dependency": false,
+    "runtime_dependencies": {
+      "jsonschema": "4.26.0",
+      "attrs": "26.1.0",
+      "jsonschema-specifications": "2025.9.1",
+      "referencing": "0.37.0",
+      "rpds-py": "2026.9.1",
+      "typing-extensions": "4.16.0"
+    },
+    "wheel_resources": {
+      "payload_members_compared": 122,
+      "byte_mismatches": 0,
+      "installed_module_origin": "fresh virtual environment site-packages",
+      "cli_version": "0.0.1.dev0",
+      "catalog_loading": "VALID",
+      "bootstrap_plan_validate_apply_and_context": "EXECUTED_WITH_INSTALLED_DISTRIBUTION"
+    }
+  },
+  "fixtures": [
+    {
+      "kind": "real_external_saas_starter",
+      "fixture_id": "S007-R4-SaaS-Project-Root",
+      "project_id": "sprint007-r4-mickasmt-project-root-final",
+      "git_head": "668380d295edebe7cb07f583becf38ae8b5b265c",
+      "repository_identity": "git-local:9ebbdca94370e13d45ee62f4c089910264c13b65a7a1d05bd0977b8d9ea0863f",
+      "remote": null,
+      "strategy": "PROJECT_ROOT",
+      "source_repository": "https://github.com/mickasmt/next-saas-stripe-starter",
+      "source_revision": "c6df229ae73c207e87356d5e592779c511a9b56d",
+      "source_inventory_sha256": "f0c7cdfde2ea934ec0d7a8ee3f67b7151a81e3eb8a946aafa01ad41ae18a38d6",
+      "source_file_count": 221,
+      "license": "MIT",
+      "license_path": "LICENSE.md",
+      "license_sha256": "93cd3561be70fbc975f5a6345bed41fccd14033c85e3b6caafc530fe1d7dd007",
+      "native_lockfile": "pnpm-lock.yaml",
+      "native_lockfile_sha256": "617c5f80051dd4712cdf2b0e073ad6b4f3b79d84bbf7f57f3297235b3bc97392",
+      "plan_sha256": "114c0c9920c28d9d596b37cb9f07b62c2a3e1149fa2091cd2ec26e9bbebfb705",
+      "materialization_bundle_sha256": "15afc6e8c52ae534dcbe8cb442fdd46ef0de212820eb93752b95c5544815bc82",
+      "specforge_lock_sha256": "2b405f58963445ccd686c405b91f30b68039d3938adf1ea195ea05dfa208dbab",
+      "ownership_inventory_sha256": "33f8e1fea89fc2fa27c0e7debd9498d9a1dba8d282536f5555aabe893c596b60",
+      "ownership_inventory_file_count": 249,
+      "screening": {
+        "status": "REVIEW_REQUIRED",
+        "finding_count": 30,
+        "issues": 0,
+        "all_findings_disposition": "SAFE_REVIEWED",
+        "security_certification": false
+      },
+      "runtime": {
+        "node": "v25.7.0",
+        "pnpm": "12.15.0",
+        "install_command": "pnpm install --offline --frozen-lockfile --ignore-scripts --reporter=append-only",
+        "install_exit_code": 0,
+        "packages_added": 913,
+        "packages_reused": 913,
+        "packages_downloaded": 0,
+        "typecheck_exit_code": 0,
+        "production_build_exit_code": 0,
+        "loopback_startup": "PASS; stopped by SIGINT; process absence checked",
+        "http": {
+          "/": 200,
+          "/docs": 200,
+          "/blog": 200
+        },
+        "browser_assertions": [
+          "home heading and links rendered",
+          "documentation Introduction content rendered",
+          "blog article listing rendered"
+        ],
+        "browser_external_hosts": ["api.fontshare.com", "cdn.fontshare.com"],
+        "external_requests_observed": 5,
+        "full_outbound_isolation": "NOT_ESTABLISHED",
+        "not_verified": ["authentication", "database", "billing", "payments", "production behavior"]
+      },
+      "evidence": {
+        "record_path": ".specforge/evidence/r4-empirical-validation.json",
+        "record_sha256": "43dc7b2592b052483502c0b38d109885da0ed801831a68a954dad4f5d4f5b4f5",
+        "checkpoint": "chk-f19379c64ebd",
+        "checkpoint_sha256": "4109be07a99a714b38e896bc5397b113805c6750b3f49381676a6f5a4a5594fb",
+        "pointer_sha256": "80f7ffcf1632088a799d35872fdd3375871183d55cc94760090d442d665c8e35",
+        "reference_count": 10,
+        "restore": "READY",
+        "context_audit": "READY",
+        "handoff": "hof-8458ef8c3a79",
+        "handoff_file_sha256": "8448152f9ecd0530445fd50abff8ddbd2187550694becc2b3bba6b395b581c92",
+        "handoff_canonical_digest": "c22bbe6762a7b1090fcd54c0ccfbd20ea5f6cbab656e7e1d484e97e4e5d89157",
+        "handoff_status": "VALID",
+        "allowed_operations": [],
+        "permission_grant": false
+      }
+    },
+    {
+      "kind": "owned_react_vite_typescript",
+      "fixture_id": "S007-R4-React-Vite-TypeScript",
+      "project_id": "sprint007-r4-react-vite-independent",
+      "git_head": "62207259f4b7d66dc4009c0af5bbec3ba0a0b666",
+      "repository_identity": "git-local:2686d3d431bc6539126cd44951262cf4bc283e9bafb26f5b31bbf26b884bcf3d",
+      "remote": null,
+      "template": "react-vite-typescript-minimal",
+      "template_sha256": "37b760aba5c9daed79faef981f341fcb9415c36bd65c2b7a2107b8ded91d5722",
+      "plan_sha256": "eac3b16315fa9ae18bbd0e526274109495fab8ac96514879b908485ead13bba1",
+      "specforge_lock_sha256": "099d867d1d9d59d391e9167af0003349f7893f164f38a7b258fb0cf08605ea11",
+      "ownership_inventory_sha256": "19bdedd8af78d4d42273d98618c345d0a5955e7fa7145ae5a8db89f41f55dd4d",
+      "ownership_inventory_file_count": 35,
+      "runtime": {"node": "v25.7.0", "npm": "11.10.1"},
+      "native_lockfile": "package-lock.json",
+      "native_lockfile_sha256": "c642f4cb2f3fabba76903ac16ebf1560086dd92f7db2ed8cb5b6017cd776d54b",
+      "install_scripts": "disabled",
+      "frozen_install_exit_code": 0,
+      "typecheck_exit_code": 0,
+      "production_build_exit_code": 0,
+      "preview": "loopback; HTTP 200; browser document/title/heading assertions passed; controlled shutdown",
+      "browser_network": "loopback only",
+      "evidence": {
+        "record_path": ".specforge/evidence/r4-empirical-validation.json",
+        "record_sha256": "954152eaf4c0f3e8972d65effa50b3c707994e684c052b1e72e6093d97934bfc",
+        "checkpoint": "chk-40af66f30c4d",
+        "checkpoint_sha256": "0282043e57a542d53a4d82b7c2c4e7aa80773c484c74f35dde4454e0780c27a9",
+        "pointer_sha256": "221ddc771f54e47deefc1f975700e948cafec8d4a657d4d499cdc433e0d0fecd",
+        "reference_count": 10,
+        "restore": "READY",
+        "context_audit": "READY",
+        "handoff": "hof-fe0c10ea5c82",
+        "handoff_file_sha256": "cfe2d99c9778077f5ef8b702996d335e1a9ab7dd88affe88a8b32154198e22be",
+        "handoff_canonical_digest": "1cf2acbdd5781f610d2b54017bb1a551d0174cca388c0e6b18f0880089a630f9",
+        "handoff_status": "VALID",
+        "allowed_operations": [],
+        "permission_grant": false
+      }
+    },
+    {
+      "kind": "owned_python_local_automation",
+      "fixture_id": "S007-R4-Python-Local-Automation",
+      "project_id": "sprint007-r4-python-local-independent",
+      "git_head": "ed83315850fbc3c96594f3d8c79648b7ea98e34f",
+      "repository_identity": "git-local:74f872cb2f7122b847be92f659e3a508983d7b22c1f22662e74f964b9b5d2c51",
+      "remote": null,
+      "module": "sprint007_r4_python_local_independent",
+      "template_sha256": "0796eaf416213c2cb7b0f98008a9f243376cd671694db2108e066714521cb48b",
+      "plan_sha256": "c6f340780b426cbb9a894f32da2ed313e580138931b1dc13044fa2113bc5f403",
+      "specforge_lock_sha256": "4355744dcaefda274bb60cd8b3c772ce5000ecb53fa62ce3956adf2a16811550",
+      "ownership_inventory_sha256": "d904ca268b59f1bd6f94e0fc9211918edb1c1f7404f5d962bae15868919f3706",
+      "ownership_inventory_file_count": 33,
+      "native_lockfile": "NOT_APPLICABLE",
+      "runtime_dependencies": "none declared",
+      "cli_exit_code": 0,
+      "unit_tests": {"passed": 1, "failed": 0},
+      "synthetic_output_sha256": "98bb05d018abecae5ee60010c590f8f3a590893162c46621f8ea49b4db959ed5",
+      "evidence": {
+        "record_path": ".specforge/evidence/r4-empirical-validation.json",
+        "record_sha256": "7a5bbe605123fe0e99b1b8fbab8401067cc9667bb8ddc97673172eaa2a16d23c",
+        "checkpoint": "chk-5be08868d0eb",
+        "checkpoint_sha256": "a6816abc1e679e369b66d90b991c889206d21512cd78e4c531462fc5d11081e6",
+        "pointer_sha256": "6219d815f2a273b6367ada049460d7e0e97318527c9289487c78e5e6be80cf57",
+        "reference_count": 9,
+        "restore": "READY",
+        "context_audit": "READY",
+        "handoff": "hof-7877def3696a",
+        "handoff_file_sha256": "faab6eb3d358d65098b23d74cf02386b51c8f0a4d38f3d1d1655b716d766b896",
+        "handoff_canonical_digest": "e5be6dec7ffb925a60bfe82681a7f806cb2c11146c2cc2399b4f43fb421e46b8",
+        "handoff_status": "VALID",
+        "allowed_operations": [],
+        "permission_grant": false
+      }
+    }
+  ],
+  "acceptance_submission": {
+    "CA-007-10": "EMPIRICALLY_SATISFIED_SUBMITTED; independent architecture acceptance pending",
+    "CA-007-11": "EMPIRICAL_SCOPE_EXECUTED_FOR_THREE_INDEPENDENT_PROJECTS; submitted for independent acceptance with the limitations above",
+    "CA-007-12": "PENDING_INDEPENDENT_ARCHITECTURAL_REVIEW",
+    "sprint_007": "ACTIVE",
+    "main_modified": false,
+    "merge_performed": false,
+    "sprint_closed": false
+  }
+}

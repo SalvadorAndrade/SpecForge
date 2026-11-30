@@ -1,0 +1,73 @@
+{
+  "allowed_operations": [],
+  "authorized_scope": [
+    "Implement the locally authorized Sprint 007 Core scope on feature/sprint-007-bootstrap-engine.",
+    "Commit and publish only the authorized feature branch and create or update one Draft PR toward main.",
+    "Use bounded local tests and synthetic projects; no real pilot initialization or external service activity."
+  ],
+  "blockers": [],
+  "completed": [
+    "Verified repository, account, synchronized main and clean starting tree.",
+    "Recorded PO authorization DC-037..DC-044, all task weights, CA mapping and manual scoped readiness.",
+    "Ran the prior full suite as a baseline: 249 passed, 0 failed, 0 skipped.",
+    "Recorded initial official-source candidate research without importing or executing external code."
+  ],
+  "constraints": [
+    "Do not modify main, merge, close Sprint 007, release or publish packages.",
+    "Do not plan Sprint 008 or perform Advanced work.",
+    "Additional budget USD 0; no new permanent dependency or service.",
+    "No starter download/import without already available approved local source; no scripts, package installs, MCP activation or external inference.",
+    "A checkpoint or handoff grants no permission; allowed operations remain empty."
+  ],
+  "created_at": "2026-11-29T03:09:06Z",
+  "evidence": [
+    {
+      "reference": "docs/operations/sprint-007-delivery-evidence.md",
+      "summary": "Preflight, starting HEAD, verified prior context integrity and 249-test baseline."
+    },
+    {
+      "reference": "docs/planning/sprints/sprint-007.md",
+      "summary": "Approved Sprint 007 scope, tasks, weights and acceptance mapping."
+    },
+    {
+      "reference": "docs/operations/readiness-sprint-007.md",
+      "summary": "Manual scoped readiness; global readiness remains blocked."
+    }
+  ],
+  "expires_at": null,
+  "git": {
+    "branch": "feature/sprint-007-bootstrap-engine",
+    "context_commit": "3f0b3753caeecb0696b74efde6e7732763c81df8"
+  },
+  "handoff_id": "hof-845a8923d4cb",
+  "integrity": {
+    "algorithm": "sha256",
+    "digest": "41947ba36b0059637fba4c6c4cc1a08506726fe9a3458b0620ba0a12e50a46a8"
+  },
+  "next_action": "Implement S007-01 contracts and architecture on the authorized branch, then validate the canonical resources before adding engine behavior.",
+  "pending": [
+    "Implement versioned Bootstrap contracts and architecture.",
+    "Build conservative canonical catalogs and compatibility checks using existing engines.",
+    "Implement deterministic read-only planning and safe, approval-bound local apply.",
+    "Validate packaging and three independent synthetic projects; real-starter and clean-install checks depend on available approved source/artifacts.",
+    "Prepare and publish a Draft PR; independent architectural review remains pending."
+  ],
+  "project": {
+    "id": "specforge",
+    "repository_identity": "https://github.com/SalvadorAndrade/SpecForge.git"
+  },
+  "recipient": {
+    "logical_id": "independent-sprint007-reviewer",
+    "role": "architect"
+  },
+  "schema_version": "1.1",
+  "sender": {
+    "logical_id": "codex-sprint007-implementer",
+    "role": "implementer"
+  },
+  "source_checkpoint": {
+    "checkpoint_id": "chk-c80b32a41086",
+    "sha256": "54cc76350fedfab73e19e8b57f4ce225a4fd9b07c1d0d3a142ac10f9a34f323a"
+  },
+  "task": "Implement the authorized Sprint 007 Bootstrap Engine after recovering this branch-bound plan and readiness context."
+}

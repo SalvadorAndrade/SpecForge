@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:specforge:schema:feature-registry:1.0.0",
+  "title": "SpecForge Feature Registry",
+  "type": "object", "additionalProperties": false,
+  "required": ["schema_version", "catalog_id", "observed_on", "categories", "providers"],
+  "properties": {
+    "schema_version": {"const": "1.0.0"}, "catalog_id": {"const": "specforge.features"}, "observed_on": {"type": "string", "format": "date"},
+    "categories": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["id", "label"], "properties": {"id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{1,63}$"}, "label": {"type": "string", "minLength": 1, "pattern": "\\S"}}}},
+    "providers": {"type": "array", "items": {"$ref": "#/$defs/provider"}}
+  },
+  "$defs": {
+    "nonempty": {"type": "string", "minLength": 1, "pattern": "\\S"},
+    "provider": {"type": "object", "additionalProperties": false, "required": ["id", "category", "kind", "source", "license_state", "version", "evidence_state", "cost_state", "security_state", "compatible_stacks", "requires", "conflicts", "status", "limitations"], "properties": {
+      "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{1,79}$"}, "category": {"$ref": "#/$defs/nonempty"},
+      "kind": {"enum": ["library", "commercial_service", "managed_service", "local_tool", "protocol", "unknown"]}, "source": {"type": "string", "format": "uri"},
+      "license_state": {"enum": ["verified", "reported", "unknown", "not_applicable", "commercial_terms"]}, "license_identifier": {"type": ["string", "null"]},
+      "version": {"type": ["string", "null"]}, "evidence_state": {"enum": ["verified", "reported", "estimated", "unknown"]},
+      "cost_state": {"enum": ["known", "reported", "estimated", "unknown", "not_applicable"]}, "security_state": {"enum": ["reviewed", "reported", "not_assessed", "unknown"]},
+      "compatible_stacks": {"type": "array", "items": {"$ref": "#/$defs/nonempty"}, "uniqueItems": true},
+      "requires": {"type": "array", "items": {"$ref": "#/$defs/nonempty"}, "uniqueItems": true}, "conflicts": {"type": "array", "items": {"$ref": "#/$defs/nonempty"}, "uniqueItems": true},
+      "status": {"enum": ["cataloged", "needs_review", "verified", "ineligible"]}, "limitations": {"type": "array", "items": {"$ref": "#/$defs/nonempty"}}
+    }}
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "allowed_operations": [],
+  "authorized_scope": [
+    "Maintain PR #8 open and Draft"
+  ],
+  "blockers": [],
+  "completed": [
+    "Published the CA-007-10 isolated installation evidence and submitted it for architectural acceptance.",
+    "Recorded the CA-007-11 source screening block and incomplete React build without bypassing controls.",
+    "Recorded the prior 268-test suite only as historical evidence, not rerun in this evidence-only phase."
+  ],
+  "constraints": [
+    "No merge, Sprint 007 closure or release.",
+    "Do not initialize Numera MX or plan/start Sprint 008.",
+    "Do not bypass credential screening or manually repair generated fixture files.",
+    "No new permanent dependencies, services, infrastructure, MCP or external inference.",
+    "Additional budget USD 0.",
+    "This handoff grants no permissions."
+  ],
+  "created_at": "2026-11-29T07:16:56Z",
+  "evidence": [
+    {
+      "reference": "docs/operations/sprint-007-empirical-evidence.json",
+      "summary": "Machine-readable commands, versions, hashes, fixture stages and blockers."
+    },
+    {
+      "reference": "docs/operations/sprint-007-empirical-validation.md",
+      "summary": "Human-readable empirical evidence and limits."
+    },
+    {
+      "reference": "https://github.com/SalvadorAndrade/SpecForge/pull/8",
+      "summary": "Draft PR #8 remains open for review."
+    }
+  ],
+  "expires_at": null,
+  "git": {
+    "branch": "feature/sprint-007-bootstrap-engine",
+    "context_commit": "088666d3f4bd70c23a0a18991cb541ae85fe7260"
+  },
+  "handoff_id": "hof-876bbe71046e",
+  "integrity": {
+    "algorithm": "sha256",
+    "digest": "82590343f4acffcd5d04e6ec7d91deb720e6e84756d0f79d82d167f1af243ec7"
+  },
+  "next_action": "Review the published PR #8 evidence independently and report acceptance findings or the minimum separately authorized remediation to the Product Owner.",
+  "pending": [
+    "Review whether CA-007-10 meets its isolated-install acceptance boundary.",
+    "CA-007-11 remains BLOCKED_NOT_SATISFIED; review the exact source-screening and React build failures and identify whether a separate functional authorization is needed.",
+    "No sprint closure or Sprint 008 activity is authorized."
+  ],
+  "project": {
+    "id": "specforge",
+    "repository_identity": "https://github.com/SalvadorAndrade/SpecForge.git"
+  },
+  "recipient": {
+    "logical_id": "independent-architect-review",
+    "role": "architect"
+  },
+  "schema_version": "1.1",
+  "sender": {
+    "logical_id": "sprint-007-empirical-implementer",
+    "role": "implementer"
+  },
+  "source_checkpoint": {
+    "checkpoint_id": "chk-974b9b51ea4f",
+    "sha256": "b44ab95467e80f38965a98418e944f481d334419c1e07c4b92e4a3c544adf3c6"
+  },
+  "task": "Independently review the published Sprint 007 empirical evidence for CA-007-10 and CA-007-11."
+}

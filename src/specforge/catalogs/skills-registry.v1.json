@@ -9,7 +9,7 @@
       "description": "Prepare a project for discovery and a later authorized initialization.",
       "version": "1.0.0",
       "path": "skills/core/specforge-project-init/SKILL.md",
-      "sha256": "2f6977ad5c1985b86578cb3cf72678db8d5ad07925227a1027a0539fbc56e47d",
+      "sha256": "44920f6128eddd6d269d0b4fda07408e44edb0654b46900db49e7031b829e4bc",
       "origin": "SpecForge repository; source-controlled core skill",
       "license": "Repository use only; public distribution is not authorized",
       "compatibility": [

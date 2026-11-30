@@ -1,0 +1,148 @@
+{
+  "acceptance_refs": [
+    "AC-007",
+    "AC-009",
+    "AC-011"
+  ],
+  "authorized_scope": [
+    "Implement and validate only the Product-Owner-authorized Sprint 007 R4 remediation.",
+    "Persist executed empirical results and limitations for the installed distribution and three independent synthetic projects.",
+    "Submit evidence for independent architectural review; no acceptance is self-granted."
+  ],
+  "blockers": [],
+  "changes": [
+    {
+      "path": "src/specforge/bootstrap.py",
+      "summary": "Hardened exact Plan/Apply bundle binding, destination concurrency safety, ownership-aware rollback, and lock/dependency provenance; added Archive/Project Root strategy."
+    },
+    {
+      "path": "docs/operations/sprint-007-r4-remediation-evidence.md",
+      "summary": "Recorded R4 authorization, implementation, empirical outcomes and acceptance submission."
+    }
+  ],
+  "checkpoint_id": "chk-c7d9749d7ec6",
+  "constraints": [
+    "Additional budget USD 0",
+    "No new permanent dependency or infrastructure",
+    "Do not modify main or merge PR #8",
+    "Do not close Sprint 007, release, initialize Numera MX or begin Advanced/Sprint 008",
+    "Preserve all historical evidence and approved criteria/weights"
+  ],
+  "created_at": "2026-11-29T21:10:58Z",
+  "decision_refs": [],
+  "evidence": [
+    {
+      "kind": "test",
+      "path": "docs/operations/sprint-007-r4-remediation-evidence.md",
+      "result": "passed",
+      "summary": "Full unittest suite passed: 292 passed, zero failed/skipped; compileall and Draft 2020-12 schema checks passed."
+    },
+    {
+      "kind": "artifact",
+      "path": "docs/operations/sprint-007-r4-empirical-evidence.json",
+      "result": "informational",
+      "summary": "Installed wheel and three independent local fixture outcomes, hashes and limitations are recorded in machine evidence."
+    }
+  ],
+  "git": {
+    "branch": "feature/sprint-007-bootstrap-engine",
+    "context_commit": "9bb7dc661b65c97a0380f5796e893be7bbfb8eef",
+    "detached": false,
+    "unpersisted_paths": [],
+    "working_tree": "clean"
+  },
+  "next_action": "Independent architectural review of the published R4 code and empirical evidence.",
+  "non_persisted_information": [],
+  "objective": "Complete the authorized R4 remediation and bounded empirical revalidation; leave Sprint 007 open for independent review.",
+  "pending": [
+    {
+      "owner": "architect",
+      "phase": "independent acceptance",
+      "summary": "Independent architect review of H007-06..08 and CA-007-10/11 submission; retain the stated SaaS service and outbound-network limitations."
+    }
+  ],
+  "persistence": {
+    "revision": 1,
+    "state": "local"
+  },
+  "project": {
+    "id": "specforge",
+    "repository_identity": "https://github.com/SalvadorAndrade/SpecForge.git"
+  },
+  "references": [
+    {
+      "path": "AGENTS.md",
+      "purpose": "R4 authorization, implementation, validation, acceptance mapping or canonical policy",
+      "sha256": "5188ea178d0ea6e061b2d590b5e58a6185499f52e97782aebea2c7842fc5e2e0"
+    },
+    {
+      "path": "context/protocols/continuity.md",
+      "purpose": "R4 authorization, implementation, validation, acceptance mapping or canonical policy",
+      "sha256": "b23cff98cb5d380b1c65fef0437fa854191204d0579ecdbeea486c77799a2a67"
+    },
+    {
+      "path": "core/constitution.md",
+      "purpose": "R4 authorization, implementation, validation, acceptance mapping or canonical policy",
+      "sha256": "bd86aae790883b9ae271f9a0057b9511f35a33f0043132524780c21d8cdfb825"
+    },
+    {
+      "path": "framework.yaml",
+      "purpose": "R4 authorization, implementation, validation, acceptance mapping or canonical policy",
+      "sha256": "7abe358c3fc62acdb3ce5c6a864ab7bc750c4292321564bb3bac2b064da79f34"
+    },
+    {
+      "path": "docs/architecture/bootstrap-engine.md",
+      "purpose": "R4 authorization, implementation, validation, acceptance mapping or canonical policy",
+      "sha256": "10db11a227749fb1d64be8c72f9a3445d1c2009f428eca6f5199e43f2a605509"
+    },
+    {
+      "path": "docs/operations/bootstrap-guide.md",
+      "purpose": "R4 authorization, implementation, validation, acceptance mapping or canonical policy",
+      "sha256": "6528487aa9f01c4a28d14d8f24c020c47d6516f92bc2f87564550f40623e2117"
+    },
+    {
+      "path": "docs/planning/sprints/sprint-007.md",
+      "purpose": "R4 authorization, implementation, validation, acceptance mapping or canonical policy",
+      "sha256": "85ce9d0cb54e3b4882308822eafb20798f3e8556f75d1d4601cefeea083a2373"
+    },
+    {
+      "path": "docs/operations/authorizations/sprint-007-product-owner-approval.md",
+      "purpose": "R4 authorization, implementation, validation, acceptance mapping or canonical policy",
+      "sha256": "9733c9fc03777d5306925f62ff814597388ec2e095a8db0cee7a7c66bdc165b6"
+    },
+    {
+      "path": "docs/operations/sprint-007-r4-remediation-evidence.md",
+      "purpose": "R4 authorization, implementation, validation, acceptance mapping or canonical policy",
+      "sha256": "17be3b7e0ab26b12372ef659e60c8d89f884dd71d5588f0d285a12ff659a9b08"
+    },
+    {
+      "path": "docs/operations/sprint-007-r4-empirical-evidence.json",
+      "purpose": "R4 authorization, implementation, validation, acceptance mapping or canonical policy",
+      "sha256": "1c7fceace32db0e64fffe7abab7a3074bb3c21f691f97feb433b106caa09d39a"
+    },
+    {
+      "path": "docs/operations/sprint-007-delivery-evidence.md",
+      "purpose": "R4 authorization, implementation, validation, acceptance mapping or canonical policy",
+      "sha256": "733e85a489b16e01a873db945e6a05cca1cac0bbfa7a57c26d975001f0975179"
+    },
+    {
+      "path": "docs/specifications/traceability.md",
+      "purpose": "R4 authorization, implementation, validation, acceptance mapping or canonical policy",
+      "sha256": "00137baaa82235e91032393473e52f39e17e0d12939833e981d7b1da7bcf6491"
+    },
+    {
+      "path": "tests/test_sprint007_bootstrap.py",
+      "purpose": "R4 authorization, implementation, validation, acceptance mapping or canonical policy",
+      "sha256": "6ede716a8d8bc84974488bd51c173b72447f1df97125c993962af14bebb2d0b1"
+    }
+  ],
+  "schema_version": "1.0",
+  "session": {
+    "actor_role": "implementer",
+    "session_id": "sprint-007-r4-remediation-delivery"
+  },
+  "sprint": {
+    "id": "S007",
+    "task_id": "S007-09"
+  }
+}

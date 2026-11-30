@@ -93,3 +93,20 @@ El Product Owner aprobó DC-036 y los cambios limitados a CA-006-03 y CA-006-08 
 | Decisión | Contenido aprobado |
 |---|---|
 | DC-036 | Validar empíricamente interoperabilidad solo cuando exista una sesión real y autorizada dentro de límites aprobados. Si el agente requerido no está disponible sin recurrir a cuenta prohibida o costo nuevo, y el PO autoriza el diferimiento, registrar solo esa fase como `DEFERRED_UNAVAILABLE`. No marcarla PASS/FAIL ni inferir compatibilidad entre proveedores. El diferimiento no concede permisos ni amplía presupuesto. |
+
+## Decisiones aprobadas para Sprint 007
+
+El Product Owner aprobó explícitamente el diseño, DC-037..DC-044, las doce tareas y sus pesos, CA-007-01..CA-007-12, y la implementación local del alcance Core de Sprint 007 en la instrucción del 2026-11-28. Se autoriza la rama `feature/sprint-007-bootstrap-engine`, commits, publicación de dicha rama y un Draft PR hacia `main`. No se autoriza merge, cierre del sprint, release, distribución pública, inicialización real del piloto, trabajo Advanced, gasto adicional, infraestructura, workflows, dependencias permanentes nuevas, activación de MCP o llamadas externas de inferencia. Véase el [registro de autorización del Product Owner](../../operations/authorizations/sprint-007-product-owner-approval.md). Esta autorización declarativa no autentica identidad ni sustituye permisos efectivos.
+
+| Decisión | Contenido aprobado |
+|---|---|
+| DC-037 | Bootstrap debe permanecer neutral al stack y al agente, y orquestar los motores existentes en módulos in-process, separando evaluación, planificación, validación, generación e inicialización. |
+| DC-038 | Mantener catálogos canónicos, versionados y extensibles de starters, UI/UX, referencias visuales, providers de funcionalidades y perfiles de generación; priorizar React, Node.js y TypeScript sin excluir otras tecnologías. |
+| DC-039 | Reutilizar componentes solo con necesidad, procedencia, revisión fijada, licencia, seguridad, mantenimiento, dependencias, compatibilidad y costos suficientemente evaluados. Desconocido no significa gratuito ni redistribuible. |
+| DC-040 | Mantener separadas recomendación, selección aprobada, readiness, autorización y ejecución. Apply requiere aprobación independiente ligada al digest del plan, proyecto, destino, operación y vigencia, además de permisos efectivos. |
+| DC-041 | Generar de forma determinista y segura con rutas confinadas, propiedad explícita, hashes, staging, creación exclusiva y detección de conflictos; preservar archivos del usuario y no reportar éxito tras fallos parciales. |
+| DC-042 | Cada proyecto generado tendrá identidad, manifiesto, lockfile, instrucciones, gobernanza, continuidad, specs, sprints, skills/adapters seleccionados e historial Git independientes; no dependerá del checkout ni del remoto de SpecForge. |
+| DC-043 | Ofrecer inicialización interactiva acotada y perfiles JSON deterministas, reutilizando Discovery y solicitando únicamente los datos obligatorios faltantes o contradictorios; planear no aplica cambios. |
+| DC-044 | Verificar empaquetado instalado en aislamiento fuera del checkout y validar tres proyectos independientes. Distinguir generación estructural, resolución de dependencias, compilación, inicio y ejecución funcional; declarar solo lo observado. |
+
+El runtime de SpecForge permanece Python 3.12+ con `argparse`, `jsonschema==4.26.0` y `unittest`; la tecnología del proyecto generado es independiente. La readiness global continúa `blocked`; la readiness manual de Sprint 007 no concede aprobación para aplicar planes a proyectos reales. Los fixtures sintéticos no prueban compatibilidad real de candidatos externos ni satisfacen por sí mismos requisitos de piloto.

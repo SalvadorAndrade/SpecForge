@@ -1,0 +1,246 @@
+{
+  "acceptance_refs": [
+    "AC-001",
+    "AC-002",
+    "AC-003",
+    "AC-004",
+    "AC-005",
+    "AC-006",
+    "AC-007",
+    "AC-008",
+    "AC-009",
+    "AC-010",
+    "AC-011"
+  ],
+  "authorized_scope": [
+    "Implement the locally authorized Sprint 007 Core scope on feature/sprint-007-bootstrap-engine.",
+    "Commit and publish only the authorized feature branch and create or update one Draft PR toward main.",
+    "Use bounded local tests and synthetic projects; no real pilot initialization or external service activity."
+  ],
+  "blockers": [],
+  "changes": [
+    {
+      "path": "docs/planning/sprints/sprint-007.md",
+      "summary": "Recorded the approved twelve-task plan, weights, criteria, dependencies, risks and boundaries before implementation."
+    },
+    {
+      "path": "docs/operations/readiness-sprint-007.md",
+      "summary": "Recorded manual scoped readiness and retained global implementation readiness blocked."
+    },
+    {
+      "path": "docs/operations/sprint-007-delivery-evidence.md",
+      "summary": "Recorded preflight, 249-test baseline and initial official-source research."
+    },
+    {
+      "path": "framework.yaml",
+      "summary": "Set Sprint 007 active and kept global readiness blocked."
+    }
+  ],
+  "checkpoint_id": "chk-c80b32a41086",
+  "constraints": [
+    "Only feature/sprint-007-bootstrap-engine is authorized for changes and publication; main must not be modified.",
+    "No merge, Sprint 007 closure, release, public distribution, real Numera MX initialization, Sprint 008 planning, or Advanced work.",
+    "Additional budget USD 0; no permanent dependencies, downloads, services, workflows, external APIs, MCP activation or agent installation.",
+    "Global implementation readiness remains blocked; no checkpoint or handoff grants permissions.",
+    "No historical Sprint 005/006 artifact may be rewritten."
+  ],
+  "created_at": "2026-11-29T03:08:24Z",
+  "decision_refs": [
+    "DC-001",
+    "DC-002",
+    "DC-003",
+    "DC-004",
+    "DC-005",
+    "DC-006",
+    "DC-007",
+    "DC-008",
+    "DC-009",
+    "DC-010",
+    "DC-011",
+    "DC-012",
+    "DC-013",
+    "DC-014",
+    "DC-015",
+    "DC-016",
+    "DC-017",
+    "DC-018",
+    "DC-019",
+    "DC-020",
+    "DC-021",
+    "DC-022",
+    "DC-023",
+    "DC-024",
+    "DC-025",
+    "DC-026",
+    "DC-027",
+    "DC-028",
+    "DC-029",
+    "DC-030",
+    "DC-031",
+    "DC-032",
+    "DC-033",
+    "DC-034",
+    "DC-035",
+    "DC-036",
+    "DC-037",
+    "DC-038",
+    "DC-039",
+    "DC-040",
+    "DC-041",
+    "DC-042",
+    "DC-043",
+    "DC-044"
+  ],
+  "evidence": [
+    {
+      "kind": "review",
+      "path": "docs/operations/readiness-sprint-007.md",
+      "result": "passed",
+      "summary": "Manual sprint-scoped readiness is READY_WITH_LIMITATIONS_MANUAL; global implementation readiness remains blocked."
+    },
+    {
+      "kind": "test",
+      "path": "docs/operations/sprint-007-delivery-evidence.md",
+      "result": "passed",
+      "summary": "Before implementation, all 249 pre-existing unittest cases passed using the existing Python 3.12.13 virtual environment."
+    },
+    {
+      "kind": "command",
+      "path": "docs/operations/sprint-007-delivery-evidence.md",
+      "result": "passed",
+      "summary": "Repository, synchronized main, authorized feature branch and initial HEAD were verified."
+    },
+    {
+      "kind": "artifact",
+      "path": "docs/operations/sprint-007-product-owner-approval.md",
+      "result": "informational",
+      "summary": "The Product Owner reports Sprint 006 final architect acceptance; this is recorded as reported evidence because PR #7 has no formal review event."
+    }
+  ],
+  "git": {
+    "branch": "feature/sprint-007-bootstrap-engine",
+    "context_commit": "3f0b3753caeecb0696b74efde6e7732763c81df8",
+    "detached": false,
+    "unpersisted_paths": [],
+    "working_tree": "clean"
+  },
+  "next_action": "Implement and validate S007-01 contracts and architecture on the authorized branch, reusing the existing engines and recording truthful blockers.",
+  "non_persisted_information": [],
+  "objective": "Recover the authorized Sprint 007 context and begin Bootstrap Engine work from a verified feature-branch checkpoint.",
+  "pending": [
+    {
+      "owner": "implementer",
+      "phase": "Sprint 007",
+      "summary": "Implement S007-01 versioned contracts and architecture, then continue catalog and engine work."
+    },
+    {
+      "owner": "implementer",
+      "phase": "S007-02/S007-08; acceptance evidence",
+      "summary": "A real external starter source is not yet available locally with pinned revision and complete rights review; no download or import is authorized."
+    },
+    {
+      "owner": "implementer",
+      "phase": "S007-10/S007-11",
+      "summary": "Clean isolated installation and generated-project validations are pending and must use existing local artifacts without downloading dependencies."
+    },
+    {
+      "owner": "architect and Product Owner",
+      "phase": "after Draft PR delivery",
+      "summary": "Independent architect review and separate closure authorization remain pending."
+    }
+  ],
+  "persistence": {
+    "revision": 1,
+    "state": "local"
+  },
+  "project": {
+    "id": "specforge",
+    "repository_identity": "https://github.com/SalvadorAndrade/SpecForge.git"
+  },
+  "references": [
+    {
+      "path": "AGENTS.md",
+      "purpose": "Session recovery and repository operating instructions",
+      "sha256": "5188ea178d0ea6e061b2d590b5e58a6185499f52e97782aebea2c7842fc5e2e0"
+    },
+    {
+      "path": "context/protocols/continuity.md",
+      "purpose": "Canonical CACCP rules",
+      "sha256": "93949bcdd8f4a723181c55f9701fdf9f09c4828858f663a5320f43310ddd4601"
+    },
+    {
+      "path": "framework.yaml",
+      "purpose": "Current sprint and global readiness state",
+      "sha256": "60186ff653acc8b2b462aab92c969e300c6a66e63b57bda58f0a7f0aea15d6a0"
+    },
+    {
+      "path": "README.md",
+      "purpose": "Repository status and user-facing capabilities",
+      "sha256": "6c31fd07f196ed38e1990c73dc102b68de371d98b6611fa1f0c3f444e155baa3"
+    },
+    {
+      "path": "core/constitution.md",
+      "purpose": "Global CF principles and security boundaries",
+      "sha256": "bd86aae790883b9ae271f9a0057b9511f35a33f0043132524780c21d8cdfb825"
+    },
+    {
+      "path": "docs/architecture/adr/0001-approved-baseline.md",
+      "purpose": "Approved DC-001 through DC-044",
+      "sha256": "4827498ee5ff5ddb3ce92d1d66222b0b26926d76f33522e308d582dde1cf16f4"
+    },
+    {
+      "path": "docs/architecture/module-contracts.md",
+      "purpose": "Cross-engine and Bootstrap contracts",
+      "sha256": "d457cde69c0c675fee03b215ed11b8a528f07b2a96b5d07082b8e70d91d426f9"
+    },
+    {
+      "path": "docs/architecture/state-and-permissions.md",
+      "purpose": "States, approvals and effects",
+      "sha256": "e9a6ef056b9c46a0fb362be5f54c670271d1db9919df2cddd0753584ac73af1a"
+    },
+    {
+      "path": "docs/operations/authorizations/sprint-007-product-owner-approval.md",
+      "purpose": "Explicit Sprint 007 authorization and limitations",
+      "sha256": "8907b96fa619b2356bd88f9e371d20c00783c6518eeb0c512b72ab7fc36dab1e"
+    },
+    {
+      "path": "docs/operations/readiness-sprint-007.md",
+      "purpose": "Manual Sprint 007 readiness result and conditions",
+      "sha256": "df5f7ed6ff56d4c9ba3260912c1bd622b54c9cda3b9825f750d7f8da2e94a706"
+    },
+    {
+      "path": "docs/planning/sprints/sprint-007.md",
+      "purpose": "Approved task weights, dependencies and acceptance mapping",
+      "sha256": "137c35331d224ed2c1e13bba262172bd3a768601273bb9d3e70f5b6c713c8fe4"
+    },
+    {
+      "path": "docs/operations/sprint-007-delivery-evidence.md",
+      "purpose": "Executed checks, research and delivery evidence ledger",
+      "sha256": "7e9cd5dedb48ecc7ea501a95538ab081eed5e36cb0b5e9391a75c784557f29bc"
+    },
+    {
+      "path": "docs/planning/roadmap.md",
+      "purpose": "Current authorized sprint and roadmap state",
+      "sha256": "15e359aa60a7756a804bad08ab59022c45f423b8c4cdea5a0432a777fe82f2d0"
+    },
+    {
+      "path": "docs/specifications/acceptance.md",
+      "purpose": "Global acceptance limits and sprint scope state",
+      "sha256": "bc5bcd782c6582a08032beceb9789496a56d3e3a8023658847a373d38c4a6c44"
+    },
+    {
+      "path": "docs/specifications/traceability.md",
+      "purpose": "Global acceptance and Sprint 007 traceability",
+      "sha256": "99529cdd7b16e78239325cadbc57ba9fe588ec6d97f8263942d8547edd7390c2"
+    }
+  ],
+  "schema_version": "1.0",
+  "session": {
+    "actor_role": "implementer",
+    "session_id": "sprint-007-plan-ready"
+  },
+  "sprint": {
+    "id": "S007",
+    "task_id": null
+  }
+}

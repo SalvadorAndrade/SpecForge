@@ -1,60 +1,64 @@
-# Checkpoint — S006 context persisted
+# Checkpoint — S007 context persisted
 
 This file is generated from the structured checkpoint; JSON is authoritative.
 
 ## Identity and Git
 
-- Checkpoint: `chk-4f23ec09c4d3` (schema 1.0).
-- Created (UTC): `2026-11-29T02:15:11Z`.
+- Checkpoint: `chk-121f862310c1` (schema 1.0).
+- Created (UTC): `2026-11-29T23:53:24Z`.
 - Project: `specforge`; repository: `https://github.com/SalvadorAndrade/SpecForge.git`.
-- Branch: `main`; context commit: `ee1da5d017d75eb2a43dae6449bd8961be1344b8`.
+- Branch: `feature/sprint-007-bootstrap-engine`; context commit: `0e778bcdbe162ce5406c804dd006300214004c96`.
 - Working tree at capture: `clean`.
 - Commit containing this checkpoint is derived from Git after the artifact is committed; it is not embedded here.
 - Persistence: `local`; local revision `1`.
 
 ## Session and goal
 
-- Session: `sprint-006-final-closure-review-handoff-v2`; role: `implementer`.
-- Sprint/task: `S006` / `unspecified`.
-- Objective: Persist the final Sprint 006 closure context on main and prepare a bounded read-only independent review handoff.
+- Session: `sprint-007-r6-h007-10-remediation`; role: `implementer`.
+- Sprint/task: `S007` / `unspecified`.
+- Objective: Submit the authorized H007-10 Bootstrap Apply JSON correction and affected evidence for independent architectural verification while keeping Sprint 007 active.
 
 ## Authorized scope and references
 
-- Record and persist the explicitly authorized Sprint 006 closure on main after PR #7 squash merge and post-squash checks.
-- Read-only independent verification of Sprint 006 closure records and current main-bound checkpoint/handoff.
-- Decisions: DC-029, DC-030, DC-031, DC-032, DC-033, DC-034, DC-035, DC-036.
-- Acceptance: AC-002, AC-003, AC-008.
+- H007-10 JSON serialization correction
+- Focused CLI regression tests and affected-functionality validation
+- Documentation and Context Engine continuity updates
+- No merge, sprint closure, release, Numera MX initialization, new features or Advanced work
+- Decisions: (none recorded).
+- Acceptance: AC-007, AC-011, AC-012.
 
 ## Evidence
 
-- [passed/review] PR #7 closed and merged by squash; GitHub reported merge SHA 4851cc50d8a28075fe9e24aa1de5ad6ef629ece8. (`docs/operations/sprint-006-closure-evidence.md`)
-- [passed/test] 249 unit tests passed before merge; compileall, 35 schemas, 14 skills, 28 projections and catalogs passed. (`docs/operations/sprint-006-closure-evidence.md`)
-- [passed/test] Synthetic squash continuity verified expected ancestry loss, historical immutability, and fresh recovery without permissions. (`docs/operations/evidence/sprint-006-squash-continuity.json`)
-- [passed/command] Historical feature checkpoint returned STALE with COMMIT_NOT_ANCESTOR on main; source artifact remains preserved. (`docs/operations/sprint-006-closure-evidence.md`)
-- [passed/decision] Sprint 006 is recorded CLOSED administratively; no real G3 READY is claimed. (`docs/planning/sprints/sprint-006.md`)
+- [passed/test] The full unittest suite ran after the final functional change: 300 passed, 0 failed, 0 skipped; the 299-test baseline is preserved and one end-to-end CLI method was added. (`docs/operations/sprint-007-r6-h007-10-evidence.md`)
+- [passed/artifact] Fresh isolated wheel installation and installed owned-profile CLI apply returned valid APPLIED_LOCAL JSON with exit 0; journal COMPLETE, exact initial Git inventory, clean tree, restore/audit READY and handoff VALID. (`docs/operations/sprint-007-r6-h007-10-evidence.json`)
+- [passed/command] End-to-end CLI regression confirmed successful apply exits 0 and emits parseable JSON; missing scoped approval exits 5 with parseable BLOCKED JSON. (`docs/operations/sprint-007-r6-h007-10-evidence.md`)
 
 ## Changes and unpersisted information
 
-- `framework.yaml` — Records Sprint 006 closed, overall readiness blocked, and no next sprint authorization.
-- `docs/planning/roadmap.md` — Records 7/8 Core sprints closed by count only; Sprint 007 remains unplanned and unauthorized.
-- `docs/operations/sprint-006-closure-evidence.md` — Records authorized squash merge, validation stages and administrative closure.
+- `src/specforge/bootstrap.py` — Returns git.handoff_path as a project-relative POSIX string in the public result while retaining Path for internal filesystem checks.
+- `tests/test_sprint007_bootstrap.py` — Adds a real CLI apply regression covering success, blocked output, journal, Git tree and Context Engine postconditions.
+- `docs/operations/sprint-007-r6-h007-10-evidence.md` — Records R6 authorization, cause, correction, validation evidence and residual review status.
+- `docs/operations/sprint-007-r6-h007-10-evidence.json` — Stores portable structured validation and digest evidence.
 
 ## Blockers and pending work
 
-- No active implementation blockers recorded.
-- Independent architect verifies the final published closure artifacts and their hashes. (owner: architect; phase: independent closure review)
+- H007-10-ARCHITECT-REVIEW — Independent architectural verification of the H007-10 correction and evidence is pending. (owner: architect; recovery: Review the field-specific structured-result normalization, end-to-end CLI regression and installed-distribution evidence; report acceptance or a specific correction.)
+- CA-007-12-CLOSURE — CA-007-12 and separate Sprint 007 closure authorization remain pending. (owner: product_owner; recovery: Proceed only after independent review and a separate explicit Product Owner closure authorization.)
+- Independently verify H007-10 and the submitted R6 evidence; do not infer acceptance from implementer tests. (owner: architect; phase: independent review)
+- Provide separate closure authorization only after the architectural review; keep PR #8 open and Draft meanwhile. (owner: product_owner; phase: separate authorization)
 
 ## Constraints
 
-- Global implementation readiness remains BLOCKED and global progress remains UNKNOWN.
-- AC-002 is accepted functionally with limitations; AC-003 remains partial and Claude tests A-receiver and B remain DEFERRED_UNAVAILABLE.
-- No Sprint 007 planning, branch, PR or implementation.
-- Additional budget USD 0.
-- The checkpoint and handoff grant no permissions.
+- Feature Freeze; H007-10 only
+- Additional budget USD 0
+- Preserve DC-001..DC-044, acceptance criteria, weights and historical evidence
+- Do not modify main, merge PR #8, close Sprint 007, release, initialize Numera MX or start Advanced/Sprint 008
+- No new features, starters, providers, infrastructure or permanent dependencies
+- Checkpoint and handoff do not grant permissions
 
 ## Next action
 
-The architect independently verifies the final published checkpoint, handoff and closure evidence; then wait for a separate Product Owner authorization before any future sprint activity.
+Independent architectural verification of H007-10; preserve PR #8 as open and Draft, then await separate Product Owner closure authorization.
 
 ## Integrity and recovery
 

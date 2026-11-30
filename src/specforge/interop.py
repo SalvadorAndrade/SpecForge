@@ -54,9 +54,14 @@ def _non_finite_paths(value: Any, path: str = "$") -> list[str]:
 def _frontmatter(path: Path) -> tuple[str, str, list[str]]:
     """Parse only the Agent Skills metadata subset used by this repository."""
     try:
-        lines = path.read_text(encoding="utf-8").splitlines()
+        text = path.read_text(encoding="utf-8")
     except (OSError, UnicodeDecodeError) as exc:
         return "", "", ["skill file is unreadable"]
+    return _frontmatter_text(text)
+
+
+def _frontmatter_text(text: str) -> tuple[str, str, list[str]]:
+    lines = text.splitlines()
     if not lines or lines[0] != "---":
         return "", "", ["frontmatter opening delimiter is missing"]
     try:
@@ -146,17 +151,21 @@ def _registry_semantic_errors(root: Path, registry: dict[str, Any]) -> list[str]
             errors.append(f"duplicate skill dependency: {sid}")
         if len(set(tags)) != len(tags):
             errors.append(f"duplicate skill tag: {sid}")
-        try:
-            target = safe_repo_path(root, item.get("path", ""), must_exist=True)
-        except ContextError:
-            errors.append(f"unsafe or missing skill path: {sid}")
-            continue
         if not item.get("path", "").startswith("skills/core/"):
             errors.append(f"non-canonical skill source path: {sid}")
-        digest = hashlib.sha256(target.read_bytes()).hexdigest()
+        try:
+            target = safe_repo_path(root, item.get("path", ""), must_exist=True)
+            content = target.read_bytes()
+        except ContextError:
+            try:
+                content = files("specforge").joinpath("assets", *Path(item.get("path", "")).parts).read_bytes()
+            except (OSError, ValueError):
+                errors.append(f"unsafe or missing skill path: {sid}")
+                continue
+        digest = hashlib.sha256(content).hexdigest()
         if digest != item.get("sha256"):
             errors.append(f"skill source digest mismatch: {sid}")
-        parsed_name, parsed_desc, fm_errors = _frontmatter(target)
+        parsed_name, parsed_desc, fm_errors = _frontmatter_text(content.decode("utf-8", "replace"))
         if parsed_name != name or parsed_desc != item.get("description"):
             errors.append(f"skill frontmatter does not match registry: {sid}")
         errors.extend(f"{sid}: {message}" for message in fm_errors)

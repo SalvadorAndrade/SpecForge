@@ -1,0 +1,74 @@
+{
+  "allowed_operations": [],
+  "authorized_scope": [
+    "Implement the approved local Bootstrap Core scope",
+    "Commit and publish only feature/sprint-007-bootstrap-engine",
+    "Maintain Draft PR #8 targeting main",
+    "Persist branch-bound checkpoint and handoff"
+  ],
+  "blockers": [
+    "Independent architectural review pending.",
+    "No real external starter checkout or offline dependency wheel set was available."
+  ],
+  "completed": [
+    "Published implementation candidate on feature/sprint-007-bootstrap-engine.",
+    "Executed 268 tests with 0 failures and 0 skips.",
+    "Validated schemas, catalogs, generated project context and installed wheel smoke."
+  ],
+  "constraints": [
+    "No merge, closure, release or public distribution.",
+    "Do not initialize Numera MX.",
+    "Do not plan or start Sprint 008.",
+    "Additional budget USD 0.",
+    "Handoff grants no permissions."
+  ],
+  "created_at": "2026-11-29T05:47:06Z",
+  "evidence": [
+    {
+      "reference": "docs/operations/sprint-007-delivery-evidence.md",
+      "summary": "Sprint 007 delivery report and task/acceptance matrices."
+    },
+    {
+      "reference": "https://github.com/SalvadorAndrade/SpecForge/pull/8",
+      "summary": "Draft PR #8 description and publication status."
+    },
+    {
+      "reference": "docs/operations/bootstrap-packaging.md",
+      "summary": "Full regression test and wheel validation record."
+    }
+  ],
+  "expires_at": null,
+  "git": {
+    "branch": "feature/sprint-007-bootstrap-engine",
+    "context_commit": "8e0799fad2beada2d1acc1572991bfa581236712"
+  },
+  "handoff_id": "hof-88869d8270b9",
+  "integrity": {
+    "algorithm": "sha256",
+    "digest": "c6b93df455070536c51b2a6f3b6f8fc7c9a348110dd1e17ec592ce930647ffd5"
+  },
+  "next_action": "Independently review Draft PR #8; do not infer acceptance or authorization from this handoff.",
+  "pending": [
+    "Independent architectural review and acceptance.",
+    "CA-007-10 limitation: fully isolated dependency-wheel installation not demonstrated.",
+    "CA-007-11 limitations: no approved local real starter source; React runtime/build not executed."
+  ],
+  "project": {
+    "id": "specforge",
+    "repository_identity": "https://github.com/SalvadorAndrade/SpecForge.git"
+  },
+  "recipient": {
+    "logical_id": "independent-architect-review",
+    "role": "architect"
+  },
+  "schema_version": "1.1",
+  "sender": {
+    "logical_id": "codex-sprint-007-implementer",
+    "role": "implementer"
+  },
+  "source_checkpoint": {
+    "checkpoint_id": "chk-f5cd3a0c3d41",
+    "sha256": "cc5c336d5b475d6eca349ee0b131953127c2f196014d9e03f5b4fdc483932052"
+  },
+  "task": "Review the Sprint 007 Bootstrap Engine candidate in Draft PR #8."
+}

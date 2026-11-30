@@ -1,6 +1,6 @@
 # Agent-neutral handoff
 
-This document defines how to package a transfer with the existing Context Engine. The cross-session rules are canonical in [CACCP](continuity.md); the JSON contracts are [context-handoff.schema.json](../../src/specforge/schemas/context-handoff.schema.json) and [context-handoff-v1.1.schema.json](../../src/specforge/schemas/context-handoff-v1.1.schema.json). Local commands and storage behavior are documented in [Context Engine operations](../../docs/operations/context-engine.md).
+This document defines how to package a transfer with the existing Context Engine. The cross-session rules are canonical in [CACCP](continuity.md). Its versioned JSON contracts (`context-handoff.schema.json` and `context-handoff-v1.1.schema.json`) are loaded from the installed SpecForge package. Local commands and storage behavior are documented in [Context Engine operations](../../docs/operations/context-engine.md).
 
 A handoff is immutable and identifies one source checkpoint. Its content includes project/repository identity, branch and context commit, logical sender/recipient, task, authorized scope, completed and pending work, evidence, blockers, constraints and next action. New records include a digest over canonical content.
 
