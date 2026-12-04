@@ -9,7 +9,11 @@
 > Framework local-first, guiado por especificaciones y compatible con distintos stacks, destinos y agentes de desarrollo.
 
 ![Marca SpecForge](assets/brand/specforge-mark.svg)
-![SpecForge social preview](assets/brand/specforge-social-preview.png)
+![SpecForge social preview](assets/brand/specforge-social-preview.jpg)
+
+[![Python 3.12+](https://img.shields.io/badge/Python-3.12%2B-3776AB?logo=python&logoColor=white)](pyproject.toml)
+[![v0.1.0 pre-alpha](https://img.shields.io/badge/release-v0.1.0%20pre--alpha-orange)](https://github.com/SalvadorAndrade/SpecForge/releases/tag/v0.1.0)
+[![Licencia pendiente](https://img.shields.io/badge/licencia-pendiente%20de%20derechos-lightgrey)](docs/architecture/adr/0003-license-proposal.md)
 
 SpecForge es un framework reutilizable para inicializar proyectos web y relacionados. Ayuda a convertir una idea en un proyecto preparado para trabajar: reúne Discovery, manifiesto, readiness, bootstrap explícito, continuidad entre sesiones y gobernanza del trabajo. Está pensado especialmente para equipos que desarrollan de forma iterativa con agentes de programación basados en IA.
 

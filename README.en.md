@@ -7,7 +7,11 @@
 > *Spec-driven engineering for human and AI collaboration.*
 
 ![SpecForge mark](assets/brand/specforge-mark.svg)
-![SpecForge social preview](assets/brand/specforge-social-preview.png)
+![SpecForge social preview](assets/brand/specforge-social-preview.jpg)
+
+[![Python 3.12+](https://img.shields.io/badge/Python-3.12%2B-3776AB?logo=python&logoColor=white)](pyproject.toml)
+[![v0.1.0 pre-alpha](https://img.shields.io/badge/release-v0.1.0%20pre--alpha-orange)](https://github.com/SalvadorAndrade/SpecForge/releases/tag/v0.1.0)
+[![License pending](https://img.shields.io/badge/license-rights%20review%20pending-lightgrey)](docs/architecture/adr/0003-license-proposal.md)
 
 SpecForge is a reusable, local-first framework for initializing web and related projects, preserving their context and evidence, and governing development work. It brings together Discovery, a Project Manifest, readiness checks, explicit Bootstrap, sprint-based execution and continuity across sessions. It is designed especially for iterative work with AI coding agents.
 
