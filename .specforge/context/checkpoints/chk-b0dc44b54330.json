@@ -1,0 +1,207 @@
+{
+  "acceptance_refs": [],
+  "authorized_scope": [
+    "Marcar PR #9 Ready for Review y hacer squash merge a main.",
+    "Verificar README.md, README.en.md y recursos visuales en main.",
+    "Actualizar el registro de preparación pública para reflejar la autorización reportada, el merge y los bloqueos actuales.",
+    "Crear checkpoint y handoff posteriores al squash mediante Context Engine."
+  ],
+  "blockers": [
+    {
+      "id": "PUBLIC_REPOSITORY_REDIRECT_RISK",
+      "owner": "product_owner",
+      "recovery": "Mantener el repositorio actual privado y elegir un slug público distinto, o emitir una decisión explícita sobre el impacto en redirecciones antes de cualquier renombrado o creación.",
+      "summary": "La secuencia SpecForge -> SpecForge-private y creación de un nuevo SpecForge elimina las redirecciones de GitHub al repositorio histórico."
+    },
+    {
+      "id": "PUBLIC_LICENSE_RECORD_NOT_UPDATED",
+      "owner": "product_owner",
+      "recovery": "Actualizar el registro canónico y añadir la licencia solo en una tarea de publicación autorizada; no inferir que la confirmación ya cambió los archivos.",
+      "summary": "El PO confirmó derechos para MIT, pero framework.yaml y ADR 0003 aún reflejan la decisión anterior y no se añadió LICENSE en esta operación."
+    }
+  ],
+  "changes": [
+    {
+      "path": "docs/operations/public-release-preparation.md",
+      "summary": "Añadida una nota fechada sobre el merge, la autorización reportada y el riesgo de reutilizar el slug histórico."
+    },
+    {
+      "path": "README.md",
+      "summary": "README español y recursos visuales verificados en main después del squash de PR #9."
+    },
+    {
+      "path": "README.en.md",
+      "summary": "README inglés verificado en main después del squash de PR #9."
+    }
+  ],
+  "checkpoint_id": "chk-b0dc44b54330",
+  "constraints": [
+    "Mantener SalvadorAndrade/SpecForge privado.",
+    "No modificar ni reemplazar el tag o release privado v0.1.0 ni sus assets.",
+    "No realizar pruebas adicionales, cambios funcionales, nuevas funcionalidades, Sprint 008 ni Numera MX.",
+    "Preservar el archivo local del usuario sin inspección, staging ni eliminación.",
+    "Checkpoint y handoff transmiten contexto; no conceden permisos."
+  ],
+  "created_at": "2026-12-04T20:18:37Z",
+  "decision_refs": [
+    "DC-012"
+  ],
+  "evidence": [
+    {
+      "kind": "command",
+      "path": "docs/operations/public-release-preparation.md",
+      "result": "passed",
+      "summary": "PR #9 marcado Ready for Review y squash-merged; GitHub reporta merge commit 78a5bce5437b94658b6a1f3a975860a95e97cc2a y main local/remoto sincronizados."
+    },
+    {
+      "kind": "artifact",
+      "path": "README.md",
+      "result": "passed",
+      "summary": "README español, README.en.md, logo SVG y Social Preview JPG/PNG existen en el árbol de main; hashes registrados en el checkpoint."
+    },
+    {
+      "kind": "artifact",
+      "path": "docs/operations/public-release-preparation.md",
+      "result": "passed",
+      "summary": "Actualización posterior registra autorización de derechos reportada por el PO, privacidad vigente, merge y riesgo de redirecciones; no cambia código."
+    },
+    {
+      "kind": "command",
+      "path": null,
+      "result": "passed",
+      "summary": "Repositorio verificado como PRIVATE; tag v0.1.0 y release pre-release siguen sin cambios y conservan los cuatro assets originales."
+    },
+    {
+      "kind": "decision",
+      "path": null,
+      "result": "informational",
+      "summary": "El PO pidió no ejecutar pruebas adicionales; no se ejecutaron tests en esta operación."
+    },
+    {
+      "kind": "command",
+      "path": null,
+      "result": "informational",
+      "summary": "La recuperación histórica tras squash reportó COMMIT_NOT_ANCESTOR/REFERENCE_CHANGED para el checkpoint previo; se conserva y este checkpoint nuevo queda vinculado a main."
+    }
+  ],
+  "git": {
+    "branch": "main",
+    "context_commit": "426b52e00422d5dc6bdb4a4cd41c3f1c73a1df48",
+    "detached": false,
+    "unpersisted_paths": [
+      ".playwright-mcp/console-2026-11-29T20-34-38-275Z.log"
+    ],
+    "working_tree": "dirty"
+  },
+  "next_action": "Detener trabajo de publicación; esperar una decisión del PO sobre el slug y las redirecciones antes de renombrar o crear repositorios.",
+  "non_persisted_information": [
+    "El archivo local no rastreado preexistente bajo .playwright-mcp se conservó sin inspeccionarlo ni incorporarlo."
+  ],
+  "objective": "Cerrar PR #9 mediante squash en el repositorio privado, comprobar los README y recursos visuales en main, y persistir continuidad posterior al merge.",
+  "pending": [
+    {
+      "owner": "product_owner",
+      "phase": "public repository decision",
+      "summary": "Resolver el impacto en redirecciones antes de renombrar SpecForge o reutilizar el slug para otro repositorio."
+    },
+    {
+      "owner": "product_owner",
+      "phase": "future public launch",
+      "summary": "Si se reanuda el lanzamiento, reconciliar framework.yaml y ADR 0003 con la autorización MIT, preparar el snapshot saneado y ejecutar el escaneo final exacto."
+    }
+  ],
+  "persistence": {
+    "revision": 1,
+    "state": "local"
+  },
+  "project": {
+    "id": "specforge",
+    "repository_identity": "https://github.com/SalvadorAndrade/SpecForge.git"
+  },
+  "references": [
+    {
+      "path": "AGENTS.md",
+      "purpose": "Instrucciones del repositorio y preservación de cambios locales",
+      "sha256": "5188ea178d0ea6e061b2d590b5e58a6185499f52e97782aebea2c7842fc5e2e0"
+    },
+    {
+      "path": "context/protocols/continuity.md",
+      "purpose": "CACCP y recuperación de contexto",
+      "sha256": "b23cff98cb5d380b1c65fef0437fa854191204d0579ecdbeea486c77799a2a67"
+    },
+    {
+      "path": "README.md",
+      "purpose": "README principal en español en main",
+      "sha256": "de7bd227aea65cc45ce88d4f5ecb9e178949ae0921646c7f093fbd4c03c505a1"
+    },
+    {
+      "path": "README.en.md",
+      "purpose": "README bilingüe en inglés en main",
+      "sha256": "fe6424d2101c871d5584ffe850f3d222e5c82152cd6012a6995a17b9733ac40d"
+    },
+    {
+      "path": "assets/brand/README.md",
+      "purpose": "Procedencia de recursos visuales",
+      "sha256": "3b534f4a72298fd981b730e71d5120b262bacbc928d1c5667e4628e3478fcac3"
+    },
+    {
+      "path": "assets/brand/specforge-mark.svg",
+      "purpose": "Marca vectorial disponible en main",
+      "sha256": "43e94b6c5076fdb1a8c38e107c6d2d5ade37e9037f10c4d627c91574746ebeff"
+    },
+    {
+      "path": "assets/brand/specforge-social-preview.jpg",
+      "purpose": "Social Preview JPEG disponible en main",
+      "sha256": "768b376d69ef0d11e523cea1448de28342443f4a6ac7537a4690f4a7f055e3ef"
+    },
+    {
+      "path": "assets/brand/specforge-social-preview.png",
+      "purpose": "Social Preview PNG original disponible en main",
+      "sha256": "cf859c31a78ff246be298d9097838e171309b52891ab2019563b7e5f2c7b5bac"
+    },
+    {
+      "path": "docs/operations/public-release-preparation.md",
+      "purpose": "Estado privado posterior al merge y riesgo de redirecciones",
+      "sha256": "9bc6b4c273caaa45fe7855deb095df81280ec89f250a05dad8b30085444b9f38"
+    },
+    {
+      "path": "docs/operations/public-readiness-audit.md",
+      "purpose": "Auditoría previa de preparación y límites de escaneo",
+      "sha256": "71e8614724ade69079f468c022f2894e35370c47b64ce8db79ba6f2cc4fafc6c"
+    },
+    {
+      "path": "docs/showcase/diagrams.md",
+      "purpose": "Diagramas de arquitectura y flujo en español",
+      "sha256": "920c664f5cad3808d19f779cb9af5821b6b9d377ea19fa1e18ed9217bb1aeaa6"
+    },
+    {
+      "path": "docs/showcase/diagrams.en.md",
+      "purpose": "Diagramas de arquitectura y flujo en inglés",
+      "sha256": "16a63bae51dfa8d70d269c7d47ed73368f243956268cbf206a48e608059a6067"
+    },
+    {
+      "path": "docs/showcase/mcp-sqlserver.md",
+      "purpose": "Caso de continuidad y límites de evidencia",
+      "sha256": "1aa354eee7a3d4ec6c81614fc36370c5509bc5b0abfc6a9772cacc0ba38412fb"
+    },
+    {
+      "path": "framework.yaml",
+      "purpose": "Estado global, licenciamiento y readiness registrados",
+      "sha256": "ba52e611d77d609d35ff7bdc805ba37a8840f6f663f065c43a10627baea698b1"
+    },
+    {
+      "path": "docs/architecture/adr/0003-license-proposal.md",
+      "purpose": "Registro arquitectónico de licencia aún no actualizado a la autorización reciente",
+      "sha256": "e02f3064c4fbd6282eee19a72ad27f5bbaf22dddd3142ba934e9dc2b27ace6e4"
+    }
+  ],
+  "schema_version": "1.0",
+  "session": {
+    "actor_role": "implementer",
+    "session_id": "specforge-pr9-private-merge-2026-12-04"
+  },
+  "sprint": {
+    "id": "S007",
+    "task_id": null
+  }
+}

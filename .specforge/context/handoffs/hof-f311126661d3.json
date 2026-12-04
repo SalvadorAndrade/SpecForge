@@ -1,0 +1,80 @@
+{
+  "allowed_operations": [],
+  "authorized_scope": [
+    "Marcar PR #9 Ready for Review y hacer squash merge a main.",
+    "Verificar README.md, README.en.md y recursos visuales en main.",
+    "Actualizar el registro de preparación pública para reflejar la autorización reportada, el merge y los bloqueos actuales.",
+    "Crear checkpoint y handoff posteriores al squash mediante Context Engine."
+  ],
+  "blockers": [
+    "No renombrar ni crear SpecForge en el slug histórico hasta que el Product Owner decida cómo tratar la pérdida de redirecciones.",
+    "Los registros canónicos de licencia todavía requieren reconciliación antes de una futura publicación."
+  ],
+  "completed": [
+    "PR #9 fue marcado Ready for Review y quedó MERGED; squash SHA 78a5bce5437b94658b6a1f3a975860a95e97cc2a.",
+    "Main local y origin/main se sincronizaron mediante fast-forward hasta el commit documental 426b52e00422d5dc6bdb4a4cd41c3f1c73a1df48.",
+    "README.md y README.en.md, assets/brand/specforge-mark.svg y Social Preview JPG/PNG fueron verificados en main.",
+    "El repositorio permanece PRIVATE; tag/release v0.1.0 y cuatro assets originales no cambiaron.",
+    "Se creó checkpoint posterior al squash con Context Engine. No se ejecutaron pruebas conforme a la instrucción del PO."
+  ],
+  "constraints": [
+    "Mantener el repositorio histórico privado.",
+    "No modificar ni reemplazar la release/tag privada v0.1.0 ni sus assets.",
+    "No realizar pruebas adicionales ni cambios funcionales.",
+    "No iniciar Sprint 008 ni Numera MX.",
+    "El handoff no concede permisos y allowed_operations debe permanecer vacío."
+  ],
+  "created_at": "2026-12-04T20:18:59Z",
+  "evidence": [
+    {
+      "reference": "https://github.com/SalvadorAndrade/SpecForge/pull/9",
+      "summary": "PR #9 mergeado y estado privado confirmado por GitHub."
+    },
+    {
+      "reference": "README.md; README.en.md; assets/brand/README.md",
+      "summary": "README bilingües y recursos visuales presentes en main; digests en el checkpoint."
+    },
+    {
+      "reference": "docs/operations/public-release-preparation.md",
+      "summary": "Riesgo de redirecciones documentado en el registro actualizado."
+    },
+    {
+      "reference": "chk-b0dc44b54330",
+      "summary": "Checkpoint posterior al squash con 15 referencias canónicas."
+    }
+  ],
+  "expires_at": null,
+  "git": {
+    "branch": "main",
+    "context_commit": "426b52e00422d5dc6bdb4a4cd41c3f1c73a1df48"
+  },
+  "handoff_id": "hof-f311126661d3",
+  "integrity": {
+    "algorithm": "sha256",
+    "digest": "a3806dc3d0b39eed3cebfb2cc41afb4e28ad25c9f70a7cfe55892dbb00f58e2d"
+  },
+  "next_action": "Esperar decisión explícita del Product Owner sobre el slug y las redirecciones antes de cualquier operación de publicación.",
+  "pending": [
+    "Decidir el slug público: reutilizar SpecForge después del rename rompe redirecciones de GitHub; mantener el repo privado hasta resolverlo.",
+    "La autorización MIT reportada por el PO aún debe reconciliarse con framework.yaml y ADR 0003 antes de una futura publicación; LICENSE no se añadió en esta tarea.",
+    "No se ejecutó la publicación pública, no se modificó la visibilidad y no se tocaron la release o tag v0.1.0."
+  ],
+  "project": {
+    "id": "specforge",
+    "repository_identity": "https://github.com/SalvadorAndrade/SpecForge.git"
+  },
+  "recipient": {
+    "logical_id": "specforge-product-owner",
+    "role": "product_owner"
+  },
+  "schema_version": "1.1",
+  "sender": {
+    "logical_id": "codex-implementer",
+    "role": "implementer"
+  },
+  "source_checkpoint": {
+    "checkpoint_id": "chk-b0dc44b54330",
+    "sha256": "b42c3daa336a7f8da8b82a2add54a2f255393bf48299bcf3a611abe2a48128aa"
+  },
+  "task": "Registrar el cierre documental del PR #9 y conservar el repositorio privado mientras se resuelve el riesgo de redirecciones del lanzamiento público."
+}
