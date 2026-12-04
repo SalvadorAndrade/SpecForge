@@ -78,3 +78,15 @@ La ruta recomendada evita alterar el repositorio privado y su tag original, y ex
 - Autorizar crear el nuevo tag/release público y publicar assets reconstruidos con hashes nuevos.
 - Aplicar topics y Social Preview después de la decisión sobre visibilidad.
 - No autorizar en esta fase: cambio a público del repositorio histórico, force-push, movimiento/borrado de tags, publicación de los assets originales, PyPI ni distribución de código con licencia no resuelta.
+
+## Actualización posterior — PR #9 y autorización del Product Owner
+
+Actualizado el 4 de diciembre de 2026, después del estado de preparación descrito arriba:
+
+- El Product Owner confirmó que cuenta con derechos para distribuir el código propio de SpecForge bajo MIT, respetando licencias y atribuciones de terceros. Este registro refleja esa autorización; no constituye una auditoría legal independiente.
+- El PR #9 fue marcado Ready for Review y squash-merged en el repositorio privado. La rama `docs/public-portfolio-showcase` terminó en `7ca220652266c076888b8b27c17d7a636de8f64b`; el commit de squash en `main` es `78a5bce5437b94658b6a1f3a975860a95e97cc2a`.
+- Los README español e inglés, el logo y las imágenes Social Preview están disponibles en `main`. El merge no cambió código funcional.
+- El repositorio continúa privado. El tag `v0.1.0` conserva el objeto `f588975b8c4f7f904d9e13ef8277ca4da9641a95`; la release sigue pre-release y sus cuatro assets no se modificaron.
+- La autorización para usar MIT no ha materializado todavía un archivo `LICENSE` ni ha cambiado la configuración de licencia del framework. No hubo publicación pública en esta operación.
+- Sigue pendiente decidir el slug público. GitHub advierte que crear un nuevo repositorio en el nombre anterior después de renombrar el histórico desactiva las redirecciones al repositorio renombrado ([documentación de GitHub](https://docs.github.com/en/repositories/creating-and-managing-repositories/renaming-a-repository)). Por eso no se renombró el histórico ni se creó el repositorio público. Elegir otro slug o aceptar explícitamente el impacto en redirecciones requiere una decisión del Product Owner.
+- El PR #9 ya está cerrado por merge; los datos de preparación y sanitización de este documento permanecen como evidencia privada. El release original, las refs históricas y el respaldo se conservaron.
