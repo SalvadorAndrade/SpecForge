@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title desc">
+  <title id="title">SpecForge mark</title>
+  <desc id="desc">A modular specification path converging into a verified continuity loop.</desc>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="8">
+    <path d="M18 24h22M18 24v80M18 104h22" stroke="#1746ff"/>
+    <path d="M43 40h23M43 64h23M43 88h23" stroke="#1746ff"/>
+    <path d="M66 40c20 0 14 24 28 24" stroke="#087fbd"/>
+    <path d="M66 64h28" stroke="#1746ff"/>
+    <path d="M66 88c20 0 14-24 28-24" stroke="#087fbd"/>
+    <path d="M94 64a17 17 0 1 1 8 14" stroke="#087fbd"/>
+    <path d="m98 78 4 1 1-5" stroke="#087fbd"/>
+  </g>
+</svg>

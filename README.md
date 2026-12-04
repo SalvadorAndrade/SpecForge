@@ -1,8 +1,19 @@
 # SpecForge
 
-> **Una base reutilizable para iniciar proyectos y mantener su contexto, evidencia y ejecución bajo control.**
+> [English version](README.en.md)
+>
+> **Specify. Build. Verify. Continue.**
+>
+> *Spec-driven engineering for human and AI collaboration.*
 >
 > Framework local-first, guiado por especificaciones y compatible con distintos stacks, destinos y agentes de desarrollo.
+
+![Marca SpecForge](assets/brand/specforge-mark.svg)
+![SpecForge social preview](assets/brand/specforge-social-preview.jpg)
+
+[![Python 3.12+](https://img.shields.io/badge/Python-3.12%2B-3776AB?logo=python&logoColor=white)](pyproject.toml)
+[![v0.1.0 pre-alpha](https://img.shields.io/badge/release-v0.1.0%20pre--alpha-orange)](https://github.com/SalvadorAndrade/SpecForge/releases/tag/v0.1.0)
+[![Licencia pendiente](https://img.shields.io/badge/licencia-pendiente%20de%20derechos-lightgrey)](docs/architecture/adr/0003-license-proposal.md)
 
 SpecForge es un framework reutilizable para inicializar proyectos web y relacionados. Ayuda a convertir una idea en un proyecto preparado para trabajar: reúne Discovery, manifiesto, readiness, bootstrap explícito, continuidad entre sesiones y gobernanza del trabajo. Está pensado especialmente para equipos que desarrollan de forma iterativa con agentes de programación basados en IA.
 
@@ -65,6 +76,65 @@ SpecForge combina:
 
 Los porcentajes de progreso no sustituyen la evidencia ni la aceptación independiente. Una recomendación tampoco equivale a aprobación o permiso.
 
+## Token Efficiency & Cost-Aware AI Development
+
+La eficiencia de tokens es un principio de diseño de SpecForge: conservar el contexto útil en artefactos versionados y recuperar solo lo que requiere la actividad actual. El objetivo es evitar reconstrucciones y transferencias repetidas de conversaciones completas; no prometer un porcentaje de ahorro.
+
+```mermaid
+flowchart LR
+    U[Propietario define alcance] --> P[Agente de planificación]
+    P -->|specs, ADR, restricciones| G[(Git: fuente canónica)]
+    G --> A[Agente de arquitectura/revisión]
+    A -->|decisiones y dictamen| G
+    G --> I[Agente implementador]
+    I -->|cambios y evidencia| G
+    G --> R[Agente receptor recupera contexto selectivo]
+    R -->|siguiente tarea autorizada| U
+```
+
+| Flujo conversacional tradicional | Flujo con SpecForge |
+|---|---|
+| Copiar transcripciones largas para volver a explicar el proyecto. | Recuperar checkpoint, handoff, decisiones y referencias desde Git. |
+| Mantener criterios y restricciones dispersos en mensajes. | Reutilizar specs, ADR, alcance y evidencia canónicos. |
+| Repetir investigaciones sin comprobar qué ya fue verificado. | Consultar la procedencia, vigencia y resultado registrado antes de repetir trabajo. |
+| Cada agente reconstruye el estado según su conversación. | Cada agente recibe el contexto pertinente y verifica rama, HEAD, artefactos y bloqueos. |
+| El traspaso puede mezclar estrategia, ejecución y permisos. | Separar razonamiento estratégico, implementación y aprobación humana. |
+
+### Cómo se reutiliza el contexto
+
+- Para **planificar**, se consultan propósito, requisitos, decisiones y restricciones del proyecto.
+- Para **implementar una tarea**, se recuperan el sprint, la tarea, sus dependencias, criterios, archivos y límites relevantes.
+- Para **revisar**, se consultan cambios, resultados, procedencia y evidencia vinculada, sin trasladar toda la conversación de implementación.
+- Para **reanudar otra sesión**, CACCP verifica identidad del repositorio, rama, HEAD, checkpoint, referencias y handoff. Si algo cambió o falta, el estado queda visible para revisión.
+
+Context Engineering, Context Persistence, Selective Context Retrieval, Context Reuse, Cross-Agent Context Continuity y Evidence-Driven Execution describen mecanismos y prácticas existentes del Core. Los adaptadores son agent-agnostic en su arquitectura; la validación empírica de Claude Code sigue diferida y no se afirma paridad entre proveedores.
+
+Los beneficios esperados son menos reconstrucción repetitiva, menos transferencia redundante, mejor reutilización de cuotas disponibles y menor fricción al cambiar de agente. Son objetivos cualitativos, no resultados financieros medidos. El enfoque también se describe como **Cost-Aware AI Orchestration**, pero la planificación y el reparto de trabajo siguen siendo explícitos y revisables.
+
+**Conceptos de diseño:** Token Efficiency · Context Engineering · Context Persistence · Selective Context Retrieval · Cross-Agent Context Continuity · Cost-Aware AI Orchestration · Agent-Agnostic Development · Context Reuse · Evidence-Driven Execution · Separation of Reasoning and Execution.
+
+### Cuotas individuales y costo total
+
+La reducción de contexto redundante puede ayudar a evitar consumo innecesario dentro de la cuota de un agente. Distribuir el trabajo entre varios agentes, modelos o sesiones puede, a la vez, aumentar el consumo total. El resultado depende de la tarea, el proveedor y el uso observado: SpecForge no publica benchmarks ni porcentajes de ahorro, no mide tokens que el host no expone y no garantiza ahorro financiero.
+
+AI Resource Governance permite registrar límites, presupuestos y datos desconocidos para planes revisables. **No existe un enrutador automático de modelos, un optimizador automático de tokens ni un sistema de facturación.** La selección de agente/modelo, la asignación y la ejecución siguen sujetas a decisiones y autorizaciones explícitas.
+
+## Caso práctico: MCP SQL Server
+
+El flujo reportado para el repositorio público [MCP SQL Server](https://github.com/SalvadorAndrade/mcp-sqlserver) muestra la separación entre razonamiento y ejecución:
+
+1. ChatGPT participa como arquitecto y revisor.
+2. Codex implementa tareas autorizadas.
+3. SpecForge conserva decisiones, checkpoints, handoffs y evidencia en artefactos del proyecto.
+4. GitHub conserva esos artefactos versionados.
+5. ChatGPT recupera el estado desde el repositorio, en vez de recibir una transcripción completa copiada por el propietario.
+
+Los roles se configuran por proyecto; esta distribución es un ejemplo, no una asignación fija. La secuencia se documenta como experiencia reportada del caso. En esta preparación también se ejecutaron restore y context-audit localmente sobre el snapshot público completo y ambos devolvieron `READY`; eso no es una prueba independiente de una nueva conversación de ChatGPT. La evidencia pública registra una ejecución de integración en GitHub Actions para SQL Server 2022, con cuatro herramientas ejecutadas y 20 registradas. No demuestra ejecución individual de las otras 16, compatibilidad de Docker SQL Server en macOS ARM64 ni ausencia de límites en producción. El presupuesto USD 0 es el valor reportado en sus documentos.
+
+Claude y Claude Code, así como otros agentes compatibles, pueden ocupar roles configurados cuando estén disponibles y autorizados. La validación empírica de Claude Code está diferida; no se presenta como probada.
+
+El [caso de portafolio MCP SQL Server](docs/showcase/mcp-sqlserver.md) reúne fuentes, resultados y límites observados. La [revisión de preparación pública](docs/operations/public-readiness-audit.md) explica por qué el repositorio continúa privado y la licencia pública sigue pendiente.
+
 ## Proyectos y validación observada
 
 | Tipo o flujo | Alcance demostrado | Límite importante |
@@ -116,7 +186,7 @@ git clone https://github.com/SalvadorAndrade/SpecForge.git
 cd SpecForge
 python3.12 -m venv .venv
 .venv/bin/python -m pip install -r requirements-lock.txt
-.venv/bin/python -m pip install --no-build-isolation --no-deps -e .
+.venv/bin/python -m pip install --no-build-isolation --no-deps .
 .venv/bin/specforge --version
 .venv/bin/specforge context status --json
 .venv/bin/specforge bootstrap catalog validate --json
@@ -144,6 +214,8 @@ flowchart LR
 ```
 
 El repositorio contiene contratos, catálogos versionados, esquemas JSON, plantillas y documentación operativa. La arquitectura evita convertir un candidato de catálogo en una dependencia, selección, aprobación o permiso implícitos.
+
+Consulta los [diagramas de arquitectura y operación](docs/showcase/diagrams.md) para ver los flujos detallados.
 
 ## Continuidad entre agentes y CACCP
 
