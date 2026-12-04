@@ -4,10 +4,10 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 
 ## Identity and Git
 
-- Checkpoint: `chk-76b66dc05a69` (schema 1.0).
-- Created (UTC): `2026-12-04T19:16:29Z`.
+- Checkpoint: `chk-01e3ec263cf0` (schema 1.0).
+- Created (UTC): `2026-12-04T19:20:04Z`.
 - Project: `specforge`; repository: `https://github.com/SalvadorAndrade/SpecForge.git`.
-- Branch: `docs/public-portfolio-showcase`; context commit: `348fda0368ea0db9fe294fc7c7022ed8ec89e816`.
+- Branch: `docs/public-portfolio-showcase`; context commit: `810bc839f067d804bc8fbda2e6a514d246b21298`.
 - Working tree at capture: `dirty`.
 - Commit containing this checkpoint is derived from Git after the artifact is committed; it is not embedded here.
 - Persistence: `local`; local revision `1`.
@@ -32,6 +32,7 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 - [passed/command] Full public MCP SQL Server snapshot was locally checked with Context Engine restore and context-audit; both returned READY. This was not a separate ChatGPT conversation test. (`docs/showcase/mcp-sqlserver.md`)
 - [informational/review] Bounded history scan found corporate-domain author metadata; exact identity is withheld. Public visibility is blocked pending explicit authorization for history and release/tag treatment. (`docs/operations/public-readiness-audit.md`)
 - [informational/review] DC-012 continues to defer a public license; no license was selected or added. (`docs/architecture/adr/0003-license-proposal.md`)
+- [passed/command] Draft PR #9 is open and remains Draft; its remote head matches the published documentation commit. (`README.md`)
 
 ## Changes and unpersisted information
 
@@ -46,6 +47,8 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 - `assets/brand/specforge-mark.svg` — Added original vector mark.
 - `assets/brand/specforge-social-preview.png` — Added generated GitHub social-preview artwork; repository setting unchanged.
 - `assets/brand/README.md` — Recorded asset provenance and dimensions.
+- `.specforge/context/checkpoints/chk-76b66dc05a69.json` — Preserved the initial branch-bound portfolio checkpoint as immutable history.
+- `.specforge/context/handoffs/hof-9cff86191253.json` — Preserved the initial documentation-review handoff as immutable history; no permissions are granted.
 - At capture, unpersisted paths: `.playwright-mcp/console-2026-11-29T20-34-38-275Z.log`.
 - Not persisted: A pre-existing user-owned untracked Playwright log remains local and is intentionally not included in this documentation PR.
 
@@ -66,7 +69,7 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 
 ## Next action
 
-Independent review of private Draft PR #9; keep SpecForge private until the Product Owner separately resolves the history and license decisions.
+Independent review of private Draft PR #9; keep the repository private until the Product Owner separately resolves history and licensing decisions.
 
 ## Integrity and recovery
 
