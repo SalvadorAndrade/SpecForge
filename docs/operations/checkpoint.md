@@ -4,66 +4,69 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 
 ## Identity and Git
 
-- Checkpoint: `chk-ff17050f6fb8` (schema 1.0).
-- Created (UTC): `2026-11-30T01:32:10Z`.
+- Checkpoint: `chk-76b66dc05a69` (schema 1.0).
+- Created (UTC): `2026-12-04T19:16:29Z`.
 - Project: `specforge`; repository: `https://github.com/SalvadorAndrade/SpecForge.git`.
-- Branch: `main`; context commit: `12c6bc28bc5aaaecf8221883f331841b92677c33`.
-- Working tree at capture: `clean`.
+- Branch: `docs/public-portfolio-showcase`; context commit: `348fda0368ea0db9fe294fc7c7022ed8ec89e816`.
+- Working tree at capture: `dirty`.
 - Commit containing this checkpoint is derived from Git after the artifact is committed; it is not embedded here.
 - Persistence: `local`; local revision `1`.
 
 ## Session and goal
 
-- Session: `specforge-core-v0.1.0-private-release`; role: `implementer`.
+- Session: `specforge-public-portfolio-showcase-2026-12-04`; role: `implementer`.
 - Sprint/task: `S007` / `unspecified`.
-- Objective: Persist the authorized private SpecForge Core v0.1.0 release, its independently reviewable build/install evidence and post-merge continuity submission without self-certifying architectural acceptance.
+- Objective: Prepare a bilingual, evidence-bounded SpecForge portfolio showcase with a token-efficiency pillar while preserving the private-release boundary.
 
 ## Authorized scope and references
 
-- Reconcile Sprint 007 architectural acceptance records using the Product Owner-reported independent decision
-- Verify H007-10 and CA-007-12 post-merge continuity evidence
-- Prepare and publish the private SpecForge Core v0.1.0 pre-release
-- Build and validate wheel and source distribution
-- Persist release evidence, checkpoint and handoff
-- Decisions: DC-001, DC-002, DC-003, DC-004, DC-005, DC-006, DC-007, DC-008, DC-009, DC-010, DC-011, DC-012, DC-013, DC-014, DC-015, DC-016, DC-017, DC-018, DC-019, DC-020, DC-021, DC-022, DC-023, DC-024, DC-025, DC-026, DC-027, DC-028, DC-029, DC-030, DC-031, DC-032, DC-033, DC-034, DC-035, DC-036, DC-037, DC-038, DC-039, DC-040, DC-041, DC-042, DC-043, DC-044.
-- Acceptance: AC-007, AC-008, AC-011.
+- Documentation and visual assets only: Spanish and English README, context/token-efficiency section, diagrams, MCP SQL Server case study, public-readiness findings, and related architecture wording.
+- Publish documentation to the authorized private review branch and Draft PR; do not change repository visibility, tag, release, license, or functional code.
+- Decisions: DC-001, DC-012, DC-029, DC-035, DC-036, DC-044.
+- Acceptance: (none recorded).
 
 ## Evidence
 
-- [informational/review] The Product Owner reports the architect accepted H007-01..H007-10 and CA-007-01..CA-007-11 at 95% before merge; CA-007-12 was conditional. Codex did not perform that review. (`docs/operations/authorizations/sprint-007-product-owner-approval.md`)
-- [passed/artifact] Annotated tag v0.1.0 points to source commit 3129e4f6f0ff7c98617d803f8213039d31a9cb95; private GitHub release assets uploaded and downloaded hashes matched. (`docs/operations/releases/v0.1.0-evidence.json`)
-- [passed/test] Full suite on tagged source: 300 passed, 0 failed, 0 skipped; compileall, 44 Draft 2020-12 schemas, catalogs, 14 skills, links and scoped scans passed. (`docs/operations/releases/v0.1.0-evidence.md`)
-- [passed/command] Fresh isolated installed wheel reported 0.1.0 and completed synthetic profile plan/validate/apply; restore READY, context-audit READY, handoff VALID, empty allowed operations and no permission grant. (`docs/operations/releases/v0.1.0-evidence.json`)
-- [passed/artifact] PR #8 squash ancestry, post-merge checkpoint and 16 reference hashes, context ancestry, handoff raw/canonical digests and absence of permissions were verified. CA-007-12 completion is submitted for final independent confirmation. (`docs/operations/sprint-007-closure-evidence.md`)
+- [passed/command] Local Markdown links and code fences validated; four Mermaid blocks in each README; 20 documented CLI surfaces accepted --help; git diff --check passed. (`README.md`)
+- [passed/artifact] Private v0.1.0 release assets were downloaded; SHA256SUMS entries matched. Repository remained private and no release/tag setting was changed. (`docs/operations/public-readiness-audit.md`)
+- [passed/command] Full public MCP SQL Server snapshot was locally checked with Context Engine restore and context-audit; both returned READY. This was not a separate ChatGPT conversation test. (`docs/showcase/mcp-sqlserver.md`)
+- [informational/review] Bounded history scan found corporate-domain author metadata; exact identity is withheld. Public visibility is blocked pending explicit authorization for history and release/tag treatment. (`docs/operations/public-readiness-audit.md`)
+- [informational/review] DC-012 continues to defer a public license; no license was selected or added. (`docs/architecture/adr/0003-license-proposal.md`)
 
 ## Changes and unpersisted information
 
-- `pyproject.toml` — Package version set to 0.1.0 in the release source.
-- `src/specforge/__init__.py` — CLI package version set to 0.1.0; no runtime behavior changed.
-- `docs/operations/releases/v0.1.0-evidence.md` — Records final release artifacts, actual validations, provenance and retained limitations.
-- `docs/operations/releases/v0.1.0-evidence.json` — Machine-readable release validation and publication evidence.
-- `.specforge/context/current.json` — Will be replaced only by the Context Engine after persisting the new checkpoint.
+- `README.md` — Expanded Spanish repository landing page with token-efficiency and cost-aware AI development principles and evidence-bounded MCP case study.
+- `README.en.md` — Added English adaptation with the same technical claims and context-efficiency limits.
+- `docs/showcase/diagrams.md` — Added eleven Spanish Mermaid diagrams for Core, readiness, Bootstrap, sprint, context and traceability flows.
+- `docs/showcase/diagrams.en.md` — Added eleven English Mermaid diagrams.
+- `docs/showcase/mcp-sqlserver.md` — Recorded public repository facts, owner-reported cross-agent flow, local restore/audit and technical validation limits.
+- `docs/operations/public-readiness-audit.md` — Recorded private-state, history, license, scanner, metadata and publication blockers.
+- `docs/operations/public-readiness-audit.en.md` — Added English public-readiness audit.
+- `docs/architecture/overview.md` — Corrected stale architecture status to match the closed Core v0.1.0 scope and retained limitations.
+- `assets/brand/specforge-mark.svg` — Added original vector mark.
+- `assets/brand/specforge-social-preview.png` — Added generated GitHub social-preview artwork; repository setting unchanged.
+- `assets/brand/README.md` — Recorded asset provenance and dimensions.
+- At capture, unpersisted paths: `.playwright-mcp/console-2026-11-29T20-34-38-275Z.log`.
+- Not persisted: A pre-existing user-owned untracked Playwright log remains local and is intentionally not included in this documentation PR.
 
 ## Blockers and pending work
 
-- No active implementation blockers recorded.
-- Verify the published private release, CA-007-12 post-merge continuity evidence and final release checkpoint/handoff; no final independent acceptance is yet claimed. (owner: architect; phase: independent final verification)
+- PUBLIC_HISTORY_IDENTITY — Reachable commit metadata contains a corporate-domain author email; a public visibility change would expose it. The exact address/domain is withheld. (owner: product_owner; recovery: Provide separate explicit authorization defining history/ref sanitization and treatment of the existing v0.1.0 tag and release assets; until then keep the repository private.)
+- PUBLIC_LICENSE_DEFERRED — DC-012 defers a public root license; no redistribution permission may be inferred. (owner: product_owner; recovery: Record a separate license decision after the required project validation and rights review; do not add a license in this portfolio pass.)
+- Review private Draft PR #9, including the token-efficiency claims, case-study evidence distinctions and publication-readiness findings. (owner: architect; phase: independent documentation review)
+- Decide separately whether to sanitize reachable history and how to handle the v0.1.0 tag/release before any repository visibility change. (owner: product_owner; phase: public release authorization)
 
 ## Constraints
 
-- Additional budget USD 0; Feature Freeze remains effective.
-- Repository remains private; no public package registry or public redistribution.
-- Global implementation readiness remains BLOCKED; global progress remains UNKNOWN without approved baseline.
-- Sprint 007 remains administratively CLOSED; preserve the reported 95% pre-merge acceptance separately from final independent acceptance.
-- CA-007-12 completion evidence is submitted for independent confirmation; no 100% architectural acceptance is self-certified.
-- Historical Sprint 005 G3 and dogfooding limitations remain; G4/G5 are not implemented or READY.
-- Claude Code validation remains deferred; cross-provider evidence is partial; SaaS auth/database/billing/payment behavior remains unverified.
-- No Numera MX initialization, Sprint 008, Advanced work, infrastructure, deployment or paid activity is authorized.
-- Checkpoint and handoff convey context only and grant no permissions.
+- Repository remains private; no public visibility change or public distribution.
+- No history rewrite, tag movement, release replacement, root license, new release or functional code change.
+- No new dependencies, services, infrastructure or budget; additional spend USD 0.
+- Sprint 007 remains administratively closed; global readiness BLOCKED and global progress UNKNOWN.
+- The pre-existing user-owned untracked Playwright artifact is preserved and excluded from the branch.
 
 ## Next action
 
-Independent architect verification of the private v0.1.0 release and CA-007-12 continuity submission; wait for separate Product Owner direction before any new project activity.
+Independent review of private Draft PR #9; keep SpecForge private until the Product Owner separately resolves the history and license decisions.
 
 ## Integrity and recovery
 
