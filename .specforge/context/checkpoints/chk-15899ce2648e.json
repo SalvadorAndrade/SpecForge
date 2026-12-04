@@ -1,0 +1,228 @@
+{
+  "acceptance_refs": [],
+  "authorized_scope": [
+    "Preflight CACCP y sincronización fast-forward.",
+    "Espejo Git, bundle privado y archivo verificable de refs, PR y release assets.",
+    "Revisión de identidad, paths, secret-like fixtures y licencias; no publicar secretos ni valores coincidentes.",
+    "README bilingüe, badges verificables y Social Preview derivado.",
+    "Documentar estrategia de snapshot público separado; no crear repositorio público ni modificar visibility/tags/releases."
+  ],
+  "blockers": [
+    {
+      "id": "PUBLIC_HISTORY_IDENTITY",
+      "owner": "product_owner",
+      "recovery": "Keep the original private; approve a separate clean public snapshot or a separately reviewed full-history identity rewrite. Preserve the private backup and legitimate third-party attribution.",
+      "summary": "The current reachable history contains own commit identities using a corporate domain and non-authorized email forms."
+    },
+    {
+      "id": "PUBLIC_LICENSE_RIGHTS",
+      "owner": "product_owner",
+      "recovery": "Confirm rights and scope before adding MIT or publishing source/assets.",
+      "summary": "No root license exists and code ownership/redistribution rights have not been confirmed."
+    },
+    {
+      "id": "SYNTHETIC_SECRET_PATTERNS",
+      "owner": "architect",
+      "recovery": "Review each fixture and determine a semantics-preserving public representation; repeat scans on the exact public snapshot.",
+      "summary": "Security regression fixtures contain token/private-key/credential-like strings; they are synthetic, but scanners can flag them."
+    },
+    {
+      "id": "PUBLIC_REPOSITORY_UNAUTHORIZED",
+      "owner": "product_owner",
+      "recovery": "Choose the public repository identity and explicitly authorize creating/publishing it after snapshot review.",
+      "summary": "The current GitHub repository remains private and no separate public repository has been authorized or created."
+    }
+  ],
+  "changes": [
+    {
+      "path": "README.md",
+      "summary": "Added source-linked Python/release/license status badges and changed the displayed social preview to the smaller JPEG derivative."
+    },
+    {
+      "path": "README.en.md",
+      "summary": "Added equivalent source-linked badges and the JPEG social preview."
+    },
+    {
+      "path": "assets/brand/specforge-social-preview.jpg",
+      "summary": "Added a 257135-byte JPEG derivative; original PNG retained."
+    },
+    {
+      "path": "assets/brand/README.md",
+      "summary": "Recorded original and derivative image provenance and hashes."
+    },
+    {
+      "path": "docs/operations/public-release-preparation.md",
+      "summary": "Recorded private backup, sanitized findings, licensing status, and separate-public-snapshot strategy."
+    }
+  ],
+  "checkpoint_id": "chk-15899ce2648e",
+  "constraints": [
+    "Keep SalvadorAndrade/SpecForge private; no visibility or repository-setting changes.",
+    "Do not rewrite or force-push the original history; do not move/delete/replace original tag or release assets.",
+    "No root license until rights are confirmed; no PyPI or public asset upload.",
+    "No functional behavior changes, new features, services, dependencies, budget, Sprint 008 or Advanced work.",
+    "Preserve pre-existing untracked user file without inspection or staging."
+  ],
+  "created_at": "2026-12-04T19:54:31Z",
+  "decision_refs": [
+    "DC-012"
+  ],
+  "evidence": [
+    {
+      "kind": "command",
+      "path": "docs/operations/public-release-preparation.md",
+      "result": "passed",
+      "summary": "git pull --ff-only completed with no changes; repository identity, personal active GitHub account, PR #9 Draft state and branch HEAD verified."
+    },
+    {
+      "kind": "artifact",
+      "path": "docs/operations/public-release-preparation.md",
+      "result": "passed",
+      "summary": "Private local mirror and all-refs bundle verified; bundle SHA-256 358b399baefafc80e9578ca35b8ef9cf595cbec98276c66a57edd80f224be4de; backup inventory SHA-256 97001383b71dc0bb782385450fac150e7bfe39d399a2bbc077182af5fcd43469."
+    },
+    {
+      "kind": "artifact",
+      "path": "docs/operations/public-release-preparation.md",
+      "result": "passed",
+      "summary": "Four original v0.1.0 release assets matched GitHub digests and the included SHA256SUMS manifest."
+    },
+    {
+      "kind": "command",
+      "path": "docs/operations/public-release-preparation.md",
+      "result": "informational",
+      "summary": "Bounded custom scan across 207 commits and 2730 blobs found historical author identity and synthetic credential-like test fixtures; exact values withheld. No local absolute paths were found. Dedicated free secret-scanning tools were unavailable."
+    },
+    {
+      "kind": "command",
+      "path": "docs/operations/public-release-preparation.md",
+      "result": "passed",
+      "summary": "README and preparation-document relative links, code fences, scoped path/secret-pattern check, git diff --check and JPEG dimensions/hash validated. No functional modules changed."
+    },
+    {
+      "kind": "review",
+      "path": "docs/operations/public-release-preparation.md",
+      "result": "informational",
+      "summary": "Root MIT license remains pending rights confirmation; the original repository, PR history, tag and release remain private and unmodified."
+    }
+  ],
+  "git": {
+    "branch": "docs/public-portfolio-showcase",
+    "context_commit": "00ea9e854e5d3d4b0ed1b8bfb01c19631a8e150a",
+    "detached": false,
+    "unpersisted_paths": [
+      ".playwright-mcp/console-2026-11-29T20-34-38-275Z.log"
+    ],
+    "working_tree": "dirty"
+  },
+  "next_action": "Obtain independent review and explicit Product Owner decisions on code rights, public repository identity and a separate sanitized snapshot/release; do not expose the original repository or tag.",
+  "non_persisted_information": [
+    "A pre-existing user-owned untracked Playwright log remains local, uninspected, unstaged and excluded from the private backup and published branch."
+  ],
+  "objective": "Preparar la publicación pública de SpecForge con historial y release originales preservados en privado, y bloquear publicación hasta resolver identidad y derechos.",
+  "pending": [
+    {
+      "owner": "architect",
+      "phase": "review",
+      "summary": "Independent review of PR #9 and the private publication-preparation findings."
+    },
+    {
+      "owner": "product_owner",
+      "phase": "license decision",
+      "summary": "Confirm rights to license the owned code and the scope of public redistribution."
+    },
+    {
+      "owner": "product_owner",
+      "phase": "publication authorization",
+      "summary": "Choose a separate public repository identity and authorize snapshot/tag/release publication."
+    }
+  ],
+  "persistence": {
+    "revision": 1,
+    "state": "local"
+  },
+  "project": {
+    "id": "specforge",
+    "repository_identity": "https://github.com/SalvadorAndrade/SpecForge.git"
+  },
+  "references": [
+    {
+      "path": "AGENTS.md",
+      "purpose": "Project work and preservation instructions",
+      "sha256": "5188ea178d0ea6e061b2d590b5e58a6185499f52e97782aebea2c7842fc5e2e0"
+    },
+    {
+      "path": "context/protocols/continuity.md",
+      "purpose": "CACCP recovery and persistence protocol",
+      "sha256": "b23cff98cb5d380b1c65fef0437fa854191204d0579ecdbeea486c77799a2a67"
+    },
+    {
+      "path": "README.md",
+      "purpose": "Spanish landing page with token efficiency and truthful pending-license badge",
+      "sha256": "de7bd227aea65cc45ce88d4f5ecb9e178949ae0921646c7f093fbd4c03c505a1"
+    },
+    {
+      "path": "README.en.md",
+      "purpose": "English landing page",
+      "sha256": "fe6424d2101c871d5584ffe850f3d222e5c82152cd6012a6995a17b9733ac40d"
+    },
+    {
+      "path": "assets/brand/README.md",
+      "purpose": "Visual asset provenance",
+      "sha256": "3b534f4a72298fd981b730e71d5120b262bacbc928d1c5667e4628e3478fcac3"
+    },
+    {
+      "path": "assets/brand/specforge-social-preview.jpg",
+      "purpose": "GitHub-sized Social Preview candidate",
+      "sha256": "768b376d69ef0d11e523cea1448de28342443f4a6ac7537a4690f4a7f055e3ef"
+    },
+    {
+      "path": "docs/operations/public-release-preparation.md",
+      "purpose": "Private release preparation findings and strategy",
+      "sha256": "fa715c83274a11d32ab517919631503e59e2ecb2544d5a33327c814a5558db7f"
+    },
+    {
+      "path": "docs/operations/public-readiness-audit.md",
+      "purpose": "Prior public-readiness audit",
+      "sha256": "71e8614724ade69079f468c022f2894e35370c47b64ce8db79ba6f2cc4fafc6c"
+    },
+    {
+      "path": "docs/operations/public-readiness-audit.en.md",
+      "purpose": "English public-readiness audit",
+      "sha256": "e574583f43bdda8084f5d9db337ad5d629b62596fc6bc067f67da00a76229746"
+    },
+    {
+      "path": "docs/architecture/adr/0001-approved-baseline.md",
+      "purpose": "Current architecture decisions including license deferral",
+      "sha256": "4827498ee5ff5ddb3ce92d1d66222b0b26926d76f33522e308d582dde1cf16f4"
+    },
+    {
+      "path": "docs/architecture/adr/0003-license-proposal.md",
+      "purpose": "Public license decision remains deferred",
+      "sha256": "e02f3064c4fbd6282eee19a72ad27f5bbaf22dddd3142ba934e9dc2b27ace6e4"
+    },
+    {
+      "path": "pyproject.toml",
+      "purpose": "Package version and Python/runtime dependency metadata",
+      "sha256": "428ee3bce9479aa9dc05858318f758372111e1023215d4f6cf5565c52c661c10"
+    },
+    {
+      "path": "requirements-lock.txt",
+      "purpose": "Pinned runtime and build dependency versions",
+      "sha256": "64946d40406c42bcb6f1287edeaac4b20dd27dd0ef198390b60c969361037762"
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "purpose": "Current third-party source notice status",
+      "sha256": "fe26cc8d8732959bfaf4f74a27955accdb79925ac90d328c5f779c501039b437"
+    }
+  ],
+  "schema_version": "1.0",
+  "session": {
+    "actor_role": "implementer",
+    "session_id": "specforge-public-release-preparation-2026-12-04"
+  },
+  "sprint": {
+    "id": "S007",
+    "task_id": null
+  }
+}

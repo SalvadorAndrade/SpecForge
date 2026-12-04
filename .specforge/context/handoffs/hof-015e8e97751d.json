@@ -1,0 +1,78 @@
+{
+  "allowed_operations": [],
+  "authorized_scope": [
+    "Preflight CACCP y sincronización fast-forward.",
+    "Espejo Git, bundle privado y archivo verificable de refs, PR y release assets.",
+    "Revisión de identidad, paths, secret-like fixtures y licencias; no publicar secretos ni valores coincidentes.",
+    "README bilingüe, badges verificables y Social Preview derivado.",
+    "Documentar estrategia de snapshot público separado; no crear repositorio público ni modificar visibility/tags/releases."
+  ],
+  "blockers": [
+    "Historical author identity and synthetic secret-pattern fixtures require final review before any public snapshot.",
+    "Public license and code redistribution rights remain unresolved.",
+    "No public repository or release publication is authorized in this handoff."
+  ],
+  "completed": [
+    "Verified the authorized private repository, active SalvadorAndrade account, PR #9 Draft state, branch HEAD and fast-forward-only sync.",
+    "Created a private-permission Git mirror and all-refs bundle; preserved original tags, PR refs, discussions and release assets; verified bundle and release asset hashes.",
+    "Recorded redacted history, secret-pattern, local-path and license findings; did not modify history or original release.",
+    "Updated Spanish and English README badges and prepared a size-compliant JPEG Social Preview derivative while preserving the PNG original.",
+    "Published documentation-only preparation evidence to the existing private Draft PR branch."
+  ],
+  "constraints": [
+    "Keep the original repository private; no force-push or history rewrite.",
+    "Do not move, delete, replace or publicly republish the original v0.1.0 tag/assets.",
+    "Do not add a root license before rights confirmation.",
+    "No public repository, topics, Social Preview setting or public release change in this phase.",
+    "Do not begin Sprint 008, add functionality or spend additional budget."
+  ],
+  "created_at": "2026-12-04T19:55:14Z",
+  "evidence": [
+    {
+      "reference": "docs/operations/public-release-preparation.md",
+      "summary": "Private backup, ref coverage and source/release findings are documented; bundle and inventory digests are recorded."
+    },
+    {
+      "reference": "README.md and README.en.md",
+      "summary": "Bilingual landing pages and the prepared Social Preview asset; no GitHub settings changed."
+    },
+    {
+      "reference": "https://github.com/SalvadorAndrade/SpecForge/pull/9",
+      "summary": "Draft PR remains open and unmerged."
+    }
+  ],
+  "expires_at": null,
+  "git": {
+    "branch": "docs/public-portfolio-showcase",
+    "context_commit": "00ea9e854e5d3d4b0ed1b8bfb01c19631a8e150a"
+  },
+  "handoff_id": "hof-015e8e97751d",
+  "integrity": {
+    "algorithm": "sha256",
+    "digest": "3488c478d2e478f15b1bbfcb8bf9095e716f87381324f7699ae673d751f6ea0a"
+  },
+  "next_action": "Independent review, then obtain separate Product Owner decisions on rights, public repository identity and the sanitized snapshot/rebuild. Keep the source repository private.",
+  "pending": [
+    "Independent architecture review of the public release preparation and the proposed separate sanitized snapshot.",
+    "Product Owner confirmation of code ownership/redistribution rights and license choice.",
+    "Product Owner authorization of a new public repository identity and a rebuilt public release."
+  ],
+  "project": {
+    "id": "specforge",
+    "repository_identity": "https://github.com/SalvadorAndrade/SpecForge.git"
+  },
+  "recipient": {
+    "logical_id": "independent-architect",
+    "role": "architect"
+  },
+  "schema_version": "1.1",
+  "sender": {
+    "logical_id": "codex-implementer",
+    "role": "implementer"
+  },
+  "source_checkpoint": {
+    "checkpoint_id": "chk-15899ce2648e",
+    "sha256": "e09cb339fee276d60c8025abaa4d6bc4ab57ffe9ac093cd15a572ee7a2f89671"
+  },
+  "task": "Independently review the private public-release preparation and its sanitized snapshot strategy."
+}
