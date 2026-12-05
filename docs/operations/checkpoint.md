@@ -4,10 +4,10 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 
 ## Identity and Git
 
-- Checkpoint: `chk-2d37c5668bb2` (schema 1.0).
-- Created (UTC): `2026-12-05T04:08:22Z`.
+- Checkpoint: `chk-e1d9b8ade36d` (schema 1.0).
+- Created (UTC): `2026-12-05T04:10:39Z`.
 - Project: `specforge`; repository: `https://github.com/SalvadorAndrade/SpecForge.git`.
-- Branch: `planning/sprint-008-approval-lifecycle`; context commit: `c03cf1dfb818b481a812c1b15d5fa6a4a0825be6`.
+- Branch: `planning/sprint-008-approval-lifecycle`; context commit: `21b2c417994f861bdff73f0bca45d63ac07c39e2`.
 - Working tree at capture: `clean`.
 - Commit containing this checkpoint is derived from Git after the artifact is committed; it is not embedded here.
 - Persistence: `local`; local revision `1`.
@@ -16,7 +16,7 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 
 - Session: `sprint-008-approval-discovery-2026-12-04`; role: `implementer`.
 - Sprint/task: `S008` / `unspecified`.
-- Objective: Persist the authorized Sprint 008 approval lifecycle discovery and architecture proposal for independent review.
+- Objective: Persist the final authorized Sprint 008 approval lifecycle discovery, design artifacts and architecture-review handoff.
 
 ## Authorized scope and references
 
@@ -29,19 +29,20 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 
 ## Evidence
 
-- [informational/command] SpecForge restore and context-audit were executed before the design work; prior checkpoint was blocked because README.md changed, local work was unpersisted and prior blockers remained. (`docs/operations/sprint-008-discovery-evidence.md`)
+- [informational/command] Prior checkpoint and handoff were blocked/stale before this milestone; current planning branch context is being persisted separately without suppressing historical findings. (`docs/operations/sprint-008-discovery-evidence.md`)
 - [passed/artifact] Read-only source audit and proposed separation of declaration, authenticity, effective permission and readiness. (`docs/architecture/approval-lifecycle-design.md`)
 - [passed/artifact] Alternatives compared; recommendation remains proposed and assigns no new DC identifier. (`docs/architecture/adr/0004-approval-lifecycle-proposal.md`)
 - [informational/command] Persisted MCP Redis gate results were read as reported; no current gate evaluation or project write was performed. (`docs/operations/sprint-008-mcp-redis-discovery.md`)
 
 ## Changes and unpersisted information
 
+- `.specforge/context/checkpoints/chk-2d37c5668bb2.json` — Preserved the first discovery checkpoint; it remains immutable history and is superseded by this final checkpoint.
 - `docs/architecture/approval-lifecycle-design.md` — Added proposed approval lifecycle, contracts, gate resolution, UX and compatibility design.
 - `docs/architecture/approval-lifecycle-threat-model.md` — Added threats, controls and residual assurance limits.
 - `docs/architecture/adr/0004-approval-lifecycle-proposal.md` — Added a proposed ADR comparing trust alternatives.
 - `docs/planning/sprints/sprint-008.md` — Added candidate scope, weights and criteria explicitly marked unapproved.
 - `docs/operations/sprint-008-mcp-redis-discovery.md` — Added sanitized read-only MCP Redis migration plan and evidence classification.
-- `docs/operations/sprint-008-discovery-evidence.md` — Recorded repository recovery, audit evidence and pending work.
+- `docs/operations/sprint-008-discovery-evidence.md` — Recorded repository recovery, source audit and validation provenance.
 - Not persisted: The primary user checkout contains pre-existing untracked local material that was preserved and excluded; this isolated branch worktree does not represent that primary checkout's cleanliness.
 - Not persisted: MCP Redis source, local paths, untracked material, full approvals and operational records were not copied into this repository.
 
