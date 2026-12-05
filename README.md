@@ -8,7 +8,6 @@
 >
 > Framework local-first, guiado por especificaciones y compatible con distintos stacks, destinos y agentes de desarrollo.
 
-![Marca SpecForge](assets/brand/specforge-mark.svg)
 ![SpecForge social preview](assets/brand/specforge-social-preview.jpg)
 
 [![Python 3.12+](https://img.shields.io/badge/Python-3.12%2B-3776AB?logo=python&logoColor=white)](pyproject.toml)
