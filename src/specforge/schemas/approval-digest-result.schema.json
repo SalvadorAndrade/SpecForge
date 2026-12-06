@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:specforge:schema:approval-digest-result:1.0.0",
+  "title": "Read-only canonical approval payload preparation result",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "status", "approval_id", "scope_digest", "canonical_payload_sha256", "canonicalization", "canonical_payload", "permission_granted"],
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "status": {"const": "PREPARED"},
+    "approval_id": {"type": "string"},
+    "scope_digest": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "canonical_payload_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "canonicalization": {"type": "string"},
+    "canonical_payload": {"type": "object", "required": ["schema_version", "approval_id", "project_id", "repository_identity", "approver", "executor", "scope", "destination", "budget", "validity", "restrictions", "reuse"], "properties": {"schema_version": {"const": "2.0.0"}}, "additionalProperties": true},
+    "permission_granted": {"const": false}
+  }
+}

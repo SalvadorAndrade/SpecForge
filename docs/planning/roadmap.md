@@ -17,6 +17,10 @@ Secuencia aprobada por [DC-010](../architecture/adr/0001-approved-baseline.md), 
 | 006 | [Adaptadores, skills y compatibilidad empírica — `CLOSED` administrativamente; alcance ajustado aceptado al 100% tras continuidad post-squash](sprints/sprint-006.md) |
 | 007 | [Bootstrap de proyectos independientes — cerrado administrativamente tras PR #8 y continuidad post-merge](sprints/sprint-007.md) |
 
+## Trabajo de mantenimiento autorizado después de v0.1.0
+
+El Product Owner autorizó Sprint 008 el 2026-12-04 para Approval Lifecycle & Gate Resolution; el sprint está `ACTIVE` en `feature/sprint-008-approval-lifecycle`. Sus tareas y criterios son los del [plan S008](sprints/sprint-008.md). Este esfuerzo correctivo posterior a la primera release no reabre los cierres 000–007 ni altera la métrica histórica Core de 8/8 sprints. v0.1.0, el tag y sus artefactos permanecen intactos; v0.1.1 no está autorizado para publicar. Sprint 009 no está planificado ni autorizado. La readiness global permanece `BLOCKED` y el progreso global `UNKNOWN`.
+
 Hito posterior al Sprint 007: primera release privada y pre-alpha de SpecForge Core v0.1.0, sujeta a verificación independiente de la evidencia publicada. Numera MX es una actividad posterior y requiere autorización expresa separada; esta release no inicializa el piloto ni habilita Sprint 008/Advanced.
 
 ## SpecForge Advanced

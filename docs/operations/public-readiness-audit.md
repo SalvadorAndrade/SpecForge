@@ -48,3 +48,9 @@ The authorized local branch `docs/public-portfolio-showcase` was created from th
 ## Next safe decision
 
 Before a public visibility change, the Product Owner must authorize whether and how to sanitize all reachable refs, how to handle `v0.1.0` and its existing release assets, and whether the bounded test-fixture matches should be restructured in a separately reviewed change. Until then, keep the repository private. This report grants no permission and does not itself resolve the finding.
+
+## Actualización autorizada — 2026-12-05
+
+El estado anterior describe la observación del 2026-12-04 y se conserva como registro histórico. El 2026-12-05, GitHub volvió a reportar `SalvadorAndrade/SpecForge` como público. El Product Owner confirmó que cuenta con derechos para distribuir bajo MIT el código propio de SpecForge, respetando licencias y atribuciones de terceros. La nueva decisión DC-045 y el archivo raíz `LICENSE` registran ese alcance; la autorización cubre esta rama de Sprint 008 y su Draft PR.
+
+La autorización no hace que los hallazgos históricos se consideren resueltos: siguen documentados los metadatos de autor corporativos en historia alcanzable, las coincidencias sintéticas en fixtures de seguridad, la ausencia de herramientas locales especializadas y las limitaciones del escaneo. No se reescribe la historia, no se cambia el tag ni la release `v0.1.0`, y no se declara una certificación de ausencia de secretos. La publicación de esta rama no cambia la visibilidad actual del repositorio.

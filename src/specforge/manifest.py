@@ -37,7 +37,7 @@ def _is_specforge_repository(root: Path) -> bool:
     return (root / "framework.yaml").is_file() and (root / "src/specforge/cli.py").is_file()
 
 
-def _approval_checks(root: Path, manifest: dict[str, Any], as_of: str | None) -> list[dict[str, Any]]:
+def _approval_checks(root: Path, manifest: dict[str, Any], as_of: str | None, *, trust_policy_path: Path | None = None, approval_request: dict[str, Any] | None = None) -> list[dict[str, Any]]:
     project_id = manifest["project"]["id"]
     checks: list[tuple[str, str, tuple[str, ...], float | None]] = []
     for name in ("cicd", "ai"):
@@ -67,12 +67,12 @@ def _approval_checks(root: Path, manifest: dict[str, Any], as_of: str | None) ->
                 checks.append((item["security_review"]["approval_reference"], f"manifest.{component_kind}.accept-risk", (f"component:{item['id']}",), None))
     results = []
     for reference, action, scope, amount in checks:
-        result = validate_approval(root, reference, expected_action=action, project_id=project_id, required_role="product_owner", required_scope=scope, expected_destination=f"project:{project_id}", expected_budget_usd=amount, as_of=as_of)
+        result = validate_approval(root, reference, expected_action=action, project_id=project_id, required_role="product_owner", required_scope=scope, expected_destination=f"project:{project_id}", expected_budget_usd=amount, as_of=as_of, trust_policy_path=trust_policy_path, request=approval_request)
         results.append(result)
     return results
 
 
-def validate_manifest(root: Path, manifest: Any, *, as_of: str | None = None) -> dict[str, Any]:
+def validate_manifest(root: Path, manifest: Any, *, as_of: str | None = None, trust_policy_path: Path | None = None, approval_request: dict[str, Any] | None = None) -> dict[str, Any]:
     root = root.resolve(strict=True)
     observed_at = as_of or datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
     if not valid_date_time(observed_at):
@@ -108,9 +108,9 @@ def validate_manifest(root: Path, manifest: Any, *, as_of: str | None = None) ->
             except ContextError as exc:
                 semantic.append(f"/{path}/security_review/evidence: {exc}")
 
-    approval_results = _approval_checks(root, manifest, observed_at)
+    approval_results = _approval_checks(root, manifest, observed_at, trust_policy_path=trust_policy_path, approval_request=approval_request)
     for result in approval_results:
-        if result["status"] != "DECLARATION_VALID":
+        if result["status"] not in {"DECLARATION_VALID", "VERIFIED_VALID", "NEEDS_REVIEW"}:
             semantic.append(f"/approvals/{result.get('reference', '')}: {result.get('reason') or '; '.join(result.get('errors', []))}")
 
     version = manifest["specforge"]["version"]
@@ -147,7 +147,7 @@ def validate_manifest(root: Path, manifest: Any, *, as_of: str | None = None) ->
         "project_state": manifest["project"]["state"],
         "readiness_granted": False,
         "approval_evidence": approval_results,
-        "approval_authenticity": "not_verified",
+        "approval_authenticity": "verified" if approval_results and all(item.get("authenticity") == "verified_signature_and_policy" for item in approval_results) else "not_verified",
         "effective_permissions": "not_verified",
         "as_of": observed_at,
         "producer_source_commit_check": producer_commit_check,

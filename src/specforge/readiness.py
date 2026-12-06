@@ -278,11 +278,13 @@ def _manifest_gate(
     as_of: str,
     inspector: GitInspector,
     snapshot: GitSnapshot,
+    trust_policy_path: Path | None = None,
+    approval_request: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     checks: list[dict[str, Any]] = []
     if manifest is None:
         return _result("G1", [_check("G1-MANIFEST", "G1", "FAIL", "a project manifest is required")])
-    report = validate_manifest(root, manifest, as_of=as_of)
+    report = validate_manifest(root, manifest, as_of=as_of, trust_policy_path=trust_policy_path, approval_request=approval_request)
     if report["status"] != "VALID":
         checks.append(_check("G1-MANIFEST-VALID", "G1", "FAIL", "manifest structural or semantic validation failed", evidence=report.get("errors", []) + report.get("semantic_errors", [])))
         return _result("G1", checks, details={"manifest": report})
@@ -339,8 +341,9 @@ def _manifest_gate(
         elif starter["status"] == "none":
             decision = next((item for item in discovery.get("decision_register", []) if item.get("subject_ref") == "manifest.starter" and item.get("status") == "none"), {}) if isinstance(discovery, dict) else {}
             approval = next((item for item in report["approval_evidence"] if item.get("reference") == starter.get("approval_reference")), {})
-            starter_ok = bool(starter.get("none_reason", "").strip()) and decision.get("evidence_reference") == starter.get("approval_reference") and approval.get("status") == "DECLARATION_VALID"
-            starter_reason = "no external starter is an explicit, scoped Product Owner decision; this does not waive feature/security requirements or verify actor authenticity" if starter_ok else "no-starter choice needs matching Discovery evidence and a valid scoped approval declaration"
+            approval_status = approval.get("status")
+            starter_ok = bool(starter.get("none_reason", "").strip()) and decision.get("evidence_reference") == starter.get("approval_reference") and approval_status in {"DECLARATION_VALID", "VERIFIED_VALID"}
+            starter_reason = "no external starter is an explicit, scoped Product Owner decision; feature/security requirements still apply" if starter_ok and approval_status == "VERIFIED_VALID" else "no external starter is an explicit declaration, but actor authenticity remains unverified; this does not waive feature/security requirements" if starter_ok else "no-starter choice needs matching Discovery evidence and a valid scoped approval"
         else:
             starter_ok, starter_reason = False, "initialization requires an approved starter or an explicit approved no-external-starter decision"
         checks.append(_check("G1-STARTER", "G1", "PASS" if starter_ok else "FAIL", starter_reason, evidence=["manifest.starter", starter.get("approval_reference", "")]))
@@ -349,7 +352,10 @@ def _manifest_gate(
 
     approved_evidence = report["approval_evidence"]
     if approved_evidence:
-        checks.append(_check("G1-APPROVAL-DECLARATIONS", "G1", "NEEDS_REVIEW", "approval records are syntactically valid declarations, but actor authenticity is unverified", evidence=[item.get("reference", "") for item in approved_evidence], owner="architect/product_owner"))
+        statuses = {item.get("status") for item in approved_evidence}
+        approval_status = "PASS" if statuses == {"VERIFIED_VALID"} else "FAIL" if "BLOCKED" in statuses else "NEEDS_REVIEW"
+        reason = "all relied-on approvals have a valid detached signature and trusted scope" if approval_status == "PASS" else "one or more approvals are invalid or outside their signed scope" if approval_status == "FAIL" else "approval records are syntactically valid declarations, but actor authenticity is unverified" if statuses == {"DECLARATION_VALID"} else "legacy v1 declarations remain unauthenticated, or v2 trust/delegation evidence needs review"
+        checks.append(_check("G1-APPROVAL-DECLARATIONS", "G1", approval_status, reason, evidence=[item.get("reference", "") for item in approved_evidence], owner="architect/product_owner"))
     else:
         checks.append(_check("G1-APPROVAL-DECLARATIONS", "G1", "PASS", "no approval-dependent manifest selection or additional budget is being relied on", evidence=["manifest"]))
     return _result("G1", checks, details={"manifest": report, "project_id": project["id"], "profile_id": profile["profile_id"]})
@@ -425,9 +431,12 @@ def _readiness_gate(
     as_of: str,
     inspector: GitInspector,
     snapshot: GitSnapshot,
+    trust_policy_path: Path | None = None,
+    approval_request: dict[str, Any] | None = None,
+    permission_request: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     g0 = _discovery_gate(root, discovery, profile, controls, as_of)
-    g1 = _manifest_gate(root, manifest, discovery, profile, controls, as_of, inspector, snapshot)
+    g1 = _manifest_gate(root, manifest, discovery, profile, controls, as_of, inspector, snapshot, trust_policy_path, approval_request)
     evidence_observations: dict[str, Any] = {
         "context": {"status": "NOT_APPLICABLE", "context_commit": None, "checkpoint_id": None, "references": []},
         "declared_references": {"status": "NOT_PROVIDED", "repository_identity": snapshot.repository_identity, "commit": snapshot.commit, "references": []},
@@ -452,7 +461,40 @@ def _readiness_gate(
 
     activity = controls["activity"]
     if activity in _EXTERNAL_ACTIVITIES:
-        checks.append(_check("G2-EFFECTIVE-PERMISSION", "G2", "NEEDS_REVIEW", f"effective platform permissions for {activity} are not inspected by this local engine", evidence=["platform ACL required"], owner="product_owner/platform"))
+        from specforge.approval_engine import _github_slug, inspect_permission
+        if activity == "deploy":
+            observation = None
+            permission_state = "NEEDS_REVIEW"
+            permission_reason = "no deployment-provider permission adapter is implemented; GitHub repository access cannot prove deployment permission"
+        elif not isinstance(permission_request, dict):
+            observation = None
+            permission_state = "NEEDS_REVIEW"
+            permission_reason = f"a read-only permission request for {activity} was not supplied"
+        elif permission_request.get("adapter") != "github" or permission_request.get("project_id") != project_id or permission_request.get("repository_identity") != snapshot.repository_identity:
+            observation = None
+            permission_state = "FAIL"
+            permission_reason = "GitHub permission request is not bound to the evaluated project and repository"
+        elif _github_slug(snapshot.repository_identity) is None:
+            observation = None
+            permission_state = "NEEDS_REVIEW"
+            permission_reason = "the repository has no observable GitHub remote to bind the requested resource to"
+        elif permission_request.get("resource", "").casefold() != _github_slug(snapshot.repository_identity):
+            observation = None
+            permission_state = "FAIL"
+            permission_reason = "GitHub permission request resource differs from the evaluated repository remote"
+        else:
+            expected_operation = {"deploy": "operation.deploy", "publish": "operation.publish", "merge": "operation.merge"}[activity]
+            if permission_request.get("operation") != expected_operation:
+                observation = None
+                permission_state = "FAIL"
+                permission_reason = "permission request operation does not match the readiness activity"
+            else:
+                observation = inspect_permission(root, permission_request)
+                permission_state = "PASS" if observation.get("status") == "OBSERVED" and observation.get("effective_permission") == "allowed" else "FAIL" if observation.get("status") in {"DENIED", "BLOCKED"} else "NEEDS_REVIEW"
+                permission_reason = f"read-only permission observation reports {observation.get('status')} / {observation.get('effective_permission')}"
+        checks.append(_check("G2-EFFECTIVE-PERMISSION", "G2", permission_state, permission_reason, evidence=["operation-scoped permission observation"], owner="product_owner/platform"))
+        if observation is not None:
+            evidence_observations["effective_permission"] = observation
         reference = profile.get("authorization_reference")
         if not reference:
             checks.append(_check("G2-OPERATION-AUTHORIZATION", "G2", "FAIL", f"{activity} requires a separately recorded authorization declaration", owner="product_owner"))
@@ -466,9 +508,11 @@ def _readiness_gate(
                 required_scope=(f"activity:{activity}",),
                 expected_destination=profile.get("operation_destination"),
                 as_of=as_of,
+                trust_policy_path=trust_policy_path,
+                request=approval_request,
             )
-            state = "NEEDS_REVIEW" if authorization["status"] == "DECLARATION_VALID" else "FAIL"
-            reason = "scope/expiry declaration is valid; authenticity and effective platform permission remain unverified" if state == "NEEDS_REVIEW" else authorization.get("reason", "operation authorization declaration is invalid")
+            state = "PASS" if authorization["status"] == "VERIFIED_VALID" else "NEEDS_REVIEW" if authorization["status"] in {"DECLARATION_VALID", "NEEDS_REVIEW"} else "FAIL"
+            reason = "signature, scope and current validity match the operation request" if state == "PASS" else authorization.get("reason", "operation authorization declaration is invalid")
             checks.append(_check("G2-OPERATION-AUTHORIZATION", "G2", state, reason, evidence=[reference], owner="product_owner/architect"))
     elif activity in _IMPLEMENTATION_ACTIVITIES:
         reference = profile.get("authorization_reference")
@@ -476,10 +520,27 @@ def _readiness_gate(
             checks.append(_check("G2-SCOPE-AUTHORIZATION", "G2", "FAIL", "implementation/initialization requires a scope authorization reference", owner="product_owner"))
         else:
             action = "scope.local_implementation" if activity == "implementation" else "scope.local_initialization"
-            authorization = validate_approval(root, reference, expected_action=action, project_id=project_id or "unknown", required_role="product_owner", required_scope=(f"activity:{activity}",), expected_destination="repository-root", as_of=as_of)
-            state = "NEEDS_REVIEW" if authorization["status"] == "DECLARATION_VALID" else "FAIL"
-            reason = "scope and validity declaration match, but actor authenticity and effective OS/platform permission remain unverified" if state == "NEEDS_REVIEW" else authorization.get("reason", "scope authorization declaration is invalid")
+            authorization = validate_approval(root, reference, expected_action=action, project_id=project_id or "unknown", required_role="product_owner", required_scope=(f"activity:{activity}",), expected_destination="repository-root", as_of=as_of, trust_policy_path=trust_policy_path, request=approval_request)
+            state = "PASS" if authorization["status"] == "VERIFIED_VALID" else "NEEDS_REVIEW" if authorization["status"] in {"DECLARATION_VALID", "NEEDS_REVIEW"} else "FAIL"
+            reason = "signed scope and delegation match the local activity" if state == "PASS" else authorization.get("reason", "scope authorization declaration is invalid")
             checks.append(_check("G2-SCOPE-AUTHORIZATION", "G2", state, reason, evidence=[reference], owner="architect/product_owner"))
+        from specforge.approval_engine import inspect_permission
+        expected_operations = {"implementation": {"implementation.write", "filesystem.write"}, "initialization": {"bootstrap.apply", "filesystem.write"}}
+        if not isinstance(permission_request, dict):
+            observation = None
+            permission_state = "NEEDS_REVIEW"
+            permission_reason = "a current read-only filesystem permission observation for the local target was not supplied"
+        elif permission_request.get("adapter") != "filesystem" or permission_request.get("project_id") != project_id or permission_request.get("repository_identity") != snapshot.repository_identity or permission_request.get("operation") not in expected_operations.get(activity, set()) or permission_request.get("resource") != ".":
+            observation = None
+            permission_state = "FAIL"
+            permission_reason = "filesystem permission request must match the evaluated project, local activity and repository root"
+        else:
+            observation = inspect_permission(root, permission_request)
+            permission_state = "PASS" if observation.get("status") == "OBSERVED" and observation.get("effective_permission") == "allowed" else "FAIL" if observation.get("status") in {"DENIED", "BLOCKED"} else "NEEDS_REVIEW"
+            permission_reason = f"read-only filesystem observation reports {observation.get('status')} / {observation.get('effective_permission')} for the requested path"
+        checks.append(_check("G2-EFFECTIVE-PERMISSION", "G2", permission_state, permission_reason, evidence=["project-scoped filesystem permission observation"], owner="executor/host"))
+        if observation is not None:
+            evidence_observations["effective_permission"] = observation
         has_scope = isinstance(discovery, dict) and bool(discovery.get("scope", {}).get("mvp")) and "scope.exclusions" in controls["required_discovery_fields"]
         checks.append(_check("G2-AUTHORIZED-SCOPE", "G2", "PASS" if has_scope else "FAIL", "implementation scope and exclusions are explicitly recorded" if has_scope else "implementation requires explicit MVP scope and exclusions", evidence=["discovery.scope.mvp", "discovery.scope.exclusions"]))
         stack_approved = isinstance(manifest, dict) and manifest.get("stack", {}).get("status") == "approved"
@@ -752,6 +813,9 @@ def evaluate_readiness(
     evaluation_bundle: Any = None,
     stage: str = "pre_close",
     as_of: str | None = None,
+    trust_policy_path: Path | None = None,
+    approval_request: dict[str, Any] | None = None,
+    permission_request: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     gate = gate.upper() if isinstance(gate, str) else "INVALID"
     if gate not in {"G0", "G1", "G2", "G3", "G4", "G5"}:
@@ -779,9 +843,9 @@ def evaluate_readiness(
         elif gate == "G0":
             result = _discovery_gate(root, discovery, profile, controls, observed_at)
         elif gate == "G1":
-            result = _manifest_gate(root, manifest, discovery, profile, controls, observed_at, inspector, snapshot)
+            result = _manifest_gate(root, manifest, discovery, profile, controls, observed_at, inspector, snapshot, trust_policy_path, approval_request)
         else:
-            result = _readiness_gate(root, manifest, discovery, profile, controls, gate, evidence, acceptance_catalog, observed_at, inspector, snapshot)
+            result = _readiness_gate(root, manifest, discovery, profile, controls, gate, evidence, acceptance_catalog, observed_at, inspector, snapshot, trust_policy_path, approval_request, permission_request)
         observations = result.get("evidence_observations", {})
         identity = _evaluation_identity(snapshot, gate, profile, discovery, manifest, evidence, acceptance_catalog, acceptance_catalog_path, observed_at, controls, observations, result["status"], evaluation_bundle=evaluation_bundle)
         result["evaluation_identity"] = identity

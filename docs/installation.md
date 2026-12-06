@@ -1,12 +1,12 @@
 # Instalación de SpecForge Core
 
-SpecForge Core requiere Python 3.12 o posterior. Git se requiere para operaciones que inspeccionan rama, commits, referencias o continuidad de repositorio. El repositorio y la release son privados; se necesita acceso autorizado a `SalvadorAndrade/SpecForge`.
+SpecForge Core requiere Python 3.12 o posterior. Git se requiere para operaciones que inspeccionan rama, commits, referencias o continuidad de repositorio. El repositorio `SalvadorAndrade/SpecForge` es público. La release/tag `v0.1.0` es un artefacto histórico; esta guía no cambia sus bytes ni metadatos.
 
 Estas instrucciones instalan el CLI. No inicializan un proyecto, no aprueban Bootstrap, no instalan dependencias de una aplicación generada y no ejecutan esa aplicación.
 
-## A. Instalar el wheel de la release privada
+## A. Instalar el wheel de la release histórica v0.1.0
 
-1. Descargue los assets de la release con GitHub CLI, ya autenticado con una cuenta autorizada:
+1. Descargue los assets de la release desde GitHub CLI o la página de release:
 
 ```sh
 gh release download v0.1.0 \
@@ -39,7 +39,7 @@ specforge --version
 
 La lista existente fija versiones, pero no incluye hashes por requisito ni suministra los paquetes. Para una instalación sin esa lista, `python -m pip install ./specforge-0.1.0-py3-none-any.whl` usa el metadata de la rueda para solicitar `jsonschema==4.26.0` y sus dependencias al índice configurado. El wheel no es autosuficiente.
 
-## B. Instalar desde el repositorio fuente privado
+## B. Instalar desde el repositorio fuente público
 
 ```sh
 git clone --branch v0.1.0 --depth 1 https://github.com/SalvadorAndrade/SpecForge.git
@@ -51,7 +51,7 @@ python -m pip install --no-build-isolation --no-deps .
 specforge --version
 ```
 
-El tag `v0.1.0` identifica la revisión fuente de la release. La instalación sin build isolation usa el setuptools fijado por `requirements-lock.txt`. No se usa instalación editable.
+El tag `v0.1.0` identifica la revisión fuente histórica de la release y no contiene los cambios de licencia posteriores bajo DC-045. La instalación sin build isolation usa el setuptools fijado por `requirements-lock.txt`. No se usa instalación editable.
 
 ## Preparar un proyecto es otro flujo
 
