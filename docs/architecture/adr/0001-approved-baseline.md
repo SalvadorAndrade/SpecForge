@@ -110,3 +110,11 @@ El Product Owner aprobó explícitamente el diseño, DC-037..DC-044, las doce ta
 | DC-044 | Verificar empaquetado instalado en aislamiento fuera del checkout y validar tres proyectos independientes. Distinguir generación estructural, resolución de dependencias, compilación, inicio y ejecución funcional; declarar solo lo observado. |
 
 El runtime de SpecForge permanece Python 3.12+ con `argparse`, `jsonschema==4.26.0` y `unittest`; la tecnología del proyecto generado es independiente. La readiness global continúa `blocked`; la readiness manual de Sprint 007 no concede aprobación para aplicar planes a proyectos reales. Los fixtures sintéticos no prueban compatibilidad real de candidatos externos ni satisfacen por sí mismos requisitos de piloto.
+
+## Decisión aprobada para publicar el código propio de SpecForge
+
+El Product Owner aprobó esta decisión el 2026-12-05 después de confirmar que cuenta con los derechos necesarios para distribuir el código propio de SpecForge bajo MIT, respetando las licencias y atribuciones de terceros. Esta decisión se agrega al historial y no edita DC-001..DC-044.
+
+| Decisión | Contenido aprobado |
+|---|---|
+| DC-045 | Licenciar bajo MIT el código original propio de SpecForge y autorizar su distribución pública. DC-045 sustituye DC-012 únicamente en la licencia y distribución pública del código propio; conserva DC-012 como decisión histórica. Los componentes, fixtures, starters, dependencias, documentación y assets de terceros mantienen sus licencias, avisos y atribuciones aplicables. La autorización cubre reconciliar el estado canónico y publicar `feature/sprint-008-approval-lifecycle` como Draft PR para revisión independiente. No autoriza reescribir historial, mover/modificar el tag o release `v0.1.0`, merge, release `v0.1.1`, cambios de visibilidad remotos, MCP Redis, Numera MX, Sprint 009 ni Advanced. Los hallazgos históricos de privacidad/seguridad no se consideran resueltos por esta decisión ni por la visibilidad pública existente. |

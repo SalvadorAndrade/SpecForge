@@ -87,3 +87,8 @@ Pruebas positivas/negativas de firma, trust store, revocación, expiración, alc
 * [Threat model](../approval-lifecycle-threat-model.md).
 * [Plan aprobado del Sprint 008](../../planning/sprints/sprint-008.md).
 * [Evidencia de discovery](../../operations/sprint-008-discovery-evidence.md).
+
+
+## Enmienda de gobernanza de publicación — 2026-12-05
+
+El párrafo previo sobre el bloqueo de publicación describe la autorización disponible el 2026-12-04. La enmienda posterior del Product Owner y DC-045 reconcilian la licencia del código propio con MIT y autorizan publicar `feature/sprint-008-approval-lifecycle` como Draft PR para revisión independiente. Esto no aprueba los gates, no aporta firma real, no demuestra permiso de operaciones en GitHub y no autoriza merge, release, MCP Redis, cierre de sprint o cambios funcionales adicionales. La autorización no resuelve los hallazgos históricos del [audit de preparación pública](../../operations/public-readiness-audit.md).

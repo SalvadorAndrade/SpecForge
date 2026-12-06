@@ -30,3 +30,5 @@ Niveles de cumplimiento:
 - Control de plataforma: sandbox, ACL, permisos, budgets; debe verificarse en el entorno. Texto de prompt/constitución nunca es frontera de seguridad.
 
 Base aprobada: [DC-001..DC-014](../docs/architecture/adr/0001-approved-baseline.md). La política no confiere autoridad: una referencia de aprobación no autentica al actor ni sustituye permisos efectivos. DC-012 difiere la decisión de licencia pública y prohíbe distribución pública por ahora.
+
+Aplicación vigente desde el 2026-12-05: el Product Owner confirmó que cuenta con los derechos necesarios para distribuir el código propio de SpecForge bajo MIT, respetando las licencias y atribuciones de terceros. La decisión posterior [DC-045](../docs/architecture/adr/0001-approved-baseline.md#decisión-aprobada-para-publicar-el-código-propio-de-specforge) sustituye DC-012 únicamente respecto de la licencia del código propio y la autorización de distribución pública. DC-012 permanece en el historial; no se alteran decisiones anteriores, tags, releases ni el alcance de licencias de terceros. Los demás controles de esta Constitución siguen vigentes.

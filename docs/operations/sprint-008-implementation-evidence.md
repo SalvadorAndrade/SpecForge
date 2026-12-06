@@ -9,8 +9,8 @@
 
 * CACCP aplicado; la rama de planificación planning/sprint-008-approval-lifecycle y HEAD revisado c86b1bc0f0c98323ade575cbbfa8c34dca307c17 se verificaron antes de crear la rama de implementación.
 * git fetch origin --prune y git pull --ff-only ejecutados. Resultado del pull: Already up to date.
-* Identidad GitHub observada: SalvadorAndrade. GitHub reporta SalvadorAndrade/SpecForge como PUBLIC; framework.yaml sigue declarando visibility: private, license: deferred y public_distribution_authorized: false. La discrepancia no se modifica ni se resuelve con estos cambios.
-* La rama feature/sprint-008-approval-lifecycle es local y no existe en origin. No hay PR para esta rama. No se hizo push ni se creó un PR porque el control de distribución pública de Core v0.1.0 continúa bloqueando la publicación; la implementación no se usó para autoaprobar ese control.
+* Identidad GitHub observada: SalvadorAndrade. Durante la captura de implementación GitHub reportó SalvadorAndrade/SpecForge como PUBLIC mientras framework.yaml aún declaraba visibilidad private, licencia diferida y distribución pública no autorizada. Esa discrepancia histórica se resolvió posteriormente por DC-045 y la autorización del Product Owner del 2026-12-05; véase la actualización de distribución al final.
+* En la captura de implementación, feature/sprint-008-approval-lifecycle no existía en origin y no tenía PR; no se publicó en esa fase. La autorización posterior está documentada en la actualización de distribución al final.
 * El checkout principal conserva su archivo local sin seguimiento preexistente; la implementación se aisló en un worktree temporal y ese archivo no fue leído, cambiado, movido ni incluido.
 
 ## Matriz de tareas
@@ -74,3 +74,8 @@ La matriz read-only completa está en [evaluación MCP Redis](sprint-008-mcp-red
 No hay autenticación de identidad humana, protección contra root o todos los procesos del mismo UID, inspección completa de ACL, scopes efectivos de credenciales GitHub, anti-replay global, escritura externa, proveedor adicional, servicio, dependencia permanente, operación real de MCP Redis, merge, release o cierre.
 
 La siguiente actividad es revisión arquitectónica independiente del diff, contratos, resultados G1/G2, fronteras de confianza y documentación. La publicación solo puede reconsiderarse tras resolver el control de distribución vigente fuera del código de Sprint 008.
+
+
+## Actualización de distribución — 2026-12-05
+
+La observación del encabezado describe el estado capturado durante la implementación y se conserva como evidencia histórica. Después, el Product Owner confirmó derechos para distribuir el código propio bajo MIT y autorizó publicar la rama como Draft PR para revisión independiente. DC-045 registra la autorización; `framework.yaml`, README y metadatos de licencia se reconciliaron en `docs/operations/sprint-008-publication-unblock.md`. No se alteran gates ni motores para permitir publicación. Los hallazgos históricos de privacidad/seguridad y el estado de confianza real pendiente permanecen documentados.

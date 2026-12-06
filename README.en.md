@@ -11,7 +11,7 @@
 
 [![Python 3.12+](https://img.shields.io/badge/Python-3.12%2B-3776AB?logo=python&logoColor=white)](pyproject.toml)
 [![v0.1.0 pre-alpha](https://img.shields.io/badge/release-v0.1.0%20pre--alpha-orange)](https://github.com/SalvadorAndrade/SpecForge/releases/tag/v0.1.0)
-[![License pending](https://img.shields.io/badge/license-rights%20review%20pending-lightgrey)](docs/architecture/adr/0003-license-proposal.md)
+[![MIT License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
 SpecForge is a reusable, local-first framework for initializing web and related projects, preserving their context and evidence, and governing development work. It brings together Discovery, a Project Manifest, readiness checks, explicit Bootstrap, sprint-based execution and continuity across sessions. It is designed especially for iterative work with AI coding agents.
 
@@ -143,7 +143,7 @@ Project roles are configurable; this arrangement is an example, not a fixed assi
 
 Claude and Claude Code, as well as other compatible agents, may fill configured roles when available and authorized. Claude Code empirical validation is deferred and is not presented as completed.
 
-The [MCP SQL Server portfolio case](docs/showcase/mcp-sqlserver.md) collects sources, observed results and limitations. The [public-readiness review](docs/operations/public-readiness-audit.en.md) explains why the repository remains private and why the public license is still pending.
+The [MCP SQL Server portfolio case](docs/showcase/mcp-sqlserver.md) collects sources, observed results and limitations. The [public-readiness review](docs/operations/public-readiness-audit.en.md) records the historical audit state and open findings after the distribution authorization.
 
 ## Validated project types and workflows
 
@@ -191,7 +191,7 @@ See [Context Engine operations](docs/operations/context-engine.md), the [Bootstr
 
 ## Quick start
 
-Requirements: Git and Python 3.12 or later. The repository and v0.1.0 release are private, so access requires an authorized account.
+Requirements: Git and Python 3.12 or later. The repository is public. The v0.1.0 release and tag are historical artifacts that this change does not rebuild or modify.
 
 ```sh
 git clone https://github.com/SalvadorAndrade/SpecForge.git
@@ -254,7 +254,7 @@ Git and versioned artifacts are the source of truth. Handoffs do not transfer pr
 
 ## Current status
 
-SpecForge Core v0.1.0 is the first **private, pre-alpha and bounded** release. Sprint 007 was closed administratively after PR #8, with its historical limitations documented. The Product Owner authorized Sprint 008 for Approval Lifecycle & Gate Resolution; it is active on its implementation branch and its criteria await independent architectural review. Global implementation readiness remains blocked and global progress is `UNKNOWN` without an approved baseline. G4 and G5 are not implemented. See the [release notes](docs/releases/v0.1.0.md) and [Sprint 008 evidence](docs/operations/sprint-008-implementation-evidence.md). Numera MX has not been initialized and requires separate authorization.
+SpecForge Core v0.1.0 is the first **pre-alpha and bounded** release; the repository is public under the later DC-045 authorization for original SpecForge code. Sprint 007 was closed administratively after PR #8, with its historical limitations documented. The Product Owner authorized Sprint 008 for Approval Lifecycle & Gate Resolution; it is active on its implementation branch and its criteria await independent architectural review. Global implementation readiness remains blocked and global progress is `UNKNOWN` without an approved baseline. G4 and G5 are not implemented. See the [release notes](docs/releases/v0.1.0.md) and [Sprint 008 evidence](docs/operations/sprint-008-implementation-evidence.md). Numera MX has not been initialized and requires separate authorization.
 
 ## Created by
 
@@ -264,4 +264,4 @@ SpecForge was created to avoid repeating project setup, preserve continuity acro
 
 ## Repository and license
 
-This GitHub repository is **private**. It has no public root license; do not assume permission to redistribute its code or materials. Some dependencies and external starters have their own licenses and notices, which remain with their respective projects.
+This GitHub repository is **public**. Original SpecForge code is distributed under MIT under DC-045 and the [LICENSE](LICENSE) file. That license does not extend to third-party source, dependencies, starters, documentation, skills or visual assets; their licenses and notices remain applicable. The historical audit retains open findings and limitations in the [public-readiness report](docs/operations/public-readiness-audit.en.md).

@@ -16,8 +16,25 @@ El Product Owner acepta la dirección del ADR 0004 y el diagnóstico de causa ra
 
 Se conservan DC-001..DC-044, CACCP-001..CACCP-012, los contratos de aceptación global, el esquema v1 histórico y el tag `v0.1.0`. CA-008-01..08 son criterios aprobados del Sprint 008 y no reescriben AC-001..AC-011. Ningún registro v1 se eleva a auténtico por migración.
 
-## Publicación condicionada
+## Publicación condicionada — estado al 2026-12-04
+
+La condición de esta sección fue registrada antes de DC-045; véase la enmienda de autorización al final de este documento.
 
 GitHub informa que el repositorio es público, mientras que `framework.yaml` mantiene `visibility: private`, `license: deferred` y `public_distribution_authorized: false`, y DC-012 difiere la licencia pública. Este registro no resuelve esa inconsistencia. No se usarán los cambios de Sprint 008 para autoaprobar su propia publicación. La publicación de rama/PR queda detenida si el control v0.1.0 de distribución pública continúa aplicando; deberá identificarse el control y conservarse el trabajo local hasta una resolución autorizada de gobernanza.
 
 Esta autorización es un registro declarativo: no autentica por sí sola la identidad del Product Owner ni sustituye permisos efectivos del host o de GitHub.
+
+## Enmienda de autorización — distribución pública y revisión del Sprint 008
+
+- **Fecha:** 2026-12-05.
+- **Rama autorizada:** `feature/sprint-008-approval-lifecycle`.
+- **HEAD local de partida:** `b2296bd04b81936a7a955b60738a03a949f3eafe`.
+- **Checkpoint de partida:** `chk-ab44c9a33ffa`.
+- **Handoff de partida:** `hof-8fa17ed9dcc2`.
+- **Presupuesto adicional:** USD 0.
+
+El Product Owner confirma que cuenta con los derechos necesarios para distribuir bajo MIT el código propio de SpecForge, respetando atribuciones y licencias de terceros. Autoriza registrar DC-045, reconciliar `framework.yaml`, incorporar `LICENSE`, actualizar Constitución, ADR, README bilingües y evidencia relacionada, revisar los cambios que se publicarán, actualizar Context Engine, publicar la rama autorizada y crear su Draft PR hacia `main` para revisión independiente.
+
+Esta autorización sustituye la restricción de DC-012 únicamente en cuanto a licencia del código propio y distribución pública. Conserva la decisión histórica, no reescribe commits ni modifica el tag/release `v0.1.0`. No autoriza merge, release `v0.1.1`, MCP Redis, cambio remoto de visibilidad, Numera MX, Sprint 009, Advanced, nuevas funcionalidades, dependencias, servicios o gastos. Los hallazgos de privacidad/seguridad del audit histórico permanecen abiertos y no se consideran resueltos por el permiso de distribución.
+
+Este registro conserva la declaración del Product Owner; no es una verificación independiente de titularidad ni una auditoría legal. No concede autenticidad de firma ni sustituye permisos efectivos del host o GitHub.

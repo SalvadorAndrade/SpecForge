@@ -1,7 +1,7 @@
 name: SpecForge
 version: "0.1.0"
 status: sprint-active
-visibility: private
+visibility: public
 agents:
   implementer: codex
   architect: chatgpt
@@ -16,9 +16,8 @@ cicd:
 readiness:
   implementation: blocked
 # Sprint lifecycle is separate from any project's evaluated readiness gate.
-license: deferred
-license_review_after: core_validation_through_numera_mx
-public_distribution_authorized: false
+license: MIT
+public_distribution_authorized: true
 pilot:
   name: Numera MX
   status: planned

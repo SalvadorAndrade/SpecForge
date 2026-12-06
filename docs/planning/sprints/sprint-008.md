@@ -1,8 +1,8 @@
 # Sprint 008 — Approval Lifecycle & Gate Resolution
 
 **Estado:** ACTIVE — implementación autorizada por el Product Owner el 2026-12-04.
-**Autorización vigente:** implementación local S008-01..S008-06, commits locales y publicación condicionada a controles vigentes; Draft PR si está permitido.
-**Implementación:** autorizada; sin autorización de merge, publicación v0.1.1, cierre o Sprint 009.
+**Autorización vigente:** implementación local S008-01..S008-06, commits locales, publicación de esta rama y Draft PR para revisión independiente según enmienda PO del 2026-12-05.
+**Implementación:** autorizada; publicación de la rama y Draft PR autorizados por enmienda PO del 2026-12-05 para revisión independiente. Sin autorización de merge, publicación v0.1.1, cierre o Sprint 009.
 **Presupuesto adicional:** USD 0.
 **Versión:** mantener Core v0.1.0; v0.1.1 no está autorizado.
 
@@ -90,7 +90,7 @@ No fijar un objetivo de cobertura arbitrario. La suite debe usar datos sintétic
 
 Presupuesto autorizado: USD 0. No se agrega dependencia permanente, infraestructura o servicio. OpenSSH se invoca si está disponible; la implementación no lo instala. El tag `v0.1.0`, gates fuera de G1/G2 y registros históricos permanecen intactos.
 
-La publicación de rama y Draft PR está condicionada por los controles existentes. `framework.yaml: public_distribution_authorized: false`, la licencia diferida y DC-012 no se alteran ni se autoaprueban. Sin resolución autorizada de esa discrepancia el trabajo queda local.
+Registro histórico del plan al 2026-12-04: la publicación de rama estaba condicionada por `public_distribution_authorized: false`, licencia diferida y DC-012. La enmienda PO del 2026-12-05 aprobó DC-045, MIT para código propio y publicación de la rama/Draft PR para revisión; `framework.yaml` y las referencias de licencia se reconciliaron. Los hallazgos de privacidad/seguridad no se consideran resueltos. La autorización no cubre merge, v0.1.1, cierre, MCP Redis, Numera MX, Sprint 009 o Advanced.
 
 ## Siguiente actividad
 

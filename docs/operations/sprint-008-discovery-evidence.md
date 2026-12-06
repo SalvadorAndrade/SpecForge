@@ -67,3 +67,9 @@ Todos son documentos de propuesta. No alteran DC-001..DC-044, el catálogo de ac
 4. Solo entonces preparar una evaluación MCP Redis en modo de solo lectura con evidencia de aprobación y permiso realmente disponible.
 
 Presupuesto adicional consumido: USD 0. No se ejecutó la suite de unittest ni se modificó código funcional.
+
+## Actualización de gobernanza — 2026-12-05
+
+La discrepancia registrada arriba se resolvió por nueva autorización del Product Owner: DC-045 establece MIT para el código propio de SpecForge y autoriza distribución pública dentro del alcance descrito en el registro de autorización Sprint 008. `framework.yaml` refleja la visibilidad pública observada, la licencia MIT y `public_distribution_authorized: true`. Se conserva DC-012 como decisión histórica y no se cambian DC-001..DC-044.
+
+La autorización cubre reconciliación documental, persistencia mediante Context Engine, publicación de `feature/sprint-008-approval-lifecycle` y creación de Draft PR hacia `main`. No cubre merge, v0.1.1, MCP Redis, Numera MX, Sprint 009, Advanced ni gasto adicional. Los hallazgos históricos del audit de privacidad/seguridad siguen abiertos. No se repitieron las 322 pruebas previamente ejecutadas porque el cambio autorizado en esta reconciliación es documental y de metadatos/licencia, no del motor funcional; el historial de validación no se presenta como nueva ejecución.
