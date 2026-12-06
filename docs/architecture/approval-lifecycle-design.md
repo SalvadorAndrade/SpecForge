@@ -1,7 +1,7 @@
-# Propuesta de ciclo de vida de aprobación y resolución de gates
+# Diseño de ciclo de vida de aprobación y resolución de gates
 
-**Estado:** propuesta para revisión arquitectónica independiente.
-**Fase autorizada:** discovery y diseño; no autoriza implementación.
+**Estado:** dirección de ADR 0004 aceptada por el Product Owner; implementación local de Sprint 008 en curso; aceptación independiente pendiente.
+**Fase autorizada:** implementación S008-01..06; no autoriza merge, release, cierre o cambio de permisos en MCP Redis.
 **Base inspeccionada:** Core v0.1.0, checkout de main en 34c671c600529c43b682cd43e8398360d43bd1ca.
 **Alcance:** Approval Lifecycle, Trust Verification, Effective Permission Evidence, Gate Resolution y autorización acotada.
 
@@ -11,7 +11,7 @@ El comportamiento observado es conservador y coherente con el contrato actual: l
 
 La causa raíz no es una condición aislada que deba cambiarse a PASS. Falta una cadena de confianza que vincule una autorización exacta a un aprobador confiable y una observación independiente de permisos efectivos. Quitar los checks actuales o confiar en un campo verified no resuelve esa falta y debilitaría los controles.
 
-La dirección propuesta separa cuatro hechos que hoy no pueden derivarse del mismo JSON:
+El diseño separa cuatro hechos que no pueden derivarse del mismo JSON:
 
 1. **Autorización:** qué alcance declara y firma un Product Owner confiable.
 2. **Autenticidad:** si la firma corresponde a una clave que una política externa al proyecto confía para ese rol.
@@ -34,13 +34,13 @@ El flujo actual es:
 
 Idea y alcance → registro v1 → validación estructural → autenticidad no verificada → G1 NEEDS_REVIEW → G2 hereda la revisión. Para actividad externa, el check de permisos queda NEEDS_REVIEW porque el motor local no consulta la ACL del proveedor.
 
-Las pruebas existentes que esperan estos estados son evidencia de una frontera intencional, no asserts que deban relajarse para obtener una salida favorable. La implementación futura debe añadir evidencia verificable y regresiones negativas antes de cambiar los resultados.
+Las pruebas existentes que esperan estos estados son evidencia de una frontera intencional, no asserts que deban relajarse para obtener una salida favorable. El código de Sprint 008 añade verificación de v2 y deja los registros v1 en revisión.
 
-## Modelo propuesto
+## Contrato de aprobación v2
 
 ### Sobre de autorización versionado
 
-Introducir en una fase futura un contrato v2 separado del registro v1. El contenido canónico firmado deberá identificar, como mínimo:
+El contrato v2 separado del registro v1 identifica, como mínimo:
 
 | Campo | Finalidad |
 |---|---|
@@ -55,17 +55,17 @@ Introducir en una fase futura un contrato v2 separado del registro v1. El conten
 | Vigencia y restricciones | Inicio, expiración, condiciones de parada y requisitos de revalidación. |
 | Identificador de solicitud/uso | Distinguir cada operación y soportar detección de repetición. |
 
-La firma será una firma separada sobre bytes canónicos con separación de dominio. La firma no se guarda como un booleano ni como una autoafirmación dentro del payload. Las claves privadas, tokens, archivos allowed_signers y listas de revocación no se guardan en el repositorio del proyecto.
+La firma es separada sobre `canonical_json` con namespace `specforge-approval-v2`; no se representa con un booleano ni autoafirmación dentro del payload. Una aprobación reutilizable liga datos materiales (proyecto, sprint/tareas, operaciones, destino/rama, presupuesto y restricciones), no un HEAD inmutable: commits rutinarios cubiertos no la invalidan. La solicitud actual debe identificar el sprint o la tarea, el rol esperado y el destino; no se permite omitir el contexto para ampliar una aprobación. Cambios materiales requieren otra aprobación. Merge, release, producción, destrucción y gasto requieren autorización fresca y específica. Las claves privadas, tokens, `allowed_signers` y listas de revocación no se guardan en el repositorio.
 
-La propuesta preferida para el primer verificador es reutilizar OpenSSH ssh-keygen -Y sign/verify si el entorno identificado lo soporta. El verificador debe fijar un namespace propio, verificar el principal esperado contra una política de confianza externa y consultar la lista de revocación. Se debe comprobar versión/capacidad del ejecutable y fallar a NEEDS_REVIEW si no está disponible. No se implementará criptografía propia ni se instalará una dependencia permanente para este diseño.
+El verificador reutiliza OpenSSH `ssh-keygen -Y sign/verify` cuando esté disponible; fija namespace, valida principal contra una política externa y consulta revocaciones. Si la capacidad o política no puede verificarse, devuelve `NEEDS_REVIEW`. No se implementa criptografía propia ni se instala dependencia permanente.
 
 ### Política de confianza fuera del proyecto
 
-Una firma prueba que la clave correspondiente produjo la firma de esos bytes; no demuestra por sí sola que su poseedor sea el Product Owner autorizado. Una política administrada por el propietario debe vincular claves públicas a principales, roles y ámbitos. La política debe estar fuera del control unilateral del repositorio evaluado y del proceso agente.
+Una firma prueba que la clave correspondiente produjo esos bytes, pero no demuestra por sí sola identidad del Product Owner. La política del propietario vincula clave pública, principal, rol y alcance, y debe estar fuera del control de escritura del proceso/agente, no solo fuera del repo.
 
-Un archivo local bajo el mismo usuario no constituye una frontera contra otro proceso con los mismos permisos. Si el agente puede sustituir tanto el sobre como la política de confianza, no hay verificación de identidad útil. La garantía más fuerte requiere una frontera del sistema operativo distinta, una clave no exportable/confirmación humana o evidencia autenticada del proveedor. Si esa frontera no está presente, la autenticidad permanece NEEDS_REVIEW.
+Un archivo bajo el mismo UID no constituye frontera contra un proceso con esos permisos. La implementación comprueba propiedad/permisos en plataformas compatibles; si el proceso puede modificar la política o no se inspecciona ACL efectivo, autenticidad permanece `NEEDS_REVIEW`. La clave privada debe quedar protegida por el propietario, passphrase o autenticador; SpecForge no administra claves.
 
-La política de confianza necesita propietario, versión, fecha de actualización, digests de claves, rol/ámbito, vigencia y revocación. Los cambios en la confianza se auditan por separado de los registros del proyecto.
+La configuración inicial es de una sola vez: el propietario selecciona o genera una identidad OpenSSH protegida, entrega solo la clave pública a un administrador del host y registra principal/rol en una política protegida. El proceso observa su UID local como principal delegado (`uid:<n>`), que no identifica una sesión de Codex/Claude; para operaciones GitHub observa la cuenta mediante `gh api user`. No se ejecutan comandos administrativos ni se modifica la clave automáticamente.
 
 ### Observación de permisos efectivos
 
@@ -74,10 +74,12 @@ Un registro de permisos será independiente de la aprobación y se obtendrá med
 | Operación | Evidencia que podría aplicar | Límite |
 |---|---|---|
 | Escritura local | Identidad del proceso, ruta confinada, ACL/propiedad observada y prueba de acceso no destructiva cuando sea apropiada. | Un resultado local no predice permisos de otra cuenta ni neutraliza una carrera posterior. |
-| GitHub | Principal autenticado observado y permiso para el repositorio, recurso, rama y operación requerida. | La sesión/token puede cambiar; visibilidad pública o acceso de lectura no prueban permiso de escritura. |
-| Otro proveedor | Adaptador específico, con principal, recurso, acción, fuente y momento observados. | Sin adaptador/evidencia válida: UNKNOWN o NEEDS_REVIEW; no inferir permisos por nombre de cuenta. |
+| GitHub | `gh` observa principal y rol general; API intenta consultar reglas y protección de rama. El recurso debe corresponder al remoto GitHub del repositorio evaluado. | `admin=true` o `push=true` no prueban scopes del token ni permiso exacto de rama/operación; falta de datos permanece `NEEDS_REVIEW`. |
+| Otro proveedor | No implementado en Sprint 008. | UNKNOWN/NEEDS_REVIEW; no inferir permisos por nombre de cuenta. |
 
-Cada observación registrará superficie, principal, recurso, acción, método, resultado, hora de observación, vigencia y limitaciones. No incluirá tokens ni secretos. El motor debe declarar cuándo la observación caducó y comprobar el permiso nuevamente antes de operaciones externas.
+Los adaptadores iniciales son filesystem local y GitHub. Cada observación registra superficie, principal/autenticación, recurso, acción, fuente, hora, vigencia y limitaciones, sin tokens. La observación es efímera y no concede permisos. Si no se verifican ACL, scope del token o reglas de rama aplicables, permanece `NEEDS_REVIEW`.
+
+En G2, la observación filesystem local se limita a la raíz del proyecto evaluado (`.`). Una ruta distinta no satisface el permiso de implementación/inicialización. La inspección GitHub queda limitada a merge/publicación del repositorio remoto coincidente; no prueba permisos de despliegue. Como no se implementa adaptador del proveedor de despliegue, G2 `deploy` permanece `NEEDS_REVIEW`, aunque se suministre una observación de otro adaptador.
 
 ### Firma y aceptación independiente
 
@@ -91,27 +93,27 @@ La firma de aprobación no sustituye la aceptación independiente. Cuando se req
 
 Una revisión de aprobación no autoriza al ejecutor; una aprobación del PO no equivale a aceptación arquitectónica.
 
-## Resolución propuesta de G1 y G2
+## Resolución de G1 y G2 autorizada
 
 Los resultados finales siguen siendo READY, NEEDS_REVIEW o BLOCKED. El verificador agrega evidencia a los checks aplicables; no cambia el significado de un gate.
 
-| Comprobación futura | PASS solo si… | NEEDS_REVIEW si… | BLOCKED si… |
+| Comprobación | PASS solo si… | NEEDS_REVIEW si… | BLOCKED si… |
 |---|---|---|---|
-| G1: aprobación dependiente | Firma válida, clave confiable para rol/alcance, proyecto y digest exactos, vigencia actual y condiciones completas. | Política/firmante desconocidos, evidencia de confianza vencida o no disponible. | Firma inválida, alcance/digest incorrecto, revocación efectiva, expiración o rol incompatible. |
+| G1: aprobación dependiente | Firma válida, política protegida fuera del control de escritura del proceso, principal confiable para rol/scope, proyecto/digest exactos y vigencia actual. | Política no protegida, firmante desconocido o evidencia de confianza vencida/no disponible. | Firma inválida, scope/digest incorrecto, revocación, expiración o rol incompatible. |
 | G2: prerrequisito G1 | G1 actual está READY. | G1 está NEEDS_REVIEW. | G1 tiene un control obligatorio fallido. |
 | G2: autorización de alcance/operación | Sobre verificado cubre ejecutor, acción, recurso, rama/destino, presupuesto y condiciones de la operación evaluada. | Parte de la evidencia no puede verificarse en esta superficie. | Acción fuera de alcance, aprobación revocada/expirada o firma no válida. |
 | G2: permiso efectivo | Observación vigente del adaptador confirma que el proceso autenticado puede realizar exactamente la acción en el recurso. | Adaptador ausente, observación antigua o identidad/permisos no observables. | Denegación del host/plataforma, identidad distinta o permiso insuficiente. |
 
-G2 solo puede ser READY si todas las condiciones aplicables pasan. La respuesta debe seguir incluyendo authorization_granted: false; READY no permite ejecución automática. El invocador revalida firma, alcance, revocación, vigencia, contexto y permiso justo antes del efecto.
+G2 solo puede ser READY si todas las condiciones aplicables pasan. La respuesta conserva `authorization_granted: false`; READY no ejecuta acciones. G0/G3 no cambian y G4/G5 siguen no implementados.
 
-No se modifica G0, G3, G4 o G5 en esta propuesta. G3 conserva su relación con el cierre y no depende de una autorización implícita.
+No se modifica G0/G3; G4/G5 siguen no implementados.
 
 ## Vigencia, revocación, cambios y replay
 
-* Un cambio de sujeto, plan, manifiesto, ejecutor, operación, presupuesto, destino o rama invalida el digest o queda fuera del alcance; debe solicitarse una nueva aprobación.
+* El digest estable cubre solo el scope material, no HEAD ni commits rutinarios. Cambios de proyecto, plan/tareas, ejecutor, operaciones, presupuesto, destino/rama o restricciones requieren otro digest/aprobación.
 * La revocación debe tener evidencia autenticada independiente. Un campo editable en el mismo JSON de aprobación no basta.
 * La expiración se calcula contra una fuente de tiempo confiable. Si el reloj o la vigencia de la política no pueden verificarse, el estado es NEEDS_REVIEW.
-* Cada uso genera un identificador de operación ligado al digest del sobre y al contexto evaluado. Una aprobación reutilizable puede permitir un conjunto finito de tareas/operaciones; merge, release, producción y acciones destructivas requieren una aprobación fresca y separada.
+* Aprobaciones de rutina se reutilizan dentro del conjunto finito de tareas/operaciones autorizadas. Merge, release, producción, destrucción y gasto requieren autorización fresca, específica y ligada a una operación.
 * Un ledger en Git detecta repeticiones locales, pero no evita replay si se copia o reescribe el historial. Una garantía de uso único entre clones exige estado monotónico fuera del control del agente o autorización fresca del host/proveedor. Sin ello, no se afirma prevención global de replay.
 * La revalidación reduce ventanas de carrera, pero no elimina carreras del sistema operativo, del proveedor, de la red ni del mismo usuario.
 
@@ -122,22 +124,31 @@ No se modifica G0, G3, G4 o G5 en esta propuesta. G3 conserva su relación con e
 * v2 se introduce con versión de esquema y canonicalización explícitas. No se interpretan campos ausentes como verificados y no se hace migración automática.
 * Los resultados nuevos distinguirán declaration, signature, trust, scope, revocation, permission_observation y readiness. Ningún resultado se llama authorization_granted.
 
-## UX y CLI mínimos propuestos
+## UX y CLI mínimos autorizados
 
-1. PO crea una solicitud legible con alcance, ejecutor, destino, límites y digest de sujeto.
-2. SpecForge valida la forma y muestra el diff de alcance. La solicitud todavía no está aprobada.
-3. PO firma con una herramienta existente fuera del agente; se entrega la firma, nunca la clave privada.
-4. approval verify valida sobre, firma, política de confianza, revocación y vigencia.
-5. permission inspect o el adaptador configurado registra solo lo que el host/proveedor puede observar.
-6. G1/G2 evalúan esos artefactos y muestran por check el estado, fuente, frescura y recuperación.
-7. El ejecutor revalida antes del efecto y persiste evidencia con un resumen mínimo para CACCP.
+1. El PO define un scope material de sprint/tareas, operaciones, ejecutor, rama y límites.
+2. Se firma el payload canónico una vez fuera del agente; se reutiliza dentro del scope sin repetir firma por tarea/commit.
+3. `specforge approval digest` prepara el digest material; `specforge approval verify` valida payload, firma, rol, trust, revocación, vigencia y request actual.
+4. `specforge permission inspect` observa filesystem local o GitHub sin revelar credenciales.
+5. `specforge readiness evaluate` revalida los checks G1/G2 aplicables; READY no concede permiso.
+6. Las operaciones de riesgo 3 requieren una aprobación fresca y el host conserva autoridad.
 
-Los nombres exactos son propuestas. Se prioriza un comando de verificación y la reutilización de readiness evaluate, sin daemon, dashboard, cuenta cloud obligatoria o CLI de administración de claves. Si la firma se hace fuera de CLI, el resultado debe indicar claramente cómo producirla y verificarla.
+La interfaz se limita a `approval digest`, `approval verify`, `permission inspect` y `readiness evaluate`; no hay daemon, dashboard, ejecución de operaciones ni administración automática de claves.
+
+## Estado de implementación Sprint 008
+
+La implementación local añade contratos v2 para aprobación, confianza externa, solicitud y resultado de verificación, observación de permisos y resultado de digest. `approval verify` valida la firma detached OpenSSH, el principal/rol en la política externa, la revocación, la vigencia, el repositorio, la rama actual, el presupuesto y el sprint/tarea solicitado. El registro v1 conserva `DECLARATION_VALID` y sigue sin resolver autenticidad.
+
+G1 puede pasar su check de aprobaciones solo si todos los registros de los que depende tienen resultado `VERIFIED_VALID`. G2 revalida la autorización para la actividad exacta y, para implementación/inicialización local, exige una observación vigente de escritura efectiva en la ruta de proyecto solicitada; para deploy/publish/merge usa GitHub read-only y mantiene `NEEDS_REVIEW` cuando scopes o reglas de rama no son demostrables. La evidencia de permisos no es una concesión, y el reporte mantiene `authorization_granted: false`.
+
+La frontera local comprueba rutas no enlazadas, propiedad y permisos POSIX de política, firmantes y revocaciones; no enumera ACL extendidas, no resiste a root ni a todo proceso del mismo usuario, y devuelve `NEEDS_REVIEW` si no puede establecer esa frontera. Los adaptadores son solo filesystem y GitHub. `G0` y `G3` no se modifican; `G4/G5` siguen no implementados. La cobertura se limita a los patrones y superficies descritos; no es IAM ni una auditoría de seguridad integral.
+
+Las pruebas sintéticas de G1/G2 ejercitan los motores con firmas efímeras y un límite de confianza host-revisado simulado. No equivalen a una clave real del Product Owner ni a permisos reales de un proveedor. En el entorno actual no se instaló una trust policy protegida ni se usaron claves del propietario.
 
 ## Caso real previsto
 
 MCP Redis queda como caso de aceptación futuro, solo de lectura en esta fase. Sus artefactos históricos no se copian ni se modifican. El informe separado [MCP Redis: migración y validación](../operations/sprint-008-mcp-redis-discovery.md) marca explícitamente qué resultados son reportados y qué verificaciones están pendientes.
 
-## Decisiones que requieren revisión
+## Estado de aceptación y publicación
 
-La recomendación del ADR [ADR 0004 propuesto](adr/0004-approval-lifecycle-proposal.md) debe recibir revisión arquitectónica independiente. Cualquier contrato, política de confianza, CLI, cambio de gate, estimación o criterio aquí descrito es una propuesta; no añade DC, no cambia criterios globales, no autoriza el Sprint 008 ni modifica Core v0.1.0.
+La autorización de implementación del Product Owner para S008-01..06 y CA-008-01..08 está en [registro canónico](../operations/authorizations/sprint-008-product-owner-approval.md). No añade DC ni altera AC-001..AC-011, DC-001..DC-044, CACCP o el tag `v0.1.0`. La publicación de rama queda condicionada al control vigente `public_distribution_authorized: false`; el código nuevo no se autoaprueba. MCP Redis permanece read-only y su publicación requiere autorización separada. La aceptación de este diseño y las pruebas locales no constituyen aceptación arquitectónica independiente.

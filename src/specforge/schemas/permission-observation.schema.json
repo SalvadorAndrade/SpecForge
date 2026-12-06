@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:specforge:schema:permission-observation:1.0.0",
+  "title": "Read-only effective permission observation",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "status", "adapter", "project_id", "repository_identity", "authenticated_identity", "general_permission", "operation", "resource", "effective_permission", "observed_at", "fresh_until", "source", "limitations", "permission_granted"],
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "status": {"enum": ["OBSERVED", "DENIED", "UNKNOWN", "NEEDS_REVIEW", "BLOCKED"]},
+    "adapter": {"enum": ["filesystem", "github"]},
+    "project_id": {"type": ["string", "null"]},
+    "repository_identity": {"type": ["string", "null"]},
+    "authenticated_identity": {"type": ["string", "null"]},
+    "general_permission": {"type": ["string", "null"]},
+    "operation": {"type": "string", "minLength": 1},
+    "resource": {"type": "string", "minLength": 1},
+    "effective_permission": {"enum": ["allowed", "denied", "unknown"]},
+    "observed_at": {"type": "string", "format": "date-time"},
+    "fresh_until": {"type": "string", "format": "date-time"},
+    "source": {"type": "array", "items": {"type": "string"}},
+    "limitations": {"type": "array", "items": {"type": "string"}},
+    "permission_granted": {"const": false},
+    "repository_state": {"enum": ["empty", "existing"]},
+    "branch_rules_observation": {"enum": ["not_requested", "observed", "unavailable_or_absent"]}
+  }
+}

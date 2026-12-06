@@ -35,6 +35,8 @@ SpecForge was created to initialize projects faster, reduce repeated setup, pres
 |---|---|
 | Discovery and Project Manifest | Record project purpose, scope, constraints, context and decisions. |
 | Readiness | Evaluate gates and explain missing evidence; `READY` does not grant permission. |
+| Reusable approvals | Verify OpenSSH signatures over material sprint scope; v1 remains a declaration without upgraded authenticity. |
+| Permission evidence | Observe local or available GitHub permission data without writing, granting ACLs or executing the operation. |
 | Bootstrap | Prepare a reproducible plan and, after explicit approval, materialize local profiles or import a reviewed starter. |
 | Specifications and sprints | Relate requirements, criteria, tasks, validations and evidence while preserving transition history. |
 | Advisors and governance | Compare stacks and deployment options; estimate AI and CI/CD costs while exposing uncertainty. |
@@ -58,7 +60,17 @@ flowchart TD
     I --> J[Sprint work]
 ```
 
-A plan is a reviewable proposal, not authorization. `Bootstrap Apply` requires a declarative approval bound to the plan and effective local filesystem permissions. Out-of-scope operations remain pending or blocked.
+A plan is a reviewable proposal, not authorization. `Bootstrap Apply` retains its local controls and explicit scope. For G1/G2, a v2 approval is verified only with a signature, protected trust policy and exact request; v1 remains under review when authenticity is required. Gates never execute operations or grant permission.
+
+## Approvals and gate resolution
+
+A Product Owner can sign one material sprint/task scope and reuse it for every covered routine activity; the sprint approval is not repeated per task. The digest includes project, repository, executor, operations, destination, budget and restrictions; it is not bound to an immutable HEAD, so routine commits do not invalidate it. A material scope change requires a new approval. Merge, release, production, destructive operations, security-risk acceptance and spending require fresh single-operation approval.
+
+Verification uses OpenSSH `ssh-keygen -Y sign/verify`, with no custom cryptography or new Python dependency. The private key remains with its owner; public keys and trust policy must live outside the repository and outside the agent/process write boundary. This version observes the local principal as `uid:<n>` and cannot distinguish agent sessions. GitHub identity can be queried through `gh`, but general roles, token scopes and branch rules may not establish effective permission; unknown results remain `NEEDS_REVIEW`.
+
+`READY` describes satisfied gates for the evaluated context. It does not authenticate by itself, change permissions or execute commands. v1 approvals remain readable and are not reinterpreted as authenticated.
+
+See the [approval trust setup guide](docs/operations/approval-trust-setup.md) for the one-time host boundary requirements, [Sprint 008 readiness](docs/operations/readiness-sprint-008.md) for observed status and limits, and the [approval lifecycle design](docs/architecture/approval-lifecycle-design.md) for implementation boundaries. Local G2 observes permission only for the project root (`.`); another path does not satisfy the gate.
 
 ## Methodology
 
@@ -155,6 +167,9 @@ The CLI is local. Inspection and planning commands do not write a project. `appl
 | `specforge discover --input BRIEF.json --json` | Validate Discovery and list missing information. |
 | `specforge manifest validate --input MANIFEST.json --json` | Validate the canonical Project Manifest. |
 | `specforge readiness evaluate --gate G0 --profile PROFILE.json --discovery BRIEF.json --json` | Evaluate a readiness gate. |
+| `specforge approval digest --input APPROVAL-v2.json --json` | Calculate the material digest for a reusable scope without writing files. |
+| `specforge approval verify --input .specforge/approvals/sprint.json --request REQUEST.json --trust-policy /protected/path/trust.json --json` | Verify signature, principal, delegation, scope, validity and revocation. Missing protected policy returns `NEEDS_REVIEW`. |
+| `specforge permission inspect --input PERMISSION-REQUEST.json --json` | Inspect local or GitHub permissions read-only. |
 | `specforge bootstrap catalog validate --json` | Validate local Bootstrap catalogs. |
 | `specforge bootstrap plan --input PROFILE.json --json` | Create a read-only plan. |
 | `specforge bootstrap apply --input PLAN.json --approval APPROVAL.json --json` | Apply an approved local plan. |
@@ -239,7 +254,7 @@ Git and versioned artifacts are the source of truth. Handoffs do not transfer pr
 
 ## Current status
 
-SpecForge Core v0.1.0 is the first **private, pre-alpha and bounded** release. Sprint 007 was closed administratively after PR #8. The Product Owner reports that the architect accepted H007-01..10 and CA-007-01..11 at 95% before merge; the implementer verified post-merge CA-007-12 evidence and submitted it for final independent confirmation. This is not general readiness: global implementation readiness remains blocked and global progress is `UNKNOWN` without an approved baseline. G3 is not claimed `READY`; G4 and G5 are not implemented. Numera MX has not been initialized and requires separate authorization. See the [release notes](docs/releases/v0.1.0.md).
+SpecForge Core v0.1.0 is the first **private, pre-alpha and bounded** release. Sprint 007 was closed administratively after PR #8, with its historical limitations documented. The Product Owner authorized Sprint 008 for Approval Lifecycle & Gate Resolution; it is active on its implementation branch and its criteria await independent architectural review. Global implementation readiness remains blocked and global progress is `UNKNOWN` without an approved baseline. G4 and G5 are not implemented. See the [release notes](docs/releases/v0.1.0.md) and [Sprint 008 evidence](docs/operations/sprint-008-implementation-evidence.md). Numera MX has not been initialized and requires separate authorization.
 
 ## Created by
 

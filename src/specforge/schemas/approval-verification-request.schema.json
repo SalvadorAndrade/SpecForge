@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:specforge:schema:approval-verification-request:1.0.0",
+  "title": "Exact current request to compare with a signed approval",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "project_id", "executor", "operation", "target", "budget_usd", "required_role"],
+  "anyOf": [
+    {"required": ["sprint_id"]},
+    {"required": ["task_id"]}
+  ],
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "project_id": {"type": "string", "minLength": 1},
+    "repository_identity": {"type": "string", "minLength": 1},
+    "executor": {"type": "string", "minLength": 1},
+    "executor_adapter": {"enum": ["filesystem", "github"]},
+    "operation": {"type": "string", "minLength": 1},
+    "branch": {"type": "string", "minLength": 1},
+    "sprint_id": {"type": "string", "minLength": 1},
+    "task_id": {"type": "string", "minLength": 1},
+    "operation_id": {"type": "string", "minLength": 1},
+    "target": {"type": "string", "minLength": 1},
+    "budget_usd": {"type": "number", "minimum": 0},
+    "required_role": {"enum": ["product_owner", "architect", "reviewer"]},
+    "required_labels": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true}
+  }
+}

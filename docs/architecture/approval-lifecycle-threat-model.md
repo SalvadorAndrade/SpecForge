@@ -1,8 +1,16 @@
-# Threat model propuesto — aprobación y permiso efectivo
+# Threat model — aprobación y permiso efectivo
 
-**Estado:** propuesta de diseño; no es una evaluación de seguridad del sistema implementado.
-**Ámbito:** futura resolución verificable de aprobaciones y G1/G2 en un Core local-first.
+**Estado:** límites de diseño aceptados para Sprint 008; describe riesgos residuales y no es una evaluación de seguridad integral.
+**Ámbito:** resolución verificable de aprobaciones y G1/G2 en Core local-first.
 **Fuera de alcance:** IAM empresarial, servicio central, ejecución remota, G3/G4/G5 y enforcement del host.
+
+## Implementación acotada de Sprint 008
+
+El módulo local `approval_engine` y los contratos asociados implementan verificación v2 con `ssh-keygen -Y verify`, digest canónico, principal/rol confiables, vigencia, revocación, proyecto/repositorio, destino/rama, operación, presupuesto y contexto de sprint/tarea. Los registros v1 permanecen declaraciones sin autenticidad elevada.
+
+El adaptador filesystem observa permiso efectivo de una ruta dentro del repositorio usando acceso efectivo del proceso; el adaptador GitHub observa la cuenta `gh`, rol de repositorio y endpoints de reglas/protección cuando están disponibles. Ninguno escribe ni concede permisos. Roles generales de GitHub no bastan para declarar permitido un push, PR, merge o deploy. G1/G2 conservan `NEEDS_REVIEW` ante evidencia insuficiente.
+
+Las verificaciones OpenSSH y las resoluciones positivas G1/G2 se probaron con datos sintéticos. El test positivo simula que el administrador del host verificó la frontera del trust store; no usa ni representa una clave real del Product Owner. En esta instalación no se configuró trust root persistente. La inspección de ACL extendidas y garantías contra administradores/root quedan fuera de la capacidad implementada.
 
 ## Activos
 
@@ -37,7 +45,7 @@
 | Caducidad por reloj incorrecto | Aprobación expirada parece vigente por reloj atrasado. | Evaluar fuente/hora de confianza y vigencia de trust policy. | Sin fuente confiable, el estado queda NEEDS_REVIEW. |
 | Permiso cambiado o confundido | Token distinto, rol retirado, repositorio o rama equivocados. | Adaptador observa principal/recurso/acción actuales; revalidación en el host antes de efecto. | Una respuesta de API puede quedar obsoleta inmediatamente; no sustituye permiso en el momento de ejecución. |
 | Aprobador y ejecutor coludidos/autocertificación | El implementador produce tanto el cambio como su aceptación. | Identidades distintas por política; firma independiente sobre evidencia y revisión. | La clave compartida o suplantación en el equipo no se resuelve solo con roles declarados. |
-| Replay de acción externa | Repetir push/merge/release desde una autorización vieja. | Acciones sensibles excluidas de autorización amplia; aprobación nueva vinculada al SHA, destino y operación exactos. | La protección final la aplica además el host/proveedor. |
+| Replay de acción externa | Repetir push/merge/release desde una autorización vieja. | Efectos sensibles requieren una aprobación fresca de una sola operación; autorización ligada a destino/operación y host revalida. | No hay prevención global de replay en clones/offline; la protección final la aplica host/proveedor. |
 | Falsedad de proveedor | Reporte de adapter reutiliza resultado de otro repo o fecha. | Evidencia del adaptador enlaza repo, principal, acción, fuente y momento; validar esquema y origen. | Un adaptador local podría estar comprometido; la salida no es atestación del host. |
 | Filtración de secretos | Clave, token o autorización sensible termina en Git o logs. | No serializar valores secretos; secretos fuera del repositorio; redacción de errores/logs. | Riesgos de malware, capturas del host o configuraciones externas no los elimina Core. |
 | Confusión de firma | Firma válida para otro uso se acepta como una aprobación. | Namespace/uso de firma específico y payload con tipo/versionado fijo. | La lógica de verificación y canonicalización aún requiere revisión y pruebas independiente. |

@@ -1,10 +1,10 @@
 # Sprint 008 — Approval Lifecycle & Gate Resolution
 
-**Estado:** propuesta para revisión arquitectónica; discovery completado parcialmente.
-**Autorización vigente:** auditoría, discovery y propuesta arquitectónica únicamente.
-**Implementación:** no iniciada ni autorizada.
+**Estado:** ACTIVE — implementación autorizada por el Product Owner el 2026-12-04.
+**Autorización vigente:** implementación local S008-01..S008-06, commits locales y publicación condicionada a controles vigentes; Draft PR si está permitido.
+**Implementación:** autorizada; sin autorización de merge, publicación v0.1.1, cierre o Sprint 009.
 **Presupuesto adicional:** USD 0.
-**Versión:** no publicar ni anunciar v0.1.1 con esta propuesta.
+**Versión:** mantener Core v0.1.0; v0.1.1 no está autorizado.
 
 ## Objetivo
 
@@ -18,53 +18,50 @@ La auditoría del Core v0.1.0 muestra que la aprobación v1 se valida como decla
 
 Como caso real se propone MCP Redis. En esta fase solo se inspeccionaron evidencias persistidas y metadata pública/local necesaria para plantear una migración. No se repitió readiness, no se alteró el proyecto y no se publicó su contenido. El [registro de MCP Redis](../../operations/sprint-008-mcp-redis-discovery.md) separa lo observado de lo reportado.
 
-## Alcance futuro propuesto
+## Alcance aprobado
 
-| Incluido para una eventual implementación | Fuera de alcance |
+| Incluido en esta implementación | Fuera de alcance |
 |---|---|
-| Ciclo de vida de aprobación, firmas verificables y política de confianza acotada. | Plataforma IAM/RBAC empresarial o servicio de identidad central. |
-| Evidencia de permiso efectivo mediante adapters de solo lectura y superficie identificada. | Conceder ACL, cambiar roles, login/OAuth automático o administrar secretos. |
-| Resolución informada de G1/G2 y compatibilidad con aprobación v1. | Cambios a G3/G4/G5 salvo un impacto documentado que requiera autorización futura. |
-| CLI local para inspección/verificación y reportes recuperables. | Daemon, dashboard, billing, automatización de merge/release/producción o loop autónomo. |
-| Migración read-only de MCP Redis y pruebas adversariales sintéticas. | Modificar, publicar, crear PR o cambiar permisos en MCP Redis. |
+| Ciclo de aprobación v2 con OpenSSH detached signatures, trust store protegido y compatibilidad histórica v1. | Plataforma IAM/RBAC empresarial o servicio de identidad central. |
+| Autorizaciones reutilizables por scope material estable, con aprobaciones frescas para efectos de alto riesgo. | Vincular approvals rutinarias a cada HEAD o pedir firma repetida por tarea/commit cubierto. |
+| Evidencia read-only de permisos locales de filesystem y operaciones GitHub. | Otros proveedores; conceder ACL, cambiar roles, login/OAuth automático o administrar secretos. |
+| Resolución informada de G1/G2 y CLI mínimo. G0/G3 no cambian; G4/G5 siguen bloqueados/no implementados. | Readiness como permiso, ejecución automática, bypass booleano, automatización de merge/release/producción. |
+| Migración y evaluación read-only de MCP Redis sin modificar su repositorio. | Publicar, crear PR o cambiar permisos en MCP Redis. |
 
-## Tareas y pesos propuestos
+## Tareas y pesos aprobados
 
-Estos pesos son una distribución de complejidad candidata para revisión; no son horas, valores de progreso, aceptación aprobada ni cambios al catálogo global.
+Los pesos aprobados se conservan; son esfuerzo relativo del sprint, no horas ni progreso editable. El Product Owner aprobó S008-01..06 el 2026-12-04.
 
 | Tarea candidata | Peso | Contenido |
 |---|---:|---|
-| S008-01 — Contratos y confianza | 15% | Sobre v2, resultado de verificación, observación de permisos, reviewer independiente y compatibilidad histórica v1. |
-| S008-02 — Verificador y trust policy | 20% | Verificador de firma con herramienta existente; namespace, políticas externas, rotación y revocación; salida conservadora. |
-| S008-03 — Autorización acotada y replay | 15% | Digest de sujeto, ejecutor, tareas, efectos, rama/destino, presupuesto, vigencia, operación única/reutilizable y límites de replay. |
-| S008-04 — Evidencia de permiso efectivo | 15% | Contrato de observación y primer adapter elegido; freshness, principal, recurso, acción y límites del host. |
-| S008-05 — Resolución G1/G2 | 20% | Integración con checks existentes; PASS/NEEDS_REVIEW/BLOCKED coherentes; ningún gate otorga permiso de ejecución. |
-| S008-06 — CLI, compatibilidad, caso MCP Redis y documentación | 15% | Operaciones de lectura/verificación, regresiones, migración read-only y evidencia; sin acciones externas automáticas. |
-| **Total propuesto** | **100%** | Pendiente de aprobación de scope/pesos antes de cualquier implementación. |
+| S008-01 — Contratos y confianza | 15% | Approval v2, trust policy y permission observation versionados; v1 sin elevar autenticidad. |
+| S008-02 — Verificador y trust policy | 20% | OpenSSH sign/verify, namespace, vigencia, revocación y detección de frontera de confianza protegida. |
+| S008-03 — Autorización acotada y replay | 15% | Scope/digest material estable (sin HEAD), ejecutor/tareas/operaciones, destino, presupuesto, vigencia y reglas de uso/replay proporcionales. |
+| S008-04 — Evidencia de permiso efectivo | 15% | Inspección read-only para filesystem y GitHub; identidad, recurso, operación, freshness y límites observables. |
+| S008-05 — Resolución G1/G2 | 20% | Consumir verificación en checks aplicables; conservar READY/NEEDS_REVIEW/BLOCKED y no conceder permiso. G0/G3/G4/G5 según límites aprobados. |
+| S008-06 — CLI, compatibilidad, caso MCP Redis y documentación | 15% | `approval verify`, `permission inspect`, integración `readiness evaluate`, migración MCP Redis read-only, pruebas y UX bilingüe. |
+| **Total aprobado** | **100%** | DC-001..DC-044 y CACCP-001..CACCP-012 permanecen intactos. |
 
-## Criterios de aceptación candidatos
+## Criterios de aceptación aprobados
 
-No se agregan al catálogo canónico en esta fase. Los siguientes IDs son etiquetas provisionales para revisión del plan.
+El Product Owner aprobó CA-008-01..CA-008-08 para este sprint. No se agregan al catálogo global AC-001..AC-011 ni cambian sus definiciones.
 
-| ID propuesto | Evidencia que requeriría la futura implementación |
+| Criterio aprobado | Evidencia requerida |
 |---|---|
 | CA-008-01 | Contratos versionados para aprobación firmada, resultados de verificación y permiso observado; v1 permanece interpretable sin elevar autenticidad. |
-| CA-008-02 | Verificación de firma con una herramienta criptográfica existente y trust policy externa; casos de firma válida/inválida, principal desconocido, namespace incorrecto y clave revocada; cero claves privadas en Git. |
-| CA-008-03 | Alcance vinculado al proyecto/repositorio, executor, sprint/tareas, operaciones, destino/rama, presupuesto, fecha y digest exacto; cambios materiales invalidan la aprobación. |
-| CA-008-04 | Observación de permiso efectiva separada de la autorización, con fuente, principal, recurso, acción, timestamp/frescura y limitación; ausencia/denegación nunca pasa como permiso. |
+| CA-008-02 | OpenSSH sign/verify con namespace y política protegida fuera del control del proceso; firma válida/inválida, principal desconocido, namespace incorrecto, revocación y estado NEEDS_REVIEW si falta frontera suficiente; cero claves privadas en Git. |
+| CA-008-03 | Scope vinculado al proyecto/repositorio, executor, sprint/tareas, operaciones, destino/rama, presupuesto, fecha y digest material; commits rutinarios no invalidan, cambios materiales sí. Riesgo alto requiere approval fresca y específica. |
+| CA-008-04 | Observación de permiso efectiva filesystem/GitHub separada de autorización, con fuente, principal, recurso, acción, timestamp/frescura y limitación; `admin`/`push` general no bastan para operación/branch exacta. |
 | CA-008-05 | G1 resuelve checks solo con pruebas de autenticidad/alcance aplicables; v1 o confianza incompleta permanece en revisión. |
 | CA-008-06 | G2 requiere G1 aplicable, evidencia fresca del scope y permiso; READY no otorga permiso ni activa una operación. |
 | CA-008-07 | Revisión independiente enlazada a evidencia exacta y principal distinto del implementador; rechazo, revocación y evidencia reemplazada bloquean aceptación efectiva. |
-| CA-008-08 | Caso MCP Redis migrado y evaluado de solo lectura, con evidencia real no reconstruida; los gates resuelven únicamente lo demostrado. Si el repositorio/proveedor no expone un permiso, el check sigue pendiente/bloqueado, no se sintetiza un PASS. |
+| CA-008-08 | Migración/evaluación MCP Redis solo lectura con evidencia real no reconstruida; los gates resuelven solo lo demostrado. La prueba real de publicación queda pendiente de autorización separada; no se modifica ni publica MCP Redis. |
 
-## Dependencias y decisiones previas
+## Contratos, dependencias y límites vigentes
 
-* Revisión/aceptación independiente de [ADR 0004 propuesto](../../architecture/adr/0004-approval-lifecycle-proposal.md) y del [threat model](../../architecture/approval-lifecycle-threat-model.md).
-* Definir el trust boundary operativo, propietario de la política de claves, protección y revocación antes de fijar el contrato v2.
-* Seleccionar plataformas y permisos observables, y acordar vigencia/frescura y comportamiento offline.
-* Definir una estrategia anti-replay compatible con approvals reutilizables y sin garantía ficticia entre clones.
-* Confirmar qué rama/artefactos reales de MCP Redis pueden ser evaluados sin publicarlos o transferir su contexto privado.
-* Mantener los registros v1 históricos y conservar resultados reales de gates.
+La dirección del ADR 0004 fue aceptada por el Product Owner para esta implementación acotada. La verificación local usa únicamente OpenSSH `ssh-keygen -Y sign/verify`; si no existe una política externa con frontera de escritura verificable, el resultado permanece `NEEDS_REVIEW`. La identidad de filesystem se observa como UID del proceso y no identifica una sesión de agente. La identidad GitHub puede observarse mediante `gh api user`, pero scopes del token y reglas de rama siguen siendo limitaciones separadas.
+
+Los registros v1 permanecen sin cambios y sin autenticidad elevada. No se implementa anti-replay global para clones/offline. El caso MCP Redis continúa read-only; autorización de publicación y permiso efectivo en su repositorio requieren evidencia propia y autorización separada.
 
 ## Estrategia de pruebas candidata
 
@@ -91,10 +88,10 @@ No fijar un objetivo de cobertura arbitrario. La suite debe usar datos sintétic
 
 ## Presupuesto, release y autorización
 
-Presupuesto propuesto: USD 0. No se prevé servicio central ni dependencia permanente en el diseño. Cualquier herramienta local de firma deberá existir en la plataforma validada o ser autorizada de forma separada; este documento no autoriza instalarla.
+Presupuesto autorizado: USD 0. No se agrega dependencia permanente, infraestructura o servicio. OpenSSH se invoca si está disponible; la implementación no lo instala. El tag `v0.1.0`, gates fuera de G1/G2 y registros históricos permanecen intactos.
 
-Esta propuesta no cambia version metadata, roadmap, framework, release v0.1.0, gates ni estado Sprint. La implementación de Sprint 008 requerirá aprobación formal separada del Product Owner sobre objetivo, tareas, pesos, acceptance criteria, presupuesto y exclusiones, además de la aceptación arquitectónica de este diseño.
+La publicación de rama y Draft PR está condicionada por los controles existentes. `framework.yaml: public_distribution_authorized: false`, la licencia diferida y DC-012 no se alteran ni se autoaprueban. Sin resolución autorizada de esa discrepancia el trabajo queda local.
 
-## Próxima acción
+## Siguiente actividad
 
-Revisión arquitectónica independiente del root-cause audit, trust boundary, alternativa recomendada, threat model, contrato v2, reglas G1/G2 y propuesta de migración de MCP Redis. No iniciar implementación hasta nueva autorización.
+Completar S008-01..06 y las validaciones autorizadas; luego entregar para revisión arquitectónica independiente. No mergear, publicar v0.1.1, cerrar Sprint 008, modificar MCP Redis o iniciar Sprint 009.

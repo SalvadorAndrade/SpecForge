@@ -1,6 +1,6 @@
 name: SpecForge
 version: "0.1.0"
-status: sprint-closed-administratively
+status: sprint-active
 visibility: private
 agents:
   implementer: codex
@@ -80,18 +80,18 @@ sprint:
       CA_007_12: "Post-merge continuity evidence independently rechecked by the implementer and submitted for final independent confirmation"
       historical_checkpoint: "chk-121f862310c1 is preserved; after squash it reports COMMIT_NOT_ANCESTOR and REFERENCE_CHANGED for the authorized authorization/delivery closure addenda; historical bytes remain intact"
       final_checkpoint: "See .specforge/context/current.json and generated checkpoint report"
-  current: "007"
-  current_branch: "main"
-  state: closed_administratively
-  implementation: completed_with_documented_empirical_limitations
-  acceptance: "Architectural 95 percent pre-merge acceptance of H007-01..10 and CA-007-01..11 is Product Owner-reported; CA-007-12 post-merge evidence is submitted for independent confirmation; no final acceptance is self-certified"
-  scoped_readiness: ready_with_limitations_manual
-  readiness_reference: "docs/operations/readiness-sprint-007.md"
-  authorization_reference: "docs/operations/authorizations/sprint-007-product-owner-approval.md"
-  plan_reference: "docs/planning/sprints/sprint-007.md"
-  delivery_evidence_reference: "docs/operations/sprint-007-delivery-evidence.md"
+  current: "008"
+  current_branch: "feature/sprint-008-approval-lifecycle"
+  state: active
+  implementation: authorized_in_progress
+  acceptance: "CA-008-01..08 are approved sprint criteria; implementation and independent acceptance remain pending; global readiness and progress are unchanged"
+  scoped_readiness: needs_review_for_trust_boundary_and_publication
+  readiness_reference: "docs/operations/readiness-sprint-008.md"
+  authorization_reference: "docs/operations/authorizations/sprint-008-product-owner-approval.md"
+  plan_reference: "docs/planning/sprints/sprint-008.md"
+  delivery_evidence_reference: "docs/operations/sprint-008-implementation-evidence.md"
   additional_budget_usd: 0
-  next: "008"
+  next: "009"
   next_state: not_started
   next_planned: false
   next_authorized: false

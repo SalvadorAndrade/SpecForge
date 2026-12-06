@@ -19,6 +19,18 @@ Every transition not listed below is rejected without mutating canonical state. 
 | Handoff | `draft` (initial), `ready`, `consumed`, `rejected`, `stale`, `revoked` | Sender records destination agent/person, scope, allowed operations, repository/branch/commit, validity window, restrictions, blockers and next action before `draft→ready`. Recipient records `ready→consumed` only after confirming source commit/context. | Receiver may reject with reason; sender corrects and resubmits. Branch/commit/scope mismatch makes it `stale`; refresh from canonical docs and issue a new ready handoff. Sender/PO can revoke before consumption. Reopen a consumed handoff only by a new event if work has not diverged; otherwise create a new handoff. Revoked handoff is replaced by a new draft, not revived. |
 | Approval | `requested` (initial), `approved`, `denied`, `expired`, `revoked`, `invalidated` | Request names the PO/authorized human approver, exact operation, scope, destination, budget, executor/delegate and expiry. Only the named approver may approve/deny within their authority. Approval is bound to that request and separately requires effective host/platform permission for execution. | Denied/expired/revoked/invalidated requests return to `requested` only with a new request and current evidence. Scope, destination, actor, amount or operation change invalidates approval. A reference may locate the record but cannot authenticate it or override platform denial. |
 
+## Sprint 008 approval and operation-risk rules
+
+Approval evidence v1 remains structurally interpretable but unauthenticated; it cannot resolve a G1/G2 check that requires trusted identity. Version 2 uses a detached OpenSSH signature, a material-scope digest that intentionally excludes routine Git HEAD changes, and a separately protected trust policy. If trust-policy write isolation or executor identity cannot be observed, the result remains `NEEDS_REVIEW`.
+
+| Risk group | Examples | Approval behavior |
+|---|---|---|
+| 1 — local | Approval of a bounded sprint scope, Discovery, documentation, implementation, tests, local Docker | A verified sprint/task scope may be approved once and reused for covered routine work. Material scope revision requires a new scoped approval; it does not require approval per covered task. The OS principal is observable as UID, not as a specific agent session. |
+| 2 — repository | Repository creation, commits, push, pull request | Approval is operation and destination scoped; GitHub login and general repository role do not prove token scope or branch-rule permission. |
+| 3 — sensitive | Merge, release, production, destructive operation, spend, accepting a security risk | Requires fresh single-operation approval and separate current permission observation. No action is run by readiness. |
+
+Only read-only filesystem and GitHub adapters are in scope. A readiness result `READY` is not authorization, authentication, permission or an execution request. G0 and G3–G5 retain their existing behavior.
+
 ## Evidence dependency and invalidation
 
 Evidence must name the requirement/acceptance IDs and criterion revision it proves, plus exact artifact paths and content hashes (and the source commit for provenance). A future checker compares only those references: a changed criterion revision or changed content hash for a linked path invalidates that evidence; a commit that does not change a linked artifact does not. A moved path or missing dependency record yields `needs_review`, not blanket invalidation or continued acceptance. Basic reference/hash comparison is required for Sprint 005 evidence/progress. Advanced dependency graph discovery may be deferred, but the invalidation requirement and explicit links may not be removed.
