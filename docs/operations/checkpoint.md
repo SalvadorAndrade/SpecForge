@@ -4,10 +4,10 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 
 ## Identity and Git
 
-- Checkpoint: `chk-15dc73534d47` (schema 1.0).
-- Created (UTC): `2026-12-06T05:23:02Z`.
+- Checkpoint: `chk-d6e98750cfcb` (schema 1.0).
+- Created (UTC): `2026-12-06T05:24:24Z`.
 - Project: `specforge`; repository: `https://github.com/SalvadorAndrade/SpecForge.git`.
-- Branch: `feature/sprint-008-approval-lifecycle`; context commit: `748c47adbda8a5738f2cb96989196c4a06e59399`.
+- Branch: `feature/sprint-008-approval-lifecycle`; context commit: `a17e391fb40f9985c389539ace8bfa76532104a5`.
 - Working tree at capture: `clean`.
 - Commit containing this checkpoint is derived from Git after the artifact is committed; it is not embedded here.
 - Persistence: `local`; local revision `1`.
