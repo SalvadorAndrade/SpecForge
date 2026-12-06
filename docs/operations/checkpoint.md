@@ -4,10 +4,10 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 
 ## Identity and Git
 
-- Checkpoint: `chk-d6e98750cfcb` (schema 1.0).
-- Created (UTC): `2026-12-06T05:24:24Z`.
+- Checkpoint: `chk-3aa168843ec7` (schema 1.0).
+- Created (UTC): `2026-12-06T05:27:01Z`.
 - Project: `specforge`; repository: `https://github.com/SalvadorAndrade/SpecForge.git`.
-- Branch: `feature/sprint-008-approval-lifecycle`; context commit: `a17e391fb40f9985c389539ace8bfa76532104a5`.
+- Branch: `feature/sprint-008-approval-lifecycle`; context commit: `d7449bc39495ee44a441ea89276a4158f378d462`.
 - Working tree at capture: `clean`.
 - Commit containing this checkpoint is derived from Git after the artifact is committed; it is not embedded here.
 - Persistence: `local`; local revision `1`.
@@ -30,11 +30,11 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 ## Evidence
 
 - [informational/decision] El Product Owner reportó derechos sobre el código propio y autorizó DC-045; no es verificación legal independiente. (`docs/operations/authorizations/sprint-008-product-owner-approval.md`)
-- [passed/command] GitHub identity SalvadorAndrade y repositorio público SalvadorAndrade/SpecForge verificados; rama remota aún inexistente al preflight. (`framework.yaml`)
-- [passed/command] YAML y TOML parseados, enlaces Markdown locales revisados y git diff --check pasó. (`docs/operations/sprint-008-publication-unblock.md`)
-- [passed/command] Escaneo acotado del diff sin hallazgos de alta confianza para claves, formatos de token, asignaciones de credenciales literales o rutas personales; los escáneres especializados no estaban disponibles. (`docs/operations/sprint-008-publication-unblock.md`)
-- [informational/artifact] 322 pruebas pasaron en validación previa; no se repitieron en esta actualización documental/metadatos. (`docs/operations/sprint-008-implementation-evidence.md`)
-- [pending/artifact] Push autorizado y creación de Draft PR están pendientes de persistir esta continuidad. (`docs/operations/sprint-008-publication-unblock.md`)
+- [passed/command] Cuenta SalvadorAndrade, repositorio público, rama remota feature/sprint-008-approval-lifecycle y Draft PR #10 verificados; base main y rama confirmadas. (`docs/operations/sprint-008-publication-unblock.md`)
+- [passed/command] YAML y TOML parseados, 17 documentos Markdown modificados revisados para enlaces locales y git diff --check pasó. (`docs/operations/sprint-008-publication-unblock.md`)
+- [passed/command] Escaneo acotado sin hallazgos de alta confianza para claves, formatos conocidos de token, asignaciones literales de credenciales o rutas personales; herramientas especializadas no disponibles. (`docs/operations/sprint-008-publication-unblock.md`)
+- [informational/artifact] 322 pruebas pasaron en validación previa de la implementación funcional; no se repitieron en esta actualización documental/metadatos. (`docs/operations/sprint-008-implementation-evidence.md`)
+- [passed/artifact] Push normal y Draft PR #10 OPEN verificados; main y tag/release v0.1.0 permanecieron sin cambios. (`docs/operations/sprint-008-publication-unblock.md`)
 
 ## Changes and unpersisted information
 
@@ -50,9 +50,10 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 - PUBLIC_HISTORY_FINDINGS_OPEN — El audit histórico de privacidad/seguridad conserva hallazgos abiertos; esta autorización y la rama no los resuelven. (owner: Product Owner / arquitecto independiente; recovery: Revisar y resolver o aceptar explícitamente metadatos de autor históricos, coincidencias sintéticas en fixtures y límites del escaneo en una decisión separada.)
 - TRUST_BOUNDARY_NOT_CONFIGURED — No existe trust store real configurado; resultados reales de autenticidad/readiness que lo requieran siguen NEEDS_REVIEW. (owner: Administrador del host / Product Owner; recovery: Configurar política de confianza protegida y usar aprobación firmada válida antes de operaciones que requieran autenticidad.)
 - MCP_REDIS_EMPIRICAL_PENDING — MCP Redis permanece sin validación empírica ni publicación autorizada. (owner: Product Owner / ejecutor autorizado; recovery: Evaluar desde el checkout real y obtener autorización separada para cualquier operación externa.)
-- Revisar DC-045, alcance MIT, documentación y hallazgos de privacidad/seguridad; aceptar o solicitar cambios. (owner: Arquitecto independiente; phase: después de publicar el Draft PR)
-- Determinar tratamiento de los hallazgos históricos abiertos; no se cambió ni reescribió historia. (owner: Product Owner / arquitecto independiente; phase: revisión de privacidad separada)
-- No modificar ni publicar MCP Redis sin autorización específica. (owner: Product Owner / ejecutor autorizado; phase: actividad futura separada)
+- Revisar el Draft PR #10, DC-045, el alcance de MIT y los hallazgos históricos abiertos antes de cualquier merge. (owner: Arquitecto independiente; phase: siguiente actividad)
+- Determinar el tratamiento de metadatos históricos, coincidencias sintéticas de fixtures y limitaciones de escaneo; la publicación no los resuelve. (owner: Product Owner / arquitecto independiente; phase: revisión de privacidad/seguridad)
+- Configurar una frontera de confianza real y comprobar una autorización firmada válida. (owner: Administrador del host / Product Owner; phase: antes de cualquier operación que requiera autenticidad)
+- MCP Redis permanece sin prueba empírica de publicación y sin autorización operativa. (owner: Product Owner / ejecutor autorizado; phase: actividad separada)
 
 ## Constraints
 
@@ -64,7 +65,7 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 
 ## Next action
 
-Publicar la rama autorizada y crear Draft PR para revisión arquitectónica independiente; no mergear ni liberar.
+Revisión arquitectónica independiente del Draft PR #10 y de los hallazgos de privacidad/seguridad; no mergear ni publicar v0.1.1.
 
 ## Integrity and recovery
 

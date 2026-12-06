@@ -1,0 +1,79 @@
+{
+  "allowed_operations": [],
+  "authorized_scope": [
+    "Publicar feature/sprint-008-approval-lifecycle y crear Draft PR hacia main.",
+    "No modificar el motor de aprobaciones ni G1/G2; no hacer merge ni publicar v0.1.1."
+  ],
+  "blockers": [
+    "Los hallazgos históricos del audit de privacidad/seguridad siguen abiertos; esta autorización no los resuelve.",
+    "No existe trust store real configurado; operaciones que requieren autenticidad permanecen NEEDS_REVIEW.",
+    "MCP Redis no se modificó ni publicó; no existe evidencia empírica de publicación."
+  ],
+  "completed": [
+    "Registrados DC-045 y la autorización del Product Owner sin alterar DC-001..DC-044 ni reescribir DC-012.",
+    "Añadidos LICENSE y metadata de licencia; reconciliados framework.yaml, Constitución, ADR, READMEs y guía de instalación.",
+    "Preservados los hallazgos históricos de privacidad/seguridad; no cambiaron el motor funcional ni los gates.",
+    "Validaciones puntuales de YAML, TOML, enlaces locales, diff-check y escaneo acotado completadas.",
+    "La rama autorizada se publicó con push normal y Draft PR #10 quedó OPEN contra main."
+  ],
+  "constraints": [
+    "allowed_operations must remain empty; handoff conveys no permission.",
+    "Do not modify main, merge, change tag/release v0.1.0 or publish v0.1.1.",
+    "Do not modify MCP Redis, start Numera MX, Sprint 009 or Advanced.",
+    "No new features, dependencies, paid services or budget."
+  ],
+  "created_at": "2026-12-06T05:27:10Z",
+  "evidence": [
+    {
+      "reference": "docs/operations/sprint-008-publication-unblock.md",
+      "summary": "Current authorization, reconciled policy, bounded validation and next action."
+    },
+    {
+      "reference": "docs/operations/authorizations/sprint-008-product-owner-approval.md",
+      "summary": "Product Owner authorization amendment and scope."
+    },
+    {
+      "reference": "docs/operations/public-readiness-audit.md",
+      "summary": "Historical privacy/security findings retained with current update."
+    },
+    {
+      "reference": "docs/operations/sprint-008-implementation-evidence.md",
+      "summary": "Prior 322-test result provenance; not rerun for this documentation/metadata change."
+    }
+  ],
+  "expires_at": null,
+  "git": {
+    "branch": "feature/sprint-008-approval-lifecycle",
+    "context_commit": "d7449bc39495ee44a441ea89276a4158f378d462"
+  },
+  "handoff_id": "hof-3595ab5fcdb4",
+  "integrity": {
+    "algorithm": "sha256",
+    "digest": "a52d80bfd88b46b6732750caee48fc4ffa66582055dea49b025de2b84e34c6a3"
+  },
+  "next_action": "Realizar revisión arquitectónica independiente del Draft PR #10; no mergear ni liberar.",
+  "pending": [
+    "Revisión arquitectónica independiente del Draft PR #10 y de la reconciliación de distribución.",
+    "Decisión separada sobre los hallazgos históricos de privacidad/seguridad, que siguen abiertos.",
+    "Trust boundary real y autorización firmada antes de operaciones que requieren autenticidad.",
+    "Cualquier evaluación o publicación de MCP Redis requiere autorización separada."
+  ],
+  "project": {
+    "id": "specforge",
+    "repository_identity": "https://github.com/SalvadorAndrade/SpecForge.git"
+  },
+  "recipient": {
+    "logical_id": "independent architectural reviewer",
+    "role": "architect"
+  },
+  "schema_version": "1.1",
+  "sender": {
+    "logical_id": "Codex local implementation",
+    "role": "implementer"
+  },
+  "source_checkpoint": {
+    "checkpoint_id": "chk-3aa168843ec7",
+    "sha256": "3d3326ac0414c58d839c50f9d32598701396f97e2bd363a455c7d51015b440c2"
+  },
+  "task": "Review the Sprint 008 publication unblock, DC-045 distribution authorization, MIT scope and preserved privacy/security findings."
+}
