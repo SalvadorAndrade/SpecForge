@@ -4,19 +4,19 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 
 ## Identity and Git
 
-- Checkpoint: `chk-8ddd437faf27` (schema 1.0).
-- Created (UTC): `2026-12-07T05:03:53Z`.
+- Checkpoint: `chk-1f82eed1a5ff` (schema 1.0).
+- Created (UTC): `2026-12-07T05:08:50Z`.
 - Project: `specforge`; repository: `https://github.com/SalvadorAndrade/SpecForge.git`.
-- Branch: `feature/sprint-008-approval-lifecycle`; context commit: `030f5e74ba37541c1367f33b60cb429274bd821a`.
+- Branch: `feature/sprint-008-approval-lifecycle`; context commit: `39abc54d627ca6d5537a65e0fa719f30ae951ec5`.
 - Working tree at capture: `clean`.
 - Commit containing this checkpoint is derived from Git after the artifact is committed; it is not embedded here.
 - Persistence: `local`; local revision `1`.
 
 ## Session and goal
 
-- Session: `s008-final-implementation-2026-12-06`; role: `implementer`.
+- Session: `s008-final-implementation-2026-12-06-published`; role: `implementer`.
 - Sprint/task: `S008` / `S008-06`.
-- Objective: Implementar y documentar la assurance proporcional autorizada DC-046, conservar Approval Engine v2 y CACCP híbrido, y entregar Sprint 008 para revisión arquitectónica independiente.
+- Objective: Entregar la implementación autorizada DC-046 de assurance proporcional para revisión arquitectónica independiente, con contexto y evidencia recuperables en PR #10.
 
 ## Authorized scope and references
 
@@ -34,12 +34,13 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 - [passed/test] G1/G2 fixtures sintéticos distinguen declaración, autenticidad y permiso; publicación GitHub queda autorizada para intento y permiso/proveedor sin verificar. (`docs/operations/sprint-008-implementation-evidence.md`)
 - [informational/artifact] Wheel temporal 0.1.0 inspeccionado tras la última corrección; digest y alcance de empaquetado registrados; no se publicó ni instaló como release. (`docs/operations/sprint-008-implementation-evidence.md`)
 - [pending/review] CA-008-08: evaluación empírica real de MCP Redis pendiente; el checkout no fue modificado ni publicado. (`docs/operations/sprint-008-mcp-redis-evaluation.md`)
+- [informational/artifact] La rama está publicada y PR #10 está OPEN y Draft; restore/audit conservan BLOCKED por ACTIVE_BLOCKER, con integridad válida. (`docs/operations/sprint-008-implementation-evidence.md`)
 
 ## Changes and unpersisted information
 
 - `src/specforge/assurance.py` — valida la política fija y la elegibilidad declarativa/attempt
 - `src/specforge/readiness.py` — consume declaraciones permitidas sin conceder permisos ni ejecutar operaciones
-- `docs/operations/sprint-008-implementation-evidence.md` — registra DC-046, pruebas y limitaciones
+- `docs/operations/sprint-008-implementation-evidence.md` — registra DC-046, pruebas, publicación y limitaciones
 
 ## Blockers and pending work
 
@@ -59,7 +60,7 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 
 ## Next action
 
-El arquitecto independiente revisa PR #10 y decide aceptación o correcciones; después, el Product Owner y ejecutor coordinan por separado la prueba empírica autorizada de MCP Redis.
+El arquitecto independiente revisa PR #10 y decide aceptación o solicitar correcciones; después, el Product Owner y ejecutor coordinan por separado la prueba empírica de MCP Redis.
 
 ## Integrity and recovery
 
