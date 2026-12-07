@@ -4,68 +4,73 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 
 ## Identity and Git
 
-- Checkpoint: `chk-3aa168843ec7` (schema 1.0).
-- Created (UTC): `2026-12-06T05:27:01Z`.
+- Checkpoint: `chk-3fe3e943857f` (schema 1.0).
+- Created (UTC): `2026-12-07T02:49:13Z`.
 - Project: `specforge`; repository: `https://github.com/SalvadorAndrade/SpecForge.git`.
-- Branch: `feature/sprint-008-approval-lifecycle`; context commit: `d7449bc39495ee44a441ea89276a4158f378d462`.
+- Branch: `feature/sprint-008-approval-lifecycle`; context commit: `9fd58073dd5865910e3a073d2751b69fa3d37caa`.
 - Working tree at capture: `clean`.
 - Commit containing this checkpoint is derived from Git after the artifact is committed; it is not embedded here.
 - Persistence: `local`; local revision `1`.
 
 ## Session and goal
 
-- Session: `sprint-008-publication-unblock`; role: `implementer`.
+- Session: `codex-s008-r1-20261206`; role: `implementer`.
 - Sprint/task: `S008` / `unspecified`.
-- Objective: Reconciliar la autorización de distribución pública del código propio y publicar la rama Sprint 008 para revisión arquitectónica independiente, sin cambiar el motor funcional.
+- Objective: Corregir los hallazgos arquitectónicos P0/P1/P2 del Sprint 008 en PR #10, preservando gates y límites de permisos.
 
 ## Authorized scope and references
 
-- Registrar DC-045 y la enmienda de autorización del Product Owner.
-- Alinear LICENSE, framework.yaml, pyproject.toml, Constitución, ADR y documentación vigente.
-- Publicar feature/sprint-008-approval-lifecycle y crear Draft PR hacia main.
-- No modificar el motor de aprobaciones ni G1/G2; no hacer merge ni publicar v0.1.1.
+- Resolver de forma conservadora los hallazgos de inspección GitHub, restricciones firmadas, confianza de ejecutables y filesystem.read.
+- Añadir y ejecutar regresiones focalizadas; documentar decisiones, límites, bloqueos y evidencia.
+- Publicar solo en feature/sprint-008-approval-lifecycle y actualizar Draft PR #10.
+- No merge, no v0.1.1, no cambios a MCP Redis ni inicio de otro sprint.
 - Decisions: DC-045.
 - Acceptance: (none recorded).
 
 ## Evidence
 
-- [informational/decision] El Product Owner reportó derechos sobre el código propio y autorizó DC-045; no es verificación legal independiente. (`docs/operations/authorizations/sprint-008-product-owner-approval.md`)
-- [passed/command] Cuenta SalvadorAndrade, repositorio público, rama remota feature/sprint-008-approval-lifecycle y Draft PR #10 verificados; base main y rama confirmadas. (`docs/operations/sprint-008-publication-unblock.md`)
-- [passed/command] YAML y TOML parseados, 17 documentos Markdown modificados revisados para enlaces locales y git diff --check pasó. (`docs/operations/sprint-008-publication-unblock.md`)
-- [passed/command] Escaneo acotado sin hallazgos de alta confianza para claves, formatos conocidos de token, asignaciones literales de credenciales o rutas personales; herramientas especializadas no disponibles. (`docs/operations/sprint-008-publication-unblock.md`)
-- [informational/artifact] 322 pruebas pasaron en validación previa de la implementación funcional; no se repitieron en esta actualización documental/metadatos. (`docs/operations/sprint-008-implementation-evidence.md`)
-- [passed/artifact] Push normal y Draft PR #10 OPEN verificados; main y tag/release v0.1.0 permanecieron sin cambios. (`docs/operations/sprint-008-publication-unblock.md`)
+- [passed/test] Clase dirigida: 29 pruebas pasaron, 0 fallaron, 0 omitidas; incluye siete regresiones nuevas sobre los cuatro hallazgos. (`tests/test_approval_engine.py`)
+- [passed/command] compileall pasó para approval_engine.py, readiness.py y cli.py; meta-validación de siete contratos Sprint 008 pasó. (`docs/operations/sprint-008-architectural-corrections-r1.md`)
+- [passed/command] Seis enlaces Markdown locales verificados, git diff --check limpio y revisión dirigida de patrones conocidos sin coincidencias en 12 rutas cambiadas. (`docs/operations/sprint-008-architectural-corrections-r1.md`)
+- [informational/artifact] No se hizo llamada real a GitHub ni se intentó operación; GitHub exacto sigue NEEDS_REVIEW en preflight y el resultado futuro debe provenir de operación explícita autorizada. (`docs/operations/sprint-008-architectural-corrections-r1.md`)
+- [informational/artifact] No se ejecutó suite completa; 322 pruebas del HEAD anterior se conservan solo como evidencia histórica. (`docs/operations/sprint-008-architectural-corrections-r1.md`)
 
 ## Changes and unpersisted information
 
-- `LICENSE` — MIT con alcance al código original propio de SpecForge.
-- `framework.yaml` — Refleja visibilidad pública y licencia autorizada; readiness global sigue blocked.
-- `pyproject.toml` — Incluye el archivo de licencia en metadata del paquete.
-- `README.md` — Actualiza presentación, badge, estado y distinción de v0.1.0 histórica.
-- `README.en.md` — Actualiza presentación inglesa y alcance de licencia.
-- `docs/operations/sprint-008-publication-unblock.md` — Registra autorización, controles, validaciones y siguiente revisión.
+- `src/specforge/approval_engine.py` — Evidencia GitHub PRE_EXECUTION, comparación de remoto, restricciones acotadas, ejecutables confiables y permisos filesystem corregidos.
+- `src/specforge/readiness.py` — Observación positiva GitHub PRE_EXECUTION no resuelve G2.
+- `src/specforge/cli.py` — Versionado de salidas de Approval Verification Result 1.1.0.
+- `src/specforge/schemas/approval-evidence-v2.schema.json` — Documenta la gramática acotada de restricciones.
+- `src/specforge/schemas/approval-verification-result.schema.json` — Contrato 1.1.0 expone evaluación de restricciones.
+- `src/specforge/schemas/permission-observation.schema.json` — Contrato 1.1.0 distingue preflight de resultado de operación.
+- `tests/test_approval_engine.py` — Siete regresiones nuevas focalizadas para P0/P1/P2.
+- `docs/architecture/approval-lifecycle-design.md` — Explica transición GitHub segura, límites, gramática de restricciones y cadena de herramientas.
+- `docs/architecture/approval-lifecycle-threat-model.md` — Añade amenazas y mitigaciones R1.
+- `docs/operations/authorizations/sprint-008-product-owner-approval.md` — Registra autorización R1 sin alterar decisiones históricas.
+- `docs/planning/sprints/sprint-008.md` — Registra alcance y límites de las correcciones R1.
+- `docs/operations/sprint-008-architectural-corrections-r1.md` — Evidencia auditable de correcciones, regresiones y limitaciones.
 
 ## Blockers and pending work
 
-- PUBLIC_HISTORY_FINDINGS_OPEN — El audit histórico de privacidad/seguridad conserva hallazgos abiertos; esta autorización y la rama no los resuelven. (owner: Product Owner / arquitecto independiente; recovery: Revisar y resolver o aceptar explícitamente metadatos de autor históricos, coincidencias sintéticas en fixtures y límites del escaneo en una decisión separada.)
-- TRUST_BOUNDARY_NOT_CONFIGURED — No existe trust store real configurado; resultados reales de autenticidad/readiness que lo requieran siguen NEEDS_REVIEW. (owner: Administrador del host / Product Owner; recovery: Configurar política de confianza protegida y usar aprobación firmada válida antes de operaciones que requieran autenticidad.)
-- MCP_REDIS_EMPIRICAL_PENDING — MCP Redis permanece sin validación empírica ni publicación autorizada. (owner: Product Owner / ejecutor autorizado; recovery: Evaluar desde el checkout real y obtener autorización separada para cualquier operación externa.)
-- Revisar el Draft PR #10, DC-045, el alcance de MIT y los hallazgos históricos abiertos antes de cualquier merge. (owner: Arquitecto independiente; phase: siguiente actividad)
-- Determinar el tratamiento de metadatos históricos, coincidencias sintéticas de fixtures y limitaciones de escaneo; la publicación no los resuelve. (owner: Product Owner / arquitecto independiente; phase: revisión de privacidad/seguridad)
-- Configurar una frontera de confianza real y comprobar una autorización firmada válida. (owner: Administrador del host / Product Owner; phase: antes de cualquier operación que requiera autenticidad)
-- MCP Redis permanece sin prueba empírica de publicación y sin autorización operativa. (owner: Product Owner / ejecutor autorizado; phase: actividad separada)
+- INDEPENDENT_REVIEW_PENDING — La aceptación arquitectónica independiente de P0/P1/P2 está pendiente; S008 no queda aceptado por Codex. (owner: arquitecto independiente; recovery: Revisar la implementación R1 y decidir la aceptación de los hallazgos y contratos de salida.)
+- GITHUB_EXACT_PERMISSION_UNPROVEN — GitHub no demuestra en preflight el permiso exacto/futuro de una operación y rama; la salida permanece NEEDS_REVIEW. (owner: operador autorizado / GitHub; recovery: Si una operación real es autorizada por separado, registrar su resultado efectivo verificable; no convertir el preflight en PASS.)
+- PUBLIC_HISTORY_FINDINGS_OPEN — Hallazgos históricos de privacidad/seguridad permanecen abiertos y no son parte de R1. (owner: Product Owner / arquitecto independiente; recovery: Resolver o aceptar explícitamente los hallazgos históricos en decisión separada.)
+- TRUST_BOUNDARY_NOT_CONFIGURED — No hay trust store real configurado; autenticidad operativa permanece NEEDS_REVIEW. (owner: administrador del host / Product Owner; recovery: Configurar una política de confianza protegida antes de operaciones que requieren autenticidad.)
+- MCP_REDIS_EMPIRICAL_PENDING — MCP Redis sigue sin validación empírica y no fue modificado. (owner: Product Owner / ejecutor autorizado; recovery: Tratar MCP Redis en una actividad separada con autorización específica.)
+- Verificar P0 GitHub, restricciones firmadas, cadena de herramientas, filesystem.read y siete regresiones. (owner: arquitecto independiente; phase: revisión de PR #10)
+- No se realizaron pushes de aplicación, creación de repositorio, merge ni otra operación externa como prueba. (owner: operador autorizado / GitHub; phase: actividad futura solo con autorización específica)
+- MCP Redis permanece pendiente y fuera de esta remediación. (owner: Product Owner / ejecutor autorizado; phase: actividad separada)
 
 ## Constraints
 
 - Presupuesto adicional USD 0.
-- No modificar funcionalidad ni autoaprobar G1/G2.
-- No reescribir historia ni modificar tag/release v0.1.0.
-- No merge, v0.1.1, MCP Redis, Numera MX, Sprint 009 o Advanced.
-- El handoff transmite contexto y no concede permisos.
+- No falsear PASS, permiso efectivo, firma, autenticidad o revisión independiente.
+- No merge, no release v0.1.1, no modificar MCP Redis ni iniciar otro sprint.
+- No agregar dependencias ni acciones externas; handoff no concede permisos.
 
 ## Next action
 
-Revisión arquitectónica independiente del Draft PR #10 y de los hallazgos de privacidad/seguridad; no mergear ni publicar v0.1.1.
+Revisión arquitectónica independiente de la evidencia R1 y del Draft PR #10; mantener las decisiones GitHub no demostradas en NEEDS_REVIEW. No mergear ni publicar v0.1.1.
 
 ## Integrity and recovery
 

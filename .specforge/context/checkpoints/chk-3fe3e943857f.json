@@ -1,0 +1,245 @@
+{
+  "acceptance_refs": [],
+  "authorized_scope": [
+    "Resolver de forma conservadora los hallazgos de inspección GitHub, restricciones firmadas, confianza de ejecutables y filesystem.read.",
+    "Añadir y ejecutar regresiones focalizadas; documentar decisiones, límites, bloqueos y evidencia.",
+    "Publicar solo en feature/sprint-008-approval-lifecycle y actualizar Draft PR #10.",
+    "No merge, no v0.1.1, no cambios a MCP Redis ni inicio de otro sprint."
+  ],
+  "blockers": [
+    {
+      "id": "INDEPENDENT_REVIEW_PENDING",
+      "owner": "arquitecto independiente",
+      "recovery": "Revisar la implementación R1 y decidir la aceptación de los hallazgos y contratos de salida.",
+      "summary": "La aceptación arquitectónica independiente de P0/P1/P2 está pendiente; S008 no queda aceptado por Codex."
+    },
+    {
+      "id": "GITHUB_EXACT_PERMISSION_UNPROVEN",
+      "owner": "operador autorizado / GitHub",
+      "recovery": "Si una operación real es autorizada por separado, registrar su resultado efectivo verificable; no convertir el preflight en PASS.",
+      "summary": "GitHub no demuestra en preflight el permiso exacto/futuro de una operación y rama; la salida permanece NEEDS_REVIEW."
+    },
+    {
+      "id": "PUBLIC_HISTORY_FINDINGS_OPEN",
+      "owner": "Product Owner / arquitecto independiente",
+      "recovery": "Resolver o aceptar explícitamente los hallazgos históricos en decisión separada.",
+      "summary": "Hallazgos históricos de privacidad/seguridad permanecen abiertos y no son parte de R1."
+    },
+    {
+      "id": "TRUST_BOUNDARY_NOT_CONFIGURED",
+      "owner": "administrador del host / Product Owner",
+      "recovery": "Configurar una política de confianza protegida antes de operaciones que requieren autenticidad.",
+      "summary": "No hay trust store real configurado; autenticidad operativa permanece NEEDS_REVIEW."
+    },
+    {
+      "id": "MCP_REDIS_EMPIRICAL_PENDING",
+      "owner": "Product Owner / ejecutor autorizado",
+      "recovery": "Tratar MCP Redis en una actividad separada con autorización específica.",
+      "summary": "MCP Redis sigue sin validación empírica y no fue modificado."
+    }
+  ],
+  "changes": [
+    {
+      "path": "src/specforge/approval_engine.py",
+      "summary": "Evidencia GitHub PRE_EXECUTION, comparación de remoto, restricciones acotadas, ejecutables confiables y permisos filesystem corregidos."
+    },
+    {
+      "path": "src/specforge/readiness.py",
+      "summary": "Observación positiva GitHub PRE_EXECUTION no resuelve G2."
+    },
+    {
+      "path": "src/specforge/cli.py",
+      "summary": "Versionado de salidas de Approval Verification Result 1.1.0."
+    },
+    {
+      "path": "src/specforge/schemas/approval-evidence-v2.schema.json",
+      "summary": "Documenta la gramática acotada de restricciones."
+    },
+    {
+      "path": "src/specforge/schemas/approval-verification-result.schema.json",
+      "summary": "Contrato 1.1.0 expone evaluación de restricciones."
+    },
+    {
+      "path": "src/specforge/schemas/permission-observation.schema.json",
+      "summary": "Contrato 1.1.0 distingue preflight de resultado de operación."
+    },
+    {
+      "path": "tests/test_approval_engine.py",
+      "summary": "Siete regresiones nuevas focalizadas para P0/P1/P2."
+    },
+    {
+      "path": "docs/architecture/approval-lifecycle-design.md",
+      "summary": "Explica transición GitHub segura, límites, gramática de restricciones y cadena de herramientas."
+    },
+    {
+      "path": "docs/architecture/approval-lifecycle-threat-model.md",
+      "summary": "Añade amenazas y mitigaciones R1."
+    },
+    {
+      "path": "docs/operations/authorizations/sprint-008-product-owner-approval.md",
+      "summary": "Registra autorización R1 sin alterar decisiones históricas."
+    },
+    {
+      "path": "docs/planning/sprints/sprint-008.md",
+      "summary": "Registra alcance y límites de las correcciones R1."
+    },
+    {
+      "path": "docs/operations/sprint-008-architectural-corrections-r1.md",
+      "summary": "Evidencia auditable de correcciones, regresiones y limitaciones."
+    }
+  ],
+  "checkpoint_id": "chk-3fe3e943857f",
+  "constraints": [
+    "Presupuesto adicional USD 0.",
+    "No falsear PASS, permiso efectivo, firma, autenticidad o revisión independiente.",
+    "No merge, no release v0.1.1, no modificar MCP Redis ni iniciar otro sprint.",
+    "No agregar dependencias ni acciones externas; handoff no concede permisos."
+  ],
+  "created_at": "2026-12-07T02:49:13Z",
+  "decision_refs": [
+    "DC-045"
+  ],
+  "evidence": [
+    {
+      "kind": "test",
+      "path": "tests/test_approval_engine.py",
+      "result": "passed",
+      "summary": "Clase dirigida: 29 pruebas pasaron, 0 fallaron, 0 omitidas; incluye siete regresiones nuevas sobre los cuatro hallazgos."
+    },
+    {
+      "kind": "command",
+      "path": "docs/operations/sprint-008-architectural-corrections-r1.md",
+      "result": "passed",
+      "summary": "compileall pasó para approval_engine.py, readiness.py y cli.py; meta-validación de siete contratos Sprint 008 pasó."
+    },
+    {
+      "kind": "command",
+      "path": "docs/operations/sprint-008-architectural-corrections-r1.md",
+      "result": "passed",
+      "summary": "Seis enlaces Markdown locales verificados, git diff --check limpio y revisión dirigida de patrones conocidos sin coincidencias en 12 rutas cambiadas."
+    },
+    {
+      "kind": "artifact",
+      "path": "docs/operations/sprint-008-architectural-corrections-r1.md",
+      "result": "informational",
+      "summary": "No se hizo llamada real a GitHub ni se intentó operación; GitHub exacto sigue NEEDS_REVIEW en preflight y el resultado futuro debe provenir de operación explícita autorizada."
+    },
+    {
+      "kind": "artifact",
+      "path": "docs/operations/sprint-008-architectural-corrections-r1.md",
+      "result": "informational",
+      "summary": "No se ejecutó suite completa; 322 pruebas del HEAD anterior se conservan solo como evidencia histórica."
+    }
+  ],
+  "git": {
+    "branch": "feature/sprint-008-approval-lifecycle",
+    "context_commit": "9fd58073dd5865910e3a073d2751b69fa3d37caa",
+    "detached": false,
+    "unpersisted_paths": [],
+    "working_tree": "clean"
+  },
+  "next_action": "Revisión arquitectónica independiente de la evidencia R1 y del Draft PR #10; mantener las decisiones GitHub no demostradas en NEEDS_REVIEW. No mergear ni publicar v0.1.1.",
+  "non_persisted_information": [],
+  "objective": "Corregir los hallazgos arquitectónicos P0/P1/P2 del Sprint 008 en PR #10, preservando gates y límites de permisos.",
+  "pending": [
+    {
+      "owner": "arquitecto independiente",
+      "phase": "revisión de PR #10",
+      "summary": "Verificar P0 GitHub, restricciones firmadas, cadena de herramientas, filesystem.read y siete regresiones."
+    },
+    {
+      "owner": "operador autorizado / GitHub",
+      "phase": "actividad futura solo con autorización específica",
+      "summary": "No se realizaron pushes de aplicación, creación de repositorio, merge ni otra operación externa como prueba."
+    },
+    {
+      "owner": "Product Owner / ejecutor autorizado",
+      "phase": "actividad separada",
+      "summary": "MCP Redis permanece pendiente y fuera de esta remediación."
+    }
+  ],
+  "persistence": {
+    "revision": 1,
+    "state": "local"
+  },
+  "project": {
+    "id": "specforge",
+    "repository_identity": "https://github.com/SalvadorAndrade/SpecForge.git"
+  },
+  "references": [
+    {
+      "path": "docs/operations/authorizations/sprint-008-product-owner-approval.md",
+      "purpose": "autorización R1 del Product Owner",
+      "sha256": "35e64fa358f07d16d74a3835f0dc800d2b00cb28e566ccbab47fca017c39a23d"
+    },
+    {
+      "path": "docs/planning/sprints/sprint-008.md",
+      "purpose": "alcance y continuidad de Sprint 008",
+      "sha256": "46017e3ecaeb0260aae830204dbfe0cd7a83e50e5cd53da51a859e5c8f654f7a"
+    },
+    {
+      "path": "docs/operations/sprint-008-architectural-corrections-r1.md",
+      "purpose": "causas, correcciones, validaciones y límites R1",
+      "sha256": "868261888a7d1248e1481830d8074ceb5c308379818d9778d87b3364c5c9e900"
+    },
+    {
+      "path": "docs/architecture/approval-lifecycle-design.md",
+      "purpose": "contrato y reglas de aprobación y permisos",
+      "sha256": "971f3fe337a76f048378eab9ebe6bab363c1114947ed47575313dcb0d069133c"
+    },
+    {
+      "path": "docs/architecture/approval-lifecycle-threat-model.md",
+      "purpose": "amenazas y mitigaciones",
+      "sha256": "57a215ab4dfa17ddf7aa4deda29969eb72ad712a9e38512f6cb7dbd1793a3cc5"
+    },
+    {
+      "path": "src/specforge/approval_engine.py",
+      "purpose": "verificación de aprobación e inspección de permisos",
+      "sha256": "eba4cfafd28b9a53e0c617e7a8f3ef0bcc8be6c6d708f71788dfc5d03e2bc7e7"
+    },
+    {
+      "path": "src/specforge/readiness.py",
+      "purpose": "integración de observaciones con G1/G2",
+      "sha256": "b9a9f08479ee5fd802932429cbba3d9a2462c02103f8613ce2ff5c31fd3307d2"
+    },
+    {
+      "path": "src/specforge/cli.py",
+      "purpose": "interfaces CLI y salida contractual",
+      "sha256": "b063cbacb1a6900720b5e581b09ec6ca090156169af629915c3a2a5354a257ba"
+    },
+    {
+      "path": "src/specforge/schemas/approval-evidence-v2.schema.json",
+      "purpose": "contrato de restricciones firmadas",
+      "sha256": "bbb52526012376cba9f5877e6fd9b6a8091001ffad0955962b168a2d059dd17c"
+    },
+    {
+      "path": "src/specforge/schemas/approval-verification-result.schema.json",
+      "purpose": "salida versionada de verificación de aprobación",
+      "sha256": "acf66a04d583f7d264dca6f9a13b5d124e603e0b2f824d2fe539606b3a5db487"
+    },
+    {
+      "path": "src/specforge/schemas/permission-observation.schema.json",
+      "purpose": "salida temporal de preflight de permisos",
+      "sha256": "9b1ab8e913ebaabf5ef064d29e71829e6c91a7a566ee9a22c0fcaebb733a4ff1"
+    },
+    {
+      "path": "tests/test_approval_engine.py",
+      "purpose": "regresiones de los cuatro hallazgos",
+      "sha256": "9145fbca065ef45a0401d2e27d25b03a85e8eeecc4b8501261e8da9605e70a2e"
+    },
+    {
+      "path": "context/protocols/continuity.md",
+      "purpose": "protocolo CACCP vigente",
+      "sha256": "b23cff98cb5d380b1c65fef0437fa854191204d0579ecdbeea486c77799a2a67"
+    }
+  ],
+  "schema_version": "1.0",
+  "session": {
+    "actor_role": "implementer",
+    "session_id": "codex-s008-r1-20261206"
+  },
+  "sprint": {
+    "id": "S008",
+    "task_id": null
+  }
+}
