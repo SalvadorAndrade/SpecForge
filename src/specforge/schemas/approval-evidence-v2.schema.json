@@ -16,7 +16,7 @@
     "destination": {"type": "object", "additionalProperties": false, "required": ["repository_identity", "branch", "target"], "properties": {"repository_identity": {"type": "string", "minLength": 1}, "branch": {"type": "string", "minLength": 1}, "target": {"type": "string", "minLength": 1}}},
     "budget": {"type": "object", "additionalProperties": false, "required": ["currency", "amount"], "properties": {"currency": {"const": "USD"}, "amount": {"type": "number", "minimum": 0}}},
     "validity": {"type": "object", "additionalProperties": false, "required": ["valid_from", "expires_at"], "properties": {"valid_from": {"type": "string", "format": "date-time"}, "expires_at": {"type": "string", "format": "date-time"}}},
-    "restrictions": {"type": "object", "additionalProperties": false, "required": ["items"], "properties": {"items": {"type": "array", "items": {"type": "string", "minLength": 1, "pattern": "\\S"}, "uniqueItems": true}}},
+    "restrictions": {"type": "object", "additionalProperties": false, "required": ["items"], "properties": {"items": {"type": "array", "items": {"type": "string", "minLength": 1, "pattern": "\\S", "description": "Use note:<text> for documentary items or the bounded evaluable restriction vocabulary documented by Approval Lifecycle; an unknown mandatory restriction leaves verification at NEEDS_REVIEW."}, "uniqueItems": true}}},
     "reuse": {
       "type": "object",
       "additionalProperties": false,

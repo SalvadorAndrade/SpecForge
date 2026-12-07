@@ -24,6 +24,10 @@ GitHub informa que el repositorio es público, mientras que `framework.yaml` man
 
 Esta autorización es un registro declarativo: no autentica por sí sola la identidad del Product Owner ni sustituye permisos efectivos del host o de GitHub.
 
+## Autorización R1 — correcciones de revisión arquitectónica — 2026-12-06
+
+El Product Owner autorizó la implementación acotada de las correcciones P0 (evidencia de permiso GitHub), P1 (restricciones firmadas y cadena de confianza de `ssh-keygen`/`gh`) y P2 (`filesystem.read`), junto con regresiones dirigidas, documentación y continuidad. Se conserva el alcance S008; no se autoriza otro sprint, cambios en MCP Redis, merge ni publicación v0.1.1. Presupuesto adicional: USD 0. La disposición técnica, regresiones y limitaciones se registran en [R1 architectural corrections](../sprint-008-architectural-corrections-r1.md); esta enmienda no es aceptación arquitectónica independiente ni otorga permisos externos.
+
 ## Enmienda de autorización — distribución pública y revisión del Sprint 008
 
 - **Fecha:** 2026-12-05.

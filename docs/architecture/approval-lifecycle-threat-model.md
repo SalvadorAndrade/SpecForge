@@ -50,6 +50,9 @@ Las verificaciones OpenSSH y las resoluciones positivas G1/G2 se probaron con da
 | Filtración de secretos | Clave, token o autorización sensible termina en Git o logs. | No serializar valores secretos; secretos fuera del repositorio; redacción de errores/logs. | Riesgos de malware, capturas del host o configuraciones externas no los elimina Core. |
 | Confusión de firma | Firma válida para otro uso se acepta como una aprobación. | Namespace/uso de firma específico y payload con tipo/versionado fijo. | La lógica de verificación y canonicalización aún requiere revisión y pruebas independiente. |
 | Exceso de presupuesto | Aprobación concede monto amplio o total ilimitado. | Monto exacto con moneda, límite por tarea/período y validación de acumulado; valor UNKNOWN no equivale a cero. | Cuotas y billing efectivos requieren telemetría del proveedor. |
+| Restricción firmada sin intérprete | `restrictions.items` contiene una obligación que el motor ignora y aun así valida el scope. | Gramática positiva limitada; `note:` es documental, tokens reconocidos se evalúan, y cualquier otro requisito se mantiene NEEDS_REVIEW. | La gramática es deliberadamente acotada; nuevos tokens requieren revisión de contrato y regresiones. |
+| Ejecutable sustituido por PATH | Un `gh` falso reporta otra identidad o un `ssh-keygen` sustituido responde éxito. | Resolver a ruta absoluta, validar archivo/directorios OS-owned y no escribibles por grupo/otros; ejecución sin shell y PATH reducido. | No cubre root, kernel comprometido, ACL extendidas no observadas ni carreras adversariales de filesystem. |
+| Permiso GitHub confundido con operación permitida | Un rol `admin`/`push` o repo vacío se trata como permiso exacto para una rama. | La observación se rotula PRE_EXECUTION/NOT_ATTEMPTED y las operaciones positivas no pasan sin evidencia aplicable; GitHub decide al ejecutar. | GitHub no ofrece un preflight universal que garantice el permiso futuro exacto. Una operación autorizada puede fallar por scopes/políticas cambiantes. |
 
 ## Requisitos mínimos de mitigación
 
@@ -65,6 +68,10 @@ Las verificaciones OpenSSH y las resoluciones positivas G1/G2 se probaron con da
 ## Límites de assurance
 
 Esta propuesta no garantiza que una persona real controle una clave, no impide que un usuario con privilegios administrativos modifique su propio entorno, no fija ACL del proveedor, no prueba la frescura de una API fuera de su ventana de observación y no impide un acto externo posterior. Verificar una firma prueba correspondencia criptográfica del contenido con una clave pública; la identidad y autoridad son derivadas de la política de confianza, que también necesita protección. Los gates nunca son una frontera de seguridad del host.
+
+La inspección GitHub actual es evidencia previa y nunca un resultado de operación: `evidence_stage=PRE_EXECUTION`, `operation_outcome=NOT_ATTEMPTED`, `permission_granted=false`. Para evitar un bloqueo circular, el gate no ejecuta acciones ni concede permisos; una autorización firmada exacta puede habilitar que un operador autorizado decida intentar la operación por separado. La respuesta de GitHub es la decisión efectiva para ese intento y se registra como evidencia posterior. Si la evidencia posterior no permite verificar el efecto y actor requeridos, la decisión permanece NEEDS_REVIEW. Creación de repositorio no se preautoriza por un 404.
+
+La verificación de herramientas requiere rutas OS-owned según el modelo POSIX implementado. Instalaciones de `gh` gestionadas por el usuario (por ejemplo, rutas modificables por el mismo principal) no autentican identidad; se informa UNKNOWN/NEEDS_REVIEW. `filesystem.read` observa `R_OK` sobre un objetivo existente; no prueba lectura de objetivos ausentes.
 
 ## Material de referencia revisado
 

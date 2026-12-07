@@ -11,7 +11,7 @@ from pathlib import Path
 import unittest
 from unittest.mock import patch
 
-from specforge.approval_engine import NAMESPACE, _github_slug, inspect_permission, subject_digest, verify_approval_v2
+from specforge.approval_engine import NAMESPACE, _evaluate_restrictions, _github_slug, _trusted_system_executable, inspect_permission, observed_executor_identity, subject_digest, verify_approval_v2
 from specforge.context.common import canonical_json
 from specforge.contracts import check_schema, packaged_schema, validate
 from specforge.git.inspector import GitInspector
@@ -133,6 +133,7 @@ class ApprovalEngineTests(unittest.TestCase):
         self.assertEqual("reusable_scope", result["reuse_mode"])
         self.assertFalse(result["permission_granted"])
         self.assertEqual("not_checked", result["effective_permission"])
+        self.assertEqual("EVALUATED", result["restriction_evaluation"]["status"])
         self.assertEqual([], validate(packaged_schema("approval-verification-result.schema.json"), result))
         with patch("specforge.approval_engine.trust_boundary", return_value=(True, "synthetic host boundary reviewed")):
             scope_approval = verify_approval_v2(self.root, self.reference, self.policy, self.request(operation="sprint.approve"), as_of="2026-12-04T12:00:00Z")
@@ -259,6 +260,8 @@ class ApprovalEngineTests(unittest.TestCase):
         self.assertFalse(report["permission_granted"])
         self.assertFalse((self.root / "README.md").read_text().endswith("modified"))
         self.assertEqual([], validate(packaged_schema("permission-observation.schema.json"), report))
+        self.assertEqual("PRE_EXECUTION", report["evidence_stage"])
+        self.assertEqual("NOT_ATTEMPTED", report["operation_outcome"])
         unsafe = inspect_permission(self.root, {**request, "operation": "documentation.write", "resource": "../outside"})
         self.assertEqual("BLOCKED", unsafe["status"])
 
@@ -270,12 +273,34 @@ class ApprovalEngineTests(unittest.TestCase):
             report = inspect_permission(self.root, request)
         self.assertEqual("DENIED", report["status"])
         self.assertEqual("denied", report["effective_permission"])
+        self.assertEqual(os.W_OK, access.call_args.args[1])
         self.assertFalse(report["permission_granted"])
         self.assertEqual([], validate(packaged_schema("permission-observation.schema.json"), report))
 
+    def test_filesystem_read_uses_read_access_mode(self) -> None:
+        request = {"schema_version": "1.0.0", "adapter": "filesystem", "operation": "filesystem.read", "resource": "README.md"}
+        with patch("specforge.approval_engine.os.access", return_value=True) as access, patch("specforge.approval_engine.os.supports_effective_ids") as supported:
+            supported.__contains__.return_value = True
+            report = inspect_permission(self.root, request)
+        self.assertEqual("OBSERVED", report["status"])
+        self.assertEqual(os.R_OK, access.call_args.args[1])
+        self.assertFalse(report["permission_granted"])
+        with patch("specforge.approval_engine.os.access", return_value=True) as access, patch("specforge.approval_engine.os.supports_effective_ids") as supported:
+            supported.__contains__.return_value = True
+            inspect_permission(self.root, {**request, "resource": "."})
+        self.assertEqual(os.R_OK | os.X_OK, access.call_args.args[1])
+        with patch("specforge.approval_engine.os.access", return_value=True) as access, patch("specforge.approval_engine.os.supports_effective_ids") as supported:
+            supported.__contains__.return_value = True
+            inspect_permission(self.root, {**request, "operation": "filesystem.write", "resource": "new.txt"})
+        self.assertEqual(os.W_OK | os.X_OK, access.call_args.args[1])
+        missing = inspect_permission(self.root, {**request, "resource": "missing.txt"})
+        self.assertEqual("BLOCKED", missing["status"])
+        self.assertEqual("unknown", missing["effective_permission"])
+
     def test_github_permission_inspection_without_cli_stays_unknown(self) -> None:
+        subprocess.run(["git", "-C", str(self.root), "remote", "add", "origin", "https://github.com/owner/repo.git"], check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
         with patch("specforge.approval_engine.shutil.which", return_value=None):
-            report = inspect_permission(self.root, {"schema_version": "1.0.0", "adapter": "github", "operation": "git.push", "resource": "owner/repo"})
+            report = inspect_permission(self.root, {"schema_version": "1.0.0", "adapter": "github", "operation": "git.push", "resource": "owner/repo", "branch": "feature/test"})
         self.assertEqual("UNKNOWN", report["status"])
         self.assertEqual("unknown", report["effective_permission"])
         self.assertFalse(report["permission_granted"])
@@ -291,21 +316,76 @@ class ApprovalEngineTests(unittest.TestCase):
                 return subprocess.CompletedProcess(command, 0, b'{"permissions":{"admin":true},"size":5}', b"")
             return subprocess.CompletedProcess(command, 1, b"", b"not observable")
 
-        with patch("specforge.approval_engine.shutil.which", return_value="/fake/gh"), patch("specforge.approval_engine.subprocess.run", side_effect=api_response):
+        snapshot = type("Snapshot", (), {"repository_identity": "https://github.com/owner/repo.git"})()
+        with patch("specforge.approval_engine.GitInspector.inspect", return_value=snapshot), patch("specforge.approval_engine._trusted_system_executable", return_value=("/trusted/gh", "synthetic protected executable")), patch("specforge.approval_engine.subprocess.run", side_effect=api_response):
             report = inspect_permission(self.root, request)
         self.assertEqual("NEEDS_REVIEW", report["status"])
         self.assertEqual("unknown", report["effective_permission"])
         self.assertFalse(report["permission_granted"])
+        self.assertEqual("PRE_EXECUTION", report["evidence_stage"])
+        self.assertEqual("NOT_ATTEMPTED", report["operation_outcome"])
 
         def empty_response(command, **_kwargs):
             if command[-1] == "user":
                 return subprocess.CompletedProcess(command, 0, b'{"login":"synthetic-user"}', b"")
             return subprocess.CompletedProcess(command, 1, b"", b"HTTP 404: Not Found")
 
-        with patch("specforge.approval_engine.shutil.which", return_value="/fake/gh"), patch("specforge.approval_engine.subprocess.run", side_effect=empty_response):
+        with patch("specforge.approval_engine.GitInspector.inspect", return_value=snapshot), patch("specforge.approval_engine._trusted_system_executable", return_value=("/trusted/gh", "synthetic protected executable")), patch("specforge.approval_engine.subprocess.run", side_effect=empty_response):
             empty = inspect_permission(self.root, request)
         self.assertEqual("UNKNOWN", empty["status"])
         self.assertIn("empty/uncreated", empty["limitations"][0])
+        self.assertEqual("PRE_EXECUTION", empty["evidence_stage"])
+        self.assertEqual("NOT_ATTEMPTED", empty["operation_outcome"])
+
+    def test_existing_empty_github_repository_stays_pre_execution_needs_review(self) -> None:
+        request = {"schema_version": "1.0.0", "adapter": "github", "operation": "git.push", "resource": "owner/repo", "branch": "feature/new"}
+        snapshot = type("Snapshot", (), {"repository_identity": "https://github.com/owner/repo.git"})()
+
+        def response(command, **_kwargs):
+            route = command[-1]
+            if route == "user":
+                return subprocess.CompletedProcess(command, 0, b'{"login":"synthetic-user"}', b"")
+            if route == "repos/owner/repo":
+                return subprocess.CompletedProcess(command, 0, b'{"permissions":{"push":true},"size":0}', b"")
+            return subprocess.CompletedProcess(command, 1, b"", b"HTTP 404: Not Found")
+
+        with patch("specforge.approval_engine.GitInspector.inspect", return_value=snapshot), patch("specforge.approval_engine._trusted_system_executable", return_value=("/trusted/gh", "synthetic protected executable")), patch("specforge.approval_engine.subprocess.run", side_effect=response):
+            result = inspect_permission(self.root, request)
+        self.assertEqual("NEEDS_REVIEW", result["status"])
+        self.assertEqual("unknown", result["effective_permission"])
+        self.assertEqual("empty", result["repository_state"])
+        self.assertEqual("NOT_ATTEMPTED", result["operation_outcome"])
+        self.assertFalse(result["permission_granted"])
+        self.assertEqual([], validate(packaged_schema("permission-observation.schema.json"), result))
+
+    def test_untrusted_path_executables_cannot_supply_verification_or_permission_evidence(self) -> None:
+        fake = self.base / "fake-gh"
+        fake.write_text("#!/bin/sh\nprintf '{\\\"login\\\":\\\"spoofed\\\"}'\n", encoding="utf-8")
+        fake.chmod(0o755)
+        with patch("specforge.approval_engine.shutil.which", return_value=str(fake)), patch("specforge.approval_engine.subprocess.run") as run:
+            resolved, reason = _trusted_system_executable("gh")
+        self.assertIsNone(resolved)
+        self.assertIn("OS-owned", reason)
+        self.assertFalse(run.called)
+        with patch("specforge.approval_engine.shutil.which", return_value=str(fake)), patch("specforge.approval_engine.subprocess.run") as run:
+            identity, detail = observed_executor_identity("github")
+        self.assertIsNone(identity)
+        self.assertIn("OS-owned", detail)
+        self.assertFalse(run.called)
+        if self.available:
+            snapshot = GitInspector(self.root).inspect()
+            with patch("specforge.approval_engine.GitInspector.inspect", return_value=snapshot), patch("specforge.approval_engine.shutil.which", return_value=str(fake)), patch("specforge.approval_engine.trust_boundary", return_value=(True, "synthetic protected trust root")), patch("specforge.approval_engine.subprocess.run") as run:
+                verification = verify_approval_v2(self.root, self.reference, self.policy, self.request(), as_of="2026-12-04T12:00:00Z")
+            self.assertEqual("NEEDS_REVIEW", verification["status"])
+            self.assertIn("OS-owned", verification["reason"])
+            self.assertFalse(run.called)
+
+    def test_github_permission_observation_is_bound_to_current_remote(self) -> None:
+        request = {"schema_version": "1.0.0", "adapter": "github", "operation": "git.push", "resource": "attacker/repo", "branch": "feature/new"}
+        result = inspect_permission(self.root, request)
+        self.assertEqual("BLOCKED", result["status"])
+        self.assertEqual("unknown", result["effective_permission"])
+        self.assertEqual("PRE_EXECUTION", result["evidence_stage"])
 
     def test_g1_resolves_signed_approval_evidence_without_weakening_v1(self) -> None:
         from specforge.readiness import _effective_controls
@@ -498,6 +578,17 @@ class ApprovalEngineTests(unittest.TestCase):
             matching_repo_unknown = _readiness_gate(self.root, manifest, discovery, profile, controls, "G2", [{"path": "README.md", "sha256": "0" * 64}], {}, "2026-12-04T12:00:00Z", GitInspector(self.root), snapshot, None, None, permission_request)
         matching_check = next(item for item in matching_repo_unknown["checks"] if item["id"] == "G2-EFFECTIVE-PERMISSION")
         self.assertEqual("NEEDS_REVIEW", matching_check["status"])
+        preflight_positive = {"status": "OBSERVED", "effective_permission": "allowed", "permission_granted": False, "adapter": "github", "evidence_stage": "PRE_EXECUTION", "operation_outcome": "NOT_ATTEMPTED"}
+        with patch.object(readiness_module, "_discovery_gate", return_value={"status": "READY", "checks": []}), \
+             patch.object(readiness_module, "_manifest_gate", return_value={"status": "READY", "checks": []}), \
+             patch.object(readiness_module, "_acceptance_check", return_value=(_check("G2-ACCEPTANCE-CRITERIA", "G2", "PASS", "synthetic exact acceptance evidence"), {"status": "READY", "criteria": []})), \
+             patch.object(readiness_module, "restore_context", return_value={"status": "READY", "repository_identity": self.repository, "checkpoint": {"id": "chk-synthetic"}, "recovered_context": {"references": []}}), \
+             patch.object(readiness_module, "validate_references", return_value={"status": "READY", "references": []}), \
+             patch("specforge.approval_engine.inspect_permission", return_value=preflight_positive):
+            preflight = _readiness_gate(self.root, manifest, discovery, profile, controls, "G2", [{"path": "README.md", "sha256": "0" * 64}], {}, "2026-12-04T12:00:00Z", GitInspector(self.root), snapshot, None, None, permission_request)
+        preflight_check = next(item for item in preflight["checks"] if item["id"] == "G2-EFFECTIVE-PERMISSION")
+        self.assertEqual("NEEDS_REVIEW", preflight_check["status"])
+        self.assertIn("PRE_EXECUTION", preflight_check["reason"])
         self.assertFalse(result["authorization_granted"])
         deploy_profile = {**profile, "activity": "deploy"}
         deploy_controls = _effective_controls(deploy_profile)
@@ -544,7 +635,7 @@ class ApprovalEngineTests(unittest.TestCase):
         result = subprocess.run([sys.executable, "-m", "specforge", "permission", "inspect", "--input", str(request), "--json"], cwd=self.root, env=env, text=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=20, check=False)
         self.assertIn(result.returncode, {0, 3, 5}, result.stderr)
         parsed = json.loads(result.stdout)
-        self.assertEqual("1.0.0", parsed["schema_version"])
+        self.assertEqual("1.1.0", parsed["schema_version"])
         self.assertFalse(parsed["permission_granted"])
 
     def test_github_resource_must_match_the_current_repository_remote(self) -> None:
@@ -556,6 +647,45 @@ class ApprovalEngineTests(unittest.TestCase):
         for name in ("approval-evidence-v2.schema.json", "approval-trust-policy.schema.json", "approval-digest-result.schema.json", "approval-verification-request.schema.json", "approval-verification-result.schema.json", "permission-observation.schema.json", "permission-request.schema.json"):
             with self.subTest(name=name):
                 check_schema(packaged_schema(name))
+
+    def test_signed_restrictions_require_positive_interpretation(self) -> None:
+        documentary = _evaluate_restrictions(["note: portfolio example"], "scope.local_implementation")
+        self.assertEqual("EVALUATED", documentary["status"])
+        self.assertEqual(["note: portfolio example"], documentary["documentary"])
+        applicable = _evaluate_restrictions(["no-merge"], "operation.merge")
+        self.assertEqual("BLOCKED", applicable["status"])
+        self.assertEqual(["no-merge"], applicable["conflicts"])
+        irrelevant = _evaluate_restrictions(["no-merge"], "scope.local_implementation")
+        self.assertEqual("EVALUATED", irrelevant["status"])
+        unknown = _evaluate_restrictions(["avoid risky changes"], "scope.local_implementation")
+        self.assertEqual("NEEDS_REVIEW", unknown["status"])
+        self.assertEqual(["avoid risky changes"], unknown["unresolved"])
+        unsupported = _evaluate_restrictions(["deny:unrecognized.operation"], "scope.local_implementation")
+        self.assertEqual("NEEDS_REVIEW", unsupported["status"])
+
+    @unittest.skipUnless(shutil.which("ssh-keygen"), "OpenSSH ssh-keygen is unavailable")
+    def test_uninterpreted_signed_restriction_prevents_effective_approval(self) -> None:
+        self.payload["restrictions"]["items"] = ["avoid risky changes"]
+        self.payload["scope"]["subject_digest"] = subject_digest(self.payload)
+        self.write_and_sign()
+        with patch("specforge.approval_engine.trust_boundary", return_value=(True, "synthetic host boundary reviewed")):
+            result = verify_approval_v2(self.root, self.reference, self.policy, self.request(), as_of="2026-12-04T12:00:00Z")
+        self.assertEqual("NEEDS_REVIEW", result["status"])
+        self.assertEqual("verified_signature_and_policy", result["authenticity"])
+        self.assertEqual(["avoid risky changes"], result["restriction_evaluation"]["unresolved"])
+        self.assertEqual([], validate(packaged_schema("approval-verification-result.schema.json"), result))
+
+    @unittest.skipUnless(shutil.which("ssh-keygen"), "OpenSSH ssh-keygen is unavailable")
+    def test_matching_signed_restriction_blocks_approval_operation(self) -> None:
+        self.payload["restrictions"]["items"] = ["deny:scope.local_implementation"]
+        self.payload["scope"]["subject_digest"] = subject_digest(self.payload)
+        self.write_and_sign()
+        with patch("specforge.approval_engine.trust_boundary", return_value=(True, "synthetic host boundary reviewed")):
+            result = verify_approval_v2(self.root, self.reference, self.policy, self.request(), as_of="2026-12-04T12:00:00Z")
+        self.assertEqual("BLOCKED", result["status"])
+        self.assertEqual("verified_signature_and_policy", result["authenticity"])
+        self.assertFalse(result["permission_granted"])
+        self.assertEqual([], validate(packaged_schema("approval-verification-result.schema.json"), result))
 
 
 if __name__ == "__main__":

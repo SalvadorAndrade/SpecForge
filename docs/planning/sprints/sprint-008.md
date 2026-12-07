@@ -95,3 +95,7 @@ Registro histórico del plan al 2026-12-04: la publicación de rama estaba condi
 ## Siguiente actividad
 
 Completar S008-01..06 y las validaciones autorizadas; luego entregar para revisión arquitectónica independiente. No mergear, publicar v0.1.1, cerrar Sprint 008, modificar MCP Redis o iniciar Sprint 009.
+
+## Correcciones de revisión arquitectónica R1
+
+El Product Owner autorizó corregir los hallazgos P0/P1/P2 comunicados en la revisión arquitectónica del PR #10. La evidencia y límites se mantienen en [R1 architectural corrections](../../operations/sprint-008-architectural-corrections-r1.md). La inspección GitHub continúa sin afirmar permiso exacto; las restricciones firmadas no interpretadas requieren revisión; los ejecutables de verificación se resuelven contra una cadena del sistema protegida; `filesystem.read` usa `R_OK`. No cambian criterios, pesos, DC-001..DC-045, el caso read-only MCP Redis, merge ni release.

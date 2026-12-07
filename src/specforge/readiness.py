@@ -490,8 +490,15 @@ def _readiness_gate(
                 permission_reason = "permission request operation does not match the readiness activity"
             else:
                 observation = inspect_permission(root, permission_request)
-                permission_state = "PASS" if observation.get("status") == "OBSERVED" and observation.get("effective_permission") == "allowed" else "FAIL" if observation.get("status") in {"DENIED", "BLOCKED"} else "NEEDS_REVIEW"
-                permission_reason = f"read-only permission observation reports {observation.get('status')} / {observation.get('effective_permission')}"
+                pre_execution_github = permission_request.get("adapter") == "github" and observation.get("evidence_stage") == "PRE_EXECUTION"
+                exact_observation = observation.get("status") == "OBSERVED" and observation.get("effective_permission") == "allowed"
+                if exact_observation and not pre_execution_github:
+                    permission_state = "PASS"
+                elif observation.get("status") in {"DENIED", "BLOCKED"}:
+                    permission_state = "FAIL"
+                else:
+                    permission_state = "NEEDS_REVIEW"
+                permission_reason = f"read-only permission observation reports {observation.get('status')} / {observation.get('effective_permission')} at {observation.get('evidence_stage', 'unspecified')}"
         checks.append(_check("G2-EFFECTIVE-PERMISSION", "G2", permission_state, permission_reason, evidence=["operation-scoped permission observation"], owner="product_owner/platform"))
         if observation is not None:
             evidence_observations["effective_permission"] = observation

@@ -44,6 +44,19 @@ _L3 = {
     "ai-consumption", "deployment", "bootstrap.starter.finding.review",
 }
 _FS_ACCESS_OPERATIONS = {"discovery.read", "filesystem.read", "filesystem.write", "documentation.write", "implementation.write", "bootstrap.apply"}
+_GITHUB_BRANCH_OPERATIONS = {"git.push", "pull_request.create", "operation.publish", "merge", "operation.merge"}
+_DOCUMENTARY_RESTRICTION_PREFIX = "note:"
+_RESTRICTION_OPERATIONS = {
+    "no-merge": {"merge", "operation.merge"},
+    "no-release": {"release", "operation.release", "operation.publish"},
+    "no-production": {"production", "operation.deploy"},
+    "no-destructive": {"destructive", "operation.destroy", "operation.destructive"},
+    "no-spend": {"spend", "budget", "budget.authorize", "budget.spend", "operation.spend"},
+    "no-push": {"git.push"},
+    "no-pull-request": {"pull_request.create"},
+    "no-repository-create": {"repository.create"},
+    "no-filesystem-write": {"filesystem.write", "documentation.write", "implementation.write", "bootstrap.apply"},
+}
 
 
 def classify_operation(operation: str) -> int | None:
@@ -59,20 +72,80 @@ def classify_operation(operation: str) -> int | None:
     return None
 
 
+def _trusted_system_executable(name: str) -> tuple[str | None, str]:
+    """Resolve a host tool only when its bytes and parent chain are OS-owned.
+
+    PATH remains a discovery hint, never the trust decision. This bounded POSIX
+    check does not defend against root, filesystem/ACL races, or a compromised
+    operating system; unsupported layouts stay review-only.
+    """
+    located = shutil.which(name)
+    if not located:
+        return None, f"{name} is unavailable"
+    candidate = Path(located)
+    if not candidate.is_absolute():
+        return None, f"{name} did not resolve to an absolute executable"
+    try:
+        resolved = candidate.resolve(strict=True)
+        info = os.stat(resolved, follow_symlinks=False)
+        if not stat.S_ISREG(info.st_mode) or not (info.st_mode & 0o111):
+            return None, f"{name} is not a regular executable file"
+        if info.st_uid != 0 or info.st_mode & (stat.S_IWGRP | stat.S_IWOTH):
+            return None, f"{name} is not protected by an OS-owned, non-writable installation"
+        for parent in resolved.parents:
+            parent_info = os.stat(parent, follow_symlinks=False)
+            if not stat.S_ISDIR(parent_info.st_mode) or parent_info.st_uid != 0 or parent_info.st_mode & (stat.S_IWGRP | stat.S_IWOTH):
+                return None, f"{name} has a parent directory outside the protected OS-owned path model"
+        return str(resolved), "absolute executable resolved and protected by OS-owned path metadata"
+    except (OSError, RuntimeError):
+        return None, f"{name} executable path could not be verified"
+
+
+def _evaluate_restrictions(items: Any, operation: str) -> dict[str, Any]:
+    """Classify signed restrictions; unknown mandatory language blocks validity."""
+    if not isinstance(items, list) or any(not isinstance(item, str) or not item.strip() for item in items):
+        return {"status": "NEEDS_REVIEW", "documentary": [], "evaluated": [], "unresolved": ["restriction list is malformed"], "conflicts": []}
+    documentary: list[str] = []
+    evaluated: list[str] = []
+    unresolved: list[str] = []
+    conflicts: list[str] = []
+    for item in items:
+        normalized = item.strip()
+        if normalized.casefold().startswith(_DOCUMENTARY_RESTRICTION_PREFIX):
+            if normalized[len(_DOCUMENTARY_RESTRICTION_PREFIX):].strip():
+                documentary.append(normalized)
+            else:
+                unresolved.append(normalized)
+            continue
+        denied_operations = _RESTRICTION_OPERATIONS.get(normalized.casefold())
+        if denied_operations is None and normalized.startswith("deny:"):
+            denied_operations = {normalized[len("deny:"):].strip()}
+            if not next(iter(denied_operations), "") or next(iter(denied_operations)) not in _L1 | _L2 | _L3:
+                denied_operations = None
+        if denied_operations is None:
+            unresolved.append(normalized)
+            continue
+        evaluated.append(normalized)
+        if operation in denied_operations:
+            conflicts.append(normalized)
+    status = "BLOCKED" if conflicts else "NEEDS_REVIEW" if unresolved else "EVALUATED"
+    return {"status": status, "documentary": documentary, "evaluated": evaluated, "unresolved": unresolved, "conflicts": conflicts}
+
+
 def observed_executor_identity(adapter: str) -> tuple[str | None, str]:
     """Observe a host principal; a caller-supplied label is never the identity source."""
     if adapter == "filesystem":
         uid = os.geteuid() if hasattr(os, "geteuid") else os.getuid()
         return f"uid:{uid}", "current effective operating-system UID; this does not identify a particular agent session"
     if adapter == "github":
-        gh = shutil.which("gh")
+        gh, trust_reason = _trusted_system_executable("gh")
         if not gh:
-            return None, "GitHub CLI is unavailable"
+            return None, trust_reason
         try:
-            result = subprocess.run([gh, "api", "user"], stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=12, check=False)
+            result = subprocess.run([gh, "api", "user"], stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=12, check=False, shell=False, env={**os.environ, "PATH": os.defpath, "LC_ALL": "C"})
             value = json.loads(result.stdout) if result.stdout else None
             login = value.get("login") if result.returncode == 0 and isinstance(value, dict) else None
-            return (f"github:{login}", "authenticated GitHub login observed through gh api user; scopes and operation permission are separate") if isinstance(login, str) else (None, "authenticated GitHub identity is unavailable")
+            return (f"github:{login}", f"authenticated GitHub login observed through protected gh api user; {trust_reason}; scopes and operation permission are separate") if isinstance(login, str) else (None, "authenticated GitHub identity is unavailable")
         except (OSError, subprocess.SubprocessError, json.JSONDecodeError):
             return None, "authenticated GitHub identity could not be observed"
     return None, "executor surface is unsupported"
@@ -136,9 +209,26 @@ def trust_boundary(policy_path: Path, repository_root: Path) -> tuple[bool, str]
 
 def _approval_failure(status: str, reference: str, reason: str, **extra: Any) -> dict[str, Any]:
     return {
-        "schema_version": "1.0.0", "status": status, "reference": reference, "approval_id": extra.pop("approval_id", None), "reason": reason,
+        "schema_version": "1.1.0", "status": status, "reference": reference, "approval_id": extra.pop("approval_id", None), "reason": reason,
         "authenticity": "not_verified", "effective_permission": "not_checked",
         "permission_granted": False, **extra,
+    }
+
+
+def _approval_restriction_result(
+    status: str, reference: str, reason: str, *, approval_id: str, payload: dict[str, Any],
+    policy_id: str, boundary_reason: str, restriction_evaluation: dict[str, Any], operation: str,
+) -> dict[str, Any]:
+    """Report policy disposition without erasing already verified signature facts."""
+    return {
+        "schema_version": "1.1.0", "status": status, "reference": reference,
+        "approval_id": approval_id, "reason": reason,
+        "authenticity": "verified_signature_and_policy", "effective_permission": "not_checked",
+        "permission_granted": False, "approver": payload["approver"]["principal"],
+        "role": payload["approver"]["role"], "operation": operation,
+        "reuse_mode": payload["reuse"]["mode"], "scope_digest": payload["scope"]["subject_digest"],
+        "trust_policy": policy_id, "trust_boundary": boundary_reason,
+        "restriction_evaluation": restriction_evaluation,
     }
 
 
@@ -323,28 +413,34 @@ def verify_approval_v2(
         signature_path = safe_repo_path(root, reference + ".sig", must_exist=True)
         if signature_path.is_symlink():
             return _approval_failure("BLOCKED", reference, "detached signature is a symlink", approval_id=approval_id)
-        ssh_keygen = shutil.which("ssh-keygen")
+        ssh_keygen, tool_reason = _trusted_system_executable("ssh-keygen")
         if not ssh_keygen:
-            return _approval_failure("NEEDS_REVIEW", reference, "OpenSSH ssh-keygen is unavailable", approval_id=approval_id)
+            return _approval_failure("NEEDS_REVIEW", reference, tool_reason, approval_id=approval_id)
         command = [ssh_keygen, "-Y", "verify", "-f", str(signer_path), "-I", principal, "-n", policy["namespace"], "-s", str(signature_path)]
         if revoked_path is not None:
             command.extend(["-r", str(revoked_path)])
         process = subprocess.run(
             command,
             input=canonical_json(payload), stdout=subprocess.PIPE, stderr=subprocess.PIPE,
-            timeout=10, check=False,
+            timeout=10, check=False, shell=False, env={**os.environ, "PATH": os.defpath, "LC_ALL": "C"},
         )
         if process.returncode != 0:
             return _approval_failure("BLOCKED", reference, "OpenSSH signature verification failed", approval_id=approval_id)
     except (OSError, subprocess.SubprocessError, ContextError):
         return _approval_failure("NEEDS_REVIEW", reference, "signature verification could not be completed", approval_id=approval_id)
+    restriction_evaluation = _evaluate_restrictions(payload["restrictions"]["items"], operation)
+    if restriction_evaluation["status"] == "BLOCKED":
+        return _approval_restriction_result("BLOCKED", reference, "a signed restriction prohibits the requested operation", approval_id=approval_id, payload=payload, policy_id=policy["policy_id"], boundary_reason=boundary_reason, restriction_evaluation=restriction_evaluation, operation=operation)
+    if restriction_evaluation["status"] != "EVALUATED":
+        return _approval_restriction_result("NEEDS_REVIEW", reference, "one or more signed restrictions require interpretation", approval_id=approval_id, payload=payload, policy_id=policy["policy_id"], boundary_reason=boundary_reason, restriction_evaluation=restriction_evaluation, operation=operation)
     return {
-        "schema_version": "1.0.0", "status": "VERIFIED_VALID", "reference": reference, "approval_id": approval_id, "reason": None,
+        "schema_version": "1.1.0", "status": "VERIFIED_VALID", "reference": reference, "approval_id": approval_id, "reason": None,
         "approver": principal, "role": role, "operation": operation,
         "reuse_mode": payload["reuse"]["mode"], "scope_digest": payload["scope"]["subject_digest"],
         "trust_policy": policy["policy_id"], "trust_boundary": boundary_reason,
         "authenticity": "verified_signature_and_policy", "effective_permission": "not_checked",
         "permission_granted": False,
+        "restriction_evaluation": restriction_evaluation,
     }
 
 
@@ -361,13 +457,14 @@ def inspect_permission(root: Path, request: dict[str, Any]) -> dict[str, Any]:
     except (GitInspectionError, OSError, ValueError):
         current_repository_identity = None
     common = {
-        "schema_version": "1.0.0", "adapter": adapter if adapter in {"filesystem", "github"} else "filesystem",
+        "schema_version": "1.1.0", "adapter": adapter if adapter in {"filesystem", "github"} else "filesystem",
         "project_id": request.get("project_id") if isinstance(request.get("project_id"), str) else None,
         "repository_identity": current_repository_identity,
         "authenticated_identity": None, "general_permission": None,
         "operation": operation if isinstance(operation, str) else "unknown",
         "resource": resource if isinstance(resource, str) else "unknown",
         "observed_at": observed, "fresh_until": fresh, "source": [], "limitations": [], "permission_granted": False,
+        "evidence_stage": "PRE_EXECUTION", "operation_outcome": "NOT_ATTEMPTED",
     }
     requested_repository_identity = request.get("repository_identity")
     if requested_repository_identity is not None and requested_repository_identity != current_repository_identity:
@@ -382,10 +479,17 @@ def inspect_permission(root: Path, request: dict[str, Any]) -> dict[str, Any]:
             return {**common, "status": "NEEDS_REVIEW", "effective_permission": "unknown", "limitations": ["filesystem access alone cannot establish permission for this compound host operation"]}
         try:
             target = root.resolve(strict=True) if resource == "." else safe_repo_path(root, resource, must_exist=False)
+            if operation in {"discovery.read", "filesystem.read"} and not target.exists():
+                return {**common, "status": "BLOCKED", "effective_permission": "unknown", "limitations": ["read target does not exist"]}
             parent = target if target.is_dir() else target.parent
             uid = os.geteuid() if hasattr(os, "geteuid") else os.getuid()
-            permission_mode = os.R_OK if operation == "discovery.read" else os.W_OK
             target_for_check = target if target.exists() else parent
+            if operation in {"discovery.read", "filesystem.read"}:
+                permission_mode = os.R_OK | os.X_OK if target_for_check.is_dir() else os.R_OK
+            elif target_for_check.is_dir():
+                permission_mode = os.W_OK | os.X_OK
+            else:
+                permission_mode = os.W_OK
             try:
                 observable = os.supports_effective_ids and os.access in os.supports_effective_ids
                 permitted = os.access(target_for_check, permission_mode, effective_ids=True) if observable else False
@@ -404,13 +508,18 @@ def inspect_permission(root: Path, request: dict[str, Any]) -> dict[str, Any]:
         repository = resource
         if not isinstance(repository, str) or repository.count("/") != 1 or any(part in {"", ".", ".."} for part in repository.split("/")):
             return {**common, "status": "BLOCKED", "effective_permission": "unknown", "limitations": ["GitHub resource must be an owner/repository slug"]}
-        gh = shutil.which("gh")
+        current_slug = _github_slug(current_repository_identity) if isinstance(current_repository_identity, str) else None
+        if current_slug is None or current_slug.casefold() != repository.casefold():
+            return {**common, "status": "BLOCKED", "effective_permission": "unknown", "limitations": ["GitHub resource does not match the current repository remote"]}
+        if operation in _GITHUB_BRANCH_OPERATIONS and not (isinstance(request.get("branch"), str) and request["branch"]):
+            return {**common, "status": "NEEDS_REVIEW", "effective_permission": "unknown", "limitations": ["an exact target branch is required for this GitHub operation"]}
+        gh, gh_trust_reason = _trusted_system_executable("gh")
         if not gh:
-            return {**common, "status": "UNKNOWN", "effective_permission": "unknown", "limitations": ["GitHub CLI is unavailable; no external identity or permissions were inferred"]}
+            return {**common, "status": "UNKNOWN", "effective_permission": "unknown", "limitations": [gh_trust_reason + "; no external identity or permissions were inferred"]}
 
         def api(path: str) -> tuple[int, Any]:
             try:
-                response = subprocess.run([gh, "api", path], stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=12, check=False)
+                response = subprocess.run([gh, "api", path], stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=12, check=False, shell=False, env={**os.environ, "PATH": os.defpath, "LC_ALL": "C"})
                 parsed = json.loads(response.stdout) if response.stdout else None
                 if response.returncode and b"HTTP 404" in response.stderr:
                     return 404, None

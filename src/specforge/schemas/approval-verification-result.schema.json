@@ -1,12 +1,12 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:specforge:schema:approval-verification-result:1.0.0",
+  "$id": "urn:specforge:schema:approval-verification-result:1.1.0",
   "title": "Approval v2 verification result; never a permission grant",
   "type": "object",
   "additionalProperties": false,
   "required": ["schema_version", "status", "reference", "approval_id", "reason", "authenticity", "effective_permission", "permission_granted"],
   "properties": {
-    "schema_version": {"const": "1.0.0"},
+    "schema_version": {"const": "1.1.0"},
     "status": {"enum": ["VERIFIED_VALID", "NEEDS_REVIEW", "BLOCKED"]},
     "reference": {"type": "string"},
     "approval_id": {"type": ["string", "null"]},
@@ -23,6 +23,18 @@
     "trust_boundary": {"type": "string"},
     "executor_limit": {"type": "string"},
     "observed_executor": {"type": "string"},
-    "errors": {"type": "array", "items": {"type": "string"}}
+    "errors": {"type": "array", "items": {"type": "string"}},
+    "restriction_evaluation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "documentary", "evaluated", "unresolved", "conflicts"],
+      "properties": {
+        "status": {"enum": ["EVALUATED", "NEEDS_REVIEW", "BLOCKED"]},
+        "documentary": {"type": "array", "items": {"type": "string"}},
+        "evaluated": {"type": "array", "items": {"type": "string"}},
+        "unresolved": {"type": "array", "items": {"type": "string"}},
+        "conflicts": {"type": "array", "items": {"type": "string"}}
+      }
+    }
   }
 }
