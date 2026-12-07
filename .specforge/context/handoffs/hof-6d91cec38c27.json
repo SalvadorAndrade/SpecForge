@@ -1,0 +1,75 @@
+{
+  "allowed_operations": [],
+  "authorized_scope": [
+    "Evaluar Bootstrap Transfer, Remote Recovery y Fallback Transfer reutilizando checkpoint/handoff existentes.",
+    "Evaluar una política proporcional de autenticidad sin cambiar controles obligatorios.",
+    "Aplicar el flujo documentalmente al caso MCP Redis sin inspeccionar ni modificar su repositorio.",
+    "Persistir la propuesta y su estado en el PR #10 con checkpoint y handoff.",
+    "No iniciar otro sprint ni modificar código funcional o políticas obligatorias."
+  ],
+  "blockers": [
+    "La propuesta es no aprobada y no cambia CACCP, ADR, Constitución, contratos, adapters ni código.",
+    "La revisión independiente de R1 continúa pendiente; las observaciones GitHub PRE_EXECUTION no prueban permiso futuro.",
+    "MCP Redis no fue re-evaluado en su repositorio ni modificado; se necesita autorización propia para cualquier acción allí."
+  ],
+  "completed": [
+    "Recuperado el contexto vigente del PR #10 mediante CACCP; git pull --ff-only indicó que la rama estaba actualizada.",
+    "Revisados CACCP, Constitución, framework, contratos, ADR 0004, adapters y evidencias documentales read-only de MCP Redis.",
+    "Persistida una propuesta mínima no normativa para las tres modalidades, la separación de permisos y cambios mínimos futuros.",
+    "No se modificaron código funcional, políticas obligatorias, gates ni el repositorio MCP Redis; no se ejecutaron pruebas."
+  ],
+  "constraints": [
+    "allowed_operations must remain empty; handoff conveys no permission.",
+    "No iniciar otro sprint, modificar MCP Redis, mergear PR #10 o publicar v0.1.1.",
+    "No rebajar autenticidad/permiso ni reinterpretar READY."
+  ],
+  "created_at": "2026-12-07T03:06:28Z",
+  "evidence": [
+    {
+      "reference": "docs/architecture/caccp-hybrid-continuity-proposal.md",
+      "summary": "Modalidades, selección, límites de assurance, cambios mínimos y ejemplo MCP Redis."
+    },
+    {
+      "reference": "context/protocols/continuity.md",
+      "summary": "Protocolo vigente de continuidad que esta propuesta no modifica."
+    },
+    {
+      "reference": "docs/operations/sprint-008-mcp-redis-evaluation.md",
+      "summary": "Caso de evaluación MCP Redis leído únicamente como evidencia documental."
+    }
+  ],
+  "expires_at": null,
+  "git": {
+    "branch": "feature/sprint-008-approval-lifecycle",
+    "context_commit": "0b7e2cfcd127c02ebbf1c5f76c52abc9f3cff1cf"
+  },
+  "handoff_id": "hof-6d91cec38c27",
+  "integrity": {
+    "algorithm": "sha256",
+    "digest": "b51d6aded3e4f48e478ad1d78ac829977c802babe52397d01b09e55b32e06a9e"
+  },
+  "next_action": "Obtener revisión arquitectónica independiente y aprobación explícita antes de convertir esta propuesta en cambios de CACCP, ADR, contratos o policy.",
+  "pending": [
+    "Revisión arquitectónica independiente de la propuesta y decisión del PO antes de cualquier cambio normativo o funcional.",
+    "R1 sigue con revisión independiente pendiente; permiso exacto GitHub permanece NEEDS_REVIEW.",
+    "Los bloqueos históricos de privacidad/historial, trust store y MCP Redis permanecen abiertos."
+  ],
+  "project": {
+    "id": "specforge",
+    "repository_identity": "https://github.com/SalvadorAndrade/SpecForge.git"
+  },
+  "recipient": {
+    "logical_id": "independent architectural reviewer",
+    "role": "architect"
+  },
+  "schema_version": "1.1",
+  "sender": {
+    "logical_id": "Codex local implementation",
+    "role": "implementer"
+  },
+  "source_checkpoint": {
+    "checkpoint_id": "chk-bc6f4f0f0f39",
+    "sha256": "1443822101e078d5397d46660b6ec258c80ec17405b8d27ba6854962d231a75b"
+  },
+  "task": "Review the proposed CACCP hybrid continuity modes before any normative or functional change."
+}

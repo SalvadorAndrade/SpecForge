@@ -1,0 +1,201 @@
+{
+  "acceptance_refs": [],
+  "authorized_scope": [
+    "Evaluar Bootstrap Transfer, Remote Recovery y Fallback Transfer reutilizando checkpoint/handoff existentes.",
+    "Evaluar una política proporcional de autenticidad sin cambiar controles obligatorios.",
+    "Aplicar el flujo documentalmente al caso MCP Redis sin inspeccionar ni modificar su repositorio.",
+    "Persistir la propuesta y su estado en el PR #10 con checkpoint y handoff.",
+    "No iniciar otro sprint ni modificar código funcional o políticas obligatorias."
+  ],
+  "blockers": [
+    {
+      "id": "HYBRID_CONTINUITY_PROPOSAL_REVIEW_PENDING",
+      "owner": "arquitecto independiente / Product Owner",
+      "recovery": "Revisar la propuesta y aprobar expresamente cualquier cambio posterior a CACCP, ADR, contratos o adapters.",
+      "summary": "La propuesta no está aprobada; los documentos normativos y el código permanecen sin cambios."
+    },
+    {
+      "id": "INDEPENDENT_REVIEW_PENDING",
+      "owner": "arquitecto independiente",
+      "recovery": "Revisar las correcciones R1 de Sprint 008 y esta propuesta documental.",
+      "summary": "La aceptación independiente de R1 y de la propuesta híbrida sigue pendiente."
+    },
+    {
+      "id": "GITHUB_EXACT_PERMISSION_UNPROVEN",
+      "owner": "operador autorizado / GitHub",
+      "recovery": "No convertir preflight a PASS; registrar solo resultado de una operación explícita autorizada cuando sea verificable.",
+      "summary": "Permiso exacto de operación GitHub sigue NEEDS_REVIEW bajo la evidencia previa actual."
+    },
+    {
+      "id": "PUBLIC_HISTORY_FINDINGS_OPEN",
+      "owner": "Product Owner / arquitecto independiente",
+      "recovery": "Resolver o aceptar los hallazgos históricos por decisión separada.",
+      "summary": "Los hallazgos de privacidad/historial permanecen abiertos."
+    },
+    {
+      "id": "TRUST_BOUNDARY_NOT_CONFIGURED",
+      "owner": "administrador del host / Product Owner",
+      "recovery": "Configurar trust store protegido antes de operaciones que requieran autenticidad verificable.",
+      "summary": "La frontera de confianza real no está configurada."
+    },
+    {
+      "id": "MCP_REDIS_EMPIRICAL_PENDING",
+      "owner": "Product Owner / ejecutor autorizado",
+      "recovery": "Toda inspección adicional o acción sobre MCP Redis requiere autorización específica del proyecto.",
+      "summary": "MCP Redis permanece sin evaluación real nueva; no se modificó."
+    }
+  ],
+  "changes": [
+    {
+      "path": "docs/architecture/caccp-hybrid-continuity-proposal.md",
+      "summary": "Nueva propuesta no normativa para Bootstrap Transfer, Remote Recovery y Fallback Transfer, con límites de aprobación y caso MCP Redis."
+    }
+  ],
+  "checkpoint_id": "chk-bc6f4f0f0f39",
+  "constraints": [
+    "Presupuesto adicional USD 0.",
+    "No cambiar código funcional, CACCP normativo, Constitución, ADR, contratos, adapters ni gates en esta entrega.",
+    "No iniciar otro sprint; no modificar ni ejecutar operaciones en MCP Redis.",
+    "No interpretar transferencias, hashes, firmas o readiness como permiso efectivo.",
+    "No hacer merge ni publicar v0.1.1; el handoff no concede permisos."
+  ],
+  "created_at": "2026-12-07T03:06:07Z",
+  "decision_refs": [],
+  "evidence": [
+    {
+      "kind": "artifact",
+      "path": "docs/architecture/caccp-hybrid-continuity-proposal.md",
+      "result": "informational",
+      "summary": "Propuesta documental no aprobada con selección de tres modalidades, límites de confianza, aplicación al caso MCP Redis y cambios mínimos sugeridos."
+    },
+    {
+      "kind": "command",
+      "path": "docs/architecture/caccp-hybrid-continuity-proposal.md",
+      "result": "passed",
+      "summary": "Validación documental limitada: git diff --check limpio y dos enlaces Markdown locales sin roturas; no se ejecutaron pruebas ni evaluaciones de readiness."
+    },
+    {
+      "kind": "artifact",
+      "path": "docs/operations/sprint-008-architectural-corrections-r1.md",
+      "result": "informational",
+      "summary": "Se preserva R1: observaciones GitHub PRE_EXECUTION no prueban permiso exacto, handoff no concede operaciones y la revisión independiente sigue pendiente."
+    },
+    {
+      "kind": "artifact",
+      "path": "docs/operations/sprint-008-mcp-redis-evaluation.md",
+      "result": "informational",
+      "summary": "El caso MCP Redis se usa como escenario documental; sus gates se conservan reportados y no se inspeccionó ni modificó el repositorio del caso."
+    }
+  ],
+  "git": {
+    "branch": "feature/sprint-008-approval-lifecycle",
+    "context_commit": "0b7e2cfcd127c02ebbf1c5f76c52abc9f3cff1cf",
+    "detached": false,
+    "unpersisted_paths": [],
+    "working_tree": "clean"
+  },
+  "next_action": "Solicitar revisión arquitectónica independiente de la propuesta; esperar aprobación explícita antes de modificar CACCP, ADR, contratos o lógica de autenticidad.",
+  "non_persisted_information": [],
+  "objective": "Preparar una propuesta arquitectónica mínima de continuidad híbrida CACCP, separada de autorizaciones de ejecución.",
+  "pending": [
+    {
+      "owner": "arquitecto independiente",
+      "phase": "revisión arquitectónica",
+      "summary": "Evaluar si las tres modalidades pueden incorporarse sin duplicar el Context Engine y si la propuesta preserva CACCP-009."
+    },
+    {
+      "owner": "Product Owner / arquitecto independiente",
+      "phase": "antes de cualquier cambio normativo o funcional",
+      "summary": "Aprobar por separado cualquier enmienda a CACCP/ADR/contratos o política proporcional de assurance."
+    },
+    {
+      "owner": "Product Owner / ejecutor autorizado",
+      "phase": "actividad independiente",
+      "summary": "MCP Redis requiere autorización propia para cualquier recuperación desde su checkout o acción externa."
+    }
+  ],
+  "persistence": {
+    "revision": 1,
+    "state": "local"
+  },
+  "project": {
+    "id": "specforge",
+    "repository_identity": "https://github.com/SalvadorAndrade/SpecForge.git"
+  },
+  "references": [
+    {
+      "path": "docs/architecture/caccp-hybrid-continuity-proposal.md",
+      "purpose": "propuesta, modalidades, separación de permisos y cambios mínimos",
+      "sha256": "d0fe742c3d7d917064d4fa59a7c1bb0455cd7f18fcabcdadb1a3fea530eb07f2"
+    },
+    {
+      "path": "context/protocols/continuity.md",
+      "purpose": "CACCP-001..012 vigente",
+      "sha256": "b23cff98cb5d380b1c65fef0437fa854191204d0579ecdbeea486c77799a2a67"
+    },
+    {
+      "path": "docs/architecture/adr/0004-approval-lifecycle-proposal.md",
+      "purpose": "dirección vigente de confianza, firmas y riesgo",
+      "sha256": "20affc6199323d5614b5db52e192111247e910a79ad779102930227e18f7f94c"
+    },
+    {
+      "path": "docs/architecture/module-contracts.md",
+      "purpose": "contrato actual de Context Engine y adapters",
+      "sha256": "f8c4e41042c607bcb64745d4835eb9d5bc7f27bd97e7b80432b30cb61993b001"
+    },
+    {
+      "path": "docs/architecture/agent-adapters-and-skills.md",
+      "purpose": "procedimientos de recuperación por agente",
+      "sha256": "5dc5ac1fd78de2c12e876af95968e9cfb5b61efcc2b240671bed191730d3291f"
+    },
+    {
+      "path": "docs/architecture/state-and-permissions.md",
+      "purpose": "separación de autorización, autenticidad y permiso",
+      "sha256": "7ff2e80154e7c75f8fb17462dafcd4fe77bbef27bdcd13a97cf360c61f172dca"
+    },
+    {
+      "path": "core/constitution.md",
+      "purpose": "política obligatoria vigente",
+      "sha256": "acd86f333cdde50e2672c75d795bcd11d1136da2e2ef061284c37a25b0aa0f8b"
+    },
+    {
+      "path": "docs/operations/sprint-008-mcp-redis-discovery.md",
+      "purpose": "estado y alcance read-only reportados para MCP Redis",
+      "sha256": "d1b8f33446e30dcfddbacb60bbcc57fd66fe2bfa4ae382bf2bf6dd17a073ef3a"
+    },
+    {
+      "path": "docs/operations/sprint-008-mcp-redis-evaluation.md",
+      "purpose": "límites de evidencia y permisos del caso MCP Redis",
+      "sha256": "52e46aac88248fcea2c491b9b8ab271ee859f6edf46433e82a49b157bc6e3e9f"
+    },
+    {
+      "path": "docs/operations/sprint-008-architectural-corrections-r1.md",
+      "purpose": "límite GitHub PRE_EXECUTION y bloqueos R1",
+      "sha256": "868261888a7d1248e1481830d8074ceb5c308379818d9778d87b3364c5c9e900"
+    },
+    {
+      "path": "docs/planning/sprints/sprint-008.md",
+      "purpose": "alcance vigente de Sprint 008",
+      "sha256": "46017e3ecaeb0260aae830204dbfe0cd7a83e50e5cd53da51a859e5c8f654f7a"
+    },
+    {
+      "path": "src/specforge/schemas/context-checkpoint.schema.json",
+      "purpose": "contrato checkpoint reutilizado",
+      "sha256": "fbc701a45a3cee9f6d72389b25968a7c0aa9c573f58b26564ae5ab069c4236d1"
+    },
+    {
+      "path": "src/specforge/schemas/context-handoff-v1.1.schema.json",
+      "purpose": "contrato handoff reutilizado",
+      "sha256": "634974d8efa2369905306350d8d24afa2110de35130fd098d44fc4bd4cc9ae79"
+    }
+  ],
+  "schema_version": "1.0",
+  "session": {
+    "actor_role": "implementer",
+    "session_id": "codex-caccp-hybrid-proposal-20261206"
+  },
+  "sprint": {
+    "id": "S008",
+    "task_id": null
+  }
+}
