@@ -25,6 +25,16 @@ La evidencia previa del proyecto informa G0 READY, G1 NEEDS_REVIEW y G2 BLOCKED.
 
 La evaluación de Sprint 008 no crea firmas, no concede permisos, no actualiza resultados de gates de MCP Redis y no proporciona aprobación para publicar.
 
+## Ruta mínima de migración CACCP híbrida — preparada, no ejecutada
+
+1. En la primera colaboración de un agente receptor, entregar un Bootstrap Transfer breve derivado de los artefactos ya autorizados del proyecto: identidad, rama/HEAD conocidos, estado reportado de G0/G1/G2, alcance, restricciones, decisiones, pendientes y hashes/fuentes disponibles. No copiar conversaciones ni archivos locales sin seguimiento.
+2. Si el receptor cuenta con acceso de lectura autorizado al repositorio y sus artefactos, continuar con Remote Recovery y recalcular la identidad, rama, commits, checkpoint, handoff y referencias. La última observación documentada aquí fue un remoto vacío; no se asume que el estado siga igual.
+3. Si los artefactos canónicos no se recuperan, usar Fallback Transfer y conservar como reportados los estados anteriores. Enumerar exactamente qué no pudo verificarse y no usar el resumen para afirmar `READY`.
+4. Solo cuando una autorización separada permita una evaluación read-only del checkout actual, volver a ejecutar readiness con sus entradas canónicas y observar permisos disponibles. Mientras la propuesta de assurance siga pendiente, se mantienen la semántica G1/G2 y las limitaciones actuales; una transferencia no las cambia.
+5. No crear firma, trust policy, rama, commit, PR ni escritura en MCP Redis mediante esta ruta. Cualquier publicación real requiere autorización propia y el resultado del proveedor se registra como evidencia de la operación ejecutada, no como permiso anticipado.
+
+Esta secuencia documenta el cambio de modalidad, no una nueva evaluación. No se ejecutaron pasos de migración ni se modificó el repositorio MCP Redis.
+
 ## Límites
 
 La matriz se deriva del comportamiento de los adaptadores y de la evidencia histórica ya versionada en [discovery de MCP Redis](sprint-008-mcp-redis-discovery.md). No constituye una evaluación real posterior a la implementación ni prueba de permiso. El checkout preexistente con datos locales no fue leído ni modificado.

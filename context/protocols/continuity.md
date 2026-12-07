@@ -28,11 +28,25 @@ CACCP establece prácticas de lectura y persistencia sobre Git y el Context Engi
 - **Reportada:** el PO u otro agente comunicó el resultado; el receptor no lo ha reproducido. Conservar quién lo reportó y no elevarlo a evidencia ejecutada.
 - **Pendiente:** aún no se ejecutó o verificó; indicar responsable, fase y condición de finalización.
 
+## Modalidades de transferencia y recuperación
+
+CACCP usa tres modalidades sobre los contratos existentes de checkpoint y handoff. Son formas de transportar o recuperar contexto; no añaden un motor, formato canónico, autenticación ni permiso.
+
+| Modalidad | Uso | Información mínima | Verificación y límites |
+|---|---|---|---|
+| **Bootstrap Transfer** | Obligatoria al iniciar la primera colaboración entre un emisor y un agente receptor en un proyecto. | Resumen breve derivado del checkpoint/handoff vigentes: identidad de proyecto y repositorio, rama/HEAD y PR cuando aplique, sprint/tarea, objetivo y alcance, decisiones pertinentes, trabajo completado, evidencias con su clasificación, restricciones, bloqueos y siguiente actividad. | El emisor etiqueta lo ejecutado, verificado, reportado y pendiente. El resumen apunta a los artefactos fuente; no los sustituye ni se convierte en una fuente de verdad nueva. |
+| **Remote Recovery** | Modalidad preferida en colaboraciones posteriores cuando el receptor puede leer la rama autorizada. | `current.json`, checkpoint, handoff y solo las referencias necesarias para la actividad. | El receptor vuelve a comprobar identidad, rama/HEAD, digests, hashes y relaciones Git. Acceso remoto de lectura no demuestra permiso de escritura. |
+| **Fallback Transfer** | Alternativa cuando el repositorio, la rama o las herramientas necesarias no permiten recuperar/verificar la fuente remota. | El mismo resumen estructurado mínimo, más la fuente/revisión disponible, fecha de observación y lista concreta de artefactos y datos no verificables. | Lo no contrastado permanece **reportado** o **pendiente**; no se declara `READY` por el mero transporte ni se permite una operación que dependa de evidencia ausente. Al volver el acceso, se reconcilia desde Git sin reescribir el fallback ni el historial. |
+
+En la primera colaboración se entrega Bootstrap Transfer y, si hay acceso, el receptor continúa con Remote Recovery antes de ejecutar trabajo. Después se prefiere Remote Recovery; solo si no está disponible se usa Fallback Transfer. En cualquier modalidad se comparte el contexto mínimo suficiente, nunca una transcripción completa por defecto.
+
+Las tres modalidades son independientes de: (1) autorización del Product Owner, (2) autenticidad del aprobador o de la evidencia, (3) permiso efectivo del host/proveedor y (4) aceptación independiente. Leer un checkpoint no autoriza a editar; un hash correcto no autentica su origen; un handoff no amplía el alcance ni concede operaciones.
+
 ## Recuperación al iniciar una sesión
 
 1. Confirma el checkout, remoto `origin`, identidad del repositorio, rama y HEAD. Revisa `git status`; conserva los cambios locales y no los descartes ni guardes automáticamente.
-2. Identifica la rama y PR autorizados para la tarea. `main` puede reflejar el último sprint cerrado mientras una rama `feature` contiene el sprint activo. No deduzcas que `main` es el contexto más reciente.
-3. Si está autorizada la consulta remota, sincroniza referencias (`git fetch origin`) o consulta el repositorio mediante acceso GitHub autorizado. Confirma el HEAD remoto de la rama y del PR; una referencia local `origin/*` por sí sola puede estar desactualizada.
+2. Identifica si esta es la primera colaboración del receptor en este proyecto o una continuación, y cuál rama y PR están autorizados. `main` puede reflejar el último sprint cerrado mientras una rama `feature` contiene el sprint activo. No deduzcas que `main` es el contexto más reciente.
+3. En la primera colaboración, entrega Bootstrap Transfer. En continuaciones, usa Remote Recovery como preferida; sincroniza referencias (`git fetch origin`) o consulta el repositorio mediante acceso GitHub autorizado. Confirma el HEAD remoto de la rama y del PR; una referencia local `origin/*` por sí sola puede estar desactualizada. Si no se puede recuperar la fuente, usa Fallback Transfer y enumera las verificaciones pendientes.
 4. Lee `.specforge/context/current.json`; sigue su ID a `.specforge/context/checkpoints/<id>.json`. Comprueba que el SHA-256 de los bytes del checkpoint coincide con `checkpoint_sha256`.
 5. Ejecuta `specforge restore --json` y `specforge context-audit --json` cuando exista un checkout y CLI disponibles. Ejecuta `specforge handoff show <id> --json` para el handoff vigente. Confirma rama, identidad, commit, referencias documentales y estado del árbol.
 6. Compara los SHA-256 de todas las referencias documentales con sus bytes actuales. Verifica la existencia del commit y la relación Git si se usan referencias a commits. Lee las decisiones y el sprint aplicables.

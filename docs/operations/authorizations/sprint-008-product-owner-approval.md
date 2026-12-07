@@ -1,5 +1,11 @@
 # Autorización del Product Owner — Sprint 008
 
+## Reconciliación final de continuidad y governance — 2026-12-06
+
+El Product Owner autoriza incorporar normativamente Bootstrap Transfer (obligatorio en la primera colaboración de un receptor en un proyecto), Remote Recovery (preferida en continuaciones) y Fallback Transfer (cuando no se recupere la fuente canónica) en CACCP y las instrucciones de adapters, reutilizando checkpoints/handoffs existentes. Autoriza registrar el dictamen arquitectónico recibido sobre dichas modalidades, mantener DEF-001/DEF-002 como candidatos S009 y FEAT-001 como iniciativa futura, y documentar el flujo mínimo de migración de MCP Redis sin ejecutarlo.
+
+No se autoriza cambiar CF-006/CF-011, ADR 0004, G1/G2 o schemas para aceptar aprobación declarativa de bajo riesgo sin presentar antes el cambio explícito para aprobación. El cambio propuesto y sus consecuencias están en la [propuesta de assurance](../../architecture/proposals/approval-assurance-policy-change.md). Hasta una autorización expresa y revisión independiente se conservan las reglas actuales. Esta instrucción no modifica alcance, criterios o pesos de S008 ni autoriza cambios en PipelineForge/MCP Redis, merge, release, S009/S010 o gasto. Presupuesto adicional: USD 0.
+
 - **Fecha:** 2026-12-04.
 - **Repositorio:** `SalvadorAndrade/SpecForge`.
 - **Rama de planificación revisada:** `planning/sprint-008-approval-lifecycle`.

@@ -20,6 +20,10 @@ Use evidence states consistently:
 
 Evidence records retain source URL, observation date, version or revision when visible, validation method and limitations. Local executable presence/version, documented capability, session availability, account entitlement, authorization and effective host permission are separate fields.
 
+### CACCP adapter behavior
+
+Every agent adapter follows the same provider-neutral transfer policy in [CACCP](../../context/protocols/continuity.md): provide a concise **Bootstrap Transfer** on the receiver's first collaboration in a project; prefer **Remote Recovery** for later work when the authorized source is readable; use **Fallback Transfer** only when canonical remote recovery is unavailable. A transfer is a minimal projection of existing checkpoint/handoff evidence, not a transcript or a new state store. Adapters preserve evidence labels and report which checks they did not perform. Reading or summarizing context does not authenticate an approver, grant filesystem/GitHub/MCP permission, change readiness, or constitute review acceptance.
+
 ## Current host evidence
 
 | Surface | Observed evidence | Not established |

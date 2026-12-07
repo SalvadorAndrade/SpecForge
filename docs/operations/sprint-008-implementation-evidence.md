@@ -5,6 +5,8 @@
 - **Alcance:** S008-01..06 y CA-008-01..08; pesos originales conservados.
 - **Presupuesto adicional:** USD 0.
 
+> Reconciliación posterior de CACCP híbrido, adapters, assurance proporcional pendiente y ruta MCP Redis no ejecutada: [Sprint 008 governance reconciliation](sprint-008-governance-reconciliation.md).
+
 ## Preflight y publicación
 
 * CACCP aplicado; la rama de planificación planning/sprint-008-approval-lifecycle y HEAD revisado c86b1bc0f0c98323ade575cbbfa8c34dca307c17 se verificaron antes de crear la rama de implementación.

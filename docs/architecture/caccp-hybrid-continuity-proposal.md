@@ -1,10 +1,12 @@
 # Propuesta — Continuidad híbrida CACCP
 
-**Estado:** propuesta arquitectónica para revisión; no aprobada, no es una nueva DC y no cambia políticas vigentes.
+**Estado:** dirección de las modalidades aceptada para CACCP; propuesta de assurance pendiente de aprobación. No es una nueva DC ni cambia las reglas de autorización vigentes.
 **Fecha:** 2026-12-06.
 **Alcance:** experiencia de transferencia y recuperación de contexto entre sesiones/agentes. No autoriza operaciones de filesystem, GitHub, MCP ni otros efectos externos.
 **Base:** CACCP-001..CACCP-012, contratos existentes de Context Engine, ADR 0004 y remediación R1 de Sprint 008.
 **Presupuesto adicional:** USD 0.
+
+> **Disposición posterior:** la dirección arquitectónica de las tres modalidades fue aceptada y autorizada para incorporación normativa en CACCP y los adapters. La propuesta inicial de assurance proporcional sigue pendiente: no cambia CF-006/CF-011, ADR 0004, G1/G2 ni los contratos hasta una aprobación explícita del Product Owner. Ver la [reconciliación de gobernanza de Sprint 008](../operations/sprint-008-governance-reconciliation.md) y la [propuesta de assurance declarativo](proposals/approval-assurance-policy-change.md).
 
 ## Recomendación
 
@@ -61,32 +63,32 @@ El ejemplo se limita a [MCP Redis discovery](../operations/sprint-008-mcp-redis-
 3. Si el remoto sigue sin ofrecer esos artefactos, Fallback Transfer conservaría como **reportado** el estado previo y especificaría que la evaluación no se reejecutó. El receptor podría revisar el plan, pero no afirmar que G1/G2 están resueltos ni que una publicación está permitida.
 4. Una futura operación real sobre MCP Redis requiere autorización específica para ese proyecto y operación, identidad/permisos efectivos y evidencia posterior. El alcance de Sprint 008 no autoriza realizarla.
 
-## Cambios mínimos si la propuesta se acepta
+## Cambios mínimos y disposición vigente
 
 | Documento/contrato | Cambio propuesto después de revisión | En este PR |
 |---|---|---|
-| CACCP (`context/protocols/continuity.md`) | Añadir una sección normativa pequeña con selección de modalidad, mínimos del Bootstrap/Fallback y etiquetas de verificación; conservar CACCP-001..012 y sus reglas. | No modificado.
-| Constitución | No se recomienda cambio: CACCP-009 y las reglas existentes ya separan handoff de permiso. Solo si el arquitecto identifica una obligación incompatible, proponer una aclaración sin reducirla. | No modificada.
-| ADR 0004 | Añadir una enmienda posterior que documente continuidad independiente y niveles de assurance, preservando la decisión aceptada y todas las DC históricas. No crear una DC antes de aprobación del PO. | No modificado.
-| Contratos de Context Engine | Reutilizar checkpoint/handoff v1 actuales. No se requiere nuevo schema mientras `evidence`, `pending`, `constraints`, `next_action` y `allowed_operations` expresen lo necesario. Un eventual export sería proyección no canónica. | Sin cambios de código/schema.
-| Approval/Trust contracts | Solo tras decisión separada: especificar niveles de assurance en una política protegida, no en campos autodeclarados por el consumidor; conservar requisitos de autenticidad y permiso que ya son obligatorios. | Sin cambios de código/schema.
-| Adaptadores de agentes | Precisar primera transferencia, recuperación remota y fallback en procedimientos Codex/Claude/ChatGPT; exigir que cada adaptador informe limitaciones y nunca convierta una habilidad de lectura en permiso de ejecución. | No modificados.
+| CACCP (`context/protocols/continuity.md`) | Definir modalidades y sus límites, conservar CACCP-001..012. | Incorporado normativamente en esta reconciliación.
+| Constitución | Mantener CACCP-009 y los controles actuales; no se requiere reducir ni modificar CF-006/CF-011 para definir transporte de contexto. | Sin cambios.
+| ADR 0004 | Registrar continuidad independiente de autenticidad/permiso, sin cambiar la decisión de aprobación ni asignar DC. | Enmienda documental añadida.
+| Contratos de Context Engine | Reutilizar checkpoint/handoff actuales; no crear una estructura duplicada. | Sin cambios de código/schema.
+| Approval/Trust contracts | Un eventual nivel declarativo local requiere decisión separada; mantener v1/v2 y resultados actuales hasta entonces. | Sin cambios; propuesta de assurance pendiente de aprobación.
+| Adaptadores de agentes | Dar las mismas instrucciones a los receptores y preservar límites/evidencia. | Actualizados AGENTS.md, CLAUDE.md y el contrato de adapters.
 
-## Decisiones propuestas y preguntas para revisión
+## Disposición de las preguntas de la propuesta original
 
-Estas recomendaciones son **propuestas**, no nuevas decisiones aprobadas:
+La propuesta original registró estas preguntas, que ahora se resuelven en cuanto al transporte. La aprobación de la modalidad no aprueba cambios de assurance:
 
-1. Adoptar Remote Recovery como vía normal y Bootstrap/Fallback Transfer como experiencias de entrada y recuperación, no como motores distintos.
-2. Mantener los artefactos canónicos existentes y evitar copiar transcripciones; compartir solo el conjunto necesario de referencias y evidencias.
-3. No exigir autenticación criptográfica para mover o leer contexto por sí misma. Aplicar autenticación y permiso únicamente donde el gate/efecto de la operación los exige.
-4. Considerar declaraciones para un subconjunto local de bajo riesgo únicamente si una política protegida las autoriza explícitamente; mantener la firma obligatoria donde ya sea requisito y en acciones sensibles.
-5. No marcar aceptada una política de assurance configurable hasta que el PO y arquitecto acuerden sus límites, contratos y compatibilidad.
-
-Preguntas para el arquitecto: ¿la propuesta conserva CACCP-009 sin ambigüedad? ¿Basta una proyección de los contratos actuales para Bootstrap/Fallback? ¿Qué operaciones locales, si alguna, pueden usar autorización declarativa bajo una política explícita sin vulnerar G1/G2? ¿Qué evidencia posterior sería suficiente para resolver una operación GitHub sin afirmar permiso previo?
+| Pregunta | Disposición actual |
+|---|---|
+| ¿Remote Recovery es preferida y Bootstrap/Fallback son modalidades sobre los motores existentes? | Aceptado; quedó normativo en CACCP. |
+| ¿Se conservan contratos existentes y se evita copiar conversaciones completas? | Aceptado; no se creó schema o motor nuevo. |
+| ¿El transporte de contexto requiere autenticación criptográfica? | No por sí mismo; autenticidad sigue aplicándose donde la autorización/efecto/gate la exige. |
+| ¿Puede usarse declaración para una parte de operaciones locales de bajo riesgo? | Propuesta explícita pendiente de decisión del Product Owner y revisión arquitectónica; no cambia G1/G2 actuales. |
+| ¿Se acepta una política de assurance configurable o un contrato nuevo? | Pendiente; la propuesta detalla el cambio mínimo y su aprobación requerida. |
 
 ## Validación y límites
 
-- Propuesta documental revisada contra CACCP, Context Engine, contratos, ADR 0004 y evidencia read-only vigente de MCP Redis.
+- Propuesta original revisada contra CACCP, Context Engine, contratos, ADR 0004 y evidencia read-only previamente documentada de MCP Redis.
 - No se ejecutaron pruebas, evaluaciones de readiness, operaciones de proveedor ni acciones en MCP Redis.
-- No se modificaron código funcional, CACCP, Constitución, ADR, schemas, adaptadores ni contratos vigentes.
+- En la propuesta original no se cambiaron código funcional, Constitución, schemas o contratos de aprobación. La reconciliación posterior incorporó modalidades en CACCP y actualizó documentación de adapters/ADR; el cambio de assurance sigue pendiente.
 - La propuesta no afirma compatibilidad empírica nueva entre agentes ni resultados de ahorro de tokens medidos.

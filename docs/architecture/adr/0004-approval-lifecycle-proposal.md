@@ -1,5 +1,9 @@
 # ADR 0004 — Verificación de confianza y permisos para aprobaciones
 
+> **Enmienda posterior de continuidad y assurance — 2026-12-06:** el dictamen arquitectónico comunicado para esta reconciliación acepta Bootstrap Transfer, Remote Recovery y Fallback Transfer como modalidades de CACCP sobre los contratos checkpoint/handoff existentes. La regla normativa está en [CACCP](../../../context/protocols/continuity.md); no se introduce otro motor, esquema ni fuente de verdad. La transferencia de contexto queda separada de autorización, autenticidad, permiso efectivo y aceptación independiente.
+>
+> Esta enmienda no relaja la decisión de aprobación de 2026-12-04. CF-006 y CF-011, las reglas actuales de G1/G2, Approval v1/v2 y los schemas permanecen intactos. Las declaraciones no autenticadas continúan en `NEEDS_REVIEW` cuando el control aplicable exige autenticidad; el permiso efectivo permanece separado. Se registró una propuesta precisa para aceptar, si el Product Owner la aprueba y la revisión arquitectónica la valida, evidencia declarativa en un subconjunto local, rutinario y reversible de riesgo bajo. Esa propuesta no es normativa ni implementada; véase [cambio propuesto de assurance](../proposals/approval-assurance-policy-change.md).
+
 **Estado:** Aceptada como dirección de implementación acotada por el Product Owner el 2026-12-04; no es un nuevo DC ni autoriza publicación, merge o release.
 **Fecha:** 2026-12-04.
 **Fase:** implementación de Sprint 008 autorizada con los límites de confianza y experiencia indicados abajo.
