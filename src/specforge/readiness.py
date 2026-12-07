@@ -10,6 +10,7 @@ from typing import Any
 
 from specforge.acceptance import validate_acceptance_catalog
 from specforge.approvals import validate_approval
+from specforge.assurance import development_attempt_eligibility
 from specforge.contracts import packaged_schema, validate
 from specforge.context.audit import restore_context
 from specforge.context.common import ContextError, canonical_json, safe_repo_path, valid_date_time
@@ -342,7 +343,10 @@ def _manifest_gate(
             decision = next((item for item in discovery.get("decision_register", []) if item.get("subject_ref") == "manifest.starter" and item.get("status") == "none"), {}) if isinstance(discovery, dict) else {}
             approval = next((item for item in report["approval_evidence"] if item.get("reference") == starter.get("approval_reference")), {})
             approval_status = approval.get("status")
-            starter_ok = bool(starter.get("none_reason", "").strip()) and decision.get("evidence_reference") == starter.get("approval_reference") and approval_status in {"DECLARATION_VALID", "VERIFIED_VALID"}
+            approval_applicable = approval_status == "VERIFIED_VALID" or (
+                approval_status == "DECLARATION_VALID" and approval.get("declarative_scope_eligible") is True
+            )
+            starter_ok = bool(starter.get("none_reason", "").strip()) and decision.get("evidence_reference") == starter.get("approval_reference") and approval_applicable
             starter_reason = "no external starter is an explicit, scoped Product Owner decision; feature/security requirements still apply" if starter_ok and approval_status == "VERIFIED_VALID" else "no external starter is an explicit declaration, but actor authenticity remains unverified; this does not waive feature/security requirements" if starter_ok else "no-starter choice needs matching Discovery evidence and a valid scoped approval"
         else:
             starter_ok, starter_reason = False, "initialization requires an approved starter or an explicit approved no-external-starter decision"
@@ -353,8 +357,14 @@ def _manifest_gate(
     approved_evidence = report["approval_evidence"]
     if approved_evidence:
         statuses = {item.get("status") for item in approved_evidence}
-        approval_status = "PASS" if statuses == {"VERIFIED_VALID"} else "FAIL" if "BLOCKED" in statuses else "NEEDS_REVIEW"
-        reason = "all relied-on approvals have a valid detached signature and trusted scope" if approval_status == "PASS" else "one or more approvals are invalid or outside their signed scope" if approval_status == "FAIL" else "approval records are syntactically valid declarations, but actor authenticity is unverified" if statuses == {"DECLARATION_VALID"} else "legacy v1 declarations remain unauthenticated, or v2 trust/delegation evidence needs review"
+        all_verified = all(item.get("status") == "VERIFIED_VALID" for item in approved_evidence)
+        all_policy_declarations = all(
+            item.get("status") == "VERIFIED_VALID"
+            or (item.get("status") == "DECLARATION_VALID" and item.get("declarative_scope_eligible") is True)
+            for item in approved_evidence
+        )
+        approval_status = "PASS" if all_verified or all_policy_declarations else "FAIL" if "BLOCKED" in statuses else "NEEDS_REVIEW"
+        reason = "all relied-on approvals have valid signatures and trusted scope" if all_verified else "declarative approvals are explicitly scoped under the canonical proportional-assurance policy; authenticity is unverified" if approval_status == "PASS" else "one or more approvals are invalid or outside their signed scope" if approval_status == "FAIL" else "declarations are unauthenticated; authenticity is unverified or they do not opt into the applicable canonical assurance scope"
         checks.append(_check("G1-APPROVAL-DECLARATIONS", "G1", approval_status, reason, evidence=[item.get("reference", "") for item in approved_evidence], owner="architect/product_owner"))
     else:
         checks.append(_check("G1-APPROVAL-DECLARATIONS", "G1", "PASS", "no approval-dependent manifest selection or additional budget is being relied on", evidence=["manifest"]))
@@ -462,6 +472,8 @@ def _readiness_gate(
     activity = controls["activity"]
     if activity in _EXTERNAL_ACTIVITIES:
         from specforge.approval_engine import _github_slug, inspect_permission
+        development_operation = permission_request.get("operation") if activity == "publish" and isinstance(permission_request, dict) else None
+        is_development_attempt = development_operation in {"git.push", "pull_request.create"}
         if activity == "deploy":
             observation = None
             permission_state = "NEEDS_REVIEW"
@@ -483,13 +495,15 @@ def _readiness_gate(
             permission_state = "FAIL"
             permission_reason = "GitHub permission request resource differs from the evaluated repository remote"
         else:
-            expected_operation = {"deploy": "operation.deploy", "publish": "operation.publish", "merge": "operation.merge"}[activity]
+            expected_operation = development_operation if is_development_attempt else {"deploy": "operation.deploy", "publish": "operation.publish", "merge": "operation.merge"}[activity]
             if permission_request.get("operation") != expected_operation:
                 observation = None
                 permission_state = "FAIL"
                 permission_reason = "permission request operation does not match the readiness activity"
             else:
                 observation = inspect_permission(root, permission_request)
+                if is_development_attempt and permission_request.get("branch") != snapshot.branch:
+                    observation = {**observation, "status": "BLOCKED", "effective_permission": "unknown", "limitations": [*observation.get("limitations", []), "development publication target branch differs from the checked-out branch"]}
                 pre_execution_github = permission_request.get("adapter") == "github" and observation.get("evidence_stage") == "PRE_EXECUTION"
                 exact_observation = observation.get("status") == "OBSERVED" and observation.get("effective_permission") == "allowed"
                 if exact_observation and not pre_execution_github:
@@ -506,21 +520,70 @@ def _readiness_gate(
         if not reference:
             checks.append(_check("G2-OPERATION-AUTHORIZATION", "G2", "FAIL", f"{activity} requires a separately recorded authorization declaration", owner="product_owner"))
         else:
+            requested_operation = development_operation if is_development_attempt else f"operation.{activity}"
+            required_scope = [f"activity:{activity}"]
+            destination = profile.get("operation_destination")
+            request_for_approval = approval_request
+            if is_development_attempt:
+                branch = permission_request.get("branch") if isinstance(permission_request, dict) else None
+                draft = permission_request.get("draft") if isinstance(permission_request, dict) else None
+                allowed_branch, branch_reason = development_attempt_eligibility(development_operation, branch, draft=draft)
+                slug = _github_slug(snapshot.repository_identity) if isinstance(snapshot.repository_identity, str) else None
+                login = observation.get("authenticated_identity") if isinstance(observation, dict) else None
+                general_permission = observation.get("general_permission") if isinstance(observation, dict) else None
+                observed_executor = f"github:{login}" if isinstance(login, str) else None
+                destination = f"github:{slug}#refs/heads/{branch}" if slug and isinstance(branch, str) else None
+                required_scope.extend([f"operation:{development_operation}", f"repository:{slug}" if slug else "repository:unverified", f"branch:{branch}" if isinstance(branch, str) else "branch:unverified", f"executor:{observed_executor}" if observed_executor else "executor:unverified"])
+                if development_operation == "pull_request.create":
+                    required_scope.append("pull_request:draft")
+                if isinstance(approval_request, dict):
+                    request_for_approval = {**approval_request, "operation": development_operation, "branch": branch, "target": destination}
+                    if observed_executor is not None and request_for_approval.get("executor") != observed_executor:
+                        request_for_approval["executor"] = "mismatch"
             authorization = validate_approval(
                 root,
                 reference,
-                expected_action=f"operation.{activity}",
+                expected_action=requested_operation,
                 project_id=project_id or "unknown",
                 required_role="product_owner",
-                required_scope=(f"activity:{activity}",),
-                expected_destination=profile.get("operation_destination"),
+                required_scope=tuple(required_scope),
+                expected_destination=destination,
                 as_of=as_of,
                 trust_policy_path=trust_policy_path,
-                request=approval_request,
+                request=request_for_approval,
             )
-            state = "PASS" if authorization["status"] == "VERIFIED_VALID" else "NEEDS_REVIEW" if authorization["status"] in {"DECLARATION_VALID", "NEEDS_REVIEW"} else "FAIL"
-            reason = "signature, scope and current validity match the operation request" if state == "PASS" else authorization.get("reason", "operation authorization declaration is invalid")
+            signed_valid = authorization["status"] == "VERIFIED_VALID"
+            declared_valid = authorization["status"] == "DECLARATION_VALID" and authorization.get("declarative_scope_eligible") is True
+            state = "PASS" if signed_valid or declared_valid else "NEEDS_REVIEW" if authorization["status"] in {"DECLARATION_VALID", "NEEDS_REVIEW"} else "FAIL"
+            reason = "verified signature, exact scope and current validity match the operation request" if signed_valid else "explicit declarative authorization is covered by canonical assurance policy; authenticity remains unverified" if declared_valid else authorization.get("reason", "operation authorization declaration is invalid")
             checks.append(_check("G2-OPERATION-AUTHORIZATION", "G2", state, reason, evidence=[reference], owner="product_owner/architect"))
+            if is_development_attempt:
+                provider_prechecks = (
+                    isinstance(observation, dict)
+                    and observation.get("status") not in {"DENIED", "BLOCKED", "UNKNOWN"}
+                    and observation.get("effective_permission") == "unknown"
+                    and observation.get("authenticated_identity") is not None
+                    and observation.get("general_permission") in {"admin", "maintain", "push"}
+                    and permission_request.get("expected_identity") == observation.get("authenticated_identity")
+                )
+                destination_matches_profile = profile.get("operation_destination") == destination
+                attempt_allowed = bool(allowed_branch and destination_matches_profile and provider_prechecks and (signed_valid or declared_valid))
+                attempt_status = "AUTHORIZED_TO_ATTEMPT" if attempt_allowed else "NOT_AUTHORIZED"
+                attempt_reason = "explicitly scoped development operation may be attempted; provider remains authoritative and post-attempt evidence is required" if attempt_allowed else branch_reason if not allowed_branch else "profile destination, authorization, authenticated identity or observable repository role is incomplete"
+                evidence_observations["operation_attempt"] = {
+                    "status": attempt_status,
+                    "operation": development_operation,
+                    "branch": branch,
+                    "draft": draft is True if development_operation == "pull_request.create" else None,
+                    "destination": destination,
+                    "authorization_basis": authorization.get("authorization_basis", "NONE"),
+                    "effective_permission": observation.get("effective_permission", "unknown") if isinstance(observation, dict) else "unknown",
+                    "provider_outcome": "NOT_ATTEMPTED",
+                    "post_attempt_verification_required": True,
+                    "permission_granted": False,
+                    "reason": attempt_reason,
+                }
+                checks.append(_check("G2-DEVELOPMENT-ATTEMPT", "G2", "PASS" if attempt_allowed else "NEEDS_REVIEW", attempt_reason, evidence=[reference, "GitHub identity and repository-role observation", "canonical assurance policy"], owner="product_owner/executor"))
     elif activity in _IMPLEMENTATION_ACTIVITIES:
         reference = profile.get("authorization_reference")
         if not reference:
@@ -528,8 +591,10 @@ def _readiness_gate(
         else:
             action = "scope.local_implementation" if activity == "implementation" else "scope.local_initialization"
             authorization = validate_approval(root, reference, expected_action=action, project_id=project_id or "unknown", required_role="product_owner", required_scope=(f"activity:{activity}",), expected_destination="repository-root", as_of=as_of, trust_policy_path=trust_policy_path, request=approval_request)
-            state = "PASS" if authorization["status"] == "VERIFIED_VALID" else "NEEDS_REVIEW" if authorization["status"] in {"DECLARATION_VALID", "NEEDS_REVIEW"} else "FAIL"
-            reason = "signed scope and delegation match the local activity" if state == "PASS" else authorization.get("reason", "scope authorization declaration is invalid")
+            signed_valid = authorization["status"] == "VERIFIED_VALID"
+            declared_valid = authorization["status"] == "DECLARATION_VALID" and authorization.get("declarative_scope_eligible") is True
+            state = "PASS" if signed_valid or declared_valid else "NEEDS_REVIEW" if authorization["status"] in {"DECLARATION_VALID", "NEEDS_REVIEW"} else "FAIL"
+            reason = "verified signature and delegated scope match the local activity" if signed_valid else "explicit declarative authorization covers the canonical routine-local operation set; authenticity remains unverified" if declared_valid else authorization.get("reason", "scope authorization declaration is invalid or does not opt into the canonical policy")
             checks.append(_check("G2-SCOPE-AUTHORIZATION", "G2", state, reason, evidence=[reference], owner="architect/product_owner"))
         from specforge.approval_engine import inspect_permission
         expected_operations = {"implementation": {"implementation.write", "filesystem.write"}, "initialization": {"bootstrap.apply", "filesystem.write"}}

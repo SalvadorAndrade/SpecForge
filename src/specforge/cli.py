@@ -668,12 +668,12 @@ def main(argv: list[str] | None = None) -> int:
             request = _read_json_input(args.request)
             errors = validate(packaged_schema("approval-verification-request.schema.json"), request)
             if errors:
-                report = {"schema_version": "1.1.0", "status": "BLOCKED", "reference": args.input, "approval_id": None, "reason": "approval request does not satisfy its versioned contract", "authenticity": "not_verified", "effective_permission": "not_checked", "permission_granted": False, "errors": errors}
+                report = {"schema_version": "1.2.0", "status": "BLOCKED", "reference": args.input, "approval_id": None, "reason": "approval request does not satisfy its versioned contract", "authenticity": "not_verified", "effective_permission": "not_checked", "permission_granted": False, "policy_id": "specforge-core-proportional-assurance", "policy_version": "1.0.0", "policy_sha256": None, "authorization_basis": "NONE", "declarative_scope_eligible": False, "declarative_assurance": "NOT_APPLICABLE", "missing_scope_labels": [], "readiness": "NOT_EVALUATED", "errors": errors}
                 _emit(report, json_mode)
                 return EXIT_OPERATION_FAILED
             report = verify_approval_v2(root, args.input, Path(args.trust_policy) if args.trust_policy else None, request, as_of=args.as_of)
             if validate(packaged_schema("approval-verification-result.schema.json"), report):
-                report = {"schema_version": "1.1.0", "status": "BLOCKED", "reference": args.input, "approval_id": None, "reason": "verification output failed its canonical contract", "authenticity": "not_verified", "effective_permission": "not_checked", "permission_granted": False}
+                report = {"schema_version": "1.2.0", "status": "BLOCKED", "reference": args.input, "approval_id": None, "reason": "verification output failed its canonical contract", "authenticity": "not_verified", "effective_permission": "not_checked", "permission_granted": False, "policy_id": "specforge-core-proportional-assurance", "policy_version": "1.0.0", "policy_sha256": None, "authorization_basis": "NONE", "declarative_scope_eligible": False, "declarative_assurance": "NOT_APPLICABLE", "missing_scope_labels": [], "readiness": "NOT_EVALUATED"}
             _emit(report, json_mode)
             return EXIT_OK if report.get("status") == "VERIFIED_VALID" else _status_exit(report)
         if args.command == "permission" and args.permission_command == "inspect":

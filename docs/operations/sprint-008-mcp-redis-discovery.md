@@ -42,4 +42,8 @@ El repositorio remoto vacío significa que no puede usarse hoy como prueba de pe
 
 El proyecto MCP SQL Server aparece en el objetivo del Product Owner como otro proyecto con síntomas semejantes. No se inspeccionó su checkout ni se reejecutaron sus gates en este discovery; su estado es **reportado**, no verificado aquí.
 
+## Nota posterior de assurance — 2026-12-06
+
+La política proporcional autorizada para SpecForge no actualiza esta observación ni autoriza ninguna operación en MCP Redis. Para una futura migración: conservar el v1 como declaración; usar únicamente scopes declarativos expresamente optados para operaciones rutinarias locales; exigir aprobación exacta para cualquier operación externa; registrar permiso GitHub desconocido como desconocido. Si una autorización permite push de desarrollo o Draft PR y el proveedor no puede confirmar permiso exacto por adelantado, `AUTHORIZED_TO_ATTEMPT` solo abre una ruta humana explícita de intento, no concede permiso ni vuelve G2 READY; luego se registra evidencia del resultado del proveedor. Este documento sigue siendo preparación, no ejecución. CA-008-08 permanece pendiente.
+
 Este documento omite commits, rutas locales, contenido fuente, detalles de ACL, valores de aprobaciones y material sin seguimiento del checkout de MCP Redis. Su contenido es una guía de migración propuesta, no una aceptación del producto ni una autorización de publicación.

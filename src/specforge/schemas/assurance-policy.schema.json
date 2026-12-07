@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:specforge:schema:assurance-policy:1.0.0",
+  "title": "Canonical Core proportional-assurance policy",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "policy_id", "declarative_scope_label", "declarative_actions", "development_branch_prefixes", "signature_required_risk_levels", "permission_attempt_operations", "post_attempt_verification_required"],
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "policy_id": {"const": "specforge-core-proportional-assurance"},
+    "declarative_scope_label": {"const": "assurance:core-proportional-v1"},
+    "declarative_actions": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["required_scope_labels", "risk_level", "assurance"],
+        "properties": {
+          "required_scope_labels": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}, "uniqueItems": true},
+          "risk_level": {"enum": [1, 2, 3]},
+          "assurance": {"enum": ["declarative_local_routine", "declarative_local_decision", "declarative_development_attempt"]}
+        }
+      }
+    },
+    "development_branch_prefixes": {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^[A-Za-z0-9._-]+/$"}, "uniqueItems": true},
+    "signature_required_risk_levels": {"type": "array", "items": {"enum": [1, 2, 3]}, "uniqueItems": true},
+    "permission_attempt_operations": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true},
+    "post_attempt_verification_required": {"const": true}
+  }
+}

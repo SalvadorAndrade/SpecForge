@@ -8,6 +8,7 @@ from typing import Any
 
 from specforge.contracts import packaged_schema, read_json, validate
 from specforge.context.common import ContextError, safe_repo_path, valid_date_time
+from specforge.assurance import declaration_assurance
 
 
 def validate_approval(
@@ -109,6 +110,7 @@ def validate_approval(
         state, reason = "BLOCKED", "approval has expired"
     else:
         state, reason = "DECLARATION_VALID", None
+    assurance = declaration_assurance(record["action"], record["scope"])
     return {
         "status": state,
         "reference": reference,
@@ -120,4 +122,5 @@ def validate_approval(
         "authenticity": "not_verified",
         "effective_permission": "not_verified",
         "permission_granted": False,
+        **assurance,
     }

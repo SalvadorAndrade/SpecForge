@@ -13,6 +13,7 @@
     "branch": {"type": "string", "minLength": 1},
     "expected_identity": {"type": "string", "minLength": 1},
     "project_id": {"type": "string", "minLength": 1},
-    "repository_identity": {"type": "string", "minLength": 1}
+    "repository_identity": {"type": "string", "minLength": 1},
+    "draft": {"type": "boolean"}
   }
 }

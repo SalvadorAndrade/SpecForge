@@ -21,19 +21,21 @@ from urllib.parse import quote, urlsplit
 from specforge.contracts import packaged_schema, read_json, validate
 from specforge.context.common import ContextError, canonical_json, safe_repo_path, valid_date_time
 from specforge.git.inspector import GitInspector, GitInspectionError
+from specforge.assurance import signed_assurance
 
 
 NAMESPACE = "specforge-approval-v2"
 _L1 = {
     "discovery.read", "documentation.write", "implementation.write", "tests.execute",
     "filesystem.read", "filesystem.write", "docker.local", "filesystem.local",
+    "git.commit",
     "activity.implementation", "activity.initialize", "scope.local_implementation",
     "scope.local_initialization", "bootstrap.apply", "manifest.stack.approve",
     "manifest.deployment.approve", "manifest.starter.approve", "manifest.starter.none",
     "manifest.skill.approve", "manifest.mcp.approve", "bootstrap.starter.import",
     "sprint.approve", "sprint.scope.revise",
 }
-_L2 = {"repository.create", "git.commit", "git.push", "pull_request.create"}
+_L2 = {"repository.create", "git.push", "pull_request.create"}
 _L3 = {
     "merge", "release", "production", "destructive", "spend", "operation.merge",
     "operation.deploy", "operation.release", "operation.publish", "operation.destroy",
@@ -208,10 +210,11 @@ def trust_boundary(policy_path: Path, repository_root: Path) -> tuple[bool, str]
 
 
 def _approval_failure(status: str, reference: str, reason: str, **extra: Any) -> dict[str, Any]:
+    assurance = signed_assurance()
     return {
-        "schema_version": "1.1.0", "status": status, "reference": reference, "approval_id": extra.pop("approval_id", None), "reason": reason,
+        "schema_version": "1.2.0", "status": status, "reference": reference, "approval_id": extra.pop("approval_id", None), "reason": reason,
         "authenticity": "not_verified", "effective_permission": "not_checked",
-        "permission_granted": False, **extra,
+        "permission_granted": False, **assurance, **extra,
     }
 
 
@@ -220,15 +223,16 @@ def _approval_restriction_result(
     policy_id: str, boundary_reason: str, restriction_evaluation: dict[str, Any], operation: str,
 ) -> dict[str, Any]:
     """Report policy disposition without erasing already verified signature facts."""
+    assurance = signed_assurance(verified=True)
     return {
-        "schema_version": "1.1.0", "status": status, "reference": reference,
+        "schema_version": "1.2.0", "status": status, "reference": reference,
         "approval_id": approval_id, "reason": reason,
         "authenticity": "verified_signature_and_policy", "effective_permission": "not_checked",
         "permission_granted": False, "approver": payload["approver"]["principal"],
         "role": payload["approver"]["role"], "operation": operation,
         "reuse_mode": payload["reuse"]["mode"], "scope_digest": payload["scope"]["subject_digest"],
         "trust_policy": policy_id, "trust_boundary": boundary_reason,
-        "restriction_evaluation": restriction_evaluation,
+        "restriction_evaluation": restriction_evaluation, **assurance,
     }
 
 
@@ -434,12 +438,12 @@ def verify_approval_v2(
     if restriction_evaluation["status"] != "EVALUATED":
         return _approval_restriction_result("NEEDS_REVIEW", reference, "one or more signed restrictions require interpretation", approval_id=approval_id, payload=payload, policy_id=policy["policy_id"], boundary_reason=boundary_reason, restriction_evaluation=restriction_evaluation, operation=operation)
     return {
-        "schema_version": "1.1.0", "status": "VERIFIED_VALID", "reference": reference, "approval_id": approval_id, "reason": None,
+        "schema_version": "1.2.0", "status": "VERIFIED_VALID", "reference": reference, "approval_id": approval_id, "reason": None,
         "approver": principal, "role": role, "operation": operation,
         "reuse_mode": payload["reuse"]["mode"], "scope_digest": payload["scope"]["subject_digest"],
         "trust_policy": policy["policy_id"], "trust_boundary": boundary_reason,
         "authenticity": "verified_signature_and_policy", "effective_permission": "not_checked",
-        "permission_granted": False,
+        "permission_granted": False, **signed_assurance(verified=True),
         "restriction_evaluation": restriction_evaluation,
     }
 

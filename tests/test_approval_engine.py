@@ -12,7 +12,9 @@ import unittest
 from unittest.mock import patch
 
 from specforge.approval_engine import NAMESPACE, _evaluate_restrictions, _github_slug, _trusted_system_executable, inspect_permission, observed_executor_identity, subject_digest, verify_approval_v2
-from specforge.context.common import canonical_json
+from specforge import assurance as assurance_module
+from specforge.assurance import declaration_assurance, load_assurance_policy
+from specforge.context.common import ContextError, canonical_json
 from specforge.contracts import check_schema, packaged_schema, validate
 from specforge.git.inspector import GitInspector
 from specforge.readiness import _effective_controls, _manifest_gate, _readiness_gate
@@ -85,6 +87,21 @@ class ApprovalEngineTests(unittest.TestCase):
         signed = subprocess.run([shutil.which("ssh-keygen"), "-Y", "sign", "-f", str(self.private_key), "-n", NAMESPACE, str(message)], stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=10, check=False)
         self.assertEqual(0, signed.returncode, signed.stderr.decode("utf-8", "replace"))
         (self.root / (reference + ".sig")).write_bytes(message.with_suffix(".json.sig").read_bytes())
+
+    def write_v1_approval(self, reference: str, action: str, scope: list[str], destination: str = "repository-root") -> dict:
+        payload = {
+            "schema_version": "1.0.0", "approval_id": "declaration-" + action.replace(".", "-"),
+            "declared_by": {"actor": "Product Owner synthetic", "role": "product_owner"},
+            "action": action, "scope": sorted(set(["project:synthetic-project", *scope])),
+            "destination": destination, "source_reference": "README.md",
+            "valid_from": "2026-12-01T00:00:00Z", "expires_at": "2027-01-01T00:00:00Z",
+            "authenticity": "not_verified", "effective_permission": "not_verified",
+        }
+        target = self.root / reference
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(canonical_json(payload))
+        (self.root / (reference + ".sig")).unlink(missing_ok=True)
+        return payload
 
     def scoped_payload(self, approval_id: str, operation: str, labels: list[str], target: str) -> dict:
         payload = json.loads(json.dumps(self.payload))
@@ -218,8 +235,43 @@ class ApprovalEngineTests(unittest.TestCase):
         self.assertEqual(1, classify_operation("sprint.scope.revise"))
         self.assertEqual(3, classify_operation("bootstrap.starter.finding.review"))
         self.assertEqual(3, classify_operation("budget.ai.additional_monthly_usd"))
+        self.assertEqual(1, classify_operation("git.commit"), "a local commit is a local repository write, not a GitHub operation")
         self.assertIsNone(classify_operation("manifest.destroy"))
         self.assertIsNone(classify_operation("provider.custom-write"))
+
+    def test_canonical_assurance_policy_is_versioned_and_not_caller_selectable(self) -> None:
+        policy, digest = load_assurance_policy()
+        self.assertEqual("specforge-core-proportional-assurance", policy["policy_id"])
+        self.assertEqual("1.0.0", policy["schema_version"])
+        self.assertEqual(64, len(digest))
+        self.assertEqual(assurance_module.EXPECTED_POLICY_SHA256, digest)
+        self.assertTrue(all(entry["risk_level"] not in policy["signature_required_risk_levels"] for entry in policy["declarative_actions"].values()))
+        payload = self.write_v1_approval(".specforge/approvals/local.json", "operation.merge", ["assurance:core-proportional-v1"])
+        merge = declaration_assurance(payload["action"], payload["scope"])
+        self.assertFalse(merge["declarative_scope_eligible"], "sensitive operations remain signature-gated")
+        self.assertEqual("DECLARATIVE", merge["authorization_basis"])
+        self.assertEqual("NOT_EVALUATED", merge["readiness"])
+        draft_labels = ["assurance:core-proportional-v1", "activity:publish", "operation:pull_request.create", "pull_request:draft"]
+        self.assertTrue(declaration_assurance("pull_request.create", draft_labels)["declarative_scope_eligible"])
+        self.assertFalse(declaration_assurance("pull_request.create", draft_labels[:-1])["declarative_scope_eligible"])
+        self.assertTrue(assurance_module.development_attempt_eligibility("pull_request.create", "feature/review", draft=True)[0])
+        self.assertFalse(assurance_module.development_attempt_eligibility("pull_request.create", "feature/review", draft=False)[0])
+        self.assertFalse(assurance_module.development_attempt_eligibility("pull_request.create", "feature/review")[0])
+        self.assertFalse(assurance_module.development_attempt_eligibility("git.push", "main")[0])
+        request = self.request()
+        request["assurance_policy"] = {"policy_id": "attacker-selected-less-restrictive"}
+        result = verify_approval_v2(self.root, self.reference, self.policy, request, as_of="2026-12-04T12:00:00Z")
+        self.assertEqual("NEEDS_REVIEW", result["status"])
+        self.assertFalse(result["permission_granted"])
+
+    def test_modified_canonical_assurance_policy_fails_closed(self) -> None:
+        policy, _digest = load_assurance_policy()
+        policy["permission_attempt_operations"].append("operation.merge")
+        modified = self.base / "modified-assurance-policy.json"
+        modified.write_bytes(canonical_json(policy))
+        with patch.object(assurance_module, "POLICY_PATH", modified):
+            with self.assertRaisesRegex(ContextError, "canonical assurance policy"):
+                load_assurance_policy()
 
     def test_verification_requires_a_current_sprint_or_task_and_expected_role(self) -> None:
         incomplete = self.request()
@@ -422,6 +474,42 @@ class ApprovalEngineTests(unittest.TestCase):
         self.assertEqual("VERIFIED_VALID", result["manifest"]["approval_evidence"][0]["status"])
         self.assertFalse(result["authorization_granted"])
 
+    def test_g1_accepts_only_explicit_policy_scoped_local_declarations(self) -> None:
+        from specforge.readiness import _effective_controls
+        from tests.test_discovery_readiness import fixture
+        profile = fixture("examples/readiness/profile.automation-implementation.json")
+        manifest = fixture("examples/manifests/project.valid.json")
+        manifest["project"].update(id="synthetic-project", slug="synthetic-project")
+        manifest["stack"] = {"status": "approved", "language": "Python", "approval_reference": ".specforge/approvals/stack-v1.json"}
+        manifest["deployment"] = {"status": "undecided"}
+        manifest["starter"] = {"status": "undecided"}
+        manifest["budgets"]["ai"] = {"additional_monthly_usd": 0}
+        manifest["budgets"]["cicd"] = {"additional_monthly_usd": 0}
+        manifest["skills"] = []
+        manifest["mcp"] = []
+        manifest["readiness_profile"] = profile["profile_id"]
+        manifest["documentation"] = {name: "README.md" for name in ("product", "architecture", "acceptance", "operations")}
+        discovery = fixture("examples/discovery/brief.sufficient.json")
+        discovery["project"]["id"] = "synthetic-project"
+        for key in ("type", "maturity", "risk_classification", "visibility"):
+            manifest["project"][key] = discovery["project"][key]
+        self.write_v1_approval(".specforge/approvals/stack-v1.json", "manifest.stack.approve", ["selection:stack", "assurance:core-proportional-v1"], "project:synthetic-project")
+        snapshot = GitInspector(self.root).inspect()
+        result = _manifest_gate(self.root, manifest, discovery, profile, _effective_controls(profile), "2026-12-04T12:00:00Z", GitInspector(self.root), snapshot)
+        checks = {item["id"]: item for item in result["checks"]}
+        self.assertIn("G1-APPROVAL-DECLARATIONS", checks, result)
+        self.assertEqual("PASS", checks["G1-APPROVAL-DECLARATIONS"]["status"])
+        self.assertEqual("READY", result["status"], result)
+        approval = result["manifest"]["approval_evidence"][0]
+        self.assertEqual("DECLARATION_VALID", approval["status"])
+        self.assertTrue(approval["declarative_scope_eligible"])
+        self.assertEqual("not_verified", approval["authenticity"])
+
+        self.write_v1_approval(".specforge/approvals/stack-v1.json", "manifest.stack.approve", ["selection:stack"], "project:synthetic-project")
+        missing_opt_in = _manifest_gate(self.root, manifest, discovery, profile, _effective_controls(profile), "2026-12-04T12:00:00Z", GitInspector(self.root), snapshot)
+        missing_check = next(item for item in missing_opt_in["checks"] if item["id"] == "G1-APPROVAL-DECLARATIONS")
+        self.assertEqual("NEEDS_REVIEW", missing_check["status"])
+
     @unittest.skipUnless(shutil.which("ssh-keygen"), "OpenSSH ssh-keygen is unavailable")
     def test_g1_resolves_signed_explicit_no_starter_choice(self) -> None:
         from specforge.readiness import _effective_controls
@@ -547,6 +635,62 @@ class ApprovalEngineTests(unittest.TestCase):
         other_path_checks = {item["id"]: item for item in other_path["checks"]}
         self.assertEqual("FAIL", other_path_checks["G2-EFFECTIVE-PERMISSION"]["status"])
 
+    def test_g2_reuses_explicit_consolidated_declarative_local_scope_without_granting_permission(self) -> None:
+        from specforge import readiness as readiness_module
+        from specforge.readiness import _check
+        from tests.test_discovery_readiness import fixture
+        profile = fixture("examples/readiness/profile.automation-implementation.json")
+        profile["authorization_reference"] = self.reference
+        manifest = fixture("examples/manifests/project.valid.json")
+        manifest["project"].update(id="synthetic-project", slug="synthetic-project")
+        manifest["stack"] = {"status": "approved", "language": "Python", "approval_reference": ".specforge/approvals/stack.json"}
+        manifest["deployment"] = {"status": "undecided"}
+        manifest["starter"] = {"status": "undecided"}
+        manifest["budgets"]["ai"] = {"additional_monthly_usd": 0}
+        manifest["budgets"]["cicd"] = {"additional_monthly_usd": 0}
+        manifest["skills"] = []
+        manifest["mcp"] = []
+        manifest["readiness_profile"] = profile["profile_id"]
+        manifest["documentation"] = {name: "README.md" for name in ("product", "architecture", "acceptance", "operations")}
+        discovery = fixture("examples/discovery/brief.sufficient.json")
+        discovery["project"]["id"] = "synthetic-project"
+        for key in ("type", "maturity", "risk_classification", "visibility"):
+            manifest["project"][key] = discovery["project"][key]
+        stack_payload = self.scoped_payload("approval-stack-local-g2", "manifest.stack.approve", ["selection:stack"], "project:synthetic-project")
+        self.write_approval(".specforge/approvals/stack.json", stack_payload)
+        policy, _digest = load_assurance_policy()
+        local_labels = policy["declarative_actions"]["scope.local_implementation"]["required_scope_labels"]
+        self.write_v1_approval(self.reference, "scope.local_implementation", local_labels)
+        evidence = [{"path": "README.md", "sha256": hashlib.sha256((self.root / "README.md").read_bytes()).hexdigest(), "purpose": "synthetic"}]
+        controls = _effective_controls(profile)
+        snapshot = GitInspector(self.root).inspect()
+        permission_request = {"schema_version": "1.0.0", "adapter": "filesystem", "project_id": "synthetic-project", "repository_identity": self.repository, "operation": "implementation.write", "resource": "."}
+        allowed_observation = {"schema_version": "1.0.0", "status": "OBSERVED", "adapter": "filesystem", "project_id": "synthetic-project", "repository_identity": self.repository, "authenticated_identity": "uid:synthetic", "general_permission": "observed", "operation": "implementation.write", "resource": ".", "effective_permission": "allowed", "observed_at": "2026-12-04T12:00:00Z", "fresh_until": "2026-12-04T12:00:30Z", "source": ["synthetic"], "limitations": [], "permission_granted": False}
+        with patch.object(readiness_module, "_discovery_gate", return_value={"status": "READY", "checks": []}), \
+             patch.object(readiness_module, "_acceptance_check", return_value=(_check("G2-ACCEPTANCE-CRITERIA", "G2", "PASS", "synthetic"), {"status": "READY", "criteria": []})), \
+             patch.object(readiness_module, "restore_context", return_value={"status": "READY", "repository_identity": self.repository, "checkpoint": {"id": "chk-synthetic"}, "recovered_context": {"references": []}}), \
+             patch.object(readiness_module, "validate_references", return_value={"status": "READY", "references": []}), \
+             patch("specforge.approval_engine.inspect_permission", return_value=allowed_observation), \
+             patch("specforge.approval_engine.trust_boundary", return_value=(True, "synthetic host boundary")):
+            result = _readiness_gate(self.root, manifest, discovery, profile, controls, "G2", evidence, {}, "2026-12-04T12:00:00Z", GitInspector(self.root), snapshot, self.policy, self.request(), permission_request)
+        checks = {item["id"]: item for item in result["checks"]}
+        self.assertEqual("PASS", checks["G2-SCOPE-AUTHORIZATION"]["status"])
+        self.assertEqual("PASS", checks["G2-EFFECTIVE-PERMISSION"]["status"])
+        self.assertEqual("READY", result["status"], result)
+        self.assertFalse(result["authorization_granted"])
+
+        labels = [label for label in local_labels if label != "operation:git.commit"]
+        self.write_v1_approval(self.reference, "scope.local_implementation", labels)
+        with patch.object(readiness_module, "_discovery_gate", return_value={"status": "READY", "checks": []}), \
+             patch.object(readiness_module, "_acceptance_check", return_value=(_check("G2-ACCEPTANCE-CRITERIA", "G2", "PASS", "synthetic"), {"status": "READY", "criteria": []})), \
+             patch.object(readiness_module, "restore_context", return_value={"status": "READY", "repository_identity": self.repository, "checkpoint": {"id": "chk-synthetic"}, "recovered_context": {"references": []}}), \
+             patch.object(readiness_module, "validate_references", return_value={"status": "READY", "references": []}), \
+             patch("specforge.approval_engine.inspect_permission", return_value=allowed_observation), \
+             patch("specforge.approval_engine.trust_boundary", return_value=(True, "synthetic host boundary")):
+            incomplete = _readiness_gate(self.root, manifest, discovery, profile, controls, "G2", evidence, {}, "2026-12-04T12:00:00Z", GitInspector(self.root), snapshot, self.policy, self.request(), permission_request)
+        incomplete_check = next(item for item in incomplete["checks"] if item["id"] == "G2-SCOPE-AUTHORIZATION")
+        self.assertEqual("NEEDS_REVIEW", incomplete_check["status"])
+
     def test_g2_keeps_unknown_github_permission_at_needs_review(self) -> None:
         from specforge import readiness as readiness_module
         from specforge.readiness import _check
@@ -603,6 +747,66 @@ class ApprovalEngineTests(unittest.TestCase):
         deploy_check = next(item for item in allowed_but_non_deploy_observation["checks"] if item["id"] == "G2-EFFECTIVE-PERMISSION")
         self.assertEqual("NEEDS_REVIEW", deploy_check["status"])
 
+    def test_g2_development_publication_authorizes_attempt_without_granting_unknown_permission(self) -> None:
+        from specforge import readiness as readiness_module
+        from specforge.readiness import _check
+        from tests.test_discovery_readiness import fixture
+        subprocess.run(["git", "-C", str(self.root), "remote", "add", "origin", "https://github.com/owner/repo.git"], check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        subprocess.run(["git", "-C", str(self.root), "switch", "-c", "feature/allowed"], check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        snapshot = GitInspector(self.root).inspect()
+        destination = "github:owner/repo#refs/heads/feature/allowed"
+        profile = fixture("examples/readiness/profile.web-high-risk-deploy.json")
+        profile.update(activity="publish", authorization_reference=".specforge/approvals/git-push.json", operation_destination=destination)
+        controls = _effective_controls(profile)
+        manifest = {"project": {"id": "synthetic-project"}, "stack": {"status": "approved"}}
+        discovery = {"scope": {"mvp": ["publish a synthetic development branch"], "exclusions": ["release", "production"]}}
+        permission_request = {
+            "schema_version": "1.0.0", "adapter": "github", "project_id": "synthetic-project",
+            "repository_identity": snapshot.repository_identity, "operation": "git.push", "resource": "owner/repo",
+            "branch": "feature/allowed", "expected_identity": "synthetic-user",
+        }
+        labels = [
+            "assurance:core-proportional-v1", "activity:publish", "operation:git.push",
+            "repository:owner/repo", "branch:feature/allowed", "executor:github:synthetic-user",
+        ]
+        self.write_v1_approval(".specforge/approvals/git-push.json", "git.push", labels, destination)
+        provider_observation = {
+            "schema_version": "1.1.0", "status": "NEEDS_REVIEW", "adapter": "github", "project_id": "synthetic-project",
+            "repository_identity": snapshot.repository_identity, "authenticated_identity": "synthetic-user", "general_permission": "push",
+            "operation": "git.push", "resource": "owner/repo", "effective_permission": "unknown",
+            "observed_at": "2026-12-04T12:00:00Z", "fresh_until": "2026-12-04T12:00:30Z", "source": ["synthetic GitHub observation"],
+            "limitations": ["token scopes and branch rules do not prove this exact push"], "permission_granted": False,
+            "evidence_stage": "PRE_EXECUTION", "operation_outcome": "NOT_ATTEMPTED", "repository_state": "existing", "branch_rules_observation": "observed",
+        }
+        with patch.object(readiness_module, "_discovery_gate", return_value={"status": "READY", "checks": []}), \
+             patch.object(readiness_module, "_manifest_gate", return_value={"status": "READY", "checks": []}), \
+             patch.object(readiness_module, "_acceptance_check", return_value=(_check("G2-ACCEPTANCE-CRITERIA", "G2", "PASS", "synthetic"), {"status": "READY", "criteria": []})), \
+             patch.object(readiness_module, "restore_context", return_value={"status": "READY", "repository_identity": snapshot.repository_identity, "checkpoint": {"id": "chk-synthetic"}, "recovered_context": {"references": []}}), \
+             patch.object(readiness_module, "validate_references", return_value={"status": "READY", "references": []}), \
+             patch("specforge.approval_engine.inspect_permission", return_value=provider_observation):
+            result = _readiness_gate(self.root, manifest, discovery, profile, controls, "G2", [{"path": "README.md", "sha256": "0" * 64}], {}, "2026-12-04T12:00:00Z", GitInspector(self.root), snapshot, None, {"schema_version": "1.0.0", "project_id": "synthetic-project", "executor": "github:synthetic-user", "operation": "git.push", "target": destination, "budget_usd": 0, "required_role": "product_owner", "sprint_id": "S008"}, permission_request)
+        checks = {item["id"]: item for item in result["checks"]}
+        self.assertEqual("PASS", checks["G2-OPERATION-AUTHORIZATION"]["status"])
+        self.assertEqual("PASS", checks["G2-DEVELOPMENT-ATTEMPT"]["status"])
+        self.assertEqual("NEEDS_REVIEW", checks["G2-EFFECTIVE-PERMISSION"]["status"])
+        self.assertEqual("NEEDS_REVIEW", result["status"], "the effective permission remains unresolved before provider execution")
+        attempt = result["evidence_observations"]["operation_attempt"]
+        self.assertEqual("AUTHORIZED_TO_ATTEMPT", attempt["status"])
+        self.assertEqual("unknown", attempt["effective_permission"])
+        self.assertEqual("NOT_ATTEMPTED", attempt["provider_outcome"])
+        self.assertFalse(attempt["permission_granted"])
+        self.assertFalse(result["authorization_granted"])
+
+        denied_observation = {**provider_observation, "status": "DENIED", "effective_permission": "denied", "general_permission": "pull"}
+        with patch.object(readiness_module, "_discovery_gate", return_value={"status": "READY", "checks": []}), \
+             patch.object(readiness_module, "_manifest_gate", return_value={"status": "READY", "checks": []}), \
+             patch.object(readiness_module, "_acceptance_check", return_value=(_check("G2-ACCEPTANCE-CRITERIA", "G2", "PASS", "synthetic"), {"status": "READY", "criteria": []})), \
+             patch.object(readiness_module, "restore_context", return_value={"status": "READY", "repository_identity": snapshot.repository_identity, "checkpoint": {"id": "chk-synthetic"}, "recovered_context": {"references": []}}), \
+             patch.object(readiness_module, "validate_references", return_value={"status": "READY", "references": []}), \
+             patch("specforge.approval_engine.inspect_permission", return_value=denied_observation):
+            denied = _readiness_gate(self.root, manifest, discovery, profile, controls, "G2", [{"path": "README.md", "sha256": "0" * 64}], {}, "2026-12-04T12:00:00Z", GitInspector(self.root), snapshot, None, {"schema_version": "1.0.0", "project_id": "synthetic-project", "executor": "github:synthetic-user", "operation": "git.push", "target": destination, "budget_usd": 0, "required_role": "product_owner", "sprint_id": "S008"}, permission_request)
+        self.assertEqual("NOT_AUTHORIZED", denied["evidence_observations"]["operation_attempt"]["status"])
+
     @unittest.skipUnless(shutil.which("ssh-keygen"), "OpenSSH ssh-keygen is unavailable")
     def test_cli_verify_returns_parseable_needs_review_without_external_trust(self) -> None:
         request = self.signing_dir / "request.json"
@@ -644,7 +848,7 @@ class ApprovalEngineTests(unittest.TestCase):
         self.assertIsNone(_github_slug("git-local:" + "0" * 64))
 
     def test_new_sprint_schemas_pass_meta_validation(self) -> None:
-        for name in ("approval-evidence-v2.schema.json", "approval-trust-policy.schema.json", "approval-digest-result.schema.json", "approval-verification-request.schema.json", "approval-verification-result.schema.json", "permission-observation.schema.json", "permission-request.schema.json"):
+        for name in ("assurance-policy.schema.json", "approval-evidence-v2.schema.json", "approval-trust-policy.schema.json", "approval-digest-result.schema.json", "approval-verification-request.schema.json", "approval-verification-result.schema.json", "permission-observation.schema.json", "permission-request.schema.json"):
             with self.subTest(name=name):
                 check_schema(packaged_schema(name))
 

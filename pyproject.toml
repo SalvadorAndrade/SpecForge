@@ -20,7 +20,7 @@ specforge = "specforge.cli:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-specforge = ["schemas/*.json", "catalogs/*.json", "templates/**/*", "templates/**/.gitignore", "assets/**/*", "policies/*.md"]
+specforge = ["schemas/*.json", "catalogs/*.json", "templates/**/*", "templates/**/.gitignore", "assets/**/*", "policies/*.md", "policies/*.json"]
 
 [tool.setuptools.exclude-package-data]
 specforge = ["templates/**/__pycache__/*", "templates/**/*.pyc", "assets/**/__pycache__/*", "assets/**/*.pyc"]

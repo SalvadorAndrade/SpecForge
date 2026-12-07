@@ -35,6 +35,12 @@ La evaluación de Sprint 008 no crea firmas, no concede permisos, no actualiza r
 
 Esta secuencia documenta el cambio de modalidad, no una nueva evaluación. No se ejecutaron pasos de migración ni se modificó el repositorio MCP Redis.
 
+## Enmienda de preparación — DC-046, 2026-12-06
+
+El Product Owner autorizó e implementó una política de assurance proporcional en SpecForge para revisión independiente. Esta política no se aplicó a MCP Redis y no convierte su evidencia histórica en actual. Si se autoriza una migración posterior, recuperar primero los artefactos con CACCP; una declaración v1 solo puede cubrir las operaciones locales rutinarias expresamente optadas y no autentica al aprobador. Approval v2, OpenSSH y trust store siguen disponibles cuando la política lo requiera. Para cualquier push a rama de desarrollo o Draft PR, la autorización y la identidad/destino/scope deben ser exactos; si el permiso GitHub exacto sigue desconocido, el estado máximo previo es `AUTHORIZED_TO_ATTEMPT`, con G2 `NEEDS_REVIEW`, sin ejecución automática. El actor autorizado verifica y conserva por separado el resultado real del proveedor después del intento.
+
+Una migración no debe reutilizar la aprobación de SpecForge: requiere su propio registro, referencias, identidad y aprobación vigente. El remoto vacío reportado no demuestra permiso para crear repositorio o publicar. Esta actualización es una instrucción futura, no un permiso, firma, readiness nuevo ni prueba CA-008-08. MCP Redis permanece sin modificar; CA-008-08 sigue pendiente.
+
 ## Límites
 
 La matriz se deriva del comportamiento de los adaptadores y de la evidencia histórica ya versionada en [discovery de MCP Redis](sprint-008-mcp-redis-discovery.md). No constituye una evaluación real posterior a la implementación ni prueba de permiso. El checkout preexistente con datos locales no fue leído ni modificado.

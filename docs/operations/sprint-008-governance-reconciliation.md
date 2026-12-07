@@ -37,3 +37,15 @@ El transporte de contexto, la autorización, la autenticidad, el permiso efectiv
 ## Siguiente actividad
 
 El Product Owner debe aprobar, rechazar o acotar expresamente la propuesta de assurance antes de cualquier cambio a su política o contrato. Después, el arquitecto independiente puede revisar el CACCP normativo y confirmar que la actualización documental no altera G1/G2. Mantener PR #10 Draft; no mergear, cerrar S008, iniciar S009/S010 ni ejecutar operaciones en MCP Redis.
+
+## Enmienda posterior — autorización e implementación de assurance proporcional — 2026-12-06
+
+La sección anterior “Separación de assurance” y su siguiente actividad son la captura de la sesión documental previa. Quedan supersedidas, solo para el alcance aprobado abajo, por la autorización final del Product Owner registrada en [autorización canónica](authorizations/sprint-008-product-owner-approval.md). No se reescribe evidencia histórica.
+
+- Se adoptó una política Core versionada y no seleccionable por el caller; un digest fijado en código hace que una política de paquete modificada falle cerrada. Un agente o perfil no puede escoger una variante menos restrictiva.
+- Los registros v1 continúan siendo declaraciones sin autenticidad verificada. La política concede elegibilidad declarativa únicamente a acciones incluidas y con etiquetas completas; Approval v2/OpenSSH/trust store se conserva.
+- G1 puede consumir solo las decisiones locales explícitas enumeradas por la política. G2 puede consumir autorización consolidada para implementación/inicialización local, pero sigue exigiendo evidencia vigente de permiso efectivo del filesystem.
+- Un `git.commit` es una operación local de riesgo 1; no se clasifica como escritura de GitHub. `git.push` a una rama nombrada de desarrollo y `pull_request.create` pueden producir `AUTHORIZED_TO_ATTEMPT` solo con autorización exacta, identidad/destino/scope y rol observable. Cuando el proveedor no demuestra permiso exacto, `effective_permission` permanece `unknown`, G2 queda `NEEDS_REVIEW`, no se ejecuta la operación automáticamente y el resultado del host/proveedor debe verificarse y conservarse después de cualquier intento autorizado.
+- Merge, release, producción, gastos y operaciones destructivas no están incluidos en declaraciones rutinarias y requieren aprobación específica y assurance de mayor riesgo.
+
+La política, el resultado de verificación 1.2.0 y los cambios aplicables a CF-006, CF-011, ADR 0004, G1/G2 y sus pruebas se entregan en esta rama para revisión arquitectónica. No se modificaron MCP Redis ni PipelineForge; CA-008-08 permanece pendiente de validación empírica real. S008 sigue ACTIVE. No se cambian sus seis pesos ni sus ocho criterios.

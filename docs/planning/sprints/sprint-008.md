@@ -99,3 +99,9 @@ Completar S008-01..06 y las validaciones autorizadas; luego entregar para revisi
 ## Correcciones de revisión arquitectónica R1
 
 El Product Owner autorizó corregir los hallazgos P0/P1/P2 comunicados en la revisión arquitectónica del PR #10. La evidencia y límites se mantienen en [R1 architectural corrections](../../operations/sprint-008-architectural-corrections-r1.md). La inspección GitHub continúa sin afirmar permiso exacto; las restricciones firmadas no interpretadas requieren revisión; los ejecutables de verificación se resuelven contra una cadena del sistema protegida; `filesystem.read` usa `R_OK`. No cambian criterios, pesos, DC-001..DC-045, el caso read-only MCP Redis, merge ni release.
+
+## Enmienda de assurance proporcional — autorización del Product Owner — 2026-12-06
+
+El Product Owner autorizó los cambios mínimos de política y motor para resolver la propuesta de assurance proporcional. Se conserva el objetivo de S008, sus tareas y pesos 15/20/15/15/20/15, CA-008-01..08 y el Feature Freeze. La implementación entrega una política versionada fija, elegibilidad declarativa cerrada para operaciones locales explícitas, firma avanzada conforme al riesgo, separación de permiso efectivo y transición `AUTHORIZED_TO_ATTEMPT` para push/Draft PR de desarrollo cuando GitHub no demuestra el permiso exacto previo. Esta transición no marca G2 READY, no concede permiso ni ejecuta acciones. Véanse la [enmienda del ADR 0004](../../architecture/adr/0004-approval-lifecycle-proposal.md), [diseño](../../architecture/approval-lifecycle-design.md) y [evidencia](../../operations/sprint-008-implementation-evidence.md).
+
+La autorización no altera criterios ni es aceptación arquitectónica. CA-008-08 continúa pendiente hasta la evaluación empírica real de MCP Redis bajo autorización separada. MCP Redis y PipelineForge no se modifican; S009, S010, merge y release quedan fuera de alcance.

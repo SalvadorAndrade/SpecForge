@@ -81,3 +81,34 @@ La siguiente actividad es revisión arquitectónica independiente del diff, cont
 ## Actualización de distribución — 2026-12-05
 
 La observación del encabezado describe el estado capturado durante la implementación y se conserva como evidencia histórica. Después, el Product Owner confirmó derechos para distribuir el código propio bajo MIT y autorizó publicar la rama como Draft PR para revisión independiente. DC-045 registra la autorización; `framework.yaml`, README y metadatos de licencia se reconciliaron en `docs/operations/sprint-008-publication-unblock.md`. No se alteran gates ni motores para permitir publicación. Los hallazgos históricos de privacidad/seguridad y el estado de confianza real pendiente permanecen documentados.
+
+## Enmienda de assurance proporcional — DC-046 — 2026-12-06
+
+Esta sección reemplaza para la revisión actual las reglas de G1/G2 capturadas antes de la autorización final. No cambia retrospectivamente los resultados anteriores ni atribuye al arquitecto aceptación de esta implementación.
+
+### Causa y autorización
+
+La política previa acoplaba las aprobaciones rutinarias a una verificación criptográfica uniforme y no representaba una transición explícita para operaciones GitHub cuyo permiso puntual solo se conoce al enviar la solicitud. El Product Owner autorizó una política fija, versionada y proporcional al riesgo, con firma avanzada preservada para los casos que la política requiere. S008 conserva sus pesos y CA-008-01..08. La revisión independiente de la nueva implementación está pendiente.
+
+### Corrección preparada
+
+- Añadidos `src/specforge/assurance.py`, `src/specforge/policies/assurance-policy-v1.json` y `src/specforge/schemas/assurance-policy.schema.json`. El paquete contiene la única política; callers/agentes no pasan overrides. `assurance.py` fija el SHA-256 de la política y falla cerrado si cambia sin revisión/versionado de código. Cada acción declarativa declara nivel de riesgo; el validador rechaza una política que exponga declarativamente una operación cuyo nivel requiera firma criptográfica.
+- Approval result se versiona a 1.2.0 e informa id/versión/digest de la política, base declarativa o firma, elegibilidad declarativa, faltantes y `readiness: NOT_EVALUATED`. `permission_granted` sigue siendo siempre `false`.
+- Aprobación v1 solo es declarativamente elegible para las acciones rutinarias locales/decisiones G1 enumeradas con el marcador y etiquetas requeridos. La elegibilidad no cambia `authenticity: not_verified`. Los registros v1 no se reescriben.
+- `git.commit` pasa de riesgo 2 a riesgo 1 porque es local. Push y PR siguen siendo externos. En G2 local una declaración consolidada puede cubrir operaciones listadas, pero todavía hace falta observación efectiva de escritura filesystem.
+- Para desarrollo, push y Draft PR con rama exacta en prefijo permitido, autorización, identidad GitHub y rol general observable pueden producir `AUTHORIZED_TO_ATTEMPT`. Para un PR se exige explícitamente `draft: true` y `pull_request:draft` en el scope. El permiso exacto permanece `unknown`, el check de permiso y el resultado global G2 permanecen `NEEDS_REVIEW`, el resultado dice `provider_outcome: NOT_ATTEMPTED`, y SpecForge no ejecuta la operación. El actor debe verificar el resultado real del proveedor después de un intento separado.
+- Merge, release, producción, gasto y destrucción no están en la allowlist declarativa y continúan en el camino de mayor assurance. G0/G3/G4/G5 no se alteran.
+
+### Validación de esta enmienda
+
+- **Ejecutado:** `PYTHONPATH=src <Python 3.12 del entorno validado> -m unittest tests.test_approval_engine` — 34 tests, 0 failures, 0 skips.
+- **Ejecutado después de fijar el nivel de riesgo de cada acción:** suite completa final `PYTHONPATH=src <Python 3.12 validado> -m unittest discover -s tests` — **334 pruebas aprobadas, 0 fallidas, 0 omitidas**, 553.074 s. El árbol en HEAD de entrada tenía 329 métodos unittest y este cambio añade 5 métodos nuevos, sin eliminar métodos. La ejecución histórica anterior documentó 322; esa cifra se conserva como resultado de aquella revisión, no se reinterpreta como el conteo del árbol de entrada actual.
+- **Regresiones específicas:** política caller-no-selectable y digest pin; policy tampering fail-closed; commit local L1; v1 G1 con y sin opt-in; scope consolidado local G2 con permiso filesystem; permisos externos denegados/desconocidos; push `AUTHORIZED_TO_ATTEMPT` con G2 aún NEEDS_REVIEW; Draft PR solo con `draft: true` y etiqueta de draft; controles de firma/trust existentes. Pasaron 34 pruebas de `tests.test_approval_engine` y 3 regresiones focalizadas de G1 y recursos Bootstrap empaquetados.
+- **Ejecutado:** `compileall` de `src` y `tests`; meta-validación Draft 2020-12 de **51 schemas**; smoke de ayuda CLI de `approval verify`, `permission inspect` y `readiness evaluate`; 78 enlaces relativos en 16 Markdown cambiados (0 rotos); `git diff --check`; escaneo acotado de 25 rutas cambiadas para patrones de secretos y rutas personales (0 hallazgos).
+- **Ejecutado:** los recursos empaquetados `src/specforge/policies/continuity.md` y `handoff.md` se sincronizaron con `context/protocols/` para mantener CACCP híbrido en proyectos generados; la regresión de igualdad canónica pasó. El fixture de `manifest.starter.none` añade el marcador de opt-in sintético de la política, sin autenticar ni modificar aprobaciones históricas reales.
+- **Ejecutado después de la última corrección funcional:** `pip wheel --no-deps --no-build-isolation --wheel-dir /tmp/specforge-s008-final-wheel .` generó `specforge-0.1.0-py3-none-any.whl` (318,717 bytes; SHA-256 `fc68092d05c3d01ab1c4f74d9fcf61e18491c674f9a79cfbd07bd7a4d7d638a2`). La inspección del archivo confirmó la presencia de `assurance.py`, la política y schema de assurance, y los dos documentos CACCP empaquetados. El wheel fue un artefacto temporal de verificación, no se publicó ni se presentó como release. No se ejecutó una instalación limpia de este wheel en esta fase.
+- **Pendiente:** última revisión de diff, generación/verificación de continuidad final, commit/push y actualización de PR #10.
+
+### Limitaciones y aceptación
+
+Autorización declarativa no es autenticidad criptográfica; rol GitHub general no es permiso exacto de branch/token; `AUTHORIZED_TO_ATTEMPT` no garantiza que el proveedor acepte una operación. No hay autoejecución, IAM, permiso concedido, autenticación humana universal ni enforcement contra cambios concurrentes de permisos remotos. No se modificó MCP Redis; CA-008-08 sigue pendiente. S008 continúa ACTIVE y los criterios no se declaran aceptados por el implementador.

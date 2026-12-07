@@ -1,11 +1,13 @@
 # Diseño de ciclo de vida de aprobación y resolución de gates
 
-**Estado:** dirección de ADR 0004 aceptada por el Product Owner; implementación local de Sprint 008 en curso; aceptación independiente pendiente.
+**Estado:** DC-046 implementada localmente bajo autorización del Product Owner; aceptación arquitectónica independiente pendiente.
 **Fase autorizada:** implementación S008-01..06; no autoriza merge, release, cierre o cambio de permisos en MCP Redis.
 **Base inspeccionada:** Core v0.1.0, checkout de main en 34c671c600529c43b682cd43e8398360d43bd1ca.
 **Alcance:** Approval Lifecycle, Trust Verification, Effective Permission Evidence, Gate Resolution y autorización acotada.
 
 ## Resumen
+
+**Enmienda DC-046 (2026-12-06):** la política de assurance Core 1.0.0 ahora permite declaraciones v1 explícitamente optadas solo en su lista cerrada de operaciones locales rutinarias y decisiones G1 locales limitadas. `authenticity`, permiso efectivo y readiness siguen siendo dimensiones separadas. Push a rama de desarrollo/Draft PR puede producir `AUTHORIZED_TO_ATTEMPT` después de prechecks; si el permiso exacto es desconocido, G2 permanece `NEEDS_REVIEW`, el intento no lo ejecuta SpecForge y su resultado se verifica después. La descripción del comportamiento anterior que aparece más abajo es una captura histórica previa a esta enmienda.
 
 El comportamiento observado es conservador y coherente con el contrato actual: los registros v1 describen lo que alguien declara, pero no prueban quién lo declaró ni qué permisos efectivos tiene el proceso. G1 mantiene NEEDS_REVIEW cuando depende de esas declaraciones. G2 hereda el estado de G1, vuelve a validar la declaración y deja NEEDS_REVIEW cuando no puede observar permisos del host o de la plataforma.
 
@@ -26,8 +28,8 @@ La verificación debe alimentar G1/G2 sin convertir READY en permiso de ejecuci�
 |---|---|---|
 | approvals.validate_approval() | Confina la referencia y revisa esquema, acción, proyecto/alcance, rol declarado, destino, presupuesto, vigencia, expiración y revocación declarada. Devuelve DECLARATION_VALID cuando esos campos coinciden. | Es validación estructural y de aplicabilidad; no autentica al actor ni inspecciona ACL del host/proveedor. |
 | Contrato de aprobación v1 | authenticity y effective_permission están fijados a not_verified. La revocación vive dentro del mismo registro declarativo. | No hay espacio contractual para una prueba de firma, una política de confianza o una observación independiente de permiso. |
-| G1 | G1-APPROVAL-DECLARATIONS devuelve NEEDS_REVIEW si el manifiesto depende de evidencia de aprobación válida como declaración. | Las decisiones técnicas que por sí solas cumplen el esquema no resuelven autenticidad. |
-| G2 | G2-PREREQUISITE-G1 propaga G1. Las comprobaciones de alcance/operación vuelven a mapear DECLARATION_VALID a NEEDS_REVIEW; G2-EFFECTIVE-PERMISSION también requiere revisión para actividad externa. | Incluso una declaración bien acotada no prueba permiso efectivo; G2 no puede quedar READY solo por referencia a un JSON. |
+| G1 (captura pre-DC-046) | Antes de la política proporcional, G1-APPROVAL-DECLARATIONS requería `VERIFIED_VALID` para todas las aprobaciones dependientes. | Este estado histórico explica la implementación original; la regla actual acotada está en “Resolución de G1 y G2 autorizada”. |
+| G2 (captura pre-DC-046) | Antes de la política proporcional, G2 mapeaba declaraciones no autenticadas a revisión y exigía permiso efectivo verificable. | El permiso efectivo sigue separado y no se deriva de la declaración bajo DC-046. |
 | Reportes | authorization_granted permanece false; los permisos efectivos permanecen not_checked. | El reporte evita afirmar que SpecForge concede permisos. Este invariante debe continuar. |
 
 El flujo actual es:
@@ -117,10 +119,11 @@ Los resultados finales siguen siendo READY, NEEDS_REVIEW o BLOCKED. El verificad
 
 | Comprobación | PASS solo si… | NEEDS_REVIEW si… | BLOCKED si… |
 |---|---|---|---|
-| G1: aprobación dependiente | Firma válida, política protegida fuera del control de escritura del proceso, principal confiable para rol/scope, proyecto/digest exactos y vigencia actual. | Política no protegida, firmante desconocido o evidencia de confianza vencida/no disponible. | Firma inválida, scope/digest incorrecto, revocación, expiración o rol incompatible. |
+| G1: aprobación dependiente | Todas las aprobaciones son firmadas/verificadas, o todas las declaraciones son elegibles según acción, marcador y scope explícitos de la política canónica (`manifest.stack.approve` y `manifest.starter.none` solamente). Una declaración mantiene autenticidad no verificada. | Opt-in/scope ausente, acción fuera de la lista de declaraciones, firma/confianza no disponible. | Firma inválida, scope incorrecto, revocación, expiración o rol incompatible. |
 | G2: prerrequisito G1 | G1 actual está READY. | G1 está NEEDS_REVIEW. | G1 tiene un control obligatorio fallido. |
-| G2: autorización de alcance/operación | Sobre verificado cubre ejecutor, acción, recurso, rama/destino, presupuesto y condiciones de la operación evaluada. | Parte de la evidencia no puede verificarse en esta superficie. | Acción fuera de alcance, aprobación revocada/expirada o firma no válida. |
-| G2: permiso efectivo | Observación vigente del adaptador confirma que el proceso autenticado puede realizar exactamente la acción en el recurso. | Adaptador ausente, observación antigua o identidad/permisos no observables. | Denegación del host/plataforma, identidad distinta o permiso insuficiente. |
+| G2 local: autorización | Firma v2 válida o declaración v1 elegible para la autorización consolidada de implementación/inicialización, incluyendo todas las etiquetas de operaciones de la política. | Declaración histórica sin opt-in, scope incompleto o autenticidad que una política de riesgo superior requiera. | Acción fuera de scope, firma inválida, revocación o expiración. |
+| G2 local: permiso efectivo | Observación vigente confirma escritura efectiva en la raíz del proyecto. | Observación no disponible o anticuada. | Host deniega acceso o identidad/recurso no coincide. |
+| G2 GitHub: desarrollo | Autorización exacta, rama en namespace permitido, identidad autenticada, recurso remoto coincidente y rol general de escritura observable habilitan solo `AUTHORIZED_TO_ATTEMPT`. | El proveedor no expone el permiso exacto; `effective_permission` queda `unknown`, `G2-EFFECTIVE-PERMISSION` queda `NEEDS_REVIEW` y no se afirma gate `READY`. | Identidad, repo o rama distintos; rol observado de solo lectura; denegación. |
 
 G2 solo puede ser READY si todas las condiciones aplicables pasan. La respuesta conserva `authorization_granted: false`; READY no ejecuta acciones. G0/G3 no cambian y G4/G5 siguen no implementados.
 
@@ -138,9 +141,9 @@ No se modifica G0/G3; G4/G5 siguen no implementados.
 ## Compatibilidad
 
 * No alterar ni reescribir registros v1. Siguen siendo legibles como declaraciones históricas y el resultado actual DECLARATION_VALID no pasa a significar autenticación.
-* v1 puede continuar soportando operaciones sin aprobación adicional que ya sean válidas bajo la política vigente. Para un gate que dependa de autenticidad, v1 sigue en NEEDS_REVIEW.
+* v1 puede ser base declarativa únicamente para acciones enumeradas bajo DC-046 y con marcador/scope exactos. Para otras acciones o una clase que exija firma, v1 sigue en NEEDS_REVIEW.
 * v2 se introduce con versión de esquema y canonicalización explícitas. No se interpretan campos ausentes como verificados y no se hace migración automática.
-* Los resultados nuevos distinguirán declaration, signature, trust, scope, revocation, permission_observation y readiness. Ningún resultado se llama authorization_granted.
+* Approval verification result 1.2.0 informa política canónica y su digest, `authorization_basis`, autenticidad, permiso y `readiness: NOT_EVALUATED`. Ningún resultado se llama `authorization_granted`.
 
 ## UX y CLI mínimos autorizados
 
@@ -157,7 +160,7 @@ La interfaz se limita a `approval digest`, `approval verify`, `permission inspec
 
 La implementación local añade contratos v2 para aprobación, confianza externa, solicitud y resultado de verificación, observación de permisos y resultado de digest. `approval verify` valida la firma detached OpenSSH, el principal/rol en la política externa, la revocación, la vigencia, el repositorio, la rama actual, el presupuesto y el sprint/tarea solicitado. El registro v1 conserva `DECLARATION_VALID` y sigue sin resolver autenticidad.
 
-G1 puede pasar su check de aprobaciones solo si todos los registros de los que depende tienen resultado `VERIFIED_VALID`. G2 revalida la autorización para la actividad exacta y, para implementación/inicialización local, exige una observación vigente de escritura efectiva en la ruta de proyecto solicitada; para deploy/publish/merge usa GitHub read-only y mantiene `NEEDS_REVIEW` cuando scopes o reglas de rama no son demostrables. La evidencia de permisos no es una concesión, y el reporte mantiene `authorization_granted: false`.
+G1 pasa si cada aprobación dependiente es `VERIFIED_VALID` o una declaración elegible por la política canónica para una decisión local permitida; las declaraciones no autenticadas conservan esa condición visible. G2 revalida el scope exacto y, para implementación/inicialización local, exige observación vigente de escritura efectiva en la raíz. Para push/Draft PR de desarrollo puede declarar por separado `AUTHORIZED_TO_ATTEMPT` tras los prechecks cuando exista rol general observable; el permiso efectivo exacto permanece `unknown` y el check del permiso mantiene `NEEDS_REVIEW`. Merge/release/producción/gasto/destrucción quedan en el camino de firma y autorización específica. La evidencia de permisos no es una concesión; todos los reportes mantienen `authorization_granted: false`.
 
 La frontera local comprueba rutas no enlazadas, propiedad y permisos POSIX de política, firmantes y revocaciones; no enumera ACL extendidas, no resiste a root ni a todo proceso del mismo usuario, y devuelve `NEEDS_REVIEW` si no puede establecer esa frontera. Los adaptadores son solo filesystem y GitHub. `G0` y `G3` no se modifican; `G4/G5` siguen no implementados. La cobertura se limita a los patrones y superficies descritos; no es IAM ni una auditoría de seguridad integral.
 
@@ -170,3 +173,5 @@ MCP Redis queda como caso de aceptación futuro, solo de lectura en esta fase. S
 ## Estado de aceptación y publicación
 
 La autorización de implementación del Product Owner para S008-01..06 y CA-008-01..08 está en [registro canónico](../operations/authorizations/sprint-008-product-owner-approval.md). No añade DC ni altera AC-001..AC-011, DC-001..DC-044, CACCP o el tag `v0.1.0`. La publicación de rama queda condicionada al control vigente `public_distribution_authorized: false`; el código nuevo no se autoaprueba. MCP Redis permanece read-only y su publicación requiere autorización separada. La aceptación de este diseño y las pruebas locales no constituyen aceptación arquitectónica independiente.
+
+**Estado tras DC-046:** el Product Owner autorizó la política proporcional y la implementación mínima en CF-006/CF-011, G1/G2 y contratos. CA-008-08 sigue pendiente hasta una operación real autorizada en MCP Redis; no se ha ejecutado ni modificado ese repositorio. El contenido histórico sobre distribución pública previo a DC-045 se conserva como historial y no determina los permisos de este cambio. S008 sigue sujeto a revisión independiente; esta actualización no acepta el sprint ni la implementación.
