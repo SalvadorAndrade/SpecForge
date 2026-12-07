@@ -1,0 +1,223 @@
+{
+  "acceptance_refs": [
+    "AC-002",
+    "AC-007",
+    "AC-008"
+  ],
+  "authorized_scope": [
+    "Implementar la política canónica fija y versionada de assurance proporcional autorizada por el Product Owner.",
+    "Ajustar CF-006, CF-011, ADR 0004, Approval Engine, G1/G2, contratos, CLI y documentación dentro del alcance S008.",
+    "Ejecutar la suite y validaciones autorizadas, persistir evidencia y publicar la rama feature/sprint-008-approval-lifecycle con PR #10 Draft.",
+    "No realizar merge, release, modificación de MCP Redis, Sprint 009/010 ni trabajo Advanced."
+  ],
+  "blockers": [
+    {
+      "id": "ARCH-DC046",
+      "owner": "architect",
+      "recovery": "Inspeccionar PR #10, política versionada, diff, evidencia y resultados antes de aceptar o solicitar cambios.",
+      "summary": "La implementación DC-046 aún requiere revisión y aceptación arquitectónica independiente; el implementador no autocertifica CA-008."
+    },
+    {
+      "id": "CA-008-08",
+      "owner": "product_owner_and_executor",
+      "recovery": "Autorizar por separado la prueba en MCP Redis y registrar resultados reales; no fabricar aprobación, firma o permisos.",
+      "summary": "La evaluación empírica real de migración/publicación de MCP Redis continúa pendiente y no se ejecutó en este sprint."
+    }
+  ],
+  "changes": [
+    {
+      "path": "src/specforge/assurance.py",
+      "summary": "valida la política fija y la elegibilidad declarativa/attempt"
+    },
+    {
+      "path": "src/specforge/readiness.py",
+      "summary": "consume declaraciones permitidas sin conceder permisos ni ejecutar operaciones"
+    },
+    {
+      "path": "docs/operations/sprint-008-implementation-evidence.md",
+      "summary": "registra DC-046, pruebas y limitaciones"
+    }
+  ],
+  "checkpoint_id": "chk-8ddd437faf27",
+  "constraints": [
+    "Sprint 008 permanece ACTIVE; no merge ni release v0.1.1.",
+    "No modificar ni publicar MCP Redis bajo esta autorización.",
+    "No iniciar S009/DEF-001/DEF-002 ni S010/Fast-Track; no modificar PipelineForge.",
+    "No crear firmas del Product Owner, no falsear G1/G2 y no convertir desconocido en permiso concedido.",
+    "Presupuesto adicional USD 0; sin infraestructura ni dependencias permanentes nuevas.",
+    "No se concede permiso por checkpoint o handoff; allowed_operations permanece vacío."
+  ],
+  "created_at": "2026-12-07T05:03:53Z",
+  "decision_refs": [
+    "DC-045",
+    "DC-046"
+  ],
+  "evidence": [
+    {
+      "kind": "test",
+      "path": "docs/operations/sprint-008-implementation-evidence.md",
+      "result": "passed",
+      "summary": "Suite unittest completa: 334 aprobadas, 0 fallidas, 0 omitidas; ejecutada tras la última corrección funcional."
+    },
+    {
+      "kind": "command",
+      "path": "docs/operations/sprint-008-implementation-evidence.md",
+      "result": "passed",
+      "summary": "Compileall, 51 schemas Draft 2020-12, CLI focalizado, diff-check, enlaces y escaneo acotado ejecutados; sin hallazgos reportados."
+    },
+    {
+      "kind": "test",
+      "path": "docs/operations/sprint-008-implementation-evidence.md",
+      "result": "passed",
+      "summary": "G1/G2 fixtures sintéticos distinguen declaración, autenticidad y permiso; publicación GitHub queda autorizada para intento y permiso/proveedor sin verificar."
+    },
+    {
+      "kind": "artifact",
+      "path": "docs/operations/sprint-008-implementation-evidence.md",
+      "result": "informational",
+      "summary": "Wheel temporal 0.1.0 inspeccionado tras la última corrección; digest y alcance de empaquetado registrados; no se publicó ni instaló como release."
+    },
+    {
+      "kind": "review",
+      "path": "docs/operations/sprint-008-mcp-redis-evaluation.md",
+      "result": "pending",
+      "summary": "CA-008-08: evaluación empírica real de MCP Redis pendiente; el checkout no fue modificado ni publicado."
+    }
+  ],
+  "git": {
+    "branch": "feature/sprint-008-approval-lifecycle",
+    "context_commit": "030f5e74ba37541c1367f33b60cb429274bd821a",
+    "detached": false,
+    "unpersisted_paths": [],
+    "working_tree": "clean"
+  },
+  "next_action": "El arquitecto independiente revisa PR #10 y decide aceptación o correcciones; después, el Product Owner y ejecutor coordinan por separado la prueba empírica autorizada de MCP Redis.",
+  "non_persisted_information": [],
+  "objective": "Implementar y documentar la assurance proporcional autorizada DC-046, conservar Approval Engine v2 y CACCP híbrido, y entregar Sprint 008 para revisión arquitectónica independiente.",
+  "pending": [
+    {
+      "owner": "architect",
+      "phase": "review",
+      "summary": "Revisión arquitectónica independiente de DC-046, contratos, G1/G2, limitaciones y evidencia."
+    },
+    {
+      "owner": "product_owner_and_executor",
+      "phase": "empirical-validation",
+      "summary": "Validación empírica real de MCP Redis para CA-008-08, sin modificar su repositorio hasta autorización separada."
+    }
+  ],
+  "persistence": {
+    "revision": 1,
+    "state": "local"
+  },
+  "project": {
+    "id": "specforge",
+    "repository_identity": "https://github.com/SalvadorAndrade/SpecForge.git"
+  },
+  "references": [
+    {
+      "path": "docs/operations/authorizations/sprint-008-product-owner-approval.md",
+      "purpose": "autorización de assurance proporcional y límites",
+      "sha256": "68f0aeed96fb824b3ee69ae631adb912a6a17a5dcfb7cfd3f977150b2433601e"
+    },
+    {
+      "path": "docs/architecture/adr/0001-approved-baseline.md",
+      "purpose": "registro DC-046",
+      "sha256": "86c31b73cc693f6b71d786f1d99528f7aaddea98a765155e610d866998c79310"
+    },
+    {
+      "path": "docs/architecture/adr/0004-approval-lifecycle-proposal.md",
+      "purpose": "dirección arquitectónica y estado de implementación",
+      "sha256": "96448639457b336345bb0cebfe90bf67c915d65dec258b6e6db5f1446315ab54"
+    },
+    {
+      "path": "core/constitution.md",
+      "purpose": "CF-006 y CF-011 reconciliadas",
+      "sha256": "4253922dd3ad658bd77fc859b632a5312420fece094ec3715e2bb5f9ba063c3c"
+    },
+    {
+      "path": "src/specforge/policies/assurance-policy-v1.json",
+      "purpose": "política canónica empaquetada y versionada",
+      "sha256": "2f59fe24563a0bec06b7d4a264c74a97a8fca8ad1333e4704be27b9dd60add60"
+    },
+    {
+      "path": "src/specforge/schemas/assurance-policy.schema.json",
+      "purpose": "contrato de la política",
+      "sha256": "c2a4e3070135c10392aa88928feffa05cad827be95a2f71001274a002ab6a4d5"
+    },
+    {
+      "path": "src/specforge/assurance.py",
+      "purpose": "carga fijada y reglas de elegibilidad",
+      "sha256": "2408c48801e7a6ff45809f2e9822f144ff05130528745f844f0c094b4e329ffd"
+    },
+    {
+      "path": "src/specforge/approval_engine.py",
+      "purpose": "niveles de riesgo y assurance firmado",
+      "sha256": "7690bac71ef4f0474e2d39ddb0606c4002a6a476a227dae01b2ce0f9552b75bb"
+    },
+    {
+      "path": "src/specforge/approvals.py",
+      "purpose": "validación de declaraciones v1",
+      "sha256": "0b6c1c4f617d3a265c9eb0b5f02007c8535e63ba722d7efcec6dd71eec34cfc0"
+    },
+    {
+      "path": "src/specforge/readiness.py",
+      "purpose": "resolución y transición de intento G1/G2",
+      "sha256": "349f8569d4f7b6bc68314e8cda8cef2ba148745aca4431a411bb52ddf25c3a3e"
+    },
+    {
+      "path": "src/specforge/schemas/approval-verification-result.schema.json",
+      "purpose": "contrato de resultados versión 1.2",
+      "sha256": "f5c31debd829037645764ee13f3078cf69b6aaea4586c30d74227758451c4c1a"
+    },
+    {
+      "path": "src/specforge/schemas/permission-request.schema.json",
+      "purpose": "contrato de solicitud de permiso de desarrollo",
+      "sha256": "30f3287690494bd1ea8e4c08acb056dd197870f47ddd16c24d70718f2622724e"
+    },
+    {
+      "path": "tests/test_approval_engine.py",
+      "purpose": "regresiones de assurance, G1/G2 y permisos",
+      "sha256": "2db64ffce640a0f3b586fa1653e8127514db1fa17e2425b0aa0e8f217445818b"
+    },
+    {
+      "path": "docs/operations/sprint-008-implementation-evidence.md",
+      "purpose": "resultados, límites y evidencia de implementación",
+      "sha256": "c543d2aaeaaec91640cae9e4c68555ff8af555a5eb3c3f3090712908a809d5ec"
+    },
+    {
+      "path": "docs/operations/sprint-008-governance-reconciliation.md",
+      "purpose": "decisiones de gobernanza y estado del sprint",
+      "sha256": "05064a693dd0723826a2e6293ca059ebae14188a4330a784455caf673b3b5faa"
+    },
+    {
+      "path": "docs/planning/sprints/sprint-008.md",
+      "purpose": "alcance aprobado y enmienda DC-046",
+      "sha256": "f5ef967ee5488175b467de77f3c1113ab8b1aeb1365d17e6dd4bffd4e32fb6f9"
+    },
+    {
+      "path": "docs/operations/sprint-008-mcp-redis-evaluation.md",
+      "purpose": "migración de solo lectura y CA-008-08 pendiente",
+      "sha256": "b6267198952a6ad4420d5cca3125164051b4152bb005d7874dfc3b78f65b8699"
+    },
+    {
+      "path": "context/protocols/continuity.md",
+      "purpose": "CACCP y modalidades de continuidad",
+      "sha256": "622a376e6cd005b60725b8fc083578607fd00335325cf81cdfd3a7264fb27361"
+    },
+    {
+      "path": "context/protocols/handoff.md",
+      "purpose": "restricciones de handoff",
+      "sha256": "fd41ff251237a2eb7de6c890940e115faa63b919246a4a6c3af2cd545067b33b"
+    }
+  ],
+  "schema_version": "1.0",
+  "session": {
+    "actor_role": "implementer",
+    "session_id": "s008-final-implementation-2026-12-06"
+  },
+  "sprint": {
+    "id": "S008",
+    "task_id": "S008-06"
+  }
+}

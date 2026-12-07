@@ -4,65 +4,62 @@ This file is generated from the structured checkpoint; JSON is authoritative.
 
 ## Identity and Git
 
-- Checkpoint: `chk-671cb66ee4f9` (schema 1.0).
-- Created (UTC): `2026-12-07T03:41:17Z`.
+- Checkpoint: `chk-8ddd437faf27` (schema 1.0).
+- Created (UTC): `2026-12-07T05:03:53Z`.
 - Project: `specforge`; repository: `https://github.com/SalvadorAndrade/SpecForge.git`.
-- Branch: `feature/sprint-008-approval-lifecycle`; context commit: `ad90b8393c79c5d06e4fd253fa8270230740c582`.
+- Branch: `feature/sprint-008-approval-lifecycle`; context commit: `030f5e74ba37541c1367f33b60cb429274bd821a`.
 - Working tree at capture: `clean`.
 - Commit containing this checkpoint is derived from Git after the artifact is committed; it is not embedded here.
 - Persistence: `local`; local revision `1`.
 
 ## Session and goal
 
-- Session: `codex-s008-final-governance-reconciliation`; role: `implementer`.
-- Sprint/task: `S008` / `unspecified`.
-- Objective: Adoptar normativamente las modalidades CACCP híbridas ya aceptadas y dejar explícito el cambio de assurance declarativo pendiente de aprobación.
+- Session: `s008-final-implementation-2026-12-06`; role: `implementer`.
+- Sprint/task: `S008` / `S008-06`.
+- Objective: Implementar y documentar la assurance proporcional autorizada DC-046, conservar Approval Engine v2 y CACCP híbrido, y entregar Sprint 008 para revisión arquitectónica independiente.
 
 ## Authorized scope and references
 
-- Actualizar CACCP y documentación de adapters para Bootstrap Transfer, Remote Recovery y Fallback Transfer sobre los contratos existentes.
-- Registrar la disposición arquitectónica comunicada, preservar Sprint 008 y las propuestas S009/FEAT-001 como backlog.
-- Documentar una propuesta mínima de assurance y el flujo MCP Redis sin ejecutarlo.
-- Decisions: (none recorded).
-- Acceptance: (none recorded).
+- Implementar la política canónica fija y versionada de assurance proporcional autorizada por el Product Owner.
+- Ajustar CF-006, CF-011, ADR 0004, Approval Engine, G1/G2, contratos, CLI y documentación dentro del alcance S008.
+- Ejecutar la suite y validaciones autorizadas, persistir evidencia y publicar la rama feature/sprint-008-approval-lifecycle con PR #10 Draft.
+- No realizar merge, release, modificación de MCP Redis, Sprint 009/010 ni trabajo Advanced.
+- Decisions: DC-045, DC-046.
+- Acceptance: AC-002, AC-007, AC-008.
 
 ## Evidence
 
-- [passed/command] git pull --ff-only completado sin cambios; rama feature y PR #10 Draft confirmados. (`docs/operations/sprint-008-governance-reconciliation.md`)
-- [passed/artifact] Checkpoint previo y sus 14 referencias coincidieron; handoff previo VALID con allowed_operations vacío y permission_grant=false. (`docs/operations/sprint-008-governance-reconciliation.md`)
-- [informational/command] Restore y context-audit ejecutados y permanecen BLOCKED por los bloqueos de gobernanza ya registrados; handoff show permanece VALID. (`docs/operations/sprint-008-governance-reconciliation.md`)
-- [passed/command] git diff --check y 41 enlaces locales en 12 documentos pasaron; no se ejecutó suite de pruebas ni se cambió código/schema. (`docs/operations/sprint-008-governance-reconciliation.md`)
+- [passed/test] Suite unittest completa: 334 aprobadas, 0 fallidas, 0 omitidas; ejecutada tras la última corrección funcional. (`docs/operations/sprint-008-implementation-evidence.md`)
+- [passed/command] Compileall, 51 schemas Draft 2020-12, CLI focalizado, diff-check, enlaces y escaneo acotado ejecutados; sin hallazgos reportados. (`docs/operations/sprint-008-implementation-evidence.md`)
+- [passed/test] G1/G2 fixtures sintéticos distinguen declaración, autenticidad y permiso; publicación GitHub queda autorizada para intento y permiso/proveedor sin verificar. (`docs/operations/sprint-008-implementation-evidence.md`)
+- [informational/artifact] Wheel temporal 0.1.0 inspeccionado tras la última corrección; digest y alcance de empaquetado registrados; no se publicó ni instaló como release. (`docs/operations/sprint-008-implementation-evidence.md`)
+- [pending/review] CA-008-08: evaluación empírica real de MCP Redis pendiente; el checkout no fue modificado ni publicado. (`docs/operations/sprint-008-mcp-redis-evaluation.md`)
 
 ## Changes and unpersisted information
 
-- `context/protocols/continuity.md` — Define las tres modalidades CACCP y su separación de permisos.
-- `AGENTS.md` — Instruye Bootstrap inicial y Remote/Fallback Recovery conforme a CACCP.
-- `CLAUDE.md` — Remite a las modalidades canónicas para la superficie Claude.
-- `docs/architecture/proposals/approval-assurance-policy-change.md` — Propone modificación explícita de CF-006/CF-011 y G1/G2; pendiente de aprobación.
-- `docs/operations/sprint-008-governance-reconciliation.md` — Registra alcance, evidencia, limitaciones y siguiente paso.
+- `src/specforge/assurance.py` — valida la política fija y la elegibilidad declarativa/attempt
+- `src/specforge/readiness.py` — consume declaraciones permitidas sin conceder permisos ni ejecutar operaciones
+- `docs/operations/sprint-008-implementation-evidence.md` — registra DC-046, pruebas y limitaciones
 
 ## Blockers and pending work
 
-- ASSURANCE_DECLARATIVE_CHANGE_PENDING — El uso declarativo para operaciones locales requeriría cambio a reglas canónicas y un contrato de assurance; no se implementó. (owner: Product Owner / arquitecto independiente; recovery: Aprobar, rechazar o acotar la propuesta explícita y solicitar revisión arquitectónica antes de modificar CF-006/CF-011, G1/G2 o schemas.)
-- CONTEXT_AUDIT_PREEXISTING_BLOCKERS — Restore y context-audit siguen BLOCKED por restricciones previas del proyecto; la integridad del checkpoint/handoff seleccionado sí se verificó. (owner: Product Owner / arquitecto independiente; recovery: Resolver cada bloqueo en su autorización correspondiente; no suprimirlos en esta reconciliación.)
-- MCP_REDIS_NOT_REEVALUATED — El flujo de migración quedó preparado, pero no se inspeccionó ni evaluó MCP Redis en esta tarea. (owner: Product Owner / ejecutor autorizado; recovery: Ejecutar una evaluación separada, read-only y autorizada cuando el propietario la habilite.)
-- S009_FEAT001_BACKLOG_ONLY — DEF-001/DEF-002 son candidatos S009 y FEAT-001 es una iniciativa futura; no hay autorización para iniciarlos. (owner: Product Owner; recovery: Mantenerlos en backlog hasta decisión y autorización separadas.)
-- Decidir expresamente si autoriza la propuesta de aprobaciones declarativas para el subconjunto rutinario local y el cambio mínimo descrito. (owner: Product Owner; phase: antes de cambiar assurance o contratos)
-- Verificar adopción CACCP híbrida, adapters y que G1/G2/CF-006/CF-011 permanecen sin cambio. (owner: arquitecto independiente; phase: revisión de esta entrega)
-- Reevaluar MCP Redis solo bajo autorización propia; no usar esta entrega como permiso. (owner: Product Owner / ejecutor autorizado; phase: fase posterior separada)
+- ARCH-DC046 — La implementación DC-046 aún requiere revisión y aceptación arquitectónica independiente; el implementador no autocertifica CA-008. (owner: architect; recovery: Inspeccionar PR #10, política versionada, diff, evidencia y resultados antes de aceptar o solicitar cambios.)
+- CA-008-08 — La evaluación empírica real de migración/publicación de MCP Redis continúa pendiente y no se ejecutó en este sprint. (owner: product_owner_and_executor; recovery: Autorizar por separado la prueba en MCP Redis y registrar resultados reales; no fabricar aprobación, firma o permisos.)
+- Revisión arquitectónica independiente de DC-046, contratos, G1/G2, limitaciones y evidencia. (owner: architect; phase: review)
+- Validación empírica real de MCP Redis para CA-008-08, sin modificar su repositorio hasta autorización separada. (owner: product_owner_and_executor; phase: empirical-validation)
 
 ## Constraints
 
-- Presupuesto adicional USD 0.
-- Sprint 008 conserva su alcance, criterios y pesos; permanece activo.
-- No modificar PipelineForge ni MCP Redis; no alterar históricos, tags o releases.
-- No iniciar S009 ni S010, ni implementar FEAT-001.
-- No cambiar CF-006/CF-011, ADR 0004, G1/G2 o schemas para permitir declaraciones sin aprobación explícita.
-- No merge, release, publicación adicional, operación externa ni grant de permisos.
+- Sprint 008 permanece ACTIVE; no merge ni release v0.1.1.
+- No modificar ni publicar MCP Redis bajo esta autorización.
+- No iniciar S009/DEF-001/DEF-002 ni S010/Fast-Track; no modificar PipelineForge.
+- No crear firmas del Product Owner, no falsear G1/G2 y no convertir desconocido en permiso concedido.
+- Presupuesto adicional USD 0; sin infraestructura ni dependencias permanentes nuevas.
+- No se concede permiso por checkpoint o handoff; allowed_operations permanece vacío.
 
 ## Next action
 
-Someter la reconciliación documental y la propuesta de assurance al Product Owner/arquitecto; mantener PR #10 Draft y esperar aprobación explícita antes de cualquier cambio a reglas o contratos.
+El arquitecto independiente revisa PR #10 y decide aceptación o correcciones; después, el Product Owner y ejecutor coordinan por separado la prueba empírica autorizada de MCP Redis.
 
 ## Integrity and recovery
 
