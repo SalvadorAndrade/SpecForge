@@ -19,7 +19,14 @@ Secuencia aprobada por [DC-010](../architecture/adr/0001-approved-baseline.md), 
 
 ## Trabajo de mantenimiento autorizado después de v0.1.0
 
-El Product Owner autorizó Sprint 008 el 2026-12-04 para Approval Lifecycle & Gate Resolution; el sprint está `ACTIVE` en `feature/sprint-008-approval-lifecycle`. Sus tareas y criterios son los del [plan S008](sprints/sprint-008.md). Este esfuerzo correctivo posterior a la primera release no reabre los cierres 000–007 ni altera la métrica histórica Core de 8/8 sprints. v0.1.0, el tag y sus artefactos permanecen intactos; v0.1.1 no está autorizado para publicar. Sprint 009 no está planificado ni autorizado. La readiness global permanece `BLOCKED` y el progreso global `UNKNOWN`.
+El Product Owner autorizó Sprint 008 el 2026-12-04 para Approval Lifecycle & Gate Resolution; el sprint está `ACTIVE` en `feature/sprint-008-approval-lifecycle`. Sus tareas y criterios son los del [plan S008](sprints/sprint-008.md). Este esfuerzo correctivo posterior a la primera release no reabre los cierres 000–007 ni altera la métrica histórica Core de 8/8 sprints. v0.1.0, el tag y sus artefactos permanecen intactos; v0.1.1 no está autorizado para publicar. Hay una [propuesta de Sprint 009](proposals/sprint-009-multisprint-lifecycle-traceability.md), todavía sin plan aprobado, pesos, rama ni autorización de implementación. La readiness global permanece `BLOCKED` y el progreso global `UNKNOWN`.
+
+## Propuestas de backlog no autorizadas
+
+| Candidato | Estado | Referencia y límite |
+|---|---|---|
+| Sprint 009 — Multi-Sprint Lifecycle & Traceability Fix | Propuesta para revisión; no es un sprint activo ni autoriza implementación. | [Propuesta S009](proposals/sprint-009-multisprint-lifecycle-traceability.md); pesos y criterios oficiales pendientes de aprobación del Product Owner y revisión arquitectónica. |
+| FEAT-001 — Fast-Track Governance | Iniciativa candidata para evaluar posteriormente como posible alcance de Sprint 010; no está planificada ni autorizada. | [Propuesta FEAT-001](proposals/feat-001-fast-track-governance.md); controles obligatorios y aceptación independiente se conservan. |
 
 Hito posterior al Sprint 007: primera release privada y pre-alpha de SpecForge Core v0.1.0, sujeta a verificación independiente de la evidencia publicada. Numera MX es una actividad posterior y requiere autorización expresa separada; esta release no inicializa el piloto ni habilita Sprint 008/Advanced.
 
