@@ -1,0 +1,224 @@
+{
+  "acceptance_refs": [],
+  "authorized_scope": [
+    "Read-only audit of approval, readiness, governance and related contracts.",
+    "Prepare a proposed threat model, alternatives, trust design, G1/G2 resolution, candidate plan and acceptance criteria.",
+    "Inspect the MCP Redis case read-only; do not modify or publish its repository.",
+    "Publish only sanitized architecture and planning documents on planning/sprint-008-approval-lifecycle."
+  ],
+  "blockers": [
+    {
+      "id": "FRAMEWORK_PUBLIC_STATE_RECONCILIATION",
+      "owner": "product_owner/architect",
+      "recovery": "Reconcile the canonical metadata in a separately authorized publication-governance task; this design task does not change framework or licensing records.",
+      "summary": "GitHub reports this repository as PUBLIC while framework.yaml still records private visibility, deferred license and public_distribution_authorized false."
+    },
+    {
+      "id": "MCP_REDIS_REMOTE_PERMISSION_UNOBSERVABLE",
+      "owner": "product_owner",
+      "recovery": "Keep external permission acceptance pending until an authorized target repository/branch and verifiable permission evidence exist; do not create or publish one in this task.",
+      "summary": "The MCP Redis GitHub repository is empty, so no remote branch permission can be observed for the proposed real external-publication case."
+    }
+  ],
+  "changes": [
+    {
+      "path": ".specforge/context/checkpoints/chk-2d37c5668bb2.json",
+      "summary": "Preserved the first discovery checkpoint; it remains immutable history and is superseded by this final checkpoint."
+    },
+    {
+      "path": "docs/architecture/approval-lifecycle-design.md",
+      "summary": "Added proposed approval lifecycle, contracts, gate resolution, UX and compatibility design."
+    },
+    {
+      "path": "docs/architecture/approval-lifecycle-threat-model.md",
+      "summary": "Added threats, controls and residual assurance limits."
+    },
+    {
+      "path": "docs/architecture/adr/0004-approval-lifecycle-proposal.md",
+      "summary": "Added a proposed ADR comparing trust alternatives."
+    },
+    {
+      "path": "docs/planning/sprints/sprint-008.md",
+      "summary": "Added candidate scope, weights and criteria explicitly marked unapproved."
+    },
+    {
+      "path": "docs/operations/sprint-008-mcp-redis-discovery.md",
+      "summary": "Added sanitized read-only MCP Redis migration plan and evidence classification."
+    },
+    {
+      "path": "docs/operations/sprint-008-discovery-evidence.md",
+      "summary": "Recorded repository recovery, source audit and validation provenance."
+    }
+  ],
+  "checkpoint_id": "chk-e1d9b8ade36d",
+  "constraints": [
+    "No functional implementation or changes to approval/readiness code or schemas.",
+    "No modification, publication, PR, branch creation or permission change in MCP Redis.",
+    "No merge, release, v0.1.1 publication, Numera MX or Advanced work.",
+    "No new dependencies, service, infrastructure, credentials or private data in Git.",
+    "Proposed weights and criteria are not approved and do not change DC-001..DC-044 or canonical acceptance catalogs.",
+    "Checkpoints and handoffs do not grant permissions."
+  ],
+  "created_at": "2026-12-05T04:10:39Z",
+  "decision_refs": [],
+  "evidence": [
+    {
+      "kind": "command",
+      "path": "docs/operations/sprint-008-discovery-evidence.md",
+      "result": "informational",
+      "summary": "Prior checkpoint and handoff were blocked/stale before this milestone; current planning branch context is being persisted separately without suppressing historical findings."
+    },
+    {
+      "kind": "artifact",
+      "path": "docs/architecture/approval-lifecycle-design.md",
+      "result": "passed",
+      "summary": "Read-only source audit and proposed separation of declaration, authenticity, effective permission and readiness."
+    },
+    {
+      "kind": "artifact",
+      "path": "docs/architecture/adr/0004-approval-lifecycle-proposal.md",
+      "result": "passed",
+      "summary": "Alternatives compared; recommendation remains proposed and assigns no new DC identifier."
+    },
+    {
+      "kind": "command",
+      "path": "docs/operations/sprint-008-mcp-redis-discovery.md",
+      "result": "informational",
+      "summary": "Persisted MCP Redis gate results were read as reported; no current gate evaluation or project write was performed."
+    }
+  ],
+  "git": {
+    "branch": "planning/sprint-008-approval-lifecycle",
+    "context_commit": "21b2c417994f861bdff73f0bca45d63ac07c39e2",
+    "detached": false,
+    "unpersisted_paths": [],
+    "working_tree": "clean"
+  },
+  "next_action": "Submit the sanitized proposal on the planning branch for independent architectural review; wait for separate Product Owner approval before implementation.",
+  "non_persisted_information": [
+    "The primary user checkout contains pre-existing untracked local material that was preserved and excluded; this isolated branch worktree does not represent that primary checkout's cleanliness.",
+    "MCP Redis source, local paths, untracked material, full approvals and operational records were not copied into this repository."
+  ],
+  "objective": "Persist the final authorized Sprint 008 approval lifecycle discovery, design artifacts and architecture-review handoff.",
+  "pending": [
+    {
+      "owner": "architect",
+      "phase": "after discovery publication",
+      "summary": "Obtain independent architectural review of ADR 0004, trust boundary, threat model, G1/G2 behavior, compatibility and candidate scope."
+    },
+    {
+      "owner": "product_owner",
+      "phase": "before implementation",
+      "summary": "Obtain a separate Product Owner approval before implementation, including final task weights and acceptance criteria."
+    },
+    {
+      "owner": "implementer/product_owner",
+      "phase": "future acceptance",
+      "summary": "Re-evaluate MCP Redis using real current evidence only if separately authorized; existing G0/G1/G2 results were not rerun."
+    }
+  ],
+  "persistence": {
+    "revision": 1,
+    "state": "local"
+  },
+  "project": {
+    "id": "specforge",
+    "repository_identity": "https://github.com/SalvadorAndrade/SpecForge.git"
+  },
+  "references": [
+    {
+      "path": "AGENTS.md",
+      "purpose": "Repository work and context recovery instructions",
+      "sha256": "5188ea178d0ea6e061b2d590b5e58a6185499f52e97782aebea2c7842fc5e2e0"
+    },
+    {
+      "path": "context/protocols/continuity.md",
+      "purpose": "CACCP context and evidence policy",
+      "sha256": "b23cff98cb5d380b1c65fef0437fa854191204d0579ecdbeea486c77799a2a67"
+    },
+    {
+      "path": "core/constitution.md",
+      "purpose": "Security, readiness and authorization invariants",
+      "sha256": "bd86aae790883b9ae271f9a0057b9511f35a33f0043132524780c21d8cdfb825"
+    },
+    {
+      "path": "framework.yaml",
+      "purpose": "Current lifecycle and public-state metadata discrepancy",
+      "sha256": "ba52e611d77d609d35ff7bdc805ba37a8840f6f663f065c43a10627baea698b1"
+    },
+    {
+      "path": "docs/planning/roadmap.md",
+      "purpose": "Closed Sprint 007 and future roadmap state",
+      "sha256": "040630e5de6bbc33d02eb5d0ca3f6fac037361387bc1e629812bc28f5846e85a"
+    },
+    {
+      "path": "src/specforge/approvals.py",
+      "purpose": "Current declaration validation behavior",
+      "sha256": "8c48b51d4beb74d42332fa0f1a2b2f211da2c39ca87863fdb9b451b0e97cd947"
+    },
+    {
+      "path": "src/specforge/readiness.py",
+      "purpose": "Current G1/G2 gate mapping",
+      "sha256": "9653f2ab3f5821d22f2685e146369cd9dd7133fabd56f4c82c6121b62e4a514d"
+    },
+    {
+      "path": "src/specforge/governance.py",
+      "purpose": "Consumers of declared approval evidence",
+      "sha256": "bcb2a207e9d58161c4486b38ca481f6e4fdb05b3505cfde0c9e18217faf691e8"
+    },
+    {
+      "path": "src/specforge/schemas/approval-evidence.schema.json",
+      "purpose": "v1 authenticity and permission constraints",
+      "sha256": "bb05ab45c4c220a9752c5a9dd39a991092a8c5438df395e736296a644efeb835"
+    },
+    {
+      "path": "tests/test_discovery_readiness.py",
+      "purpose": "Existing conservative readiness regression behavior",
+      "sha256": "c348e74e0a6e45ef0017b0c8665de7d80aa9ace19c50b610c07baad4b30af277"
+    },
+    {
+      "path": "docs/architecture/approval-lifecycle-design.md",
+      "purpose": "Proposed lifecycle and gate resolution design",
+      "sha256": "7f6091afdad4e8198ef6eac5c7f90c6d3be075d32c525d2e0ed310e0edf60f02"
+    },
+    {
+      "path": "docs/architecture/approval-lifecycle-threat-model.md",
+      "purpose": "Proposed threat model and residual limits",
+      "sha256": "208220bda84cdb0e7f15ed98d42916c53ab61970f7c5f43d46ddc59fdf7c0ff9"
+    },
+    {
+      "path": "docs/architecture/adr/0004-approval-lifecycle-proposal.md",
+      "purpose": "Proposed ADR and alternatives",
+      "sha256": "6ce37457281d4ba462b2b1f00570cde07bf6c56c2f14e8209eb0fe9d68473b4f"
+    },
+    {
+      "path": "docs/planning/sprints/sprint-008.md",
+      "purpose": "Proposed future scope, weights and criteria",
+      "sha256": "0cbf2cfdc9464883f80c3d40040d8ae8dc6adb671f7c4a59a50bcdf7b78a65a7"
+    },
+    {
+      "path": "docs/operations/sprint-008-mcp-redis-discovery.md",
+      "purpose": "Sanitized MCP Redis read-only case mapping",
+      "sha256": "d1b8f33446e30dcfddbacb60bbcc57fd66fe2bfa4ae382bf2bf6dd17a073ef3a"
+    },
+    {
+      "path": "docs/operations/sprint-008-discovery-evidence.md",
+      "purpose": "Current discovery evidence and verification labels",
+      "sha256": "588158a47a15d96096924fbf02980855691c63a89c5e0153a0ec4aef7443a3f5"
+    },
+    {
+      "path": ".specforge/context/checkpoints/chk-2d37c5668bb2.json",
+      "purpose": "Preserved initial discovery checkpoint from this design milestone",
+      "sha256": "e2f5945c8704189d8b1a75ba93e096e8e63718e6fd4892ab84e548180c220607"
+    }
+  ],
+  "schema_version": "1.0",
+  "session": {
+    "actor_role": "implementer",
+    "session_id": "sprint-008-approval-discovery-2026-12-04"
+  },
+  "sprint": {
+    "id": "S008",
+    "task_id": null
+  }
+}

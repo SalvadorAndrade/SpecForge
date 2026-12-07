@@ -8,6 +8,7 @@ version = "0.1.0"
 readme = "README.md"
 description = "Local-first, deterministic project context and technical evaluation engine for SpecForge"
 requires-python = ">=3.12"
+license = {file = "LICENSE"}
 dependencies = [
   "jsonschema==4.26.0",
 ]
@@ -19,7 +20,7 @@ specforge = "specforge.cli:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-specforge = ["schemas/*.json", "catalogs/*.json", "templates/**/*", "templates/**/.gitignore", "assets/**/*", "policies/*.md"]
+specforge = ["schemas/*.json", "catalogs/*.json", "templates/**/*", "templates/**/.gitignore", "assets/**/*", "policies/*.md", "policies/*.json"]
 
 [tool.setuptools.exclude-package-data]
 specforge = ["templates/**/__pycache__/*", "templates/**/*.pyc", "assets/**/__pycache__/*", "assets/**/*.pyc"]

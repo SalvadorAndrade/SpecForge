@@ -20,6 +20,10 @@ Use evidence states consistently:
 
 Evidence records retain source URL, observation date, version or revision when visible, validation method and limitations. Local executable presence/version, documented capability, session availability, account entitlement, authorization and effective host permission are separate fields.
 
+### CACCP adapter behavior
+
+Every agent adapter follows the same provider-neutral transfer policy in [CACCP](../../context/protocols/continuity.md): provide a concise **Bootstrap Transfer** on the receiver's first collaboration in a project; prefer **Remote Recovery** for later work when the authorized source is readable; use **Fallback Transfer** only when canonical remote recovery is unavailable. A transfer is a minimal projection of existing checkpoint/handoff evidence, not a transcript or a new state store. Adapters preserve evidence labels and report which checks they did not perform. Reading or summarizing context does not authenticate an approver, grant filesystem/GitHub/MCP permission, change readiness, or constitute review acceptance.
+
 ## Current host evidence
 
 | Surface | Observed evidence | Not established |
@@ -111,3 +115,7 @@ No catalog entry is activated. Provider/service documentation and endpoint strin
 ## Empirical compatibility status
 
 The procedures and evidence for AC-002/AC-003 and CA-006-08 are in [cross-agent continuity tests](../operations/sprint-006-empirical-tests.md). The PO-reported Test C result and architect acceptance of AC-002's functional scope are recorded with the limitation in independent cryptographic verification. Test A's Claude receiver and Test B remain `DEFERRED_UNAVAILABLE` under approved DC-036; they are not PASS. Test D's Codex receiver evidence supports same-agent recovery and reports native catalog discovery of `specforge-restore`; this implementer verified the files and hashes but did not observe that session's catalog. Activation was not demonstrated, the host version remains `UNKNOWN`, and Test D cannot establish provider parity. CA-006-03/08 now use the PO-approved revised wording; AC-003 remains partial.
+
+## Authorization and context transport
+
+CACCP transfer mode is independent of authorization, cryptographic authenticity, effective host/provider permission, readiness and independent acceptance. A checkpoint or handoff carries no permission, and an agent adapter cannot select a less restrictive assurance policy. Sprint 008 uses a packaged, versioned, digest-pinned Core policy: an explicit v1 declaration may cover only listed local routine work and scoped development-branch push/Draft PR attempts. Exact GitHub permission may remain unknown; `AUTHORIZED_TO_ATTEMPT` is a recorded boundary, never an automatic operation or `READY`. A Draft PR must be explicitly represented as draft in the permission request and its approval scope. Merge, release, production, spend and destructive work continue to require specific higher-assurance authorization.

@@ -12,7 +12,7 @@
 
 [![Python 3.12+](https://img.shields.io/badge/Python-3.12%2B-3776AB?logo=python&logoColor=white)](pyproject.toml)
 [![v0.1.0 pre-alpha](https://img.shields.io/badge/release-v0.1.0%20pre--alpha-orange)](https://github.com/SalvadorAndrade/SpecForge/releases/tag/v0.1.0)
-[![Licencia pendiente](https://img.shields.io/badge/licencia-pendiente%20de%20derechos-lightgrey)](docs/architecture/adr/0003-license-proposal.md)
+[![MIT License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
 SpecForge es un framework reutilizable para inicializar proyectos web y relacionados. Ayuda a convertir una idea en un proyecto preparado para trabajar: reúne Discovery, manifiesto, readiness, bootstrap explícito, continuidad entre sesiones y gobernanza del trabajo. Está pensado especialmente para equipos que desarrollan de forma iterativa con agentes de programación basados en IA.
 
@@ -36,6 +36,8 @@ SpecForge se creó para iniciar proyectos más rápido, reducir la configuració
 |---|---|
 | Discovery y Project Manifest | Registra propósito, alcance, restricciones, contexto y decisiones del proyecto. |
 | Readiness | Evalúa gates y explica faltantes antes de avanzar; `READY` no concede permisos. |
+| Aprobaciones reutilizables | Verifica firmas OpenSSH sobre alcance material de sprint; v1 conserva su estado declarativo sin autenticidad elevada. |
+| Evidencia de permisos | Observa permisos locales o datos disponibles de GitHub sin escribir, conceder ACL ni ejecutar la operación. |
 | Bootstrap | Prepara un plan reproducible y, con aprobación explícita, materializa perfiles locales o importa un starter revisado. |
 | Especificaciones y sprints | Relaciona requisitos, criterios, tareas, validaciones y evidencia; conserva transiciones e historial. |
 | Asesores y gobernanza | Compara stacks y opciones de despliegue; estima costos CI/CD e IA con incertidumbre visible. |
@@ -59,7 +61,17 @@ flowchart TD
     I --> J[Trabajo por sprints]
 ```
 
-El plan es una propuesta verificable, no una autorización. `Bootstrap Apply` requiere aprobación declarativa ligada al plan y permisos locales efectivos. Las operaciones fuera del alcance aprobado quedan pendientes o bloqueadas.
+El plan es una propuesta verificable, no una autorización. `Bootstrap Apply` conserva su control local y scope explícito. Para gates G1/G2, una autorización v2 solo se considera verificada con firma, política de confianza protegida y solicitud exacta; v1 continúa en revisión cuando se requiere autenticidad. Los gates nunca ejecutan la operación ni conceden permisos.
+
+## Aprobaciones y resolución de gates
+
+Un Product Owner puede firmar una vez un scope material de sprint/tareas y reutilizarlo en todas las actividades rutinarias cubiertas. La aprobación del sprint autoriza ese conjunto acotado; no se repite por cada tarea. El digest incluye proyecto, repositorio, ejecutor, operaciones, destino, presupuesto y restricciones; no fija un HEAD inmutable, por lo que los commits rutinarios no invalidan el scope. Un cambio material requiere una aprobación nueva. Merge, release, producción, acciones destructivas, aceptación de riesgos de seguridad y gasto requieren autorización fresca de una sola operación.
+
+La verificación usa OpenSSH `ssh-keygen -Y sign/verify`, sin criptografía propia ni dependencia Python nueva. La clave privada queda con su propietario; claves públicas y política de confianza deben estar fuera del repositorio y fuera de la escritura del proceso/agente. En esta versión, la identidad local observada es `uid:<n>` y no distingue sesiones de agente. La identidad GitHub puede consultarse con `gh`, pero rol general, token scopes y reglas de rama no siempre permiten determinar el permiso efectivo; en esos casos se conserva `NEEDS_REVIEW`.
+
+`READY` describe gates satisfechos para el contexto evaluado. No autentica por sí solo, no modifica permisos y no ejecuta comandos. Las aprobaciones v1 siguen siendo legibles, pero no se reinterpretan como autenticadas.
+
+La configuración de confianza y sus requisitos se explican en la [guía de setup de aprobación](docs/operations/approval-trust-setup.md); el estado y límites de la implementación están en [readiness Sprint 008](docs/operations/readiness-sprint-008.md) y en el [diseño del ciclo de aprobación](docs/architecture/approval-lifecycle-design.md). G2 local observa permiso únicamente sobre la raíz del proyecto (`.`); una ruta distinta no satisface el gate.
 
 ## Metodología
 
@@ -132,7 +144,7 @@ Los roles se configuran por proyecto; esta distribución es un ejemplo, no una a
 
 Claude y Claude Code, así como otros agentes compatibles, pueden ocupar roles configurados cuando estén disponibles y autorizados. La validación empírica de Claude Code está diferida; no se presenta como probada.
 
-El [caso de portafolio MCP SQL Server](docs/showcase/mcp-sqlserver.md) reúne fuentes, resultados y límites observados. La [revisión de preparación pública](docs/operations/public-readiness-audit.md) explica por qué el repositorio continúa privado y la licencia pública sigue pendiente.
+El [caso de portafolio MCP SQL Server](docs/showcase/mcp-sqlserver.md) reúne fuentes, resultados y límites observados. La [revisión de preparación pública](docs/operations/public-readiness-audit.md) conserva el estado histórico de la auditoría y los hallazgos que siguen abiertos tras la autorización de distribución.
 
 ## Proyectos y validación observada
 
@@ -155,7 +167,10 @@ El CLI es local. Los comandos de inspección y planificación no escriben proyec
 | `specforge --version` | Ver la versión instalada. |
 | `specforge discover --input BRIEF.json --json` | Validar Discovery y mostrar datos faltantes. |
 | `specforge manifest validate --input MANIFEST.json --json` | Validar el Project Manifest canónico. |
-| `specforge readiness evaluate --gate G0 --profile PROFILE.json --discovery BRIEF.json --json` | Evaluar readiness para un gate. |
+| `specforge readiness evaluate --gate G0 --profile PROFILE.json --discovery BRIEF.json --json` | Evaluar readiness para un gate. G1/G2 aceptan `--trust-policy`, `--approval-request` y `--permission-request` para evidencia actual. |
+| `specforge approval digest --input APPROVAL-v2.json --json` | Calcular el digest material para un scope reutilizable, sin escribir archivos. |
+| `specforge approval verify --input .specforge/approvals/sprint.json --request REQUEST.json --trust-policy /ruta/protegida/trust.json --json` | Verificar firma, principal, delegación, alcance, vigencia y revocación. Sin política protegida devuelve `NEEDS_REVIEW`. |
+| `specforge permission inspect --input PERMISSION-REQUEST.json --json` | Inspeccionar permisos locales o GitHub en modo de solo lectura. |
 | `specforge bootstrap catalog validate --json` | Validar catálogos locales de Bootstrap. |
 | `specforge init --json` | Preparar interactivamente un perfil y plan de Bootstrap. |
 | `specforge bootstrap plan --input PROFILE.json --json` | Generar un plan de solo lectura. |
@@ -174,11 +189,11 @@ El CLI es local. Los comandos de inspección y planificación no escriben proyec
 | `specforge checkpoint --input SEED.json --json` | Persistir un checkpoint local explícito. |
 | `specforge handoff create --input SEED.json --json` | Crear un handoff neutral ligado a un checkpoint. |
 
-La sintaxis exacta y los contratos están en [operaciones del Context Engine](docs/operations/context-engine.md), la [guía de Bootstrap](docs/operations/bootstrap-guide.md) y las referencias de arquitectura. Un checkpoint o handoff transmite contexto; no concede permisos. Para instalar el CLI desde la release privada v0.1.0, consulta la [guía de instalación](docs/installation.md) y las [notas de release](docs/releases/v0.1.0.md).
+La sintaxis exacta y los contratos están en [operaciones del Context Engine](docs/operations/context-engine.md), la [guía de Bootstrap](docs/operations/bootstrap-guide.md) y las referencias de arquitectura. Un checkpoint o handoff transmite contexto; no concede permisos. Para instalar el CLI, consulta la [guía de instalación](docs/installation.md) y las [notas históricas de v0.1.0](docs/releases/v0.1.0.md). La licencia vigente del código propio en la rama actual no modifica retroactivamente el tag ni los artefactos de esa release.
 
 ## Inicio rápido
 
-Requisitos: Git y Python 3.12 o posterior. El repositorio es privado; accede con una cuenta autorizada.
+Requisitos: Git y Python 3.12 o posterior. El repositorio es público. La release v0.1.0 y su tag son artefactos históricos que no se han reconstruido ni modificado en este cambio.
 
 ```sh
 git clone https://github.com/SalvadorAndrade/SpecForge.git
@@ -193,9 +208,9 @@ python3.12 -m venv .venv
 
 Para preparar un proyecto, comienza con Discovery y revisa el perfil antes de generar un plan. Aplica únicamente después de validar el plan y preparar aprobación específica para ese proyecto y destino. La [guía de Bootstrap](docs/operations/bootstrap-guide.md) describe el flujo y sus límites.
 
-## Instalación de la release privada
+## Instalación
 
-SpecForge Core v0.1.0 es una release privada y acotada, distribuida desde GitHub para cuentas autorizadas en la [página de release](https://github.com/SalvadorAndrade/SpecForge/releases/tag/v0.1.0). El wheel declara `jsonschema==4.26.0`; no incluye dependencias dentro del archivo. Revisa los hashes y sigue la [guía de instalación](docs/installation.md). La release no autoriza a instalar dependencias de proyectos generados ni a ejecutar infraestructura.
+La guía de instalación explica cómo preparar un entorno virtual e instalar el CLI desde el repositorio y cómo verificar la versión. La release `v0.1.0` es un artefacto pre-alpha histórico: su tag y archivos no se reconstruyen ni modifican por la decisión DC-045. El wheel declara `jsonschema==4.26.0`; no incluye esa dependencia dentro del archivo. La licencia MIT incorporada en esta rama aplica al código propio de SpecForge en el alcance documentado en [LICENSE](LICENSE) y [avisos de terceros](THIRD_PARTY_NOTICES.md).
 
 ## Arquitectura
 
@@ -245,7 +260,7 @@ Git y los artefactos versionados son la fuente de verdad. Los handoffs no trasla
 
 ## Estado actual
 
-SpecForge Core v0.1.0 es la primera release **privada, pre-alpha y acotada**. Sprint 007 quedó cerrado administrativamente tras el PR #8. El Product Owner reporta que el arquitecto aceptó H007-01..10 y CA-007-01..11 al 95% antes del merge; la evidencia post-merge de CA-007-12 está verificada por el implementador y se presenta para confirmación independiente final. Esta release no equivale a readiness general: la readiness global de implementación sigue bloqueada y el progreso global `UNKNOWN` sin baseline aprobado. No se declara G3, G4 ni G5 `READY`. Consulta las [notas de release](docs/releases/v0.1.0.md) para las limitaciones. Numera MX no se ha inicializado y requiere autorización separada.
+SpecForge Core v0.1.0 es la primera release **pre-alpha y acotada**; el repositorio es público bajo la autorización posterior DC-045 para el código propio. Sprint 007 quedó cerrado administrativamente tras el PR #8, con sus limitaciones históricas documentadas. El Product Owner autorizó Sprint 008 para Approval Lifecycle & Gate Resolution; está activo en su rama de implementación y sus criterios aún esperan revisión arquitectónica independiente. La implementación global permanece bloqueada y el progreso global es `UNKNOWN` sin baseline aprobado. G4/G5 no están implementados. Consulta las [notas de release](docs/releases/v0.1.0.md) y la [evidencia de Sprint 008](docs/operations/sprint-008-implementation-evidence.md) para el alcance y limitaciones. Numera MX no se ha inicializado y requiere autorización separada.
 
 ## Creado por
 
@@ -255,6 +270,6 @@ SpecForge nació para evitar repetir la preparación y configuración de cada pr
 
 ## Repositorio y licencia
 
-Este repositorio de GitHub es **privado**. No contiene una licencia pública raíz; no asumas permiso para redistribuir el código o los materiales. Algunas dependencias y starters externos tienen licencias propias y su atribución se conserva en sus respectivos proyectos.
+El repositorio de GitHub es **público**. El código original propio de SpecForge se distribuye bajo MIT conforme a DC-045 y al archivo [LICENSE](LICENSE). La licencia no se extiende a materiales, dependencias, starters, documentación, skills o assets de terceros; conserva sus licencias y avisos. La auditoría histórica mantiene hallazgos y limitaciones pendientes, descritos en el [informe de preparación pública](docs/operations/public-readiness-audit.md).
 
 ---

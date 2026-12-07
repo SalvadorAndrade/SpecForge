@@ -1,0 +1,74 @@
+{
+  "allowed_operations": [],
+  "authorized_scope": [
+    "Resolver de forma conservadora los hallazgos de inspección GitHub, restricciones firmadas, confianza de ejecutables y filesystem.read.",
+    "Añadir y ejecutar regresiones focalizadas; documentar decisiones, límites, bloqueos y evidencia.",
+    "Publicar solo en feature/sprint-008-approval-lifecycle y actualizar Draft PR #10.",
+    "No merge, no v0.1.1, no cambios a MCP Redis ni inicio de otro sprint."
+  ],
+  "blockers": [
+    "Independent architectural review is pending.",
+    "GitHub exact operation permission cannot be established by the current read-only preflight; remains NEEDS_REVIEW until separately authorized and verifiable operation evidence exists.",
+    "Historical public-history findings, unconfigured trust store and MCP Redis empirical validation remain unresolved."
+  ],
+  "completed": [
+    "Implemented conservative GitHub PRE_EXECUTION observations, repository/branch binding and G2 non-promotion.",
+    "Implemented bounded signed restriction evaluation and protected executable resolution for ssh-keygen/gh.",
+    "Corrected filesystem read/write access-mode checks and added focused regression tests.",
+    "Ran the focused approval-engine class (29 passed), targeted compileall, schema meta-validation, local links and diff check; published results in R1 evidence."
+  ],
+  "constraints": [
+    "allowed_operations must remain empty; handoff conveys no permission.",
+    "Do not merge PR #10, publish v0.1.1, modify MCP Redis or start another sprint.",
+    "Do not turn reported or pre-execution evidence into PASS."
+  ],
+  "created_at": "2026-12-07T02:49:52Z",
+  "evidence": [
+    {
+      "reference": "docs/operations/sprint-008-architectural-corrections-r1.md",
+      "summary": "Root causes, changes, test outcomes, trust/permission limitations and preserved blockers."
+    },
+    {
+      "reference": "docs/architecture/approval-lifecycle-design.md",
+      "summary": "Canonical bounded permission and restriction behavior."
+    },
+    {
+      "reference": "tests/test_approval_engine.py",
+      "summary": "Regression coverage for the findings."
+    }
+  ],
+  "expires_at": null,
+  "git": {
+    "branch": "feature/sprint-008-approval-lifecycle",
+    "context_commit": "9fd58073dd5865910e3a073d2751b69fa3d37caa"
+  },
+  "handoff_id": "hof-e021047741bf",
+  "integrity": {
+    "algorithm": "sha256",
+    "digest": "8a3197ef8c91d542580d6e0bf75dd482d1ab2543ff39690723cfb20a83cd6a39"
+  },
+  "next_action": "Perform independent review of the published R1 correction and decide whether its conservative GitHub permission transition satisfies the approved architecture.",
+  "pending": [
+    "Independent architecture review and acceptance decision for R1.",
+    "GitHub operation-specific effective permission remains unknown before an explicit authorized operation; no operation was attempted.",
+    "Existing public-history, trust-store and MCP Redis blockers remain open."
+  ],
+  "project": {
+    "id": "specforge",
+    "repository_identity": "https://github.com/SalvadorAndrade/SpecForge.git"
+  },
+  "recipient": {
+    "logical_id": "independent architectural reviewer",
+    "role": "architect"
+  },
+  "schema_version": "1.1",
+  "sender": {
+    "logical_id": "Codex local implementation",
+    "role": "implementer"
+  },
+  "source_checkpoint": {
+    "checkpoint_id": "chk-3fe3e943857f",
+    "sha256": "a3c36299685f4792f2b6aa7e2eb188f4f90004f1a543375953a7fb4d758ff52c"
+  },
+  "task": "Independently review the Sprint 008 R1 architectural corrections in PR #10."
+}

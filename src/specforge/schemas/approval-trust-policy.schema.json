@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:specforge:schema:approval-trust-policy:1.0.0",
+  "title": "Externally protected OpenSSH approval trust policy",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "policy_id", "namespace", "allowed_signers", "revoked_approval_ids", "revoked_principals", "signers"],
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "policy_id": {"type": "string", "minLength": 1, "pattern": "\\S"},
+    "namespace": {"const": "specforge-approval-v2"},
+    "allowed_signers": {"type": "string", "minLength": 1, "pattern": "\\S"},
+    "revoked_keys": {"type": "string", "minLength": 1, "pattern": "\\S"},
+    "revoked_approval_ids": {"type": "array", "items": {"type": "string", "minLength": 1, "pattern": "\\S"}, "uniqueItems": true},
+    "revoked_principals": {"type": "array", "items": {"type": "string", "minLength": 1, "pattern": "\\S"}, "uniqueItems": true},
+    "signers": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["principal", "role", "project_ids", "repository_identities"], "properties": {"principal": {"type": "string", "minLength": 1}, "role": {"enum": ["product_owner", "architect", "reviewer"]}, "project_ids": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true}, "repository_identities": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true}}}}
+  }
+}

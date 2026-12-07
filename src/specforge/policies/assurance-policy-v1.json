@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.0.0",
+  "policy_id": "specforge-core-proportional-assurance",
+  "declarative_scope_label": "assurance:core-proportional-v1",
+  "declarative_actions": {
+    "scope.local_implementation": {
+      "required_scope_labels": [
+        "activity:implementation",
+        "assurance:core-proportional-v1",
+        "operation:discovery.read",
+        "operation:documentation.write",
+        "operation:implementation.write",
+        "operation:tests.execute",
+        "operation:docker.local",
+        "operation:git.commit"
+      ],
+      "risk_level": 1,
+      "assurance": "declarative_local_routine"
+    },
+    "scope.local_initialization": {
+      "required_scope_labels": [
+        "activity:initialize",
+        "assurance:core-proportional-v1",
+        "operation:bootstrap.apply",
+        "operation:filesystem.write",
+        "operation:git.commit"
+      ],
+      "risk_level": 1,
+      "assurance": "declarative_local_routine"
+    },
+    "manifest.stack.approve": {
+      "required_scope_labels": ["assurance:core-proportional-v1", "selection:stack"],
+      "risk_level": 1,
+      "assurance": "declarative_local_decision"
+    },
+    "manifest.starter.none": {
+      "required_scope_labels": ["assurance:core-proportional-v1", "selection:starter"],
+      "risk_level": 1,
+      "assurance": "declarative_local_decision"
+    },
+    "git.push": {
+      "required_scope_labels": ["assurance:core-proportional-v1", "activity:publish", "operation:git.push"],
+      "risk_level": 2,
+      "assurance": "declarative_development_attempt"
+    },
+    "pull_request.create": {
+      "required_scope_labels": ["assurance:core-proportional-v1", "activity:publish", "operation:pull_request.create", "pull_request:draft"],
+      "risk_level": 2,
+      "assurance": "declarative_development_attempt"
+    }
+  },
+  "development_branch_prefixes": ["feature/", "codex/", "dev/", "development/"],
+  "signature_required_risk_levels": [3],
+  "permission_attempt_operations": ["git.push", "pull_request.create"],
+  "post_attempt_verification_required": true
+}

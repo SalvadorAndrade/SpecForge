@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:specforge:schema:approval-verification-result:1.2.0",
+  "title": "Approval verification and assurance result; never a permission grant",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "status", "reference", "approval_id", "reason", "authenticity", "effective_permission", "permission_granted", "policy_id", "policy_version", "policy_sha256", "authorization_basis", "declarative_scope_eligible", "declarative_assurance", "missing_scope_labels", "readiness"],
+  "properties": {
+    "schema_version": {"const": "1.2.0"},
+    "status": {"enum": ["VERIFIED_VALID", "NEEDS_REVIEW", "BLOCKED"]},
+    "reference": {"type": "string"},
+    "approval_id": {"type": ["string", "null"]},
+    "reason": {"type": ["string", "null"]},
+    "authenticity": {"enum": ["verified_signature_and_policy", "not_verified"]},
+    "effective_permission": {"enum": ["not_checked", "unknown", "allowed", "denied"]},
+    "permission_granted": {"const": false},
+    "policy_id": {"const": "specforge-core-proportional-assurance"},
+    "policy_version": {"const": "1.0.0"},
+    "policy_sha256": {"type": ["string", "null"], "pattern": "^[a-f0-9]{64}$"},
+    "authorization_basis": {"enum": ["NONE", "DECLARATIVE", "VERIFIED_SIGNATURE"]},
+    "declarative_scope_eligible": {"type": "boolean"},
+    "declarative_assurance": {"enum": ["NOT_APPLICABLE", "declarative_local_routine", "declarative_local_decision", "declarative_development_attempt"]},
+    "missing_scope_labels": {"type": "array", "items": {"type": "string"}},
+    "readiness": {"const": "NOT_EVALUATED"},
+    "approver": {"type": "string"},
+    "role": {"type": "string"},
+    "operation": {"type": "string"},
+    "reuse_mode": {"enum": ["reusable_scope", "single_operation"]},
+    "scope_digest": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "trust_policy": {"type": "string"},
+    "trust_boundary": {"type": "string"},
+    "executor_limit": {"type": "string"},
+    "observed_executor": {"type": "string"},
+    "errors": {"type": "array", "items": {"type": "string"}},
+    "restriction_evaluation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "documentary", "evaluated", "unresolved", "conflicts"],
+      "properties": {
+        "status": {"enum": ["EVALUATED", "NEEDS_REVIEW", "BLOCKED"]},
+        "documentary": {"type": "array", "items": {"type": "string"}},
+        "evaluated": {"type": "array", "items": {"type": "string"}},
+        "unresolved": {"type": "array", "items": {"type": "string"}},
+        "conflicts": {"type": "array", "items": {"type": "string"}}
+      }
+    }
+  }
+}

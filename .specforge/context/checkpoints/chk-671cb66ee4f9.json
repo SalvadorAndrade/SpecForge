@@ -1,0 +1,224 @@
+{
+  "acceptance_refs": [],
+  "authorized_scope": [
+    "Actualizar CACCP y documentación de adapters para Bootstrap Transfer, Remote Recovery y Fallback Transfer sobre los contratos existentes.",
+    "Registrar la disposición arquitectónica comunicada, preservar Sprint 008 y las propuestas S009/FEAT-001 como backlog.",
+    "Documentar una propuesta mínima de assurance y el flujo MCP Redis sin ejecutarlo."
+  ],
+  "blockers": [
+    {
+      "id": "ASSURANCE_DECLARATIVE_CHANGE_PENDING",
+      "owner": "Product Owner / arquitecto independiente",
+      "recovery": "Aprobar, rechazar o acotar la propuesta explícita y solicitar revisión arquitectónica antes de modificar CF-006/CF-011, G1/G2 o schemas.",
+      "summary": "El uso declarativo para operaciones locales requeriría cambio a reglas canónicas y un contrato de assurance; no se implementó."
+    },
+    {
+      "id": "CONTEXT_AUDIT_PREEXISTING_BLOCKERS",
+      "owner": "Product Owner / arquitecto independiente",
+      "recovery": "Resolver cada bloqueo en su autorización correspondiente; no suprimirlos en esta reconciliación.",
+      "summary": "Restore y context-audit siguen BLOCKED por restricciones previas del proyecto; la integridad del checkpoint/handoff seleccionado sí se verificó."
+    },
+    {
+      "id": "MCP_REDIS_NOT_REEVALUATED",
+      "owner": "Product Owner / ejecutor autorizado",
+      "recovery": "Ejecutar una evaluación separada, read-only y autorizada cuando el propietario la habilite.",
+      "summary": "El flujo de migración quedó preparado, pero no se inspeccionó ni evaluó MCP Redis en esta tarea."
+    },
+    {
+      "id": "S009_FEAT001_BACKLOG_ONLY",
+      "owner": "Product Owner",
+      "recovery": "Mantenerlos en backlog hasta decisión y autorización separadas.",
+      "summary": "DEF-001/DEF-002 son candidatos S009 y FEAT-001 es una iniciativa futura; no hay autorización para iniciarlos."
+    }
+  ],
+  "changes": [
+    {
+      "path": "context/protocols/continuity.md",
+      "summary": "Define las tres modalidades CACCP y su separación de permisos."
+    },
+    {
+      "path": "AGENTS.md",
+      "summary": "Instruye Bootstrap inicial y Remote/Fallback Recovery conforme a CACCP."
+    },
+    {
+      "path": "CLAUDE.md",
+      "summary": "Remite a las modalidades canónicas para la superficie Claude."
+    },
+    {
+      "path": "docs/architecture/proposals/approval-assurance-policy-change.md",
+      "summary": "Propone modificación explícita de CF-006/CF-011 y G1/G2; pendiente de aprobación."
+    },
+    {
+      "path": "docs/operations/sprint-008-governance-reconciliation.md",
+      "summary": "Registra alcance, evidencia, limitaciones y siguiente paso."
+    }
+  ],
+  "checkpoint_id": "chk-671cb66ee4f9",
+  "constraints": [
+    "Presupuesto adicional USD 0.",
+    "Sprint 008 conserva su alcance, criterios y pesos; permanece activo.",
+    "No modificar PipelineForge ni MCP Redis; no alterar históricos, tags o releases.",
+    "No iniciar S009 ni S010, ni implementar FEAT-001.",
+    "No cambiar CF-006/CF-011, ADR 0004, G1/G2 o schemas para permitir declaraciones sin aprobación explícita.",
+    "No merge, release, publicación adicional, operación externa ni grant de permisos."
+  ],
+  "created_at": "2026-12-07T03:41:17Z",
+  "decision_refs": [],
+  "evidence": [
+    {
+      "kind": "command",
+      "path": "docs/operations/sprint-008-governance-reconciliation.md",
+      "result": "passed",
+      "summary": "git pull --ff-only completado sin cambios; rama feature y PR #10 Draft confirmados."
+    },
+    {
+      "kind": "artifact",
+      "path": "docs/operations/sprint-008-governance-reconciliation.md",
+      "result": "passed",
+      "summary": "Checkpoint previo y sus 14 referencias coincidieron; handoff previo VALID con allowed_operations vacío y permission_grant=false."
+    },
+    {
+      "kind": "command",
+      "path": "docs/operations/sprint-008-governance-reconciliation.md",
+      "result": "informational",
+      "summary": "Restore y context-audit ejecutados y permanecen BLOCKED por los bloqueos de gobernanza ya registrados; handoff show permanece VALID."
+    },
+    {
+      "kind": "command",
+      "path": "docs/operations/sprint-008-governance-reconciliation.md",
+      "result": "passed",
+      "summary": "git diff --check y 41 enlaces locales en 12 documentos pasaron; no se ejecutó suite de pruebas ni se cambió código/schema."
+    }
+  ],
+  "git": {
+    "branch": "feature/sprint-008-approval-lifecycle",
+    "context_commit": "ad90b8393c79c5d06e4fd253fa8270230740c582",
+    "detached": false,
+    "unpersisted_paths": [],
+    "working_tree": "clean"
+  },
+  "next_action": "Someter la reconciliación documental y la propuesta de assurance al Product Owner/arquitecto; mantener PR #10 Draft y esperar aprobación explícita antes de cualquier cambio a reglas o contratos.",
+  "non_persisted_information": [],
+  "objective": "Adoptar normativamente las modalidades CACCP híbridas ya aceptadas y dejar explícito el cambio de assurance declarativo pendiente de aprobación.",
+  "pending": [
+    {
+      "owner": "Product Owner",
+      "phase": "antes de cambiar assurance o contratos",
+      "summary": "Decidir expresamente si autoriza la propuesta de aprobaciones declarativas para el subconjunto rutinario local y el cambio mínimo descrito."
+    },
+    {
+      "owner": "arquitecto independiente",
+      "phase": "revisión de esta entrega",
+      "summary": "Verificar adopción CACCP híbrida, adapters y que G1/G2/CF-006/CF-011 permanecen sin cambio."
+    },
+    {
+      "owner": "Product Owner / ejecutor autorizado",
+      "phase": "fase posterior separada",
+      "summary": "Reevaluar MCP Redis solo bajo autorización propia; no usar esta entrega como permiso."
+    }
+  ],
+  "persistence": {
+    "revision": 1,
+    "state": "local"
+  },
+  "project": {
+    "id": "specforge",
+    "repository_identity": "https://github.com/SalvadorAndrade/SpecForge.git"
+  },
+  "references": [
+    {
+      "path": "context/protocols/continuity.md",
+      "purpose": "modalidades CACCP normativas y límites",
+      "sha256": "622a376e6cd005b60725b8fc083578607fd00335325cf81cdfd3a7264fb27361"
+    },
+    {
+      "path": "context/protocols/handoff.md",
+      "purpose": "proyección de reglas de handoff",
+      "sha256": "fd41ff251237a2eb7de6c890940e115faa63b919246a4a6c3af2cd545067b33b"
+    },
+    {
+      "path": "AGENTS.md",
+      "purpose": "instrucciones de adapter Codex",
+      "sha256": "3311f17de57d85bc2ce4b51d28efdf36aaffd0e3320db9a7000a961a68263cf4"
+    },
+    {
+      "path": "CLAUDE.md",
+      "purpose": "instrucciones de adapter Claude Code",
+      "sha256": "8efac815a5fe258feda158f17c0cb4975f8f340018d007c50e1736f2ae448e2f"
+    },
+    {
+      "path": "docs/architecture/agent-adapters-and-skills.md",
+      "purpose": "política provider-neutral para adapters",
+      "sha256": "f2c33b8ce24b1b8532ae84eebb3378c5ff23a85523fb977f26fa5700b07eec48"
+    },
+    {
+      "path": "docs/architecture/adr/0004-approval-lifecycle-proposal.md",
+      "purpose": "enmienda de continuidad y conservación de gates",
+      "sha256": "0a61238e80bbbba3aca7f7982b0ab0eee7d8883efa4ed3ab672c7cfd6678175b"
+    },
+    {
+      "path": "docs/architecture/caccp-hybrid-continuity-proposal.md",
+      "purpose": "disposición de la propuesta de continuidad",
+      "sha256": "cbdccd3bb082ac99b8d9e3fe4dde5415434f9e26120370e28e09bd1d497b3963"
+    },
+    {
+      "path": "docs/architecture/proposals/approval-assurance-policy-change.md",
+      "purpose": "cambio de assurance explícito pendiente de aprobación",
+      "sha256": "fe22718aace004c88470c19a9f91a2b72a99f21957e535d2334e58a7921be4c5"
+    },
+    {
+      "path": "core/constitution.md",
+      "purpose": "CF-006 y CF-011 conservados sin cambio",
+      "sha256": "acd86f333cdde50e2672c75d795bcd11d1136da2e2ef061284c37a25b0aa0f8b"
+    },
+    {
+      "path": "docs/architecture/state-and-permissions.md",
+      "purpose": "reglas vigentes de autorización y permisos",
+      "sha256": "7ff2e80154e7c75f8fb17462dafcd4fe77bbef27bdcd13a97cf360c61f172dca"
+    },
+    {
+      "path": "docs/architecture/approval-lifecycle-design.md",
+      "purpose": "contratos actuales y comportamiento de G1/G2",
+      "sha256": "971f3fe337a76f048378eab9ebe6bab363c1114947ed47575313dcb0d069133c"
+    },
+    {
+      "path": "docs/operations/authorizations/sprint-008-product-owner-approval.md",
+      "purpose": "autorización de reconciliación y su límite",
+      "sha256": "be9891749ac296abaeb99467b81b28ee179e2c89c174aba459bfe824194c6e9e"
+    },
+    {
+      "path": "docs/operations/sprint-008-governance-reconciliation.md",
+      "purpose": "evidencia de esta reconciliación y bloqueos",
+      "sha256": "8bb23168cd00984db1511ea381c7c8050c396c875ce4ec273c3c7af9d51bfedb"
+    },
+    {
+      "path": "docs/operations/sprint-008-mcp-redis-evaluation.md",
+      "purpose": "ruta mínima MCP Redis preparada sin ejecución",
+      "sha256": "b90f551f85913420f4161f7005aa6cad27f4a22470b23064f70a3442765bd867"
+    },
+    {
+      "path": "docs/operations/sprint-008-implementation-evidence.md",
+      "purpose": "vínculo desde la evidencia de implementación",
+      "sha256": "86eac66088c9fd8d57c9260885bee769abe2c0794fcc3b110edf530482428454"
+    },
+    {
+      "path": "docs/planning/proposals/sprint-009-multisprint-lifecycle-traceability.md",
+      "purpose": "DEF-001/002 conservados como propuesta S009",
+      "sha256": "5e965feb2479ecc40c9e022334892f57408f43ac910bc284213930442d179ee0"
+    },
+    {
+      "path": "docs/planning/proposals/feat-001-fast-track-governance.md",
+      "purpose": "FEAT-001 conservada como iniciativa candidata",
+      "sha256": "a9a12a3f9df878721c8f0b893ee50635895c0ea19615a85178d9912bd0b5183e"
+    }
+  ],
+  "schema_version": "1.0",
+  "session": {
+    "actor_role": "implementer",
+    "session_id": "codex-s008-final-governance-reconciliation"
+  },
+  "sprint": {
+    "id": "S008",
+    "task_id": null
+  }
+}

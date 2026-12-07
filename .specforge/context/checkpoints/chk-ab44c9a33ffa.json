@@ -1,0 +1,202 @@
+{
+  "acceptance_refs": [],
+  "authorized_scope": [
+    "S008-01..S008-06 y CA-008-01..CA-008-08 según autorización del Product Owner",
+    "Crear commits locales en feature/sprint-008-approval-lifecycle",
+    "No merge, release, cierre, modificación/publicación de MCP Redis, Sprint 009 o Advanced"
+  ],
+  "blockers": [
+    {
+      "id": "PUBLICATION_POLICY_MISMATCH",
+      "owner": "Product Owner / repositorio",
+      "recovery": "Aclarar la autorización y corregir la discrepancia de visibilidad/distribución mediante el procedimiento aprobado; no autoaprobarla desde Sprint 008.",
+      "summary": "La política canónica mantiene public_distribution_authorized false aunque GitHub reporta el repositorio como público; la rama y Draft PR no pueden publicarse sin resolver el control fuera del código."
+    },
+    {
+      "id": "TRUST_BOUNDARY_NOT_CONFIGURED",
+      "owner": "Administrador del host / Product Owner",
+      "recovery": "Establecer la política y clave pública de confianza fuera del control del proceso y generar aprobación firmada válida.",
+      "summary": "No existe trust store del host configurado ni firma real del Product Owner; las operaciones reales permanecen NEEDS_REVIEW."
+    },
+    {
+      "id": "MCP_REDIS_EMPIRICAL_PENDING",
+      "owner": "Product Owner / ejecutor autorizado",
+      "recovery": "Realizar evaluación desde el checkout real y obtener autorización independiente para cualquier operación externa.",
+      "summary": "El checkout MCP Redis no se reabrió para evaluación real y no se autorizó una prueba de publicación."
+    }
+  ],
+  "changes": [
+    {
+      "path": "src/specforge/approval_engine.py",
+      "summary": "Motor de aprobación OpenSSH v2, revalidación de scope, revocación y observadores read-only filesystem/GitHub."
+    },
+    {
+      "path": "src/specforge/readiness.py",
+      "summary": "Integración de evidencia de confianza y permiso en checks aplicables de G1/G2 sin conceder operaciones."
+    },
+    {
+      "path": "tests/test_approval_engine.py",
+      "summary": "22 regresiones focalizadas para compatibilidad, firmas, scope, permisos y CLI."
+    },
+    {
+      "path": "docs/operations/sprint-008-implementation-evidence.md",
+      "summary": "Evidencia ejecutada, verificada, reportada y pendiente; no autocertifica aceptación."
+    }
+  ],
+  "checkpoint_id": "chk-ab44c9a33ffa",
+  "constraints": [
+    "Presupuesto adicional USD 0.",
+    "Sprint 008 permanece ACTIVE.",
+    "No modificar main, hacer merge, publicar v0.1.1 ni cerrar el sprint.",
+    "No modificar/publicar MCP Redis; no iniciar Sprint 009, Numera MX o Advanced.",
+    "READY de fixtures no autentica personas ni concede permisos; no existe trust store real configurado."
+  ],
+  "created_at": "2026-12-06T02:58:16Z",
+  "decision_refs": [],
+  "evidence": [
+    {
+      "kind": "test",
+      "path": "docs/operations/sprint-008-implementation-evidence.md",
+      "result": "passed",
+      "summary": "Suite unittest final ejecutada: 322 pruebas pasaron, cero fallos y cero omitidas."
+    },
+    {
+      "kind": "test",
+      "path": "docs/operations/sprint-008-implementation-evidence.md",
+      "result": "passed",
+      "summary": "Fixtures sintéticos integrados produjeron G1 READY y G2 READY bajo confianza/permiso de prueba; no representan readiness real ni conceden autorización."
+    },
+    {
+      "kind": "artifact",
+      "path": "docs/operations/sprint-008-implementation-evidence.md",
+      "result": "informational",
+      "summary": "El repositorio GitHub aparece PUBLIC mientras framework.yaml conserva public_distribution_authorized false; por ello la rama no se publicó."
+    }
+  ],
+  "git": {
+    "branch": "feature/sprint-008-approval-lifecycle",
+    "context_commit": "95fe718a54ec0cf4ae9385056c6a2f7eae673e03",
+    "detached": false,
+    "unpersisted_paths": [],
+    "working_tree": "clean"
+  },
+  "next_action": "Revisión arquitectónica independiente del commit local; antes de publicación remota, el Product Owner debe resolver explícitamente el control public_distribution_authorized false y la discrepancia de visibilidad.",
+  "non_persisted_information": [],
+  "objective": "Entregar la implementación local autorizada de Sprint 008 para revisión arquitectónica independiente, manteniendo explícitos los límites de confianza y publicación.",
+  "pending": [
+    {
+      "owner": "Arquitecto independiente",
+      "phase": "antes de cualquier publicación, merge o release",
+      "summary": "Revisión arquitectónica independiente del diff, contratos, gates, límites de confianza y evidencia."
+    },
+    {
+      "owner": "Product Owner",
+      "phase": "antes de publicar la rama",
+      "summary": "Resolver el control de distribución pública para habilitar publicación condicionada de rama/Draft PR."
+    },
+    {
+      "owner": "Administrador del host / Product Owner",
+      "phase": "antes de operaciones que requieran autenticidad",
+      "summary": "Validar una configuración real de confianza y aprobación del Product Owner fuera de fixtures sintéticos."
+    },
+    {
+      "owner": "Product Owner / ejecutor",
+      "phase": "autorización empírica futura",
+      "summary": "Evaluar readiness y publicar MCP Redis solo en una actividad separada expresamente autorizada."
+    }
+  ],
+  "persistence": {
+    "revision": 1,
+    "state": "local"
+  },
+  "project": {
+    "id": "specforge",
+    "repository_identity": "https://github.com/SalvadorAndrade/SpecForge.git"
+  },
+  "references": [
+    {
+      "path": "docs/planning/sprints/sprint-008.md",
+      "purpose": "alcance, pesos y criterios aprobados",
+      "sha256": "864e47c257eb7498a0a95cab896fa3dd2f84157ea4c00c66a5797c1714e4928a"
+    },
+    {
+      "path": "docs/operations/authorizations/sprint-008-product-owner-approval.md",
+      "purpose": "autorización del Product Owner y límites",
+      "sha256": "c0fdbb890ebd3cc1b5c7f639b3fe42abf24e10a4898870d7f98c870e15ac9f92"
+    },
+    {
+      "path": "docs/architecture/adr/0004-approval-lifecycle-proposal.md",
+      "purpose": "dirección arquitectónica aprobada",
+      "sha256": "8df72ee4911378eb7451019bf416d98a18125a3cee103dc76cc514000faac8a1"
+    },
+    {
+      "path": "docs/architecture/approval-lifecycle-design.md",
+      "purpose": "contratos y ciclo de aprobación",
+      "sha256": "74521d78fb9bd7cf85ea9dd014bacd835813270f5d121ed30537b76737c776fd"
+    },
+    {
+      "path": "docs/architecture/approval-lifecycle-threat-model.md",
+      "purpose": "amenazas y fronteras de confianza",
+      "sha256": "c6d47f06768541c6b6007e87ecfad999d8db92e17c479a73cc0a1d9530136773"
+    },
+    {
+      "path": "docs/operations/sprint-008-implementation-evidence.md",
+      "purpose": "resultados de implementación, pruebas y bloqueos",
+      "sha256": "2c6d84c992f6707a9dcfe30d8aa34f602f7564a328b9cf80b68da813e24447c0"
+    },
+    {
+      "path": "docs/operations/readiness-sprint-008.md",
+      "purpose": "readiness del sprint y limitaciones reales",
+      "sha256": "ea15364cb55ca5c0775ad54b4c59fa8742c87518a361ac1bb8f28774ccc261aa"
+    },
+    {
+      "path": "docs/operations/sprint-008-mcp-redis-evaluation.md",
+      "purpose": "evaluación documental read-only de MCP Redis",
+      "sha256": "52e46aac88248fcea2c491b9b8ab271ee859f6edf46433e82a49b157bc6e3e9f"
+    },
+    {
+      "path": "src/specforge/approval_engine.py",
+      "purpose": "motor de verificación de aprobación y observación de permisos",
+      "sha256": "60f17937095165328a30dd70515bcb94a27e2929c77eb9810673075c0c739ac0"
+    },
+    {
+      "path": "src/specforge/readiness.py",
+      "purpose": "integración acotada con G1 y G2",
+      "sha256": "33e2e7cce598925d87d638e2b280a34600955a97416cc24078ff768af96cc636"
+    },
+    {
+      "path": "src/specforge/cli.py",
+      "purpose": "interfaces CLI autorizadas",
+      "sha256": "3d9ad02741ddee039d3272d34e28dc85039332a4f900e33ecd3557c55cf9572b"
+    },
+    {
+      "path": "src/specforge/schemas/approval-evidence-v2.schema.json",
+      "purpose": "contrato de aprobación firmado v2",
+      "sha256": "66565a282e12ace5ed535caa7ad2db7345d2b82b843fbd8096bb75ed517cab3d"
+    },
+    {
+      "path": "src/specforge/schemas/approval-trust-policy.schema.json",
+      "purpose": "contrato de política de confianza",
+      "sha256": "33714d53a5d68562a38e1117c34e45b478e4c53f6ece1c8e82298653da1e0943"
+    },
+    {
+      "path": "tests/test_approval_engine.py",
+      "purpose": "regresiones focalizadas de aprobación, permiso y gates",
+      "sha256": "366eaf23b1dc3e2112e306092e2aa4978c9b45f6e643559e415bc5a885b40827"
+    },
+    {
+      "path": "framework.yaml",
+      "purpose": "estado canónico y control de distribución vigente",
+      "sha256": "83d2891d857999c218236d1d625e2a54e29ad0f092d287f9e1a7c0b697e24d26"
+    }
+  ],
+  "schema_version": "1.0",
+  "session": {
+    "actor_role": "implementer",
+    "session_id": "sprint-008-approval-lifecycle-implementation"
+  },
+  "sprint": {
+    "id": "S008",
+    "task_id": "S008-06"
+  }
+}

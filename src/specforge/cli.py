@@ -14,6 +14,7 @@ from typing import Any
 
 from specforge import __version__
 from specforge.contracts import packaged_schema, read_json, validate
+from specforge.approval_engine import inspect_permission, subject_digest, verify_approval_v2
 from specforge.context.audit import audit_context, restore_context
 from specforge.context.common import ContextError, safe_repo_path
 from specforge.context.handoff import create_handoff
@@ -145,7 +146,28 @@ def build_parser() -> argparse.ArgumentParser:
     readiness_evaluate.add_argument("--evidence", help="JSON array of digest-bound evidence references")
     readiness_evaluate.add_argument("--acceptance-catalog", help="project-relative JSON acceptance catalog with exact criterion IDs and evidence references")
     readiness_evaluate.add_argument("--as-of", help="RFC 3339 timestamp for approval expiry checks")
+    readiness_evaluate.add_argument("--trust-policy", help="externally protected approval trust policy")
+    readiness_evaluate.add_argument("--approval-request", help="JSON request context for signed approval delegation")
+    readiness_evaluate.add_argument("--permission-request", help="JSON request for read-only permission inspection")
     _add_json(readiness_evaluate)
+
+    approval = commands.add_parser("approval", help="prepare or verify reusable signed scope approvals")
+    approval_commands = approval.add_subparsers(dest="approval_command", required=True)
+    approval_digest = approval_commands.add_parser("digest", help="calculate the stable material-scope digest without writing files")
+    approval_digest.add_argument("--input", required=True, help="approval v2 JSON payload")
+    _add_json(approval_digest)
+    approval_verify = approval_commands.add_parser("verify", help="verify a detached OpenSSH signature, protected trust policy and exact request")
+    approval_verify.add_argument("--input", required=True, help="repository-relative approval v2 JSON payload")
+    approval_verify.add_argument("--request", required=True, help="JSON request context for exact scope/delegation checks")
+    approval_verify.add_argument("--trust-policy", help="externally protected trust policy; absent trust remains NEEDS_REVIEW")
+    approval_verify.add_argument("--as-of", help="RFC 3339 timestamp for deterministic validity checks")
+    _add_json(approval_verify)
+
+    permission = commands.add_parser("permission", help="inspect effective local or GitHub permissions without performing an operation")
+    permission_commands = permission.add_subparsers(dest="permission_command", required=True)
+    permission_inspect = permission_commands.add_parser("inspect", help="read-only point-in-time permission observation")
+    permission_inspect.add_argument("--input", required=True, help="permission-request v1 JSON")
+    _add_json(permission_inspect)
 
     advise = commands.add_parser("advise", help="compare explicit technology candidates using the local versioned catalog")
     advise_commands = advise.add_subparsers(dest="advise_command", required=True)
@@ -613,9 +635,62 @@ def main(argv: list[str] | None = None) -> int:
                 acceptance_catalog = read_json(acceptance_path)
             if evidence is not None and not isinstance(evidence, list):
                 raise ContextError("evidence input must be a JSON array")
-            report = evaluate_readiness(root, args.gate, profile=profile, discovery=discovery, manifest=manifest, evidence=evidence, acceptance_catalog=acceptance_catalog, acceptance_catalog_path=args.acceptance_catalog, as_of=args.as_of)
+            approval_request = _read_json_input(args.approval_request) if args.approval_request else None
+            permission_request = _read_json_input(args.permission_request) if args.permission_request else None
+            if permission_request is not None:
+                errors = validate(packaged_schema("permission-request.schema.json"), permission_request)
+                if errors:
+                    raise ContextError("permission request does not satisfy its versioned contract")
+            report = evaluate_readiness(root, args.gate, profile=profile, discovery=discovery, manifest=manifest, evidence=evidence, acceptance_catalog=acceptance_catalog, acceptance_catalog_path=args.acceptance_catalog, as_of=args.as_of, trust_policy_path=Path(args.trust_policy) if args.trust_policy else None, approval_request=approval_request, permission_request=permission_request)
             _emit(report, json_mode)
             return _status_exit(report)
+        if args.command == "approval" and args.approval_command == "digest":
+            payload = _read_json_input(args.input)
+            if not isinstance(payload, dict) or payload.get("schema_version") != "2.0.0":
+                raise ContextError("approval digest requires a v2 approval object")
+            draft = dict(payload)
+            scope = dict(draft.get("scope", {}))
+            scope["subject_digest"] = "0" * 64
+            draft["scope"] = scope
+            errors = validate(packaged_schema("approval-evidence-v2.schema.json"), draft)
+            if errors:
+                report = {"status": "INVALID", "errors": errors, "permission_granted": False}
+                _emit(report, json_mode)
+                return EXIT_OPERATION_FAILED
+            digest = subject_digest(draft)
+            draft["scope"] = {**draft["scope"], "subject_digest": digest}
+            report = {"schema_version": "1.0.0", "status": "PREPARED", "approval_id": draft["approval_id"], "scope_digest": digest, "canonical_payload_sha256": hashlib.sha256(canonical_json(draft)).hexdigest(), "canonicalization": "SpecForge canonical_json: UTF-8, sorted keys, two-space indentation, LF terminator", "canonical_payload": draft, "permission_granted": False}
+            if validate(packaged_schema("approval-digest-result.schema.json"), report):
+                raise ContextError("approval digest output failed its canonical contract")
+            _emit(report, json_mode)
+            return EXIT_OK
+        if args.command == "approval" and args.approval_command == "verify":
+            request = _read_json_input(args.request)
+            errors = validate(packaged_schema("approval-verification-request.schema.json"), request)
+            if errors:
+                report = {"schema_version": "1.2.0", "status": "BLOCKED", "reference": args.input, "approval_id": None, "reason": "approval request does not satisfy its versioned contract", "authenticity": "not_verified", "effective_permission": "not_checked", "permission_granted": False, "policy_id": "specforge-core-proportional-assurance", "policy_version": "1.0.0", "policy_sha256": None, "authorization_basis": "NONE", "declarative_scope_eligible": False, "declarative_assurance": "NOT_APPLICABLE", "missing_scope_labels": [], "readiness": "NOT_EVALUATED", "errors": errors}
+                _emit(report, json_mode)
+                return EXIT_OPERATION_FAILED
+            report = verify_approval_v2(root, args.input, Path(args.trust_policy) if args.trust_policy else None, request, as_of=args.as_of)
+            if validate(packaged_schema("approval-verification-result.schema.json"), report):
+                report = {"schema_version": "1.2.0", "status": "BLOCKED", "reference": args.input, "approval_id": None, "reason": "verification output failed its canonical contract", "authenticity": "not_verified", "effective_permission": "not_checked", "permission_granted": False, "policy_id": "specforge-core-proportional-assurance", "policy_version": "1.0.0", "policy_sha256": None, "authorization_basis": "NONE", "declarative_scope_eligible": False, "declarative_assurance": "NOT_APPLICABLE", "missing_scope_labels": [], "readiness": "NOT_EVALUATED"}
+            _emit(report, json_mode)
+            return EXIT_OK if report.get("status") == "VERIFIED_VALID" else _status_exit(report)
+        if args.command == "permission" and args.permission_command == "inspect":
+            request = _read_json_input(args.input)
+            errors = validate(packaged_schema("permission-request.schema.json"), request)
+            if errors:
+                report = {"status": "BLOCKED", "errors": errors, "permission_granted": False}
+                _emit(report, json_mode)
+                return EXIT_OPERATION_FAILED
+            report = inspect_permission(root, request)
+            errors = validate(packaged_schema("permission-observation.schema.json"), report)
+            if errors:
+                report = {"status": "BLOCKED", "errors": ["permission observation failed its output contract"], "permission_granted": False}
+                _emit(report, json_mode)
+                return EXIT_OPERATION_FAILED
+            _emit(report, json_mode)
+            return EXIT_OK if report.get("status") == "OBSERVED" else EXIT_NEEDS_REVIEW if report.get("status") in {"NEEDS_REVIEW", "UNKNOWN"} else EXIT_BLOCKED
         if args.command == "spec" and args.spec_command == "validate":
             payload = _read_json_input(args.input)
             records = payload.get("records", payload)

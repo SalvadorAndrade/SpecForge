@@ -1,0 +1,231 @@
+{
+  "acceptance_refs": [],
+  "authorized_scope": [
+    "Registrar DC-045 y la enmienda de autorización del Product Owner.",
+    "Alinear LICENSE, framework.yaml, pyproject.toml, Constitución, ADR y documentación vigente.",
+    "Publicar feature/sprint-008-approval-lifecycle y crear Draft PR hacia main.",
+    "No modificar el motor de aprobaciones ni G1/G2; no hacer merge ni publicar v0.1.1."
+  ],
+  "blockers": [
+    {
+      "id": "PUBLIC_HISTORY_FINDINGS_OPEN",
+      "owner": "Product Owner / arquitecto independiente",
+      "recovery": "Revisar y resolver o aceptar explícitamente metadatos de autor históricos, coincidencias sintéticas en fixtures y límites del escaneo en una decisión separada.",
+      "summary": "El audit histórico de privacidad/seguridad conserva hallazgos abiertos; esta autorización y la rama no los resuelven."
+    },
+    {
+      "id": "TRUST_BOUNDARY_NOT_CONFIGURED",
+      "owner": "Administrador del host / Product Owner",
+      "recovery": "Configurar política de confianza protegida y usar aprobación firmada válida antes de operaciones que requieran autenticidad.",
+      "summary": "No existe trust store real configurado; resultados reales de autenticidad/readiness que lo requieran siguen NEEDS_REVIEW."
+    },
+    {
+      "id": "MCP_REDIS_EMPIRICAL_PENDING",
+      "owner": "Product Owner / ejecutor autorizado",
+      "recovery": "Evaluar desde el checkout real y obtener autorización separada para cualquier operación externa.",
+      "summary": "MCP Redis permanece sin validación empírica ni publicación autorizada."
+    }
+  ],
+  "changes": [
+    {
+      "path": "LICENSE",
+      "summary": "MIT con alcance al código original propio de SpecForge."
+    },
+    {
+      "path": "framework.yaml",
+      "summary": "Refleja visibilidad pública y licencia autorizada; readiness global sigue blocked."
+    },
+    {
+      "path": "pyproject.toml",
+      "summary": "Incluye el archivo de licencia en metadata del paquete."
+    },
+    {
+      "path": "README.md",
+      "summary": "Actualiza presentación, badge, estado y distinción de v0.1.0 histórica."
+    },
+    {
+      "path": "README.en.md",
+      "summary": "Actualiza presentación inglesa y alcance de licencia."
+    },
+    {
+      "path": "docs/operations/sprint-008-publication-unblock.md",
+      "summary": "Registra autorización, controles, validaciones y siguiente revisión."
+    }
+  ],
+  "checkpoint_id": "chk-3aa168843ec7",
+  "constraints": [
+    "Presupuesto adicional USD 0.",
+    "No modificar funcionalidad ni autoaprobar G1/G2.",
+    "No reescribir historia ni modificar tag/release v0.1.0.",
+    "No merge, v0.1.1, MCP Redis, Numera MX, Sprint 009 o Advanced.",
+    "El handoff transmite contexto y no concede permisos."
+  ],
+  "created_at": "2026-12-06T05:27:01Z",
+  "decision_refs": [
+    "DC-045"
+  ],
+  "evidence": [
+    {
+      "kind": "decision",
+      "path": "docs/operations/authorizations/sprint-008-product-owner-approval.md",
+      "result": "informational",
+      "summary": "El Product Owner reportó derechos sobre el código propio y autorizó DC-045; no es verificación legal independiente."
+    },
+    {
+      "kind": "command",
+      "path": "docs/operations/sprint-008-publication-unblock.md",
+      "result": "passed",
+      "summary": "Cuenta SalvadorAndrade, repositorio público, rama remota feature/sprint-008-approval-lifecycle y Draft PR #10 verificados; base main y rama confirmadas."
+    },
+    {
+      "kind": "command",
+      "path": "docs/operations/sprint-008-publication-unblock.md",
+      "result": "passed",
+      "summary": "YAML y TOML parseados, 17 documentos Markdown modificados revisados para enlaces locales y git diff --check pasó."
+    },
+    {
+      "kind": "command",
+      "path": "docs/operations/sprint-008-publication-unblock.md",
+      "result": "passed",
+      "summary": "Escaneo acotado sin hallazgos de alta confianza para claves, formatos conocidos de token, asignaciones literales de credenciales o rutas personales; herramientas especializadas no disponibles."
+    },
+    {
+      "kind": "artifact",
+      "path": "docs/operations/sprint-008-implementation-evidence.md",
+      "result": "informational",
+      "summary": "322 pruebas pasaron en validación previa de la implementación funcional; no se repitieron en esta actualización documental/metadatos."
+    },
+    {
+      "kind": "artifact",
+      "path": "docs/operations/sprint-008-publication-unblock.md",
+      "result": "passed",
+      "summary": "Push normal y Draft PR #10 OPEN verificados; main y tag/release v0.1.0 permanecieron sin cambios."
+    }
+  ],
+  "git": {
+    "branch": "feature/sprint-008-approval-lifecycle",
+    "context_commit": "d7449bc39495ee44a441ea89276a4158f378d462",
+    "detached": false,
+    "unpersisted_paths": [],
+    "working_tree": "clean"
+  },
+  "next_action": "Revisión arquitectónica independiente del Draft PR #10 y de los hallazgos de privacidad/seguridad; no mergear ni publicar v0.1.1.",
+  "non_persisted_information": [],
+  "objective": "Reconciliar la autorización de distribución pública del código propio y publicar la rama Sprint 008 para revisión arquitectónica independiente, sin cambiar el motor funcional.",
+  "pending": [
+    {
+      "owner": "Arquitecto independiente",
+      "phase": "siguiente actividad",
+      "summary": "Revisar el Draft PR #10, DC-045, el alcance de MIT y los hallazgos históricos abiertos antes de cualquier merge."
+    },
+    {
+      "owner": "Product Owner / arquitecto independiente",
+      "phase": "revisión de privacidad/seguridad",
+      "summary": "Determinar el tratamiento de metadatos históricos, coincidencias sintéticas de fixtures y limitaciones de escaneo; la publicación no los resuelve."
+    },
+    {
+      "owner": "Administrador del host / Product Owner",
+      "phase": "antes de cualquier operación que requiera autenticidad",
+      "summary": "Configurar una frontera de confianza real y comprobar una autorización firmada válida."
+    },
+    {
+      "owner": "Product Owner / ejecutor autorizado",
+      "phase": "actividad separada",
+      "summary": "MCP Redis permanece sin prueba empírica de publicación y sin autorización operativa."
+    }
+  ],
+  "persistence": {
+    "revision": 1,
+    "state": "local"
+  },
+  "project": {
+    "id": "specforge",
+    "repository_identity": "https://github.com/SalvadorAndrade/SpecForge.git"
+  },
+  "references": [
+    {
+      "path": "docs/operations/authorizations/sprint-008-product-owner-approval.md",
+      "purpose": "declaración y alcance autorizado por el Product Owner",
+      "sha256": "3a707ed6a7584378a47e5eb0262142d1a803ddaad23d4d279f999d46aef50daa"
+    },
+    {
+      "path": "docs/architecture/adr/0001-approved-baseline.md",
+      "purpose": "registro DC-045 conservando decisiones anteriores",
+      "sha256": "e25a6b8bc8bbce0f906b923f2da8c232712e23e0511475edd7fe15142b3ae4d9"
+    },
+    {
+      "path": "docs/architecture/adr/0003-license-proposal.md",
+      "purpose": "estado vigente de licencia y alcance de terceros",
+      "sha256": "8b88c9c7c41ada2f72727cf79d9d2bfbea23e878717c521bb9db91bec568843a"
+    },
+    {
+      "path": "core/constitution.md",
+      "purpose": "referencia vigente de gobernanza",
+      "sha256": "acd86f333cdde50e2672c75d795bcd11d1136da2e2ef061284c37a25b0aa0f8b"
+    },
+    {
+      "path": "framework.yaml",
+      "purpose": "visibilidad, licencia y autorización canónicas",
+      "sha256": "511ddfba979e0167a3c5da8033866e38cf7ed45165a8e3a015329cbd84ee43b5"
+    },
+    {
+      "path": "LICENSE",
+      "purpose": "texto MIT para código original propio",
+      "sha256": "ecce73cfb249ebae0d20afc737908ebeb720fc1bce4da0b8bf0b23df7504b688"
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "purpose": "separación de atribuciones y licencias de terceros",
+      "sha256": "fcb9b2a1b82c0db099a9b27368e446fb26bf4617da4d6cf92055fdf27786c0cb"
+    },
+    {
+      "path": "README.md",
+      "purpose": "presentación principal en español",
+      "sha256": "c297dcfc48680396c481a7b4f3230cbec7e8a13b833ad30126a6496caa86910e"
+    },
+    {
+      "path": "README.en.md",
+      "purpose": "presentación en inglés",
+      "sha256": "f48d293d773ea8e55a02a6b12ed863b6bb426971334a7c45d06586fef95459d8"
+    },
+    {
+      "path": "docs/installation.md",
+      "purpose": "instrucciones vigentes de instalación",
+      "sha256": "91567137d465210f09abbc4ca6e4f5a4b51cfb37ca1bf298c87cec49b38e517d"
+    },
+    {
+      "path": "docs/operations/public-readiness-audit.md",
+      "purpose": "hallazgos históricos y actualización de estado",
+      "sha256": "62e92e429f928ad2e7c84c84e4dad0c6fa3b30f5efec817818e82e302081b648"
+    },
+    {
+      "path": "docs/operations/sprint-008-publication-unblock.md",
+      "purpose": "evidencia de reconciliación y validación proporcional",
+      "sha256": "b8cfa67cdd90030869032bd4b31399524eac82af83e2335416ac80977995c171"
+    },
+    {
+      "path": "docs/planning/sprints/sprint-008.md",
+      "purpose": "alcance vigente y autorización de publicación de revisión",
+      "sha256": "9283a3c8030efa4ccb0ac201eee18009b0377d4a9c544f606e54a7f07b8ecead"
+    },
+    {
+      "path": "docs/operations/sprint-008-implementation-evidence.md",
+      "purpose": "proveniencia de implementación y pruebas previas",
+      "sha256": "1b73c6e6279cefba6dcfbe868c2e6278466e3497c6e1a652ff46f7a6c16cf649"
+    },
+    {
+      "path": "pyproject.toml",
+      "purpose": "metadata de licencia del paquete fuente",
+      "sha256": "6ac6ab625f79a4e31148fc568b163ec34c92c666afa8426ac58abc33fee29e76"
+    }
+  ],
+  "schema_version": "1.0",
+  "session": {
+    "actor_role": "implementer",
+    "session_id": "sprint-008-publication-unblock"
+  },
+  "sprint": {
+    "id": "S008",
+    "task_id": null
+  }
+}

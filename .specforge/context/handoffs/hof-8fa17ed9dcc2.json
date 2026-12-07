@@ -1,0 +1,70 @@
+{
+  "allowed_operations": [],
+  "authorized_scope": [
+    "S008-01..S008-06 y CA-008-01..CA-008-08 según autorización del Product Owner"
+  ],
+  "blockers": [
+    "La rama no se publica: el control canónico public_distribution_authorized=false contradice la visibilidad pública observada del repositorio.",
+    "La autenticidad y permiso real no están configurados; los resultados READY de G1/G2 son sintéticos.",
+    "MCP Redis no se modificó ni publicó y readiness real no se recalculó."
+  ],
+  "completed": [
+    "Implementación local registrada en commit 95fe718a54ec0cf4ae9385056c6a2f7eae673e03.",
+    "Suite completa final: 322 pruebas pasaron; compileall, 50 schemas, enlaces, diff-check y escaneo acotado pasaron."
+  ],
+  "constraints": [
+    "allowed_operations permanece vacío; el handoff no autoriza ni concede permisos.",
+    "No modificar main, mergear, publicar v0.1.1, cerrar Sprint 008 ni iniciar Sprint 009.",
+    "No modificar/publicar MCP Redis, activar infraestructura ni gastar presupuesto adicional."
+  ],
+  "created_at": "2026-12-06T02:59:05Z",
+  "evidence": [
+    {
+      "reference": "docs/operations/sprint-008-implementation-evidence.md",
+      "summary": "Evidencia local de implementación y limitaciones"
+    },
+    {
+      "reference": "docs/planning/sprints/sprint-008.md",
+      "summary": "Plan, tareas y criterios aprobados"
+    },
+    {
+      "reference": "framework.yaml",
+      "summary": "Política vigente de distribución"
+    }
+  ],
+  "expires_at": null,
+  "git": {
+    "branch": "feature/sprint-008-approval-lifecycle",
+    "context_commit": "95fe718a54ec0cf4ae9385056c6a2f7eae673e03"
+  },
+  "handoff_id": "hof-8fa17ed9dcc2",
+  "integrity": {
+    "algorithm": "sha256",
+    "digest": "43b3166ef7772ab50b80bf2f1c745e5f58e0c2f86baeee8ded13abade1bbcdb3"
+  },
+  "next_action": "Revisión arquitectónica independiente del trabajo local; el Product Owner debe resolver primero el control de distribución que bloquea cualquier publicación remota.",
+  "pending": [
+    "Revisión arquitectónica independiente antes de cualquier publicación, merge, release o cierre.",
+    "Resolver public_distribution_authorized=false frente a la visibilidad PUBLIC antes de publicar rama/Draft PR.",
+    "Configurar trust boundary real y aprobación firmada del Product Owner para operaciones reales.",
+    "Evaluación real y eventual prueba de publicación de MCP Redis requieren autorización separada."
+  ],
+  "project": {
+    "id": "specforge",
+    "repository_identity": "https://github.com/SalvadorAndrade/SpecForge.git"
+  },
+  "recipient": {
+    "logical_id": "independent architectural reviewer",
+    "role": "architect"
+  },
+  "schema_version": "1.1",
+  "sender": {
+    "logical_id": "Codex local implementation",
+    "role": "implementer"
+  },
+  "source_checkpoint": {
+    "checkpoint_id": "chk-ab44c9a33ffa",
+    "sha256": "56740f1ad3a17cbb827638935d8a7d40e7ba6cf30e3025c7845d9e8d7558c79b"
+  },
+  "task": "Independently review Sprint 008 approval lifecycle, trust boundaries, effective permissions, readiness integration, and reported evidence."
+}
