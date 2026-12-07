@@ -118,21 +118,6 @@ La reducción de contexto redundante puede ayudar a evitar consumo innecesario d
 
 AI Resource Governance permite registrar límites, presupuestos y datos desconocidos para planes revisables. **No existe un enrutador automático de modelos, un optimizador automático de tokens ni un sistema de facturación.** La selección de agente/modelo, la asignación y la ejecución siguen sujetas a decisiones y autorizaciones explícitas.
 
-## Caso práctico: MCP SQL Server
-
-El flujo reportado para el repositorio público [MCP SQL Server](https://github.com/SalvadorAndrade/mcp-sqlserver) muestra la separación entre razonamiento y ejecución:
-
-1. ChatGPT participa como arquitecto y revisor.
-2. Codex implementa tareas autorizadas.
-3. SpecForge conserva decisiones, checkpoints, handoffs y evidencia en artefactos del proyecto.
-4. GitHub conserva esos artefactos versionados.
-5. ChatGPT recupera el estado desde el repositorio, en vez de recibir una transcripción completa copiada por el propietario.
-
-Los roles se configuran por proyecto; esta distribución es un ejemplo, no una asignación fija. La secuencia se documenta como experiencia reportada del caso. En esta preparación también se ejecutaron restore y context-audit localmente sobre el snapshot público completo y ambos devolvieron `READY`; eso no es una prueba independiente de una nueva conversación de ChatGPT. La evidencia pública registra una ejecución de integración en GitHub Actions para SQL Server 2022, con cuatro herramientas ejecutadas y 20 registradas. No demuestra ejecución individual de las otras 16, compatibilidad de Docker SQL Server en macOS ARM64 ni ausencia de límites en producción. El presupuesto USD 0 es el valor reportado en sus documentos.
-
-Claude y Claude Code, así como otros agentes compatibles, pueden ocupar roles configurados cuando estén disponibles y autorizados. La validación empírica de Claude Code está diferida; no se presenta como probada.
-
-El [caso de portafolio MCP SQL Server](docs/showcase/mcp-sqlserver.md) reúne fuentes, resultados y límites observados. La [revisión de preparación pública](docs/operations/public-readiness-audit.md) explica por qué el repositorio continúa privado y la licencia pública sigue pendiente.
 
 ## Proyectos y validación observada
 
